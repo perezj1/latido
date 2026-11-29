@@ -16,11 +16,12 @@ export async function mejorasDatabase(flags=false,{inicioRapido=true}={}){
   assert.deepEqual((await db.query(fingerprint)).rows,before,'Initial additive migration preserves every legacy function and its ACL')
   await db.exec(await readFile('supabase/suizamente_v42_decoraciones_nivel_cero.sql','utf8'))
   const juego=JSON.parse(await readFile('server/suizamente/data/juego.json','utf8')),config=juego.mejoras
-  for(const [key,value] of Object.entries(config))if(value&&typeof value==='object')value.activo=flags===true||!!flags?.[key]
+  for(const [key,value] of Object.entries(config))if(value&&typeof value==='object')value.activo=flags===true?key!=='wortli':!!flags?.[key]
   const decoraciones=resolverHuecos(JSON.parse(await readFile('server/suizamente/data/decoraciones.json','utf8')))
   await db.query('UPDATE suizamente_private.mejoras_configuracion SET mejoras=$1::jsonb,decoraciones=$2::jsonb',[JSON.stringify(config),JSON.stringify(decoraciones)])
   await db.exec(await readFile('supabase/suizamente_v47_decoraciones_22.sql','utf8'))
   await db.exec(await readFile('supabase/suizamente_v49_avisos_consentimiento.sql','utf8'))
+  await db.exec(await readFile('supabase/suizamente_v50_wortli.sql','utf8'));await db.exec(await readFile('supabase/suizamente_v51_wortli_datos.sql','utf8'))
   return {db,config}
  }catch(e){await db.close();throw e}
 }

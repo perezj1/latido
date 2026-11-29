@@ -1,5 +1,25 @@
 # Misterios: contenido de Latido
 
+## Wörtli
+
+`vocabulario.txt` es una copia exacta de la fuente editorial del paquete; Wörtli
+solo la lee y no la modifica. Las líneas DE de una sola palabra, de 3 a 16
+letras, conservan palabra, significado, emoji y dato. Las frases y otros idiomas
+no entran. `wortli-aleman.txt` usa la misma cabecera; Latido añadirá sus palabras
+de alemán estándar. Por ahora contiene solo comentarios y el ejemplo de formato.
+
+`node herramientas/generar-wortli.js` comprueba sin escribir. Con `--escribir`
+genera `data/wortli.json` y la copia privada. Valida campos, longitudes, caracteres
+del teclado y palabras repetidas entre ambas listas. No publica resultados si
+alguna entrada es inválida. Las cifras del juego están en la configuración
+privada `server/suizamente/data/juego.json`, bloque `mejoras.wortli`.
+
+Las palabras no se importan en el navegador. Cambiar una fuente después de
+publicar requiere generar el banco y una nueva migración de datos; V51 queda
+congelada. No se cambia el vocabulario para completar artificialmente la lista.
+
+## Misterios
+
 `misterios.txt` añade una línea por fecha con los doce campos separados por `|` que indica su cabecera. Las líneas vacías y las que empiezan por `#` no se publican. El ejemplo del diseño está comentado y no es contenido aprobado.
 
 Fecha ISO real y única; tipo `monumento`, `silueta`, `palabra`, `personaje` o `tradicion`; imagen `-` o código de cantón. La silueta no puede dar la solución: Latido debe revisarla. Tres pistas, cuatro opciones, exactamente una marcada con `*`, y un dato comprobado. No cambies el orden de las opciones de un misterio publicado.

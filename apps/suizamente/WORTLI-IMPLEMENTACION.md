@@ -1,0 +1,118 @@
+# Álbum táctil y Wörtli
+
+Petición de Latido del 29 de noviembre de 2026, incluido el adjunto de Wörtli.
+
+## Álbum
+
+`Rewards.jsx` y `useAlbumSwipe.js` reconocen el gesto horizontal sobre la cuadrícula
+de cartas. Izquierda avanza y derecha retrocede; los extremos no dan la vuelta.
+Los movimientos verticales y de varios dedos se conservan. El toque y el gesto
+se distinguen; se descarta el clic de compatibilidad que un navegador puede emitir
+después de abrir la ficha en un portal. Otro pointerdown lo restablece, por lo que
+los controles del modal siguen respondiendo. Ratón y teclado conservan los clics
+y flechas. El índice cambia en memoria: no añade peticiones ni altera el álbum.
+
+## Wörtli y fuentes
+
+La configuración es `server/suizamente/data/juego.json → mejoras.wortli`, con los
+valores de MEJORAS.md y `activo: false`. Los otros campos y flags se conservan.
+No existe selector de idioma. El banco actual incluye 114 palabras de las líneas
+DE de una palabra de `fuentes/vocabulario.txt`, copiado sin cambios del paquete.
+`fuentes/wortli-aleman.txt` queda sin entradas activas y con el ejemplo comentado.
+Por tanto, todas las palabras reales actuales llevan «Suizo alemán».
+
+`herramientas/generar-wortli.js` valida y, con `--escribir`, genera
+`data/wortli.json` y `server/suizamente/data/wortli.json`. Rechaza campos vacíos,
+duplicados entre listas, HTML, longitudes inválidas y letras fuera del teclado.
+Las frases de la fuente suiza se excluyen. No modifica vocabulario, álbum,
+preguntas, generadores previos ni otros bancos. El banco privado y las fuentes
+no se sirven por Vite ni se copian al build público.
+
+## Servidor y migraciones
+
+**V50** añade `wortli_palabras`, `wortli_perfiles`, `wortli_partidas` y
+`wortli_jugadas`, con RLS y sin acceso directo de anon/authenticated. La explicación
+se guarda como `wortli_explicacion_vista` en el perfil del modo, vinculado a la
+cuenta. Una partida activa por persona se reanuda en cualquier dispositivo.
+La selección aleatoria mezcla ambas listas y agota cada ciclo antes de repetir.
+
+Solo las rutas nuevas `mejoras/wortli/*` se procesan en el nuevo motor. La RPC
+original se conserva como `wort50_mejoras_base`; apagado, las rutas anteriores
+delegan en ella. El resumen solo añade la fila de Wörtli cuando está activo.
+
+Cada jugada usa clave de idempotencia y versión, con bloqueo por cuenta. Las
+letras muestran sus posiciones y la casilla descubre solo la posición elegida.
+El coste de casilla es el techo de bote inicial / letras, no el bote restante.
+La solución ignora espacios y mayúsculas, conserva las diéresis. Cero de bote,
+rendición o acierto cierran la palabra; después se rechazan nuevas jugadas.
+
+El premio se registra una vez con motivo `wortli` y ref de partida. Solo las
+primeras cinco resueltas del día de Zúrich pagan monedas y XP. El bote nunca
+descuenta monedas de la persona. El porcentaje requiere veinte partidas
+terminadas de esa palabra. Antes del final no se envían palabra, id del banco
+ni dato; el significado solo llega al comprar su pista.
+
+**V51** publica el banco privado y añade únicamente la configuración que falta,
+apagada. No cambia los otros flags ni los datos de sistemas existentes. Las
+migraciones se pueden repetir sin perder partidas o cambiar contenido publicado.
+
+## Pantallas y recursos
+
+`MejorasWortli.jsx` y `wortli.css` implementan explicación, juego, resuelto y sin
+bote, sin barra de navegación superpuesta. Teclado QWERTZ con Ü, Ö y Ä, teclas
+de al menos 44 px de alto y casillas que caben en 375 px. El «?» vuelve a las reglas;
+«Otra palabra» continúa directamente. No se añaden animaciones.
+
+El icono Ü se copia del SVG original a `wortli.svg` y al sprite. Home, Menú,
+MejorasShared, mejorasPreload, suizamenteModes y las rutas añaden únicamente los
+accesos bajo el flag. Con cuatro modos, la fila de Inicio permite deslizar y deja
+asomar el cuarto. Las rutas de datos están en `mejoras-routes.mjs`.
+
+## Comprobaciones
+
+```sh
+npm run test:album:swipe
+npm run test:wortli
+npm run test:mejoras:servidor
+npm run test:mejoras:contenido
+node herramientas/generar-calendario-misterios.mjs
+node herramientas/generar-misterios.js
+npm run build
+```
+
+Las pruebas del servidor cubren propiedad, moderación/auth heredadas, ciclos sin
+repetición, cuenta compartida, letras y diéresis, costes corto/largo, significado,
+resolver fallado, pérdida, rendición, porcentaje 19/20, premio diario, duplicados,
+versiones antiguas y jugadas tardías. Las del generador prueban alemán estándar
+solo en una carpeta temporal; no se publica contenido de ejemplo.
+
+Chromium y WebKit prueban ambas direcciones del Álbum, sus límites, toque normal,
+gestos verticales y de dos dedos, sin lecturas adicionales. Wörtli se prueba en
+390 × 844 y 375 × 667, con las dos etiquetas (alemán solo fixture), palabra de
+15 letras, ayuda, casilla, significado, resolver fallado, resultado y sin bote,
+y otra sesión de la misma cuenta. Apagado, no aparece ni carga módulo/API.
+
+Capturas locales ignoradas por Git: `output/album-swipe/`, `output/wortli/` y sus
+comparaciones junto a `mejoras.html` en `output/wortli/comparaciones/`.
+
+## Operación
+
+Wörtli se publica **apagado**, como se pidió. Para verlo localmente con el banco
+real y sin tocar producción:
+
+```js
+const preview = await startSuizamentePreview(5762, {
+  mejoras: { wortli: true, minuto: true, espejo: true, misterio: true, unToque: true }
+})
+```
+
+Activarlo en otro entorno exige cambiar el flag en el archivo y en
+`suizamente_private.mejoras_configuracion.mejoras`. La lista alemana requiere
+entradas aprobadas por Latido y una nueva migración de datos. No se inventa ni
+se publica vocabulario alemán de prueba. El Álbum sí incorpora el gesto en
+producción desde esta versión.
+
+V50 y V51 se aplicaron en producción el 29 de noviembre de 2026. Se comprobaron
+114 palabras privadas, cero partidas de Wörtli y el flag apagado. Los hashes de
+la configuración anterior y sus mejoras se mantienen; también se conservaron
+los movimientos, partidas y preguntas existentes. No hace falta SQL manual.

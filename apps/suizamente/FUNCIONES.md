@@ -727,3 +727,18 @@ sin respuestas y respetando el horario nocturno de Zúrich. El texto del Mapa es
 
 Migraciones V47, V48 y V49; detalles, comprobaciones y capturas en
 `DECORACIONES-22-IMPLEMENTACION.md`.
+
+## Álbum táctil y Wörtli
+
+Deslizar horizontalmente sobre las tarjetas del Álbum cambia a la colección
+anterior o siguiente, sin circular entre extremos ni pedir datos de nuevo.
+Se mantienen las flechas, el desplazamiento vertical y el zoom con dos dedos.
+Tocar una tarjeta abre su ficha; un deslizamiento no abre una ficha por accidente.
+
+Wörtli es aditivo y está apagado con `mejoras.wortli.activo: false`. Al activarlo,
+Inicio y Menú abren una palabra directamente; la explicación inicial se guarda
+en la cuenta. El servidor controla letras, casillas, significado, resolver,
+rendición, bote y cinco premios diarios, y mantiene la palabra privada hasta el
+final. Las listas no se eligen por idioma y no repiten palabras antes de agotar
+el ciclo. La lista de alemán estándar está pendiente del contenido de Latido.
+Archivos, migraciones V50/V51, pruebas y operación en `WORTLI-IMPLEMENTACION.md`.

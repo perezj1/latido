@@ -1049,7 +1049,19 @@
       "ideasAlDiaMax": 1,
       "sinAvisosDe": "22:00",
       "sinAvisosHasta": "08:00"
-    }
+    },
+  "wortli": {
+   "activo": false,
+   "bote": 100,
+   "fallo": 10,
+   "significado": 20,
+   "resolverMal": 15,
+   "palabrasConPremioAlDia": 5,
+   "xp": 10,
+   "letrasMin": 3,
+   "letrasMax": 16,
+   "minimoParaPorcentaje": 20
+  }
   },
  "negocios": {
   "gratis": true,

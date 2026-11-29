@@ -38,7 +38,7 @@ export async function startSuizamentePreview(port=5265,{demo=false,host='127.0.0
     catch(e){if(!e.message.startsWith('SZV2:'))console.error('QA SQL:',e.message,e.where||'');return Response.json({message:e.message,code:e.code},{status:400})}
   }
   const previewMejoras=structuredClone(getSuizamenteConfig().juego.mejoras)
-  for(const key of ['minuto','espejo','misterio','decorar','unToque'])previewMejoras[key].activo=mejoras===true||!!mejoras?.[key]
+  for(const key of ['minuto','espejo','misterio','decorar','unToque','wortli'])previewMejoras[key].activo=mejoras===true?key!=='wortli':!!mejoras?.[key]
   const handler=createSuizamenteHandler({mysteryToday:()=>misterioHoy,fetchImpl:sqlFetch,payments:createBusinessPayments({fetchImpl:sqlFetch}),barraCanton:()=>barraCanton,negociosConfig:()=>({...getSuizamenteConfig().juego.negocios,activo:negocios===true,cobroAutomatico,gratis:negociosGratis}),mejorasConfig:()=>extras?.config||previewMejoras})
   const server=await createServer({
     css:{postcss:{plugins:[]}},configFile:false,envDir:'output/no-env-loaded',plugins:[react(),{
@@ -77,7 +77,7 @@ export async function startSuizamentePreview(port=5265,{demo=false,host='127.0.0
     }],define:{
       'import.meta.env.VITE_SUPABASE_URL':"(globalThis.location.origin + '/mock-supabase')",
       'import.meta.env.VITE_SUPABASE_ANON_KEY':JSON.stringify('test-anon'),
-    },...(extras?{cacheDir:'output/vite-mejoras-'+port}:{}),server:{host,port,hmr,strictPort:true,fs:{allow:[process.cwd(),realpathSync('node_modules')],deny:['.env','.env.*','**/server/suizamente/data/**','**/supabase/**','**/suizamente/data/**','**/data/misterios.json','**/fuentes/**']}},
+    },...(extras?{cacheDir:'output/vite-mejoras-'+port}:{}),server:{host,port,hmr,strictPort:true,fs:{allow:[process.cwd(),realpathSync('node_modules')],deny:['.env','.env.*','**/server/suizamente/data/**','**/supabase/**','**/suizamente/data/**','**/data/misterios.json','**/data/wortli.json','**/fuentes/**']}},
   })
   server.httpServer.prependListener('connection',socket=>socket.on('error',error=>{
     if(!['ECONNRESET','EPIPE','ECONNABORTED'].includes(error.code))throw error

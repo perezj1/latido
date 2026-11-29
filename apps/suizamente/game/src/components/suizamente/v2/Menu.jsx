@@ -7,7 +7,7 @@ import {useData} from './useData'
 import './menu.css'
 import {lazy,Suspense} from 'react'
 const MejoraMenuRows=lazy(()=>import('./MejorasShared').then(m=>({default:m.MejoraMenuRows})))
-function OptionalModes(){const {config}=useSv();return ['minuto','espejo','misterio'].some(k=>config?.mejoras?.[k]?.activo)?<Suspense fallback={null}><MejoraMenuRows/></Suspense>:null}
+function OptionalModes(){const {config}=useSv();return ['minuto','espejo','misterio','wortli'].some(k=>config?.mejoras?.[k]?.activo)?<Suspense fallback={null}><MejoraMenuRows/></Suspense>:null}
 
  function MenuRow({to,icon,tint,title,subtitle,badge,label}){
  return <div role="listitem"><Link to={to} className="sv-menu-row" aria-label={label||title+': '+subtitle}><span className="sv-menu-row-icon" style={{background:tint}}><Icono nombre={icon} size={28}/></span><span className="sv-menu-row-text"><b>{title}</b><span>{subtitle}</span></span>{badge&&<span className="sv-menu-missions" aria-hidden="true">{badge}</span>}<span className="sv-menu-chevron" aria-hidden="true">›</span></Link></div>

@@ -1,0 +1,5 @@
+# idioma | palabra | significado | emoji | dato
+# Alemán estándar. Latido escribe y aprueba las entradas. Sin líneas activas,
+# Wörtli utiliza exclusivamente el vocabulario de suizo alemán existente.
+# Ejemplo de formato, comentado y no publicado:
+# DE | Fahrrad | bicicleta | 🚲 | En alemán estándar, Fahrrad significa bicicleta.

@@ -9,6 +9,7 @@ import {useSv} from './Context'
 import {Button,Card,Header,Logo,Sheet,Wallet,LatidoBackdrop} from './Shared'
 import {ChestLinks} from './Map'
 import {szApi,szKey} from '../../../lib/suizamenteV2'
+import {useAlbumSwipe} from '../../../lib/useAlbumSwipe'
 import {useData} from './useData'
 
 const backPath=search=>{const path=new URLSearchParams(search).get('volver');return /^\/suizamente(?:\/|$)/.test(path||'')?path:'/suizamente/album'}
@@ -39,7 +40,7 @@ export function CardDetail({card,collection,onClose}){
   return <Sheet title={card.n} contentTitle onClose={onClose}><div className={'sv-card-detail'+(!card.conseguida?' missing':'')}><span data-sz-content>{card.e}</span><b aria-label={card.r+' estrellas'}>{'★'.repeat(card.r)}</b><small>{collection}</small></div>{card.conseguida?<Card className="sv-fact"><b>💡 ¿Sabías que…?</b><p data-sz-content>{card.dato}</p></Card>:<p>Aún no la tienes · Sale en los sobres</p>}</Sheet>
 }
 function AlbumCard({card,onClick,pack=false,justRevealed=false}){
-  return <button className={'sv-album-card '+(!card.conseguida?'missing ':'')+(justRevealed?'just-revealed':'')} onClick={onClick}>
+  return <button data-album-card={card.id} className={'sv-album-card '+(!card.conseguida?'missing ':'')+(justRevealed?'just-revealed':'')} onClick={onClick}>
     <small aria-label={card.r+' estrellas'}>{'★'.repeat(card.r)}</small><span data-sz-content>{card.e}</span><b data-sz-content>{card.n}</b>{pack&&<em className={card.nueva?'new':''}>{iconizar(card.nueva?'NUEVA':'🪙 +'+card.monedas)}</em>}
   </button>
 }
@@ -47,10 +48,11 @@ export function Album(){
   const {player}=useSv(),{data,error}=useData('album',{reuseCached:true}),[index,setIndex]=useState(0),[selected,setSelected]=useState(null),pack=useOpenPack('/suizamente/album',data)
   const monthlyIndex=data?.colecciones.findIndex(c=>c.mes===data.mes)??-1
   const col=data?.colecciones[index],sobres=player.inventario?.sobres||0
+  const swipe=useAlbumSwipe({index,total:data?.colecciones.length||0,onChange:setIndex,blocked:!!selected,onTap:target=>{const id=target.closest('[data-album-card]')?.dataset.albumCard,card=col?.cartas.find(c=>c.id===id);if(card)setSelected({card,collection:col.nombre})}})
   return <section className="sv-screen sv-album"><header className="sv-shop-header"><h1><Icono nombre="sobre"/> Álbum</h1><Wallet/><MusicButton/></header>
     {col?<>{monthlyIndex>=0&&<button className="sv-monthly-entry" onClick={()=>setIndex(monthlyIndex)}>✨ Nueva este mes: {data.colecciones[monthlyIndex].nombre} · sale más en los sobres ›</button>}<div className="sv-collection-heading"><button className="sv-icon-button" aria-label="Colección anterior" disabled={index===0} onClick={()=>setIndex(i=>i-1)}>‹</button><div><h2>{col.mes===data.mes?'✨ ':''}{col.nombre}</h2><small>Colección {index+1} de {data.colecciones.length} · {col.tengo}/{col.cartas.length}</small></div><button className="sv-icon-button" aria-label="Colección siguiente" disabled={index===data.colecciones.length-1} onClick={()=>setIndex(i=>i+1)}>›</button></div>
       <div className="sv-collection-prize"><span><Icono nombre="trofeo"/></span><b>{col.completa?'✅ Completada':'Complétala y gana'}</b><span><Icono nombre="moneda"/> {col.premio.monedas}</span><span><Icono nombre="quita"/> {col.premio.quita}</span><span><Icono nombre="escudo"/> {col.premio.escudos}</span></div>
-      <div className="sv-album-grid">{col.cartas.map(card=><AlbumCard key={card.id} card={card} onClick={()=>setSelected({card,collection:col.nombre})}/>)}</div>
+      <div className="sv-album-grid" {...swipe} style={{touchAction:'pan-y pinch-zoom'}}>{col.cartas.map(card=><AlbumCard key={card.id} card={card} onClick={()=>setSelected({card,collection:col.nombre})}/>)}</div>
       <div className="sv-content">{(sobres>0||data.sobrePendiente)&&<Button disabled={pack.busy} onClick={pack.open}>{iconizar(data.sobrePendiente?'🃏 Retomar el sobre':'🃏 Tienes '+sobres+' sobre'+(sobres===1?'':'s')+' sin abrir · Abrir')}</Button>}{sobres===0&&!data.sobrePendiente&&<Button tone="quiet" to="/suizamente/tienda"><Icono nombre="tienda"/> Conseguir un sobre</Button>}<ChestLinks chests={data.cofres} back="/suizamente/album"/></div>
     </>:!error&&<div className="sv-content"><div className="sv-skeleton" role="status" aria-label="Cargando álbum"/></div>}
     {(error||pack.error)&&<p role="alert" className="sv-error sv-content">{error||pack.error}</p>}

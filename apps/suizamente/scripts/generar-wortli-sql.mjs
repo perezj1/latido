@@ -1,0 +1,5 @@
+import {readFile,writeFile} from 'node:fs/promises'
+const config=JSON.parse(await readFile('server/suizamente/data/juego.json','utf8')).mejoras.wortli,words=JSON.parse(await readFile('server/suizamente/data/wortli.json','utf8')).palabras,q=v=>"'"+JSON.stringify(v).replaceAll("'","''")+"'::jsonb"
+let sql='BEGIN;\nUPDATE suizamente_private.mejoras_configuracion SET mejoras=mejoras||jsonb_build_object(\'wortli\','+q(config)+") WHERE NOT mejoras ? 'wortli';\nUPDATE suizamente_private.suizamente_configuracion SET juego=jsonb_set(juego,'{mejoras}',(juego->'mejoras')||jsonb_build_object('wortli',"+q(config)+")) WHERE NOT (juego->'mejoras') ? 'wortli';\n"
+for(const w of words)sql+="INSERT INTO suizamente_private.wortli_palabras(id,payload) VALUES('"+w.id+"',"+q(w)+') ON CONFLICT DO NOTHING;\n'
+sql+='COMMIT;\n';const path='supabase/suizamente_v51_wortli_datos.sql',previous=await readFile(path,'utf8').catch(e=>{if(e.code!=='ENOENT')throw e;return null});if(previous&&previous!==sql)throw Error('Published seed frozen: create another migration');await writeFile(path,sql);console.log(words.length+' private words; flag defaults off; other flags untouched')

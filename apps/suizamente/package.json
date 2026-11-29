@@ -79,7 +79,9 @@
     "test:misterios:calendario": "node herramientas/validar-misterios-coherencia.mjs && node scripts/test-misterios-calendario.mjs",
     "test:negocios:pagos": "node scripts/test-negocios-pagos.mjs && node scripts/test-negocios-pagos-browser.mjs",
     "test:decoraciones:22": "node scripts/test-decoraciones-22.mjs && node scripts/test-decoraciones-22-browser.mjs && node scripts/test-decoraciones-22-browser.mjs --webkit",
-    "test:avisos:consentimiento": "node scripts/test-avisos-consentimiento.mjs && node scripts/test-suizamente-top-controls-browser.mjs && node scripts/test-suizamente-top-controls-browser.mjs --webkit"
+    "test:avisos:consentimiento": "node scripts/test-avisos-consentimiento.mjs && node scripts/test-suizamente-top-controls-browser.mjs && node scripts/test-suizamente-top-controls-browser.mjs --webkit",
+    "test:album:swipe": "node scripts/test-album-swipe-browser.mjs && node scripts/test-album-swipe-browser.mjs --webkit",
+    "test:wortli": "node scripts/test-wortli-contenido.mjs && node scripts/test-wortli-servidor.mjs && node scripts/test-wortli-browser.mjs && node scripts/test-wortli-browser.mjs --webkit && node scripts/test-wortli-apagado.mjs"
   },
   "dependencies": {
     "@fontsource/poppins": "^5.2.7",
