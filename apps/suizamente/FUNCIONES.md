@@ -739,11 +739,16 @@ Wörtli es aditivo y está encendido con `mejoras.wortli.activo: true`, por peti
 expresa de Latido. El interruptor permite volver a apagarlo. Sus accesos en
 Inicio y Menú abren una palabra directamente; la explicación inicial se guarda
 en la cuenta. El servidor controla letras, casillas, significado, resolver,
-rendición, puntos y premios pequeños en cada palabra, y mantiene la palabra privada hasta el
+rendición, bolsa y premios pequeños en cada palabra, y mantiene la palabra privada hasta el
 final. Las listas no se eligen por idioma y no repiten palabras antes de agotar
 el ciclo. El banco reúne 114 palabras suizas y 300 de alemán estándar con
 significado, emoji, dato y referencias editoriales; V53 publica el lote y activa el modo.
-V52 convierte los puntos en monedas (una por cada 10, hasta 10) y paga XP también
-al perder o rendirse; no activa ningún tope diario. Los snapshots de partidas
-anteriores conservan sus reglas. Archivos, migraciones V50/V51/V52/V53, pruebas y
+V54 usa una bolsa de 10 monedas: fallar saca 1, significado y resolver mal sacan
+2, y una casilla saca el techo de bolsa inicial entre letras. Al resolver se
+paga lo que quede y 5 XP; perder o rendirse da 2 XP. El tope diario sigue en `null`.
+La bolsa anima los costes salvo con menos animaciones. Al terminar se muestra
+«Conseguiste» y se puede guardar palabra, significado y dato en la Libreta
+existente, con su límite y sus controles de quitar. El servidor solo permite
+guardar palabras propias terminadas. Los snapshots anteriores conservan sus
+reglas y premios. Archivos, migraciones V50/V51/V52/V53/V54, pruebas y
 operación en `WORTLI-IMPLEMENTACION.md`.

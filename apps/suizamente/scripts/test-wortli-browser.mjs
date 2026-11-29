@@ -9,6 +9,8 @@ let preview,browser,page,navigating=false
 const change=async run=>{navigating=true;try{return await run()}finally{navigating=false}}
 try{
  await mkdir(out,{recursive:true});preview=await startSuizamentePreview(engine==='webkit'?5763:5762,{hmr:false,mejoras:{wortli:true,minuto:true,espejo:true,misterio:true,unToque:true},misterioHoy:true});const {db}=preview
+ // Preserve the complete browser regression for existing points-based games.
+ await db.exec("UPDATE suizamente_private.mejoras_configuracion SET mejoras=jsonb_set(mejoras,'{wortli}',((mejoras->'wortli')-'bolsa')||'{\"fallo\":10,\"significado\":20,\"resolverMal\":15}'::jsonb)")
  await call(db,A,'regalo');await db.exec('UPDATE suizamente_private.suizamente_novedades SET leida=true');const bank=JSON.parse(await readFile('server/suizamente/data/wortli.json','utf8')).palabras,today=(await db.query('SELECT suizamente_private.v7_hoy()::text d')).rows[0].d,m=JSON.parse(await readFile('server/suizamente/data/misterios.json','utf8')).misterios[0];await db.query('INSERT INTO suizamente_private.misterios VALUES($1,$2::jsonb)',[today,JSON.stringify(m)])
  browser=await(engine==='webkit'?webkit:chromium).launch({headless:true,args:engine==='chromium'?['--enable-unsafe-swiftshader']:[]});const session={access_token:testToken(A),refresh_token:'test',expires_at:Math.floor(Date.now()/1000)+86400,user:testUser(A,'Alex')}
  async function signed(){const c=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,reducedMotion:'reduce'});await c.addInitScript(s=>{localStorage.setItem('sb-127-auth-token',JSON.stringify(s));sessionStorage.setItem('suizamente:apertura','1');Object.defineProperty(navigator,'standalone',{get:()=>true})},session);return c}

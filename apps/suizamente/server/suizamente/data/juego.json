@@ -1053,9 +1053,9 @@
   "wortli": {
    "activo": true,
    "bote": 100,
-   "fallo": 10,
-   "significado": 20,
-   "resolverMal": 15,
+   "fallo": 1,
+   "significado": 2,
+   "resolverMal": 2,
    "palabrasConPremioAlDia": 5,
    "xp": 5,
    "letrasMin": 3,
@@ -1064,7 +1064,8 @@
    "puntos": 100,
    "puntosPorMoneda": 10,
    "xpPerdida": 2,
-   "monedasAlDiaMax": null
+   "monedasAlDiaMax": null,
+   "bolsa": 10
   }
   },
  "negocios": {

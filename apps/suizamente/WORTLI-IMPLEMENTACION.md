@@ -46,13 +46,13 @@ delegan en ella. El resumen solo añade la fila de Wörtli cuando está activo.
 
 Cada jugada usa clave de idempotencia y versión, con bloqueo por cuenta. Las
 letras muestran sus posiciones y la casilla descubre solo la posición elegida.
-El coste de casilla es el techo de puntos iniciales / letras, no los puntos restantes.
-La solución ignora espacios y mayúsculas, conserva las diéresis. Cero puntos,
+El coste de casilla es el techo de bolsa inicial / letras, no las monedas restantes.
+La solución ignora espacios y mayúsculas, conserva las diéresis. La bolsa vacía,
 rendición o acierto cierran la palabra; después se rechazan nuevas jugadas.
 
 El premio se registra una vez con motivo `wortli` y ref de partida. Las nuevas
-palabras parten de 100 puntos: al resolver pagan una moneda por cada 10 puntos
-restantes, redondeando hacia abajo (máximo 10), y 5 XP. Perder o rendirse da
+palabras traen una bolsa de 10 monedas: cada fallo saca 1, el significado y
+resolver mal sacan 2. Al resolver se paga lo que quede (máximo 10), y 5 XP. Perder o rendirse da
 2 XP y cero monedas. Todas dan premio: no hay límite de cinco palabras.
 `monedasAlDiaMax: null` deja el tope opcional apagado. «Hoy» suma monedas
 efectivamente pagadas durante el día de Zúrich. Nunca se descuentan monedas
@@ -72,12 +72,38 @@ las claves antiguas `bote` y `palabrasConPremioAlDia` para compatibilidad; las
 partidas nuevas no las usan. El seed añade las reglas nuevas solo si aún faltan,
 sin activar Wörtli ni modificar la configuración de otras mejoras.
 
+**V54** añade el motor de bolsa y el guardado de palabras en la libreta, sin
+crear otra libreta ni modificar los motores publicados V50/V52. Las partidas
+guardan sus reglas al empezar: las anteriores siguen en su motor y conservan
+premios, costes y jugadas. Las claves `puntos`, `puntosPorMoneda`, `bote` y el
+límite antiguo siguen presentes por compatibilidad, pero no se usan en las
+partidas nuevas con `bolsa`. El servidor devuelve las monedas efectivamente
+perdidas, limitadas a lo que había; nunca resta monedas de la cuenta.
+
+`PUT mejoras/wortli/{id}/libreta` guarda o quita una palabra propia terminada.
+Antes del final se rechaza y no se revela el identificador del banco. El dato
+se construye con el snapshot del servidor, con palabra, significado y dato;
+se ignora contenido enviado por el cliente. Usa `suizamente_libreta`, su límite
+existente y la categoría `idioma`. La clave estable de la palabra evita duplicarla
+entre ciclos; se puede quitar tanto con el marcador como desde la Libreta.
+Guardar no modifica la partida, su versión ni el libro de movimientos.
+La migración actualiza solo las reglas nuevas de Wörtli y, una vez, la versión
+de configuración; conserva el interruptor encendido y el tope diario `null`.
+
 ## Pantallas y recursos
 
-`MejorasWortli.jsx` y `wortli.css` implementan explicación, juego, resuelto y sin
-puntos, sin barra de navegación superpuesta. Teclado QWERTZ con Ü, Ö y Ä, teclas
+`MejorasWortli.jsx`, `WortliBag.jsx`, `wortli.css` y `wortliBag.css` implementan
+explicación, juego, resuelto y bolsa vacía, sin barra de navegación superpuesta.
+`public/suizamente-assets/wortli/bolsa.svg` conserva los trazos y colores del
+dibujo original; solo añade el namespace requerido para cargarlo como imagen SVG.
+Teclado QWERTZ con Ü, Ö y Ä, teclas
 de al menos 44 px de alto y casillas que caben en 375 px. El «?» vuelve a las reglas;
-«Otra palabra» continúa directamente. No se añaden animaciones.
+«Otra palabra» continúa directamente. Cada coste anima hasta tres monedas y su
+«−n». Con la preferencia del sistema o el ajuste de menos animaciones solo se
+actualizan el número y el «−n». Al terminar: marcador de libreta, «Conseguiste»,
+bolsa, monedas y XP, «Otra palabra» y «Volver». El porcentaje no se muestra en
+el resultado nuevo; permanece disponible en el servidor. La vista de puntos
+se conserva para las partidas que empezaron bajo las reglas anteriores.
 
 El icono Ü se copia del SVG original a `wortli.svg` y al sprite. Home, Menú,
 MejorasShared, mejorasPreload, suizamenteModes y las rutas añaden únicamente los
@@ -105,6 +131,9 @@ resolver fallado, pérdida y rendición con XP, porcentaje 19/20, diez premios
 consecutivos, total diario de Zúrich, tope opcional, reglas antiguas, duplicados,
 versiones antiguas y jugadas tardías. Las del generador prueban alemán estándar
 solo en una carpeta temporal; no se publica contenido de ejemplo.
+`test-wortli-bolsa-servidor.mjs` cubre el motor nuevo, los dos motores anteriores,
+guardado antes/después del final, propiedad, capacidad, contenido del servidor,
+guardar/quitar repetidos y ausencia de nuevos pagos al guardar.
 
 Chromium y WebKit prueban ambas direcciones del Álbum, sus límites, toque normal,
 gestos verticales y de dos dedos, sin lecturas adicionales. Wörtli se prueba en
@@ -114,6 +143,9 @@ y otra sesión de la misma cuenta. Apagado, no aparece ni carga módulo/API.
 
 Capturas locales ignoradas por Git: `output/album-swipe/`, `output/wortli/` y sus
 comparaciones junto a `mejoras.html` en `output/wortli/comparaciones/`.
+Las capturas nuevas de la bolsa están en `output/wortli-bolsa/`, con Chromium
+y WebKit a ambos tamaños, y las cuatro comparaciones en su carpeta
+`comparaciones/`. Se generan con `node scripts/comparar-wortli.mjs --bolsa`.
 
 ## Operación
 
@@ -143,6 +175,14 @@ node scripts/generar-wortli-publicacion.mjs --salida supabase/suizamente_v53_wor
 Los archivos SQL publicados no se sobrescriben con otro contenido. Para un
 lote posterior hay que utilizar un nombre nuevo. Sin `--activar`, la herramienta
 solo añade palabras y conserva los interruptores. No se publican fixtures.
+
+Para la bolsa, desplegar el código y aplicar `suizamente_v54_wortli_bolsa_libreta.sql`.
+La vista sigue admitiendo las reglas de puntos mientras el servidor se actualiza;
+el marcador aparece cuando el servidor confirma que admite el guardado. V54
+mantiene el flag encendido. La preferencia de explicación vista y las palabras
+ya jugadas no se reinician. Los dispositivos que ya tengan la app abierta
+reciben las reglas mediante la versión de configuración; el código nuevo se
+carga al abrir o recargar la app, sin reinstalar ni borrar sus datos.
 
 V50 y V51 se aplicaron en producción el 29 de noviembre de 2026. Se comprobaron
 114 palabras privadas, cero partidas de Wörtli y el flag apagado. Los hashes de

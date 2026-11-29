@@ -3,6 +3,9 @@ import {readFile} from 'node:fs/promises'
 import {mejorasDatabase,mejoraCall} from './lib/mejoras-test-db.mjs'
 import {A,B,C,call,profile} from './lib/suizamente-v2-test-db.mjs'
 const {db,config}=await mejorasDatabase({wortli:true}),bank=JSON.parse(await readFile('server/suizamente/data/wortli.json','utf8')).palabras
+// Keep exercising the published points economy through the V54 compatibility path.
+delete config.wortli.bolsa;Object.assign(config.wortli,{fallo:10,significado:20,resolverMal:15})
+await db.query('UPDATE suizamente_private.mejoras_configuracion SET mejoras=$1::jsonb',[JSON.stringify(config)])
 const api=async(p,a,b={})=>{await db.exec('DELETE FROM suizamente_private.suizamente_limites');return mejoraCall(db,p,'wortli/'+a,b)}
 const noSecret=s=>{assert.ok(!('palabra' in s));assert.ok(!('dato'in s));assert.ok(!('payload'in s));assert.ok(!('significado'in s));assert.ok(!JSON.stringify(s).includes('wortli_'))}
 const word=async p=>(await db.query('SELECT payload FROM suizamente_private.wortli_partidas WHERE id=$1',[p.id])).rows[0].payload
@@ -13,7 +16,7 @@ async function pick(term){const p=await enter(),w=bank.find(w=>w.palabra===term)
 try{
  for(const [id,n]of [[A,'Alex'],[B,'Lu']]){await call(db,id,'guardar_jugador',profile(n));await call(db,id,'bienvenida')}
  const legacy=(await db.query("SELECT count(*) n FROM suizamente_private.suizamente_movimientos WHERE motivo<>'wortli'")).rows[0].n
- assert.deepEqual((await db.query("SELECT juego#>'{mejoras,wortli}' rules FROM suizamente_private.suizamente_configuracion")).rows[0].rules,{...config.wortli,activo:true},'V53 explicitly activates the published configuration')
+ assert.deepEqual((await db.query("SELECT juego#>'{mejoras,wortli}' rules FROM suizamente_private.suizamente_configuracion")).rows[0].rules,JSON.parse(await readFile('server/suizamente/data/juego.json','utf8')).mejoras.wortli,'The published configuration keeps the latest bag rules')
  assert.equal((await db.query('SELECT count(*) n FROM suizamente_private.wortli_palabras')).rows[0].n,414)
  config.wortli.activo=false;await db.query('UPDATE suizamente_private.mejoras_configuracion SET mejoras=$1::jsonb',[JSON.stringify(config)]);await assert.rejects(()=>enter(),/SZV2:404:/)
  config.wortli.activo=true;await db.query('UPDATE suizamente_private.mejoras_configuracion SET mejoras=$1::jsonb',[JSON.stringify(config)])
@@ -54,12 +57,12 @@ try{
  await db.query("UPDATE suizamente_private.mejoras_configuracion SET mejoras=jsonb_set(mejoras,'{wortli}',$1::jsonb)",[JSON.stringify(oldRules)])
  let old=await api(C,'empezar',{clave:crypto.randomUUID()});assert.ok(!('puntos' in old.reglas))
  await db.query('UPDATE suizamente_private.mejoras_configuracion SET mejoras=$1::jsonb',[JSON.stringify(config)]);assert.equal((await api(C,'entrar',{clave:crypto.randomUUID()})).id,old.id)
- old=await api(C,'resolver',{id:old.id,version:old.version,clave:crypto.randomUUID(),palabra:(await word(old)).palabra});assert.deepEqual(old.premio,{monedas:100,xp:10},'Never reprice a legacy game')
+ old=await api(C,'resolver',{id:old.id.toUpperCase(),version:old.version,clave:crypto.randomUUID(),palabra:(await word(old)).palabra});assert.deepEqual(old.premio,{monedas:100,xp:10},'Never reprice a legacy game, including a case-insensitive UUID')
  assert.equal((await db.query("SELECT has_table_privilege('authenticated','suizamente_private.wortli_palabras','SELECT') allowed")).rows[0].allowed,false)
  const snapshot=(await db.query('SELECT * FROM suizamente_private.wortli_partidas ORDER BY creada')).rows
  const ledger=(await db.query("SELECT * FROM suizamente_private.suizamente_movimientos ORDER BY motivo,ref")).rows
  const configVersion=(await db.query('SELECT economia_version v FROM suizamente_private.suizamente_configuracion')).rows[0].v
- for(const file of ['50_wortli','51_wortli_datos','52_wortli_puntos','53_wortli_activar_300'])await db.exec(await readFile('supabase/suizamente_v'+file+'.sql','utf8'));assert.deepEqual((await db.query('SELECT * FROM suizamente_private.wortli_partidas ORDER BY creada')).rows,snapshot);assert.deepEqual((await db.query('SELECT * FROM suizamente_private.suizamente_movimientos ORDER BY motivo,ref')).rows,ledger);assert.equal((await enter()).explicacion,false);assert.equal((await db.query('SELECT count(*) n FROM suizamente_private.wortli_palabras')).rows[0].n,414,'Release seed is idempotent')
+ for(const file of ['50_wortli','51_wortli_datos','52_wortli_puntos','53_wortli_activar_300','54_wortli_bolsa_libreta'])await db.exec(await readFile('supabase/suizamente_v'+file+'.sql','utf8'));assert.deepEqual((await db.query('SELECT * FROM suizamente_private.wortli_partidas ORDER BY creada')).rows,snapshot);assert.deepEqual((await db.query('SELECT * FROM suizamente_private.suizamente_movimientos ORDER BY motivo,ref')).rows,ledger);assert.equal((await enter()).explicacion,false);assert.equal((await db.query('SELECT count(*) n FROM suizamente_private.wortli_palabras')).rows[0].n,414,'Release seed is idempotent')
  console.log('PASS: private words, account introduction, resume/ownership, no-repeat cycles, exact costs, umlauts, one-cell hint, loss/surrender XP, ten small consecutive rewards, Zurich daily coins, optional cap, immutable legacy economy, retry/late/stale protection, additive migration replay')
  assert.equal((await db.query('SELECT economia_version v FROM suizamente_private.suizamente_configuracion')).rows[0].v,configVersion,'Replaying the activation must not bump the config version again')
 }catch(e){console.error(e.message,e.where||'');process.exitCode=1}finally{await db.close()}
