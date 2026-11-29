@@ -42,13 +42,17 @@ delegan en ella. El resumen solo añade la fila de Wörtli cuando está activo.
 
 Cada jugada usa clave de idempotencia y versión, con bloqueo por cuenta. Las
 letras muestran sus posiciones y la casilla descubre solo la posición elegida.
-El coste de casilla es el techo de bote inicial / letras, no el bote restante.
-La solución ignora espacios y mayúsculas, conserva las diéresis. Cero de bote,
+El coste de casilla es el techo de puntos iniciales / letras, no los puntos restantes.
+La solución ignora espacios y mayúsculas, conserva las diéresis. Cero puntos,
 rendición o acierto cierran la palabra; después se rechazan nuevas jugadas.
 
-El premio se registra una vez con motivo `wortli` y ref de partida. Solo las
-primeras cinco resueltas del día de Zúrich pagan monedas y XP. El bote nunca
-descuenta monedas de la persona. El porcentaje requiere veinte partidas
+El premio se registra una vez con motivo `wortli` y ref de partida. Las nuevas
+palabras parten de 100 puntos: al resolver pagan una moneda por cada 10 puntos
+restantes, redondeando hacia abajo (máximo 10), y 5 XP. Perder o rendirse da
+2 XP y cero monedas. Todas dan premio: no hay límite de cinco palabras.
+`monedasAlDiaMax: null` deja el tope opcional apagado. «Hoy» suma monedas
+efectivamente pagadas durante el día de Zúrich. Nunca se descuentan monedas
+de la persona. El porcentaje requiere veinte partidas
 terminadas de esa palabra. Antes del final no se envían palabra, id del banco
 ni dato; el significado solo llega al comprar su pista.
 
@@ -56,17 +60,28 @@ ni dato; el significado solo llega al comprar su pista.
 apagada. No cambia los otros flags ni los datos de sistemas existentes. Las
 migraciones se pueden repetir sin perder partidas o cambiar contenido publicado.
 
+**V52** añade funciones para puntos, premios pequeños y total diario, y un índice
+para consultar los premios de cada cuenta por fecha. No altera tablas existentes
+ni los snapshots, jugadas o movimientos guardados. Una partida cuyo snapshot
+no contiene `puntos` sigue en el motor V50 con su premio original. Se conservan
+las claves antiguas `bote` y `palabrasConPremioAlDia` para compatibilidad; las
+partidas nuevas no las usan. El seed añade las reglas nuevas solo si aún faltan,
+sin activar Wörtli ni modificar la configuración de otras mejoras.
+
 ## Pantallas y recursos
 
 `MejorasWortli.jsx` y `wortli.css` implementan explicación, juego, resuelto y sin
-bote, sin barra de navegación superpuesta. Teclado QWERTZ con Ü, Ö y Ä, teclas
+puntos, sin barra de navegación superpuesta. Teclado QWERTZ con Ü, Ö y Ä, teclas
 de al menos 44 px de alto y casillas que caben en 375 px. El «?» vuelve a las reglas;
 «Otra palabra» continúa directamente. No se añaden animaciones.
 
 El icono Ü se copia del SVG original a `wortli.svg` y al sprite. Home, Menú,
 MejorasShared, mejorasPreload, suizamenteModes y las rutas añaden únicamente los
 accesos bajo el flag. Con cuatro modos, la fila de Inicio permite deslizar y deja
-asomar el cuarto. Las rutas de datos están en `mejoras-routes.mjs`.
+asomar el cuarto: Minuto, Wörtli, Misterio y Espejo. El Menú coloca Wörtli después
+de Minuto y antes de Espejo. El icono Ü original y los paneles usan celeste; la
+etiqueta suiza es naranja claro y la alemana, azul claro. Las rutas de datos
+están en `mejoras-routes.mjs`.
 
 ## Comprobaciones
 
@@ -82,7 +97,8 @@ npm run build
 
 Las pruebas del servidor cubren propiedad, moderación/auth heredadas, ciclos sin
 repetición, cuenta compartida, letras y diéresis, costes corto/largo, significado,
-resolver fallado, pérdida, rendición, porcentaje 19/20, premio diario, duplicados,
+resolver fallado, pérdida y rendición con XP, porcentaje 19/20, diez premios
+consecutivos, total diario de Zúrich, tope opcional, reglas antiguas, duplicados,
 versiones antiguas y jugadas tardías. Las del generador prueban alemán estándar
 solo en una carpeta temporal; no se publica contenido de ejemplo.
 
@@ -116,3 +132,9 @@ V50 y V51 se aplicaron en producción el 29 de noviembre de 2026. Se comprobaron
 114 palabras privadas, cero partidas de Wörtli y el flag apagado. Los hashes de
 la configuración anterior y sus mejoras se mantienen; también se conservaron
 los movimientos, partidas y preguntas existentes. No hace falta SQL manual.
+
+V52 también está aplicada en producción. Ambas configuraciones guardadas tienen
+100 puntos, conversión de 10 puntos por moneda, 5 XP al resolver, 2 al perder y
+tope diario `null`. El flag sigue apagado. Se verificaron sin cambios los hashes
+de las funciones anteriores, la configuración ajena a Wörtli, el libro de
+movimientos y las partidas; no se crearon jugadas de prueba en producción.

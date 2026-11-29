@@ -738,7 +738,10 @@ Tocar una tarjeta abre su ficha; un deslizamiento no abre una ficha por accident
 Wörtli es aditivo y está apagado con `mejoras.wortli.activo: false`. Al activarlo,
 Inicio y Menú abren una palabra directamente; la explicación inicial se guarda
 en la cuenta. El servidor controla letras, casillas, significado, resolver,
-rendición, bote y cinco premios diarios, y mantiene la palabra privada hasta el
+rendición, puntos y premios pequeños en cada palabra, y mantiene la palabra privada hasta el
 final. Las listas no se eligen por idioma y no repiten palabras antes de agotar
 el ciclo. La lista de alemán estándar está pendiente del contenido de Latido.
-Archivos, migraciones V50/V51, pruebas y operación en `WORTLI-IMPLEMENTACION.md`.
+V52 convierte los puntos en monedas (una por cada 10, hasta 10) y paga XP también
+al perder o rendirse; no activa ningún tope diario. Los snapshots de partidas
+anteriores conservan sus reglas. Archivos, migraciones V50/V51/V52, pruebas y
+operación en `WORTLI-IMPLEMENTACION.md`.

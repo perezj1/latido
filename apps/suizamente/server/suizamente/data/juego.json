@@ -1057,10 +1057,14 @@
    "significado": 20,
    "resolverMal": 15,
    "palabrasConPremioAlDia": 5,
-   "xp": 10,
+   "xp": 5,
    "letrasMin": 3,
    "letrasMax": 16,
-   "minimoParaPorcentaje": 20
+   "minimoParaPorcentaje": 20,
+   "puntos": 100,
+   "puntosPorMoneda": 10,
+   "xpPerdida": 2,
+   "monedasAlDiaMax": null
   }
   },
  "negocios": {

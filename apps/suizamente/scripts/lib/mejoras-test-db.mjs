@@ -22,6 +22,7 @@ export async function mejorasDatabase(flags=false,{inicioRapido=true}={}){
   await db.exec(await readFile('supabase/suizamente_v47_decoraciones_22.sql','utf8'))
   await db.exec(await readFile('supabase/suizamente_v49_avisos_consentimiento.sql','utf8'))
   await db.exec(await readFile('supabase/suizamente_v50_wortli.sql','utf8'));await db.exec(await readFile('supabase/suizamente_v51_wortli_datos.sql','utf8'))
+  await db.exec(await readFile('supabase/suizamente_v52_wortli_puntos.sql','utf8'))
   return {db,config}
  }catch(e){await db.close();throw e}
 }
