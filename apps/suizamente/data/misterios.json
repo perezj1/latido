@@ -24,12 +24,12 @@
     {
       "fecha": "2026-11-29",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Grüezi»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Grüezi».",
+        "Saludo formal típico de Zúrich y del este de Suiza.",
+        "Se dice al entrar en tiendas, consultas y ascensores.",
         "Empieza por «h»."
       ],
       "opciones": [
@@ -44,13 +44,13 @@
     {
       "fecha": "2026-11-30",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «monedero» en suizo alemán?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en suizo alemán.",
-        "Significa «monedero».",
-        "Del francés y muy usada en suizo alemán."
+        "Del francés y muy usada en suizo alemán.",
+        "Descarta «Kafi Luz».",
+        "Empieza por «P»."
       ],
       "opciones": [
         "Kafi Luz",
@@ -104,12 +104,12 @@
     {
       "fecha": "2026-12-03",
       "tipo": "palabra",
-      "pregunta": "¿Qué capital cantonal buscamos?",
+      "pregunta": "¿Cuál es la capital del cantón de Argovia?",
       "imagen": null,
       "silueta": null,
       "pistas": [
         "A Argovia la llaman «el cantón de los castillos» y su tarta de zanahoria es famosa en todo el país.",
-        "Es la capital del cantón de Argovia.",
+        "Descarta «Lausana».",
         "Empieza por «A»."
       ],
       "opciones": [
@@ -128,8 +128,8 @@
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Su historia está relacionada con Suiza.",
         "George de Mestral se inspiró en los cardos que se pegaban al pelo de su perro tras una excursión.",
+        "Descarta «El telescopio».",
         "Empieza por «v»."
       ],
       "opciones": [
@@ -172,12 +172,12 @@
     {
       "fecha": "2026-12-06",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Grüessech»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Grüessech».",
+        "Es la versión bernesa de «Grüezi».",
+        "Cada región de la Suiza alemana tiene su manera de saludar.",
         "Empieza por «h»."
       ],
       "opciones": [
@@ -192,13 +192,13 @@
     {
       "fecha": "2026-12-07",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «teleférico» en el Tesino?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en el Tesino.",
-        "Significa «teleférico».",
-        "El Monte Generoso y el Monte Brè tienen trenes y teleféricos con vistas al lago de Lugano."
+        "El Monte Generoso y el Monte Brè tienen trenes y teleféricos con vistas al lago de Lugano.",
+        "Descarta «Gazzosa».",
+        "Empieza por «F»."
       ],
       "opciones": [
         "Funivia",
@@ -252,12 +252,12 @@
     {
       "fecha": "2026-12-10",
       "tipo": "palabra",
-      "pregunta": "¿Qué capital cantonal buscamos?",
+      "pregunta": "¿Cuál es la capital del cantón de Appenzell Rodas Interiores?",
       "imagen": null,
       "silueta": null,
       "pistas": [
         "Fue el último cantón en dar el voto a las mujeres, en 1990, por orden del Tribunal Federal.",
-        "Es la capital del cantón de Appenzell Rodas Interiores.",
+        "Descarta «Stans».",
         "Empieza por «A»."
       ],
       "opciones": [
@@ -276,8 +276,8 @@
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Su historia está relacionada con Suiza.",
         "Lo inventó el químico suizo Jacques Brandenberger en 1908.",
+        "Descarta «El bolígrafo».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -317,12 +317,12 @@
     {
       "fecha": "2026-12-13",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Hoi»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Hoi».",
+        "Saludo informal entre amigos.",
+        "Para varias personas se dice «Hoi zäme».",
         "Empieza por «h»."
       ],
       "opciones": [
@@ -337,13 +337,13 @@
     {
       "fecha": "2026-12-14",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «jugar al fútbol» en suizo alemán?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en suizo alemán.",
-        "Significa «jugar al fútbol».",
-        "El balón de fútbol es el «Tschuttiballe»."
+        "El balón de fútbol es el «Tschuttiballe».",
+        "Descarta «Grosi».",
+        "Empieza por «T»."
       ],
       "opciones": [
         "Grosi",
@@ -397,12 +397,12 @@
     {
       "fecha": "2026-12-17",
       "tipo": "palabra",
-      "pregunta": "¿Qué capital cantonal buscamos?",
+      "pregunta": "¿Cuál es la capital del cantón de Appenzell Rodas Exteriores?",
       "imagen": null,
       "silueta": null,
       "pistas": [
         "En Urnäsch celebran el Año Nuevo dos veces, con los Silvesterchläuse y sus enormes trajes.",
-        "Es la capital del cantón de Appenzell Rodas Exteriores.",
+        "Descarta «Soleura».",
         "Empieza por «H»."
       ],
       "opciones": [
@@ -421,8 +421,8 @@
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Su historia está relacionada con Suiza.",
         "El ejército suizo encargó sus primeras navajas en 1891.",
+        "Descarta «El avión».",
         "Empieza por «n»."
       ],
       "opciones": [
@@ -462,12 +462,12 @@
     {
       "fecha": "2026-12-20",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Tschüss»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Tschüss».",
+        "Despedida entre amigos.",
+        "También se oye mucho «Tschau» o «Ciao».",
         "Empieza por «a»."
       ],
       "opciones": [
@@ -482,13 +482,13 @@
     {
       "fecha": "2026-12-21",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «cartero» en suizo alemán?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en suizo alemán.",
-        "Significa «cartero».",
-        "El cartero de Correos. Pon tu nombre en el buzón o no te dejará nada."
+        "El cartero de Correos.",
+        "Pon tu nombre en el buzón o no te dejará nada.",
+        "Empieza por «P»."
       ],
       "opciones": [
         "Gstell",
@@ -542,12 +542,12 @@
     {
       "fecha": "2026-12-24",
       "tipo": "palabra",
-      "pregunta": "¿Qué capital cantonal buscamos?",
+      "pregunta": "¿Cuál es la capital del cantón de Basilea-Campiña?",
       "imagen": null,
       "silueta": null,
       "pistas": [
         "Se separó de Basilea-Ciudad en 1833, tras un conflicto entre la ciudad y el campo.",
-        "Es la capital del cantón de Basilea-Campiña.",
+        "Descarta «Schwyz».",
         "Empieza por «L»."
       ],
       "opciones": [
@@ -566,8 +566,8 @@
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Su historia está relacionada con Suiza.",
         "Daniel Peter lo creó en Vevey en 1875 usando leche condensada.",
+        "Descarta «La fotografía».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -608,12 +608,12 @@
     {
       "fecha": "2026-12-27",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Uf Widerluege»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Uf Widerluege».",
+        "Despedida formal en tiendas y oficinas.",
+        "Literalmente, «hasta volver a vernos».",
         "Empieza por «a»."
       ],
       "opciones": [
@@ -628,13 +628,13 @@
     {
       "fecha": "2026-12-28",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «escuela» en suizo alemán?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en suizo alemán.",
-        "Significa «escuela».",
-        "En alemán estándar, «Schule»."
+        "En alemán estándar, «Schule».",
+        "Descarta «Gschtürm».",
+        "Empieza por «S»."
       ],
       "opciones": [
         "Gschtürm",
@@ -688,12 +688,12 @@
     {
       "fecha": "2026-12-31",
       "tipo": "palabra",
-      "pregunta": "¿Qué capital cantonal buscamos?",
+      "pregunta": "¿Cuál es la capital del cantón de Basilea-Ciudad?",
       "imagen": null,
       "silueta": null,
       "pistas": [
         "Es el cantón más pequeño de Suiza por superficie, pero lleno de museos.",
-        "Es la capital del cantón de Basilea-Ciudad.",
+        "Descarta «Schaffhausen».",
         "Empieza por «B»."
       ],
       "opciones": [
@@ -712,8 +712,8 @@
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Su historia está relacionada con Suiza.",
         "Nestlé lanzó su café soluble en 1938.",
+        "Descarta «La televisión».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -754,12 +754,12 @@
     {
       "fecha": "2027-01-03",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Merci vielmal»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Merci vielmal».",
+        "Mezcla de francés («merci») y alemán («vielmal»).",
+        "Es el «gracias» suizo por excelencia.",
         "Empieza por «m»."
       ],
       "opciones": [
@@ -774,13 +774,13 @@
     {
       "fecha": "2027-01-04",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «ayer» en suizo alemán?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en suizo alemán.",
-        "Significa «ayer».",
-        "En alemán estándar, «gestern»."
+        "En alemán estándar, «gestern».",
+        "Descarta «Gschänkli».",
+        "Empieza por «G»."
       ],
       "opciones": [
         "Gschänkli",
@@ -834,12 +834,12 @@
     {
       "fecha": "2027-01-07",
       "tipo": "palabra",
-      "pregunta": "¿Qué capital cantonal buscamos?",
+      "pregunta": "¿Cuál es la capital del cantón de Grisones?",
       "imagen": null,
       "silueta": null,
       "pistas": [
         "Es el cantón más grande de Suiza y el único trilingüe: alemán, romanche e italiano.",
-        "Es la capital del cantón de Grisones.",
+        "Descarta «Stans».",
         "Empieza por «C»."
       ],
       "opciones": [
@@ -858,8 +858,8 @@
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Su historia está relacionada con Suiza.",
         "Albert Hofmann lo sintetizó en Basilea y descubrió sus efectos en 1943.",
+        "Descarta «El teléfono».",
         "Empieza por «L»."
       ],
       "opciones": [
@@ -900,12 +900,12 @@
     {
       "fecha": "2027-01-10",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Exgüsi»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Exgüsi».",
+        "Viene del francés «excusez».",
+        "Sirve para pedir paso en el tranvía o disculparse.",
         "Empieza por «p»."
       ],
       "opciones": [
@@ -920,13 +920,13 @@
     {
       "fecha": "2027-01-11",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «muñeco de pan dulce» en suizo alemán?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en suizo alemán.",
-        "Significa «muñeco de pan dulce».",
-        "Pan con forma de hombrecito que se come alrededor del 6 de diciembre, día de San Nicolás."
+        "Pan con forma de hombrecito que se come alrededor del 6 de diciembre, día de San Nicolás.",
+        "Descarta «Schätzli».",
+        "Empieza por «G»."
       ],
       "opciones": [
         "Schätzli",
@@ -980,12 +980,12 @@
     {
       "fecha": "2027-01-14",
       "tipo": "palabra",
-      "pregunta": "¿Qué capital cantonal buscamos?",
+      "pregunta": "¿Cuál es la capital del cantón de Jura?",
       "imagen": null,
       "silueta": null,
       "pistas": [
         "Es el cantón más joven de Suiza: nació en 1979 al separarse de Berna.",
-        "Es la capital del cantón de Jura.",
+        "Descarta «Coira».",
         "Empieza por «D»."
       ],
       "opciones": [
@@ -1004,8 +1004,8 @@
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Su historia está relacionada con Suiza.",
         "Tim Berners-Lee la propuso en 1989 en el CERN, cerca de Ginebra.",
+        "Descarta «La imprenta».",
         "Empieza por «W»."
       ],
       "opciones": [
@@ -1045,12 +1045,12 @@
     {
       "fecha": "2027-01-17",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «En Guete»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «En Guete».",
+        "Se dice antes de empezar a comer, y nadie empieza hasta que se ha dicho.",
+        "Descarta «móvil».",
         "Empieza por «b»."
       ],
       "opciones": [
@@ -1065,13 +1065,13 @@
     {
       "fecha": "2027-01-18",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «hola (en Berna)» en suizo alemán?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en suizo alemán.",
-        "Significa «hola (en Berna)».",
-        "Es la versión bernesa de «Grüezi». Cada región de la Suiza alemana tiene su manera de saludar."
+        "Es la versión bernesa de «Grüezi».",
+        "Cada región de la Suiza alemana tiene su manera de saludar.",
+        "Empieza por «G»."
       ],
       "opciones": [
         "Grüessech",
@@ -1125,12 +1125,12 @@
     {
       "fecha": "2027-01-21",
       "tipo": "palabra",
-      "pregunta": "¿Qué capital cantonal buscamos?",
+      "pregunta": "¿Cuál es la capital del cantón de Nidwalden?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En […] se fabrican los aviones Pilatus.",
-        "Es la capital del cantón de Nidwalden.",
+        "Descarta «Glaris».",
+        "Descarta «Neuchâtel».",
         "Empieza por «S»."
       ],
       "opciones": [
@@ -1149,8 +1149,8 @@
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Su historia está relacionada con Suiza.",
         "Este pelador se inventó en Suiza en 1947 y se sigue fabricando casi igual.",
+        "Descarta «El bolígrafo».",
         "Empieza por «p»."
       ],
       "opciones": [
@@ -1190,12 +1190,12 @@
     {
       "fecha": "2027-01-24",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Znüni»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Znüni».",
+        "Literalmente «a las nueve».",
+        "En muchas oficinas la pausa del Znüni es sagrada.",
         "Empieza por «t»."
       ],
       "opciones": [
@@ -1210,13 +1210,13 @@
     {
       "fecha": "2027-01-25",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «cereza» en suizo alemán?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en suizo alemán.",
-        "Significa «cereza».",
-        "El «[…]wasser» o kirsch es aguardiente de cerezas, típico de Zug."
+        "El «Chriesiwasser» o kirsch es aguardiente de cerezas, típico de Zug.",
+        "Descarta «Müntschi».",
+        "Empieza por «C»."
       ],
       "opciones": [
         "Müntschi",
@@ -1270,12 +1270,12 @@
     {
       "fecha": "2027-01-28",
       "tipo": "palabra",
-      "pregunta": "¿Qué capital cantonal buscamos?",
+      "pregunta": "¿Cuál es la capital del cantón de Obwalden?",
       "imagen": null,
       "silueta": null,
       "pistas": [
         "Es la tierra de Nicolás de Flüe, santo patrón de Suiza.",
-        "Es la capital del cantón de Obwalden.",
+        "Descarta «Altdorf».",
         "Empieza por «S»."
       ],
       "opciones": [
@@ -1294,8 +1294,8 @@
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Su historia está relacionada con Suiza.",
         "Lo inventó el médico Maximilian Bircher-Benner hacia 1900.",
+        "Descarta «La brújula».",
         "Empieza por «B»."
       ],
       "opciones": [
@@ -1336,12 +1336,12 @@
     {
       "fecha": "2027-01-31",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Zvieri»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Zvieri».",
+        "Descarta «mañana (el día siguiente)».",
+        "Descarta «adiós (informal)».",
         "Empieza por «m»."
       ],
       "opciones": [
@@ -1356,13 +1356,13 @@
     {
       "fecha": "2027-02-01",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «peluquería» en suizo alemán?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en suizo alemán.",
-        "Significa «peluquería».",
-        "Otra palabra francesa del suizo alemán."
+        "Otra palabra francesa del suizo alemán.",
+        "Descarta «Merci vielmal».",
+        "Empieza por «C»."
       ],
       "opciones": [
         "Merci vielmal",
@@ -1416,12 +1416,12 @@
     {
       "fecha": "2027-02-04",
       "tipo": "palabra",
-      "pregunta": "¿Qué capital cantonal buscamos?",
+      "pregunta": "¿Cuál es la capital del cantón de Turgovia?",
       "imagen": null,
       "silueta": null,
       "pistas": [
         "La llaman en broma «Mostindien» por sus manzanas y su sidra.",
-        "Es la capital del cantón de Turgovia.",
+        "Descarta «Glaris».",
         "Empieza por «F»."
       ],
       "opciones": [
@@ -1440,8 +1440,8 @@
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Su historia está relacionada con Suiza.",
         "Julius Maggi lo lanzó en 1908.",
+        "Descarta «La brújula».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -1481,12 +1481,12 @@
     {
       "fecha": "2027-02-07",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Zmorge»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Zmorge».",
+        "Viene de «Morge» (mañana).",
+        "Un Zmorge de domingo es largo, con trenza, mermelada y queso.",
         "Empieza por «d»."
       ],
       "opciones": [
@@ -1501,13 +1501,13 @@
     {
       "fecha": "2027-02-08",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «secador de pelo» en la Suiza francesa?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en la Suiza francesa.",
-        "Significa «secador de pelo».",
-        "En Suiza el secador se llama «[…]», como el viento cálido de los Alpes."
+        "Descarta «Tip-top».",
+        "Descarta «Ça joue».",
+        "Empieza por «F»."
       ],
       "opciones": [
         "Tip-top",
@@ -1561,12 +1561,12 @@
     {
       "fecha": "2027-02-11",
       "tipo": "palabra",
-      "pregunta": "¿Qué capital cantonal buscamos?",
+      "pregunta": "¿Cuál es la capital del cantón de Tesino?",
       "imagen": null,
       "silueta": null,
       "pistas": [
         "Es el cantón de habla italiana, con palmeras junto a sus lagos.",
-        "Es la capital del cantón de Tesino.",
+        "Descarta «Herisau».",
         "Empieza por «B»."
       ],
       "opciones": [
@@ -1585,8 +1585,8 @@
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Su historia está relacionada con Suiza.",
         "Max Miedinger y Eduard Hoffmann la diseñaron en 1957.",
+        "Descarta «La brújula».",
         "Empieza por «t»."
       ],
       "opciones": [
@@ -1626,12 +1626,12 @@
     {
       "fecha": "2027-02-14",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Zmittag»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Zmittag».",
+        "En Suiza se come pronto: muchas cantinas sirven desde las 11:30.",
+        "Descarta «trabajar».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -1646,13 +1646,13 @@
     {
       "fecha": "2027-02-15",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «quesero de montaña» en suizo alemán?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en suizo alemán.",
-        "Significa «quesero de montaña».",
-        "Pastor que pasa el verano en los pastos alpinos haciendo queso."
+        "Pastor que pasa el verano en los pastos alpinos haciendo queso.",
+        "Descarta «Grüezi».",
+        "Empieza por «S»."
       ],
       "opciones": [
         "Senn",
@@ -1706,12 +1706,12 @@
     {
       "fecha": "2027-02-18",
       "tipo": "palabra",
-      "pregunta": "¿Qué capital cantonal buscamos?",
+      "pregunta": "¿Cuál es la capital del cantón de Uri?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Es la tierra de Guillermo Tell: su estatua está en la plaza de […].",
-        "Es la capital del cantón de Uri.",
+        "Descarta «Schwyz».",
+        "Descarta «Aarau».",
         "Empieza por «A»."
       ],
       "opciones": [
@@ -1730,8 +1730,8 @@
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Su historia está relacionada con Suiza.",
         "Nació a finales del siglo XVIII en el Val-de-Travers, en Neuchâtel.",
+        "Descarta «El automóvil».",
         "Empieza por «a»."
       ],
       "opciones": [
@@ -1773,12 +1773,12 @@
     {
       "fecha": "2027-02-21",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Znacht»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Znacht».",
+        "Descarta «banda de carnaval».",
+        "Descarta «pera».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -1793,13 +1793,13 @@
     {
       "fecha": "2027-02-22",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «barbacoa en el bosque» en la Suiza francesa?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en la Suiza francesa.",
-        "Significa «barbacoa en el bosque».",
-        "Tradición de Neuchâtel: salchicha cocinada en las brasas de un gran fuego, en otoño."
+        "Tradición de Neuchâtel: salchicha cocinada en las brasas de un gran fuego, en otoño.",
+        "Descarta «Tomme».",
+        "Empieza por «T»."
       ],
       "opciones": [
         "Torrée",
@@ -1818,7 +1818,7 @@
       "silueta": null,
       "pistas": [
         "La actriz bernesa de la primera película de James Bond.",
-        "Su salida del mar en «Agente 007 contra el Dr. No» (1962) es una escena mítica.",
+        "Su salida del mar en «Agente 007 contra el Dr.",
         "Empieza por «U»."
       ],
       "opciones": [
@@ -1853,12 +1853,12 @@
     {
       "fecha": "2027-02-25",
       "tipo": "palabra",
-      "pregunta": "¿Qué capital cantonal buscamos?",
+      "pregunta": "¿Cuál es la capital del cantón de Vaud?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Acoge el Comité Olímpico Internacional, en […].",
-        "Es la capital del cantón de Vaud.",
+        "Descarta «Lucerna».",
+        "Descarta «Basilea».",
         "Empieza por «L»."
       ],
       "opciones": [
@@ -1877,8 +1877,8 @@
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Su historia está relacionada con Suiza.",
         "Salió en 1983 y ayudó a salvar la relojería suiza.",
+        "Descarta «El teléfono».",
         "Empieza por «r»."
       ],
       "opciones": [
@@ -1920,12 +1920,12 @@
     {
       "fecha": "2027-02-28",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Natel»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Natel».",
+        "Descarta «caña de cerveza».",
+        "Descarta «conejo».",
         "Empieza por «m»."
       ],
       "opciones": [
@@ -1940,13 +1940,13 @@
     {
       "fecha": "2027-03-01",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «galleta» en suizo alemán?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en suizo alemán.",
-        "Significa «galleta».",
-        "En Navidad se hornean muchas: Mailänderli, Brunsli, Zimtsterne y Spitzbuebe."
+        "En Navidad se hornean muchas: Mailänderli, Brunsli, Zimtsterne y Spitzbuebe.",
+        "Descarta «Portemonnaie».",
+        "Empieza por «G»."
       ],
       "opciones": [
         "Portemonnaie",
@@ -2000,12 +2000,12 @@
     {
       "fecha": "2027-03-04",
       "tipo": "palabra",
-      "pregunta": "¿Qué capital cantonal buscamos?",
+      "pregunta": "¿Cuál es la capital del cantón de Valais?",
       "imagen": null,
       "silueta": null,
       "pistas": [
         "Tiene la mayoría de las cumbres de más de 4000 metros de Suiza, incluido el Cervino.",
-        "Es la capital del cantón de Valais.",
+        "Descarta «Altdorf».",
         "Empieza por «S»."
       ],
       "opciones": [
@@ -2024,8 +2024,8 @@
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Su historia está relacionada con Suiza.",
         "Lo creó Niklaus Wirth en la ETH de Zúrich hacia 1970.",
+        "Descarta «La brújula».",
         "Empieza por «l»."
       ],
       "opciones": [
@@ -2065,12 +2065,12 @@
     {
       "fecha": "2027-03-07",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Velo»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Velo».",
+        "Palabra de origen francés que se usa en toda la Suiza alemana.",
+        "En Alemania dirían «Fahrrad».",
         "Empieza por «b»."
       ],
       "opciones": [
@@ -2085,13 +2085,13 @@
     {
       "fecha": "2027-03-08",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «bizcocho de molde con agujero» en suizo alemán?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en suizo alemán.",
-        "Significa «bizcocho de molde con agujero».",
-        "Bizcocho típico de las fiestas, en molde redondo con un agujero en el centro."
+        "Bizcocho típico de las fiestas, en molde redondo con un agujero en el centro.",
+        "Descarta «Bierli».",
+        "Empieza por «G»."
       ],
       "opciones": [
         "Gugelhopf",
@@ -2149,8 +2149,8 @@
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Su historia está relacionada con Suiza.",
         "Lo inventaron Gerd Binnig y Heinrich Rohrer en IBM Zúrich; ganaron el Nobel en 1986.",
+        "Descarta «La imprenta».",
         "Empieza por «m»."
       ],
       "opciones": [
@@ -2190,12 +2190,12 @@
     {
       "fecha": "2027-03-13",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Trottoir»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Trottoir».",
+        "Otra palabra francesa adoptada por el suizo alemán.",
+        "En Alemania dirían «Bürgersteig».",
         "Empieza por «a»."
       ],
       "opciones": [
@@ -2210,13 +2210,13 @@
     {
       "fecha": "2027-03-14",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «quesitos frescos» en el Tesino?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en el Tesino.",
-        "Significa «quesitos frescos».",
-        "Quesitos pequeños de cabra o vaca, a menudo con pimienta."
+        "Quesitos pequeños de cabra o vaca, a menudo con pimienta.",
+        "Descarta «Nocino».",
+        "Empieza por «F»."
       ],
       "opciones": [
         "Formaggini",
@@ -2274,8 +2274,8 @@
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Su historia está relacionada con Suiza.",
         "Emil Richterich los creó en 1940 en Laufen.",
+        "Descarta «El bolígrafo».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -2316,12 +2316,12 @@
     {
       "fecha": "2027-03-19",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Glace»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Glace».",
+        "Del francés.",
+        "En Alemania dirían «Eis».",
         "Empieza por «h»."
       ],
       "opciones": [
@@ -2336,13 +2336,13 @@
     {
       "fecha": "2027-03-20",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «comida del mediodía» en la Suiza francesa?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en la Suiza francesa.",
-        "Significa «comida del mediodía».",
-        "En Suiza, «déjeuner» es el desayuno, «[…]» la comida y «souper» la cena."
+        "Descarta «Cuchaule».",
+        "Descarta «Ça joue».",
+        "Empieza por «D»."
       ],
       "opciones": [
         "Dîner",
@@ -2400,8 +2400,8 @@
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Su historia está relacionada con Suiza.",
         "Albert Wander la lanzó en Berna en 1904.",
+        "Descarta «La cremallera».",
         "Empieza por «O»."
       ],
       "opciones": [
@@ -2441,12 +2441,12 @@
     {
       "fecha": "2027-03-25",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Poulet»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Poulet».",
+        "Del francés.",
+        "En la carta de un restaurante suizo verás «Poulet», no «Hähnchen».",
         "Empieza por «p»."
       ],
       "opciones": [
@@ -2461,13 +2461,13 @@
     {
       "fecha": "2027-03-26",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «chocolate» en suizo alemán?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en suizo alemán.",
-        "Significa «chocolate».",
-        "Un «[…]stängeli» es una barrita de chocolate. Suiza come unos 10 kilos por persona al año."
+        "Un «Schoggistängeli» es una barrita de chocolate.",
+        "Suiza come unos 10 kilos por persona al año.",
+        "Empieza por «S»."
       ],
       "opciones": [
         "Exgüsi",
@@ -2525,8 +2525,8 @@
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Su historia está relacionada con Suiza.",
         "Rodolphe Lindt inventó en 1879 el proceso que hace el chocolate tan suave.",
+        "Descarta «El teléfono».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -2566,12 +2566,12 @@
     {
       "fecha": "2027-03-31",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Gipfeli»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Gipfeli».",
+        "Descarta «bar de granja temporal».",
+        "Descarta «suizo alemán».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -2586,13 +2586,13 @@
     {
       "fecha": "2027-04-01",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «reunión» en la Suiza francesa?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en la Suiza francesa.",
-        "Significa «reunión».",
-        "En el trabajo, una reunión es una «[…]»."
+        "Descarta «Dîner».",
+        "Descarta «Bancomat».",
+        "Empieza por «S»."
       ],
       "opciones": [
         "Séance",
@@ -2650,8 +2650,8 @@
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Su historia está relacionada con Suiza.",
         "Theodor Tobler y Emil Baumann la crearon en Berna en 1908.",
+        "Descarta «La fotografía».",
         "Empieza por «T»."
       ],
       "opciones": [
@@ -2692,12 +2692,12 @@
     {
       "fecha": "2027-04-06",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Weggli»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Weggli».",
+        "Panecillo pequeño y tierno.",
+        "Con una tableta de chocolate dentro es merienda de campeones.",
         "Empieza por «p»."
       ],
       "opciones": [
@@ -2712,13 +2712,13 @@
     {
       "fecha": "2027-04-07",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «gachas de maíz» en el Tesino?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en el Tesino.",
-        "Significa «gachas de maíz».",
-        "Plato tradicional del Tesino, removido durante horas en una olla de cobre."
+        "Plato tradicional del Tesino, removido durante horas en una olla de cobre.",
+        "Descarta «Castagne».",
+        "Empieza por «P»."
       ],
       "opciones": [
         "Castagne",
@@ -2776,8 +2776,8 @@
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Su historia está relacionada con Suiza.",
         "Robert Barth creó en 1952 este refresco hecho con suero de leche.",
+        "Descarta «El bolígrafo».",
         "Empieza por «R»."
       ],
       "opciones": [
@@ -2817,12 +2817,12 @@
     {
       "fecha": "2027-04-12",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Zopf»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Zopf».",
+        "La trenza del domingo, hecha con mantequilla.",
+        "En Berna también se llama «Züpfe».",
         "Empieza por «p»."
       ],
       "opciones": [
@@ -2837,13 +2837,13 @@
     {
       "fecha": "2027-04-13",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «muchas gracias» en romanche?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en romanche.",
-        "Significa «muchas gracias».",
-        "El romanche se habla en Grisones y tiene cinco variantes regionales."
+        "El romanche se habla en Grisones y tiene cinco variantes regionales.",
+        "Descarta «Aua».",
+        "Empieza por «G»."
       ],
       "opciones": [
         "Aua",
@@ -2924,12 +2924,12 @@
     {
       "fecha": "2027-04-17",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Rüebli»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Rüebli».",
+        "Descarta «tentempié de media mañana».",
+        "Descarta «resfriado».",
         "Empieza por «z»."
       ],
       "opciones": [
@@ -2944,13 +2944,13 @@
     {
       "fecha": "2027-04-18",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «móvil» en suizo alemán?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en suizo alemán.",
-        "Significa «móvil».",
-        "Nombre suizo del teléfono móvil. Venía de la antigua red de telefonía móvil del país y se quedó."
+        "Nombre suizo del teléfono móvil.",
+        "Venía de la antigua red de telefonía móvil del país y se quedó.",
+        "Empieza por «N»."
       ],
       "opciones": [
         "Gugelhopf",
@@ -3029,12 +3029,12 @@
     {
       "fecha": "2027-04-22",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Härdöpfel»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Härdöpfel».",
+        "Literalmente «manzana de tierra», igual que «pomme de terre» en francés.",
+        "Descarta «hacer la compra».",
         "Empieza por «p»."
       ],
       "opciones": [
@@ -3049,13 +3049,13 @@
     {
       "fecha": "2027-04-23",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «cervecita» en suizo alemán?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en suizo alemán.",
-        "Significa «cervecita».",
-        "«Gömmer es […] go näh?» significa «¿vamos a tomar una cervecita?»."
+        "significa «¿vamos a tomar una cervecita?».",
+        "Descarta «Billett».",
+        "Empieza por «B»."
       ],
       "opciones": [
         "Billett",
@@ -3136,12 +3136,12 @@
     {
       "fecha": "2027-04-27",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Anke»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Anke».",
+        "En alemán estándar es «Butter».",
+        "Descarta «buenísimo».",
         "Empieza por «m»."
       ],
       "opciones": [
@@ -3156,13 +3156,13 @@
     {
       "fecha": "2027-04-28",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «desayuno» en la Suiza francesa?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en la Suiza francesa.",
-        "Significa «desayuno».",
-        "En Francia «[…]» es la comida del mediodía. En Suiza, el desayuno."
+        "En Suiza, el desayuno.",
+        "Descarta «Gymnase».",
+        "Empieza por «D»."
       ],
       "opciones": [
         "Gymnase",
@@ -3241,12 +3241,12 @@
     {
       "fecha": "2027-05-02",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Rahm»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Rahm».",
+        "En Alemania se dice «Sahne».",
+        "Descarta «trabajar».",
         "Empieza por «n»."
       ],
       "opciones": [
@@ -3261,13 +3261,13 @@
     {
       "fecha": "2027-05-03",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «nadar» en suizo alemán?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en suizo alemán.",
-        "Significa «nadar».",
-        "En verano, ir a nadar al lago o al río después del trabajo es un plan nacional."
+        "En verano, ir a nadar al lago o al río después del trabajo es un plan nacional.",
+        "Descarta «Poulet».",
+        "Empieza por «S»."
       ],
       "opciones": [
         "Schwümme",
@@ -3346,12 +3346,12 @@
     {
       "fecha": "2027-05-07",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Chuchichäschtli»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Chuchichäschtli».",
+        "La palabra favorita de los suizos para poner a prueba a quien viene de fuera.",
+        "La «ch» suena como una jota.",
         "Empieza por «a»."
       ],
       "opciones": [
@@ -3366,13 +3366,13 @@
     {
       "fecha": "2027-05-08",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «vaca» en suizo alemán?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en suizo alemán.",
-        "Significa «vaca».",
-        "En Suiza hay alrededor de 1,5 millones de vacas y bueyes."
+        "En Suiza hay alrededor de 1,5 millones de vacas y bueyes.",
+        "Descarta «Grosi».",
+        "Empieza por «C»."
       ],
       "opciones": [
         "Chue",
@@ -3452,12 +3452,12 @@
     {
       "fecha": "2027-05-12",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Chuchi»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Chuchi».",
+        "En alemán estándar es «Küche».",
+        "La «ch» del principio se pronuncia con la garganta.",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -3472,13 +3472,13 @@
     {
       "fecha": "2027-05-13",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «suizo alemán (apodo)» en la Suiza francesa?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en la Suiza francesa.",
-        "Significa «suizo alemán (apodo)».",
-        "Apodo burlón con el que en la Romandía llaman a la gente de la Suiza alemana."
+        "Apodo burlón con el que en la Romandía llaman a la gente de la Suiza alemana.",
+        "Descarta «Cheni».",
+        "Empieza por «B»."
       ],
       "opciones": [
         "Cheni",
@@ -3532,12 +3532,12 @@
     {
       "fecha": "2027-05-16",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Chäs»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Chäs».",
+        "Una «Chäsi» es la quesería del pueblo.",
+        "Descarta «patata».",
         "Empieza por «q»."
       ],
       "opciones": [
@@ -3552,13 +3552,13 @@
     {
       "fecha": "2027-05-17",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «buen provecho» en la Suiza francesa?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en la Suiza francesa.",
-        "Significa «buen provecho».",
-        "La forma corta de «bon appétit». Se dice antes de empezar a comer."
+        "La forma corta de «bon appétit».",
+        "Se dice antes de empezar a comer.",
+        "Empieza por «B»."
       ],
       "opciones": [
         "Bonne app",
@@ -3612,12 +3612,12 @@
     {
       "fecha": "2027-05-20",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Gopfriedstutz»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Gopfriedstutz».",
+        "Exclamación de enfado suave y muy suiza.",
+        "Ideal para cuando pierdes el tren por un segundo.",
         "Empieza por «¡»."
       ],
       "opciones": [
@@ -3632,13 +3632,13 @@
     {
       "fecha": "2027-05-21",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «fin de la jornada laboral» en suizo alemán?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en suizo alemán.",
-        "Significa «fin de la jornada laboral».",
-        "El momento de salir del trabajo. Un «[…]bier» es la cerveza de después."
+        "El momento de salir del trabajo.",
+        "Un «Fyrabigbier» es la cerveza de después.",
+        "Empieza por «F»."
       ],
       "opciones": [
         "Plausch",
@@ -3692,12 +3692,12 @@
     {
       "fecha": "2027-05-24",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Gäll»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Gäll».",
+        "Muletilla al final de la frase: «Schön, gäll?»",
+        "Descarta «cartero».",
         "Empieza por «¿»."
       ],
       "opciones": [
@@ -3712,13 +3712,13 @@
     {
       "fecha": "2027-05-25",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «persona muy cuadriculada» en suizo alemán?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en suizo alemán.",
-        "Significa «persona muy cuadriculada».",
-        "Estereotipo del suizo obsesionado con las normas. Se usa en broma… y a veces en serio."
+        "Estereotipo del suizo obsesionado con las normas.",
+        "Se usa en broma… y a veces en serio.",
+        "Empieza por «B»."
       ],
       "opciones": [
         "Grittibänz",
@@ -3772,12 +3772,12 @@
     {
       "fecha": "2027-05-28",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Jo»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Jo».",
+        "El «ja» alemán en Suiza suele sonar «jo» o «jaa».",
+        "Descarta «resfriado».",
         "Empieza por «s»."
       ],
       "opciones": [
@@ -3792,13 +3792,13 @@
     {
       "fecha": "2027-05-29",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «votación popular» en la Suiza francesa?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en la Suiza francesa.",
-        "Significa «votación popular».",
-        "Suiza vota varias veces al año sobre leyes e iniciativas populares."
+        "Suiza vota varias veces al año sobre leyes e iniciativas populares.",
+        "Descarta «Chalet».",
+        "Empieza por «V»."
       ],
       "opciones": [
         "Chalet",
@@ -3852,12 +3852,12 @@
     {
       "fecha": "2027-06-01",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Nei»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Nei».",
+        "El «nein» alemán en versión suiza.",
+        "Descarta «fiesta del pueblo».",
         "Empieza por «n»."
       ],
       "opciones": [
@@ -3872,13 +3872,13 @@
     {
       "fecha": "2027-06-02",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «cebolla» en suizo alemán?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en suizo alemán.",
-        "Significa «cebolla».",
-        "En Berna se celebra el […]märit, el mercado de la cebolla, cada noviembre."
+        "En Berna se celebra el Zibelemärit, el mercado de la cebolla, cada noviembre.",
+        "Descarta «Billett».",
+        "Empieza por «Z»."
       ],
       "opciones": [
         "Zibele",
@@ -3932,12 +3932,12 @@
     {
       "fecha": "2027-06-05",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Schätzli»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Schätzli».",
+        "Apodo cariñoso para la pareja o los niños.",
+        "Literalmente, «tesorito».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -3952,13 +3952,13 @@
     {
       "fecha": "2027-06-06",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «Engadina» en romanche?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en romanche.",
-        "Significa «Engadina».",
-        "El valle de St. Moritz se llama […] en romanche. Por él corre el río Inn."
+        "El valle de St.",
+        "Por él corre el río Inn.",
+        "Empieza por «E»."
       ],
       "opciones": [
         "Pizokels",
@@ -4012,12 +4012,12 @@
     {
       "fecha": "2027-06-09",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Büsi»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Büsi».",
+        "Un gatito es un «Büsseli».",
+        "Descarta «tarea doméstica asignada».",
         "Empieza por «g»."
       ],
       "opciones": [
@@ -4032,13 +4032,13 @@
     {
       "fecha": "2027-06-10",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «no» en suizo alemán?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en suizo alemán.",
-        "Significa «no».",
-        "El «[…]n» alemán en versión suiza."
+        "El «nein» alemán en versión suiza.",
+        "Descarta «Weggli».",
+        "Empieza por «N»."
       ],
       "opciones": [
         "Weggli",
@@ -4092,12 +4092,12 @@
     {
       "fecha": "2027-06-13",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Chüngel»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Chüngel».",
+        "En alemán estándar es «Kaninchen».",
+        "Descarta «cebolla (en Basilea)».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -4112,13 +4112,13 @@
     {
       "fecha": "2027-06-14",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «funda» en la Suiza francesa?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en la Suiza francesa.",
-        "Significa «funda».",
-        "Una «[…] de duvet» es la funda del edredón. En Francia dirían «housse»."
+        "En Francia dirían «housse».",
+        "Descarta «Chalet».",
+        "Empieza por «F»."
       ],
       "opciones": [
         "Chalet",
@@ -4172,12 +4172,12 @@
     {
       "fecha": "2027-06-17",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Hüsli»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Hüsli».",
+        "El diminutivo «-li» está por todas partes en suizo alemán: Hüsli, Lädeli, Stägeli…",
+        "Descarta «alemán estándar».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -4192,13 +4192,13 @@
     {
       "fecha": "2027-06-18",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «helado» en suizo alemán?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en suizo alemán.",
-        "Significa «helado».",
-        "Del francés. En Alemania dirían «Eis»."
+        "Del francés.",
+        "En Alemania dirían «Eis».",
+        "Empieza por «G»."
       ],
       "opciones": [
         "Glace",
@@ -4252,12 +4252,12 @@
     {
       "fecha": "2027-06-21",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Müntschi»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Müntschi».",
+        "Beso cariñoso, por ejemplo a un niño o a la abuela.",
+        "Descarta «hola (formal)».",
         "Empieza por «b»."
       ],
       "opciones": [
@@ -4272,13 +4272,13 @@
     {
       "fecha": "2027-06-22",
       "tipo": "palabra",
-      "pregunta": "¿Qué palabra o expresión buscamos?",
+      "pregunta": "¿Cómo se dice «posada o restaurante» en romanche?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "Se usa en romanche.",
-        "Significa «posada o restaurante».",
-        "En los pueblos de Grisones verás carteles de «[…]» junto a los de «Gasthaus»."
+        "Descarta «Pizokels».",
+        "Descarta «Chasa».",
+        "Empieza por «U»."
       ],
       "opciones": [
         "Pizokels",
@@ -4332,12 +4332,12 @@
     {
       "fecha": "2027-06-25",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Schoggi»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Schoggi».",
+        "Suiza come unos 10 kilos por persona al año.",
+        "Descarta «cena».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -4392,12 +4392,12 @@
     {
       "fecha": "2027-06-28",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Guetzli»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Guetzli».",
+        "En Navidad se hornean muchas: Mailänderli, Brunsli, Zimtsterne y Spitzbuebe.",
+        "Descarta «mantequilla».",
         "Empieza por «g»."
       ],
       "opciones": [
@@ -4452,12 +4452,12 @@
     {
       "fecha": "2027-07-01",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Grittibänz»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Grittibänz».",
+        "Pan con forma de hombrecito que se come alrededor del 6 de diciembre, día de San Nicolás.",
+        "Descarta «ayudante de San Nicolás».",
         "Empieza por «m»."
       ],
       "opciones": [
@@ -4477,7 +4477,7 @@
       "silueta": null,
       "pistas": [
         "Un pintor nacido cerca de Berna.",
-        "El Zentrum […] de Berna guarda miles de sus obras.",
+        "Descarta «César Ritz».",
         "Empieza por «P»."
       ],
       "opciones": [
@@ -4512,12 +4512,12 @@
     {
       "fecha": "2027-07-04",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Fasnacht»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Fasnacht».",
+        "Los más famosos de Suiza son los de Basilea y Lucerna.",
+        "Descarta «adiós (informal)».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -4532,12 +4532,12 @@
     {
       "fecha": "2027-07-05",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Chilbi»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Chilbi».",
+        "Feria con atracciones, música y puestos de comida que llega cada año al pueblo.",
+        "Descarta «regalito».",
         "Empieza por «f»."
       ],
       "opciones": [
@@ -4552,12 +4552,12 @@
     {
       "fecha": "2027-07-06",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Lädeli»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Lädeli».",
+        "Tienda pequeña de barrio.",
+        "Con diminutivo todo suena más simpático.",
         "Empieza por «t»."
       ],
       "opciones": [
@@ -4572,12 +4572,12 @@
     {
       "fecha": "2027-07-07",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Beiz»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Beiz».",
+        "Bar sencillo de barrio.",
+        "«Gömmer i d'Beiz?»",
         "Empieza por «b»."
       ],
       "opciones": [
@@ -4592,12 +4592,12 @@
     {
       "fecha": "2027-07-08",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Stange»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Stange».",
+        "Un vaso alto de cerveza de unos 3 decilitros.",
+        "Descarta «de la Suiza francesa».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -4612,12 +4612,12 @@
     {
       "fecha": "2027-07-09",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Kafi»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Kafi».",
+        "Descarta «gato».",
+        "Descarta «hola (formal)».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -4632,12 +4632,12 @@
     {
       "fecha": "2027-07-10",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Kafi Luz»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Kafi Luz».",
+        "Café muy suave con aguardiente, típico de Lucerna y la Suiza central.",
+        "Descarta «¡mira!».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -4652,12 +4652,12 @@
     {
       "fecha": "2027-07-11",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Bschiss»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Bschiss».",
+        "«Das isch Bschiss!»",
+        "significa «¡esto es un timo!».",
         "Empieza por «e»."
       ],
       "opciones": [
@@ -4672,12 +4672,12 @@
     {
       "fecha": "2027-07-12",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Chabis»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Chabis».",
+        "Literalmente es «col».",
+        "«Das isch Chabis» quiere decir «eso es una tontería».",
         "Empieza por «t»."
       ],
       "opciones": [
@@ -4692,12 +4692,12 @@
     {
       "fecha": "2027-07-13",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Gwunder»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Gwunder».",
+        "Una persona «gwundrig» es curiosa, o un poco cotilla.",
+        "Descarta «tiendecita».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -4712,12 +4712,12 @@
     {
       "fecha": "2027-07-14",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Hüt»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Hüt».",
+        "En alemán estándar, «heute».",
+        "«Hüt znacht» es «esta noche».",
         "Empieza por «h»."
       ],
       "opciones": [
@@ -4732,12 +4732,12 @@
     {
       "fecha": "2027-07-15",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Morn»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Morn».",
+        "«Bis morn!»",
+        "significa «¡hasta mañana!».",
         "Empieza por «m»."
       ],
       "opciones": [
@@ -4752,12 +4752,12 @@
     {
       "fecha": "2027-07-16",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Geschter»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Geschter».",
+        "En alemán estándar, «gestern».",
+        "Descarta «merienda».",
         "Empieza por «a»."
       ],
       "opciones": [
@@ -4772,12 +4772,12 @@
     {
       "fecha": "2027-07-17",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Lueg»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Lueg».",
+        "Viene de «luege», mirar.",
+        "«Lueg emal!»",
         "Empieza por «¡»."
       ],
       "opciones": [
@@ -4792,12 +4792,12 @@
     {
       "fecha": "2027-07-18",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Poschte»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Poschte».",
+        "Descarta «persona muy cuadriculada».",
+        "Descarta «fin de la jornada laboral».",
         "Empieza por «h»."
       ],
       "opciones": [
@@ -4812,12 +4812,12 @@
     {
       "fecha": "2027-07-19",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Schaffe»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Schaffe».",
+        "En alemán estándar es «arbeiten».",
+        "En Suiza se «schafft» mucho.",
         "Empieza por «t»."
       ],
       "opciones": [
@@ -4832,12 +4832,12 @@
     {
       "fecha": "2027-07-20",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Zügle»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Zügle».",
+        "Muchos contratos de alquiler terminan en fechas fijas de mudanza.",
+        "Descarta «bar o tasca».",
         "Empieza por «m»."
       ],
       "opciones": [
@@ -4852,12 +4852,12 @@
     {
       "fecha": "2027-07-21",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Ferie»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Ferie».",
+        "Descarta «cebolla (en Basilea)».",
+        "Descarta «galleta».",
         "Empieza por «v»."
       ],
       "opciones": [
@@ -4872,12 +4872,12 @@
     {
       "fecha": "2027-07-22",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Ghüder»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Ghüder».",
+        "Y recuerda: en casi toda Suiza va en bolsas oficiales de pago.",
+        "Descarta «ayer».",
         "Empieza por «b»."
       ],
       "opciones": [
@@ -4892,12 +4892,12 @@
     {
       "fecha": "2027-07-23",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Billett»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Billett».",
+        "Del francés.",
+        "En Alemania dirían «Fahrkarte».",
         "Empieza por «b»."
       ],
       "opciones": [
@@ -4912,12 +4912,12 @@
     {
       "fecha": "2027-07-24",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Perron»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Perron».",
+        "Del francés.",
+        "Por megafonía oirás «uf em Perron 7».",
         "Empieza por «a»."
       ],
       "opciones": [
@@ -4932,12 +4932,12 @@
     {
       "fecha": "2027-07-25",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Coiffeur»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Coiffeur».",
+        "Otra palabra francesa del suizo alemán.",
+        "Descarta «zanahoria».",
         "Empieza por «p»."
       ],
       "opciones": [
@@ -4952,12 +4952,12 @@
     {
       "fecha": "2027-07-26",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Portemonnaie»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Portemonnaie».",
+        "Del francés y muy usada en suizo alemán.",
+        "Descarta «mañana (el día siguiente)».",
         "Empieza por «m»."
       ],
       "opciones": [
@@ -4972,12 +4972,12 @@
     {
       "fecha": "2027-07-27",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Stutz»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Stutz».",
+        "Coloquial: «Das choschtet zäh Stutz» significa «cuesta diez francos».",
+        "Descarta «solecito».",
         "Empieza por «f»."
       ],
       "opciones": [
@@ -4992,12 +4992,12 @@
     {
       "fecha": "2027-07-28",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Fünfliber»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Fünfliber».",
+        "Así se llama popularmente a la moneda más grande de Suiza.",
+        "Descarta «nata».",
         "Empieza por «m»."
       ],
       "opciones": [
@@ -5012,12 +5012,12 @@
     {
       "fecha": "2027-07-29",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Chrampfe»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Chrampfe».",
+        "«Chrampfe» es currar sin parar, normalmente con esfuerzo físico.",
+        "Descarta «adiós (informal)».",
         "Empieza por «t»."
       ],
       "opciones": [
@@ -5032,12 +5032,12 @@
     {
       "fecha": "2027-07-30",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Fyrabig»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Fyrabig».",
+        "El momento de salir del trabajo.",
+        "Un «Fyrabigbier» es la cerveza de después.",
         "Empieza por «f»."
       ],
       "opciones": [
@@ -5052,12 +5052,12 @@
     {
       "fecha": "2027-07-31",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Sünneli»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Sünneli».",
+        "Diminutivo cariñoso del sol.",
+        "En noviembre se echa mucho de menos.",
         "Empieza por «s»."
       ],
       "opciones": [
@@ -5072,12 +5072,12 @@
     {
       "fecha": "2027-08-01",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Hoger»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Hoger».",
+        "La meseta suiza está llena de «Hoger».",
+        "Descarta «basura».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -5092,12 +5092,12 @@
     {
       "fecha": "2027-08-02",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Chriesi»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Chriesi».",
+        "El «Chriesiwasser» o kirsch es aguardiente de cerezas, típico de Zug.",
+        "Descarta «cena».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -5112,12 +5112,12 @@
     {
       "fecha": "2027-08-03",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Öpfel»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Öpfel».",
+        "Turgovia es tan famosa por sus manzanas y su sidra que la llaman en broma «Mostindien».",
+        "Descarta «merienda».",
         "Empieza por «m»."
       ],
       "opciones": [
@@ -5132,12 +5132,12 @@
     {
       "fecha": "2027-08-04",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Bire»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Bire».",
+        "Con peras secas se hace el «Birnbrot», un pan relleno muy típico.",
+        "Descarta «panecillo».",
         "Empieza por «p»."
       ],
       "opciones": [
@@ -5152,12 +5152,12 @@
     {
       "fecha": "2027-08-05",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Zibele»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Zibele».",
+        "Descarta «bizcocho de molde con agujero».",
+        "Descarta «de la Suiza francesa».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -5172,12 +5172,12 @@
     {
       "fecha": "2027-08-06",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Bölle»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Bölle».",
+        "En Basilea dicen «Bölle».",
+        "En Zúrich, «Zibele».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -5192,12 +5192,12 @@
     {
       "fecha": "2027-08-07",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Wienerli»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Wienerli».",
+        "Salchicha fina que se come con mostaza y pan.",
+        "Descarta «jugar al fútbol».",
         "Empieza por «s»."
       ],
       "opciones": [
@@ -5212,12 +5212,12 @@
     {
       "fecha": "2027-08-08",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Gugge»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Gugge».",
+        "Las Guggenmusik tocan desafinado a propósito en carnaval.",
+        "Es parte de la gracia.",
         "Empieza por «b»."
       ],
       "opciones": [
@@ -5232,12 +5232,12 @@
     {
       "fecha": "2027-08-09",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Schwiizerdütsch»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Schwiizerdütsch».",
+        "No tiene forma escrita oficial y cada región tiene su dialecto.",
+        "Para escribir se usa alemán estándar.",
         "Empieza por «s»."
       ],
       "opciones": [
@@ -5252,12 +5252,12 @@
     {
       "fecha": "2027-08-10",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Hochdütsch»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Hochdütsch».",
+        "Es el alemán de la escuela, las noticias y las cartas oficiales.",
+        "Descarta «moneda de 5 francos».",
         "Empieza por «a»."
       ],
       "opciones": [
@@ -5272,12 +5272,12 @@
     {
       "fecha": "2027-08-11",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Gschpänli»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Gschpänli».",
+        "Amiguito o compañero, sobre todo entre niños.",
+        "Descarta «niño (chico)».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -5292,12 +5292,12 @@
     {
       "fecha": "2027-08-12",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Grosi»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Grosi».",
+        "También se dice «Grossmami».",
+        "El abuelo es el «Grossvati» o «Grosspapi».",
         "Empieza por «a»."
       ],
       "opciones": [
@@ -5312,12 +5312,12 @@
     {
       "fecha": "2027-08-13",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Bueb»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Bueb».",
+        "En alemán estándar sería «Junge».",
+        "Un niño pequeño es un «Büebli».",
         "Empieza por «n»."
       ],
       "opciones": [
@@ -5332,12 +5332,12 @@
     {
       "fecha": "2027-08-14",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Meitli»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Meitli».",
+        "En alemán estándar sería «Mädchen».",
+        "Descarta «nata».",
         "Empieza por «n»."
       ],
       "opciones": [
@@ -5352,12 +5352,12 @@
     {
       "fecha": "2027-08-15",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Gschtürm»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Gschtürm».",
+        "«So es Gschtürm!»",
+        "significa «¡qué follón!».",
         "Empieza por «j»."
       ],
       "opciones": [
@@ -5372,12 +5372,12 @@
     {
       "fecha": "2027-08-16",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Samichlaus»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Samichlaus».",
+        "Visita a los niños el 6 de diciembre con su ayudante, el Schmutzli.",
+        "Descarta «tarea doméstica asignada».",
         "Empieza por «S»."
       ],
       "opciones": [
@@ -5392,12 +5392,12 @@
     {
       "fecha": "2027-08-17",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Schmutzli»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Schmutzli».",
+        "Acompaña al Samichlaus vestido de oscuro y con un saco.",
+        "Descarta «chocolate».",
         "Empieza por «a»."
       ],
       "opciones": [
@@ -5412,12 +5412,12 @@
     {
       "fecha": "2027-08-18",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Bünzli»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Bünzli».",
+        "Estereotipo del suizo obsesionado con las normas.",
+        "Se usa en broma… y a veces en serio.",
         "Empieza por «p»."
       ],
       "opciones": [
@@ -5432,12 +5432,12 @@
     {
       "fecha": "2027-08-19",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Huere guet»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Huere guet».",
+        "«Huere» es un intensificador muy coloquial.",
+        "Descarta «salchicha de Viena».",
         "Empieza por «b»."
       ],
       "opciones": [
@@ -5452,12 +5452,12 @@
     {
       "fecha": "2027-08-20",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Rüüdig»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Rüüdig».",
+        "Intensificador típico de Lucerna: «rüüdig schön» es «precioso».",
+        "Descarta «no».",
         "Empieza por «m»."
       ],
       "opciones": [
@@ -5472,12 +5472,12 @@
     {
       "fecha": "2027-08-21",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Töff»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Töff».",
+        "Descarta «jugar al fútbol».",
+        "Descarta «rápido».",
         "Empieza por «m»."
       ],
       "opciones": [
@@ -5492,12 +5492,12 @@
     {
       "fecha": "2027-08-22",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Pöstler»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Pöstler».",
+        "Pon tu nombre en el buzón o no te dejará nada.",
+        "Descarta «cebolla».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -5512,12 +5512,12 @@
     {
       "fecha": "2027-08-23",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Schuel»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Schuel».",
+        "En alemán estándar, «Schule».",
+        "Descarta «muñeco de pan dulce».",
         "Empieza por «e»."
       ],
       "opciones": [
@@ -5532,12 +5532,12 @@
     {
       "fecha": "2027-08-24",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Chind»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Chind».",
+        "En alemán estándar, «Kind».",
+        "«Chinderwage» es el carrito del bebé.",
         "Empieza por «n»."
       ],
       "opciones": [
@@ -5552,12 +5552,12 @@
     {
       "fecha": "2027-08-25",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Schwümme»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Schwümme».",
+        "Descarta «niña (chica)».",
+        "Descarta «helado».",
         "Empieza por «n»."
       ],
       "opciones": [
@@ -5572,12 +5572,12 @@
     {
       "fecha": "2027-08-26",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Badi»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Badi».",
+        "Baño público junto al lago, el río o con piscina.",
+        "Algunas son gratis.",
         "Empieza por «p»."
       ],
       "opciones": [
@@ -5592,12 +5592,12 @@
     {
       "fecha": "2027-08-27",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Säuli»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Säuli».",
+        "Los cerditos de mazapán se regalan en Año Nuevo para dar suerte.",
+        "Descarta «tonterías».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -5612,12 +5612,12 @@
     {
       "fecha": "2027-08-28",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Alp»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Alp».",
+        "En verano las vacas suben a la «Alp» y en septiembre bajan adornadas con flores.",
+        "Descarta «besito».",
         "Empieza por «p»."
       ],
       "opciones": [
@@ -5632,12 +5632,12 @@
     {
       "fecha": "2027-08-29",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Senn»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Senn».",
+        "Pastor que pasa el verano en los pastos alpinos haciendo queso.",
+        "Descarta «persona muy cuadriculada».",
         "Empieza por «q»."
       ],
       "opciones": [
@@ -5652,12 +5652,12 @@
     {
       "fecha": "2027-08-30",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Sirup»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Sirup».",
+        "Refresco de toda la vida en Suiza: sirope de frambuesa o saúco con agua.",
+        "Descarta «fin de la jornada laboral».",
         "Empieza por «s»."
       ],
       "opciones": [
@@ -5672,12 +5672,12 @@
     {
       "fecha": "2027-08-31",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Gugus»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Gugus».",
+        "Lo que se dice al jugar a esconderse con un bebé.",
+        "Descarta «toro».",
         "Empieza por «¡»."
       ],
       "opciones": [
@@ -5692,12 +5692,12 @@
     {
       "fecha": "2027-09-01",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Plausch»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Plausch».",
+        "«Das isch en Plausch!»",
+        "significa «¡qué divertido!».",
         "Empieza por «d»."
       ],
       "opciones": [
@@ -5712,12 +5712,12 @@
     {
       "fecha": "2027-09-02",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Gschänkli»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Gschänkli».",
+        "Diminutivo de «Gschänk», regalo.",
+        "Llevar un «Gschänkli» a una casa es casi obligatorio.",
         "Empieza por «r»."
       ],
       "opciones": [
@@ -5732,12 +5732,12 @@
     {
       "fecha": "2027-09-03",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Besebeiz»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Besebeiz».",
+        "Granjas que abren unas semanas al año como bar sencillo, con comida casera.",
+        "Descarta «mañana (el día siguiente)».",
         "Empieza por «b»."
       ],
       "opciones": [
@@ -5752,12 +5752,12 @@
     {
       "fecha": "2027-09-04",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Muni»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Muni».",
+        "El ganador del gran festival nacional de Schwingen se lleva un «Muni» de premio.",
+        "Descarta «suficiente».",
         "Empieza por «t»."
       ],
       "opciones": [
@@ -5772,12 +5772,12 @@
     {
       "fecha": "2027-09-05",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Chue»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Chue».",
+        "En Suiza hay alrededor de 1,5 millones de vacas y bueyes.",
+        "Descarta «buenísimo».",
         "Empieza por «v»."
       ],
       "opciones": [
@@ -5792,12 +5792,12 @@
     {
       "fecha": "2027-09-06",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Geiss»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Geiss».",
+        "Las de Valais, con media cara negra y media blanca, son famosas.",
+        "Descarta «salchicha de Viena».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -5812,12 +5812,12 @@
     {
       "fecha": "2027-09-07",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Gschwind»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Gschwind».",
+        "«Chumm gschwind!»",
+        "Descarta «basura».",
         "Empieza por «r»."
       ],
       "opciones": [
@@ -5832,12 +5832,12 @@
     {
       "fecha": "2027-09-08",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Lüüt»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Lüüt».",
+        "En alemán estándar, «Leute».",
+        "Descarta «hoy».",
         "Empieza por «g»."
       ],
       "opciones": [
@@ -5852,12 +5852,12 @@
     {
       "fecha": "2027-09-09",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Gnueg»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Gnueg».",
+        "«Es isch gnueg!»",
+        "significa «¡ya basta!».",
         "Empieza por «s»."
       ],
       "opciones": [
@@ -5872,12 +5872,12 @@
     {
       "fecha": "2027-09-10",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Tschutte»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Tschutte».",
+        "El balón de fútbol es el «Tschuttiballe».",
+        "Descarta «comida del mediodía».",
         "Empieza por «j»."
       ],
       "opciones": [
@@ -5892,12 +5892,12 @@
     {
       "fecha": "2027-09-11",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Welsch»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Welsch».",
+        "Así llaman en la Suiza alemana a la gente y las cosas de la Romandía.",
+        "Descarta «¡mira!».",
         "Empieza por «d»."
       ],
       "opciones": [
@@ -5912,12 +5912,12 @@
     {
       "fecha": "2027-09-12",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Schnuder»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Schnuder».",
+        "En invierno hay muchos.",
+        "Descarta «sirope para mezclar con agua».",
         "Empieza por «m»."
       ],
       "opciones": [
@@ -5932,12 +5932,12 @@
     {
       "fecha": "2027-09-13",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Brötli»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Brötli».",
+        "Los suizos dicen casi todo en diminutivo: «Brötli», «Bierli», «Kafeli».",
+        "Descarta «ayer».",
         "Empieza por «p»."
       ],
       "opciones": [
@@ -5952,12 +5952,12 @@
     {
       "fecha": "2027-09-14",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Bierli»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Bierli».",
+        "«Gömmer es Bierli go näh?»",
+        "Descarta «ayudante de San Nicolás».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -5972,12 +5972,12 @@
     {
       "fecha": "2027-09-15",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Gümmeler»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Gümmeler».",
+        "Así se llama a los ciclistas deportivos con maillot.",
+        "Los fines de semana hay miles.",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -5992,12 +5992,12 @@
     {
       "fecha": "2027-09-16",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Pfnüsel»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Pfnüsel».",
+        "Tener «Pfnüsel» es estar con la nariz tapada.",
+        "Descarta «¡mira!».",
         "Empieza por «r»."
       ],
       "opciones": [
@@ -6012,12 +6012,12 @@
     {
       "fecha": "2027-09-17",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Gstell»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Gstell».",
+        "También se usa en broma para una persona muy delgada.",
+        "Descarta «bicicleta».",
         "Empieza por «e»."
       ],
       "opciones": [
@@ -6032,12 +6032,12 @@
     {
       "fecha": "2027-09-18",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Gugelhopf»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Gugelhopf».",
+        "Bizcocho típico de las fiestas, en molde redondo con un agujero en el centro.",
+        "Descarta «trabajar».",
         "Empieza por «b»."
       ],
       "opciones": [
@@ -6052,12 +6052,12 @@
     {
       "fecha": "2027-09-19",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Ämtli»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Ämtli».",
+        "En los pisos compartidos hay un «Ämtliplan» con las tareas de cada persona.",
+        "Descarta «suficiente».",
         "Empieza por «t»."
       ],
       "opciones": [
@@ -6072,12 +6072,12 @@
     {
       "fecha": "2027-09-20",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Spickzettel»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Spickzettel».",
+        "Ojo: en Suiza también se usa para cualquier papelito de apuntes.",
+        "Descarta «trabajar».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -6092,12 +6092,12 @@
     {
       "fecha": "2027-09-21",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En suizo alemán, ¿qué significa «Rappe»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En suizo alemán.",
-        "La expresión es «Rappe».",
+        "El franco suizo tiene 100 «Rappen».",
+        "En francés se llaman «centimes».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -6112,12 +6112,12 @@
     {
       "fecha": "2027-09-22",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Septante»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Septante».",
+        "En Suiza y Bélgica se dice «septante» en vez del «soixante-dix» de Francia.",
+        "Descarta «bayeta».",
         "Empieza por «s»."
       ],
       "opciones": [
@@ -6132,12 +6132,12 @@
     {
       "fecha": "2027-09-23",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Huitante»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Huitante».",
+        "Se usa en Vaud, Valais y Friburgo.",
+        "En Ginebra se dice «quatre-vingts».",
         "Empieza por «o»."
       ],
       "opciones": [
@@ -6152,12 +6152,12 @@
     {
       "fecha": "2027-09-24",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Nonante»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Nonante».",
+        "Mucho más lógico que el «quatre-vingt-dix» de Francia.",
+        "Descarta «programar en la agenda».",
         "Empieza por «n»."
       ],
       "opciones": [
@@ -6172,12 +6172,12 @@
     {
       "fecha": "2027-09-25",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Natel»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Natel».",
+        "En la Suiza francesa también se dice «Natel», no «portable».",
+        "Descarta «casa de madera de montaña».",
         "Empieza por «m»."
       ],
       "opciones": [
@@ -6192,12 +6192,12 @@
     {
       "fecha": "2027-09-26",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Panosse»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Panosse».",
+        "Palabra muy de la Romandía.",
+        "«Passer la panosse» es fregar el suelo.",
         "Empieza por «f»."
       ],
       "opciones": [
@@ -6212,12 +6212,12 @@
     {
       "fecha": "2027-09-27",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Cornet»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Cornet».",
+        "En la caja del súper te preguntan si quieres un «cornet».",
+        "No es un helado.",
         "Empieza por «b»."
       ],
       "opciones": [
@@ -6232,12 +6232,12 @@
     {
       "fecha": "2027-09-28",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Dîner»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Dîner».",
+        "En Suiza, «déjeuner» es el desayuno, «dîner» la comida y «souper» la cena.",
+        "Descarta «desván».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -6252,12 +6252,12 @@
     {
       "fecha": "2027-09-29",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Souper»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Souper».",
+        "Si te invitan a «souper», es por la noche.",
+        "Si es a «dîner», es al mediodía.",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -6272,12 +6272,12 @@
     {
       "fecha": "2027-09-30",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Déjeuner»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Déjeuner».",
+        "En Francia «déjeuner» es la comida del mediodía.",
+        "Descarta «melaza de zumo de manzana o pera».",
         "Empieza por «d»."
       ],
       "opciones": [
@@ -6292,12 +6292,12 @@
     {
       "fecha": "2027-10-01",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Cheni»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Cheni».",
+        "«Quel cheni!»",
+        "Muy de la Romandía.",
         "Empieza por «d»."
       ],
       "opciones": [
@@ -6312,12 +6312,12 @@
     {
       "fecha": "2027-10-02",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Linge»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Linge».",
+        "Descarta «cajero automático».",
+        "Descarta «votación popular».",
         "Empieza por «t»."
       ],
       "opciones": [
@@ -6332,12 +6332,12 @@
     {
       "fecha": "2027-10-03",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Galetas»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Galetas».",
+        "El trastero bajo el tejado, donde acaban las maletas y los adornos de Navidad.",
+        "Descarta «guiso de puerros y patatas».",
         "Empieza por «d»."
       ],
       "opciones": [
@@ -6352,12 +6352,12 @@
     {
       "fecha": "2027-10-04",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Carnotzet»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Carnotzet».",
+        "Pequeño espacio en el sótano, típico de Vaud y Valais, para fondues y vino con amigos.",
+        "Descarta «brioche con azafrán».",
         "Empieza por «b»."
       ],
       "opciones": [
@@ -6372,12 +6372,12 @@
     {
       "fecha": "2027-10-05",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Fœhn»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Fœhn».",
+        "En Suiza el secador se llama «fœhn», como el viento cálido de los Alpes.",
+        "Descarta «de nada».",
         "Empieza por «s»."
       ],
       "opciones": [
@@ -6392,12 +6392,12 @@
     {
       "fecha": "2027-10-06",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Pive»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Pive».",
+        "La piña de los pinos y abetos.",
+        "Los niños las recogen en los bosques.",
         "Empieza por «p»."
       ],
       "opciones": [
@@ -6412,12 +6412,12 @@
     {
       "fecha": "2027-10-07",
       "tipo": "tradicion",
-      "pregunta": "¿Qué significa el nombre de esta tradición?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Torrée»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Torrée».",
+        "Tradición de Neuchâtel: salchicha cocinada en las brasas de un gran fuego, en otoño.",
+        "Descarta «¡salud! (al brindar)».",
         "Empieza por «b»."
       ],
       "opciones": [
@@ -6432,12 +6432,12 @@
     {
       "fecha": "2027-10-08",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Bancomat»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Bancomat».",
+        "Descarta «perfecto».",
+        "Descarta «móvil».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -6452,12 +6452,12 @@
     {
       "fecha": "2027-10-09",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Agender»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Agender».",
+        "«Agender une séance» es fijar una reunión.",
+        "Un verbo muy suizo.",
         "Empieza por «p»."
       ],
       "opciones": [
@@ -6472,12 +6472,12 @@
     {
       "fecha": "2027-10-10",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Séance»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Séance».",
+        "Descarta «noventa».",
+        "Descarta «guiso de puerros y patatas».",
         "Empieza por «r»."
       ],
       "opciones": [
@@ -6492,12 +6492,12 @@
     {
       "fecha": "2027-10-11",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Votation»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Votation».",
+        "Suiza vota varias veces al año sobre leyes e iniciativas populares.",
+        "Descarta «alcalde (en Vaud y Friburgo)».",
         "Empieza por «v»."
       ],
       "opciones": [
@@ -6512,12 +6512,12 @@
     {
       "fecha": "2027-10-12",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Syndic»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Syndic».",
+        "En Vaud y Friburgo el alcalde se llama «syndic».",
+        "Descarta «guiso de puerros y patatas».",
         "Empieza por «a»."
       ],
       "opciones": [
@@ -6532,12 +6532,12 @@
     {
       "fecha": "2027-10-13",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Tip-top»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Tip-top».",
+        "Muy usado en la Suiza francesa y alemana: «C'est tip-top!».",
+        "Descarta «reunión».",
         "Empieza por «p»."
       ],
       "opciones": [
@@ -6552,12 +6552,12 @@
     {
       "fecha": "2027-10-14",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Ça joue»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Ça joue».",
+        "«Ça joue pour toi?»",
+        "significa «¿te va bien?».",
         "Empieza por «e»."
       ],
       "opciones": [
@@ -6572,12 +6572,12 @@
     {
       "fecha": "2027-10-15",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Lavette»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Lavette».",
+        "El trapito de cocina para limpiar.",
+        "Descarta «piña de pino».",
         "Empieza por «b»."
       ],
       "opciones": [
@@ -6592,12 +6592,12 @@
     {
       "fecha": "2027-10-16",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Fourre»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Fourre».",
+        "En Francia dirían «housse».",
+        "Descarta «comida del mediodía».",
         "Empieza por «f»."
       ],
       "opciones": [
@@ -6612,12 +6612,12 @@
     {
       "fecha": "2027-10-17",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Cuchaule»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Cuchaule».",
+        "Pan dulce de Friburgo que se come con la mostaza de la Bénichon.",
+        "Descarta «alcalde (en Vaud y Friburgo)».",
         "Empieza por «b»."
       ],
       "opciones": [
@@ -6632,12 +6632,12 @@
     {
       "fecha": "2027-10-18",
       "tipo": "tradicion",
-      "pregunta": "¿Qué significa el nombre de esta tradición?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Bénichon»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Bénichon».",
+        "Gran comida de otoño con muchos platos típicos y mostaza dulce.",
+        "Descarta «de nada».",
         "Empieza por «f»."
       ],
       "opciones": [
@@ -6652,12 +6652,12 @@
     {
       "fecha": "2027-10-19",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Gymnase»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Gymnase».",
+        "En Vaud y otros cantones, el instituto que prepara para la universidad.",
+        "Descarta «de nada».",
         "Empieza por «i»."
       ],
       "opciones": [
@@ -6672,12 +6672,12 @@
     {
       "fecha": "2027-10-20",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Bourbine»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Bourbine».",
+        "Apodo burlón con el que en la Romandía llaman a la gente de la Suiza alemana.",
+        "Descarta «barbacoa en el bosque».",
         "Empieza por «s»."
       ],
       "opciones": [
@@ -6692,12 +6692,12 @@
     {
       "fecha": "2027-10-21",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Papet vaudois»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Papet vaudois».",
+        "Plato de Vaud que se come con la «saucisse aux choux».",
+        "Descarta «fregona».",
         "Empieza por «g»."
       ],
       "opciones": [
@@ -6712,12 +6712,12 @@
     {
       "fecha": "2027-10-22",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Malakoff»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Malakoff».",
+        "Especialidad frita de Vaud, de la zona de Eysins y Vinzel.",
+        "Descarta «piña de pino».",
         "Empieza por «b»."
       ],
       "opciones": [
@@ -6732,12 +6732,12 @@
     {
       "fecha": "2027-10-23",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Tomme»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Tomme».",
+        "La tomme vaudoise es un queso blando muy popular.",
+        "Descarta «desayuno».",
         "Empieza por «q»."
       ],
       "opciones": [
@@ -6752,12 +6752,12 @@
     {
       "fecha": "2027-10-24",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Raisinée»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Raisinée».",
+        "Jarabe espeso hecho cociendo zumo durante horas.",
+        "Se usa para la «tarte au vin cuit».",
         "Empieza por «m»."
       ],
       "opciones": [
@@ -6772,12 +6772,12 @@
     {
       "fecha": "2027-10-25",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Chalet»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Chalet».",
+        "La palabra viene de los Alpes francófonos y hoy se usa en medio mundo.",
+        "Descarta «noventa».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -6792,12 +6792,12 @@
     {
       "fecha": "2027-10-26",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Bonne app»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Bonne app».",
+        "La forma corta de «bon appétit».",
+        "Se dice antes de empezar a comer.",
         "Empieza por «b»."
       ],
       "opciones": [
@@ -6812,12 +6812,12 @@
     {
       "fecha": "2027-10-27",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Santé»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Santé».",
+        "Al brindar se mira a los ojos de cada persona, una por una.",
+        "Descarta «barbacoa en el bosque».",
         "Empieza por «¡»."
       ],
       "opciones": [
@@ -6832,12 +6832,12 @@
     {
       "fecha": "2027-10-28",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Service»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Service».",
+        "En la Suiza francesa, a un «merci» se responde a menudo con «service».",
+        "Descarta «instituto preuniversitario».",
         "Empieza por «d»."
       ],
       "opciones": [
@@ -6852,12 +6852,12 @@
     {
       "fecha": "2027-10-29",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Action»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Action».",
+        "En los súper suizos, las ofertas son «actions».",
+        "En Francia dirían «promotion».",
         "Empieza por «o»."
       ],
       "opciones": [
@@ -6872,12 +6872,12 @@
     {
       "fecha": "2027-10-30",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En la Suiza francesa, ¿qué significa «Livret de famille»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En la Suiza francesa.",
-        "La expresión es «Livret de famille».",
+        "Documento suizo que recoge matrimonio e hijos.",
+        "Descarta «queso pequeño y blando».",
         "Empieza por «l»."
       ],
       "opciones": [
@@ -6892,12 +6892,12 @@
     {
       "fecha": "2027-10-31",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En el Tesino, ¿qué significa «Grotto»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En el Tesino.",
-        "La expresión es «Grotto».",
+        "Taberna típica del Tesino, a menudo con mesas de piedra a la sombra del bosque.",
+        "Descarta «salchichas típicas».",
         "Empieza por «r»."
       ],
       "opciones": [
@@ -6912,12 +6912,12 @@
     {
       "fecha": "2027-11-01",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En el Tesino, ¿qué significa «Boccalino»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En el Tesino.",
-        "La expresión es «Boccalino».",
+        "El merlot del Tesino se sirve en un «boccalino».",
+        "Descarta «gachas de maíz».",
         "Empieza por «j»."
       ],
       "opciones": [
@@ -6932,12 +6932,12 @@
     {
       "fecha": "2027-11-02",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En el Tesino, ¿qué significa «Polenta»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En el Tesino.",
-        "La expresión es «Polenta».",
+        "Plato tradicional del Tesino, removido durante horas en una olla de cobre.",
+        "Descarta «quesitos frescos».",
         "Empieza por «g»."
       ],
       "opciones": [
@@ -6952,12 +6952,12 @@
     {
       "fecha": "2027-11-03",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En el Tesino, ¿qué significa «Luganighe»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En el Tesino.",
-        "La expresión es «Luganighe».",
+        "Salchichas del Tesino que se reparten en el carnaval de Bellinzona.",
+        "Descarta «casa de piedra de montaña».",
         "Empieza por «s»."
       ],
       "opciones": [
@@ -6972,12 +6972,12 @@
     {
       "fecha": "2027-11-04",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En el Tesino, ¿qué significa «Azione»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En el Tesino.",
-        "La expresión es «Azione».",
+        "En el Tesino la oferta es «azione».",
+        "En Italia se diría «offerta».",
         "Empieza por «o»."
       ],
       "opciones": [
@@ -6992,12 +6992,12 @@
     {
       "fecha": "2027-11-05",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En el Tesino, ¿qué significa «Licenza di condurre»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En el Tesino.",
-        "La expresión es «Licenza di condurre».",
+        "En el Tesino se dice así.",
+        "En Italia se dice «patente».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -7012,12 +7012,12 @@
     {
       "fecha": "2027-11-06",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En el Tesino, ¿qué significa «Autopostale»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En el Tesino.",
-        "La expresión es «Autopostale».",
+        "El autobús amarillo de Correos llega a los pueblos de valle donde no llega el tren.",
+        "Descarta «jarrita de cerámica para el vino».",
         "Empieza por «a»."
       ],
       "opciones": [
@@ -7032,12 +7032,12 @@
     {
       "fecha": "2027-11-07",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En el Tesino, ¿qué significa «Grazie mille»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En el Tesino.",
-        "La expresión es «Grazie mille».",
+        "En el Tesino se habla italiano y también dialecto tesinés.",
+        "Descarta «refresco gaseoso de limón».",
         "Empieza por «m»."
       ],
       "opciones": [
@@ -7052,12 +7052,12 @@
     {
       "fecha": "2027-11-08",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En el Tesino, ¿qué significa «Castagne»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En el Tesino.",
-        "La expresión es «Castagne».",
+        "La castaña fue durante siglos el «pan de los pobres» de los valles del Tesino.",
+        "Descarta «refresco gaseoso de limón».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -7072,12 +7072,12 @@
     {
       "fecha": "2027-11-09",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En el Tesino, ¿qué significa «Merlot»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En el Tesino.",
-        "La expresión es «Merlot».",
+        "La uva merlot llegó al Tesino a principios del siglo XX y hoy es su vino estrella.",
+        "Descarta «restaurante rústico».",
         "Empieza por «v»."
       ],
       "opciones": [
@@ -7092,12 +7092,12 @@
     {
       "fecha": "2027-11-10",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En el Tesino, ¿qué significa «Rustico»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En el Tesino.",
-        "La expresión es «Rustico».",
+        "Antiguas casas de campesinos, hoy muy buscadas como casas de vacaciones.",
+        "Descarta «arroz cremoso».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -7112,12 +7112,12 @@
     {
       "fecha": "2027-11-11",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En el Tesino, ¿qué significa «Nocino»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En el Tesino.",
-        "La expresión es «Nocino».",
+        "Licor oscuro hecho con nueces verdes.",
+        "Muy típico de sobremesa.",
         "Empieza por «l»."
       ],
       "opciones": [
@@ -7132,12 +7132,12 @@
     {
       "fecha": "2027-11-12",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En el Tesino, ¿qué significa «Formaggini»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En el Tesino.",
-        "La expresión es «Formaggini».",
+        "Quesitos pequeños de cabra o vaca, a menudo con pimienta.",
+        "Descarta «teleférico».",
         "Empieza por «q»."
       ],
       "opciones": [
@@ -7152,12 +7152,12 @@
     {
       "fecha": "2027-11-13",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En el Tesino, ¿qué significa «Gazzosa»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En el Tesino.",
-        "La expresión es «Gazzosa».",
+        "Refresco tradicional del Tesino que se sigue embotellando en botellas de vidrio.",
+        "Descarta «feo pero rico».",
         "Empieza por «r»."
       ],
       "opciones": [
@@ -7172,12 +7172,12 @@
     {
       "fecha": "2027-11-14",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En el Tesino, ¿qué significa «Funivia»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En el Tesino.",
-        "La expresión es «Funivia».",
+        "El Monte Generoso y el Monte Brè tienen trenes y teleféricos con vistas al lago de Lugano.",
+        "Descarta «castañas».",
         "Empieza por «t»."
       ],
       "opciones": [
@@ -7192,12 +7192,12 @@
     {
       "fecha": "2027-11-15",
       "tipo": "tradicion",
-      "pregunta": "¿Qué significa el nombre de esta tradición?",
+      "pregunta": "En el Tesino, ¿qué significa «Rabadan»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En el Tesino.",
-        "La expresión es «Rabadan».",
+        "El gran carnaval del Tesino, con risotto repartido en la calle.",
+        "Descarta «feo pero rico».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -7212,12 +7212,12 @@
     {
       "fecha": "2027-11-16",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En el Tesino, ¿qué significa «Risotto»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En el Tesino.",
-        "La expresión es «Risotto».",
+        "En las fiestas del Tesino se cocina risotto en ollas gigantes para todo el pueblo.",
+        "Descarta «refresco gaseoso de limón».",
         "Empieza por «a»."
       ],
       "opciones": [
@@ -7232,12 +7232,12 @@
     {
       "fecha": "2027-11-17",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En el Tesino, ¿qué significa «Buongiorno»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En el Tesino.",
-        "La expresión es «Buongiorno».",
+        "En el Tesino se saluda al entrar en tiendas y bares, igual que en el resto de Suiza.",
+        "Descarta «muchas gracias».",
         "Empieza por «b»."
       ],
       "opciones": [
@@ -7252,12 +7252,12 @@
     {
       "fecha": "2027-11-18",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En el Tesino, ¿qué significa «Ciao»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En el Tesino.",
-        "La expresión es «Ciao».",
+        "Vale para saludar y para despedirse.",
+        "En el Tesino se oye a todas horas.",
         "Empieza por «h»."
       ],
       "opciones": [
@@ -7272,12 +7272,12 @@
     {
       "fecha": "2027-11-19",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En el Tesino, ¿qué significa «Brutto ma buono»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En el Tesino.",
-        "La expresión es «Brutto ma buono».",
+        "Así se llaman unas galletas de avellana o almendra que no son bonitas, pero están buenísimas.",
+        "Descarta «casa de piedra de montaña».",
         "Empieza por «f»."
       ],
       "opciones": [
@@ -7292,12 +7292,12 @@
     {
       "fecha": "2027-11-20",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En romanche, ¿qué significa «Allegra»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En romanche.",
-        "La expresión es «Allegra».",
+        "El saludo típico en romanche, la cuarta lengua nacional, que se habla en partes de Grisones.",
+        "Descarta «buenas tardes».",
         "Empieza por «h»."
       ],
       "opciones": [
@@ -7312,12 +7312,12 @@
     {
       "fecha": "2027-11-21",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En romanche, ¿qué significa «Grazia fitg»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En romanche.",
-        "La expresión es «Grazia fitg».",
+        "El romanche se habla en Grisones y tiene cinco variantes regionales.",
+        "Descarta «casa».",
         "Empieza por «m»."
       ],
       "opciones": [
@@ -7332,12 +7332,12 @@
     {
       "fecha": "2027-11-22",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En romanche, ¿qué significa «Bun di»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En romanche.",
-        "La expresión es «Bun di».",
+        "En 1982 se creó una forma escrita común del romanche: el «rumantsch grischun».",
+        "Descarta «hojas de acelga rellenas».",
         "Empieza por «b»."
       ],
       "opciones": [
@@ -7352,12 +7352,12 @@
     {
       "fecha": "2027-11-23",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En romanche, ¿qué significa «Buna saira»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En romanche.",
-        "La expresión es «Buna saira».",
+        "Menos del 1 % de la población suiza tiene el romanche como lengua principal.",
+        "Descarta «fiesta del 1 de marzo».",
         "Empieza por «b»."
       ],
       "opciones": [
@@ -7372,12 +7372,12 @@
     {
       "fecha": "2027-11-24",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En romanche, ¿qué significa «Chasa»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En romanche.",
-        "La expresión es «Chasa».",
+        "En la Engadina verás casas con fachadas decoradas con esgrafiados.",
+        "Descarta «fiesta del 1 de marzo».",
         "Empieza por «c»."
       ],
       "opciones": [
@@ -7392,12 +7392,12 @@
     {
       "fecha": "2027-11-25",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En romanche, ¿qué significa «Aua»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En romanche.",
-        "La expresión es «Aua».",
+        "Grisones tiene más de 600 lagos y el nacimiento del río Inn.",
+        "Descarta «buenos días».",
         "Empieza por «a»."
       ],
       "opciones": [
@@ -7412,12 +7412,12 @@
     {
       "fecha": "2027-11-26",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En romanche, ¿qué significa «Ustaria»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En romanche.",
-        "La expresión es «Ustaria».",
+        "En los pueblos de Grisones verás carteles de «ustaria» junto a los de «Gasthaus».",
+        "Descarta «casa».",
         "Empieza por «p»."
       ],
       "opciones": [
@@ -7432,12 +7432,12 @@
     {
       "fecha": "2027-11-27",
       "tipo": "tradicion",
-      "pregunta": "¿Qué significa el nombre de esta tradición?",
+      "pregunta": "En romanche, ¿qué significa «Chalandamarz»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En romanche.",
-        "La expresión es «Chalandamarz».",
+        "En la Engadina, los niños recorren el pueblo con cencerros para echar al invierno.",
+        "Descarta «agua».",
         "Empieza por «f»."
       ],
       "opciones": [
@@ -7452,12 +7452,12 @@
     {
       "fecha": "2027-11-28",
       "tipo": "palabra",
-      "pregunta": "¿Qué significa esta expresión?",
+      "pregunta": "En romanche, ¿qué significa «Capuns»?",
       "imagen": null,
       "silueta": null,
       "pistas": [
-        "En romanche.",
-        "La expresión es «Capuns».",
+        "Plato típico de Grisones: masa de spätzle con embutido envuelta en hojas de acelga.",
+        "Descarta «bienvenida».",
         "Empieza por «h»."
       ],
       "opciones": [

@@ -691,3 +691,19 @@ su plaza. El modo de pago, sus precios y sus tablas se conservan para el futuro.
 La marca `alta_gratuita` impide convertir estas altas en cobros automáticos.
 Archivos, migraciones V44/V45, pruebas y reactivación del pago en
 `NEGOCIOS-GRATIS-IMPLEMENTACION.md`.
+
+## Misterios completos y controles compactos del mapa
+
+La revisión editorial V46 muestra desde el principio la palabra o definición de
+los misterios de vocabulario. Sus pistas añaden contexto del banco existente,
+sin marcadores de texto incompleto. Conserva las fechas, opciones, índices
+correctos, datos finales, intentos y premios de los 366 días. El generador exige
+`--corregir` para revisar el calendario publicado y rechaza cambios de respuestas.
+
+En el Mapa, volver a toda Suiza y elegir otro cantón se representan con una flecha
+de 44 px y etiqueta accesible. El botón «＋» inferior derecho despliega hacia arriba
+«Decorar» (solo con un cantón construido seleccionado) y «Añadir mi negocio».
+Escape devuelve el foco al botón; tocar fuera cierra las opciones. La presentación
+del negocio gratuito muestra una maqueta ilustrativa de Zúrich con una figura y
+chincheta, identificada como ejemplo, sin crear negocios ni estadísticas reales.
+Detalles, SQL y pruebas: `MISTERIOS-MAPA-IMPLEMENTACION.md`.
