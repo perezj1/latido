@@ -15,11 +15,15 @@ y flechas. El índice cambia en memoria: no añade peticiones ni altera el álbu
 ## Wörtli y fuentes
 
 La configuración es `server/suizamente/data/juego.json → mejoras.wortli`, con los
-valores de MEJORAS.md y `activo: false`. Los otros campos y flags se conservan.
-No existe selector de idioma. El banco actual incluye 114 palabras de las líneas
-DE de una palabra de `fuentes/vocabulario.txt`, copiado sin cambios del paquete.
-`fuentes/wortli-aleman.txt` queda sin entradas activas y con el ejemplo comentado.
-Por tanto, todas las palabras reales actuales llevan «Suizo alemán».
+valores de MEJORAS.md y `activo: true`, por petición expresa de Latido del
+29 de noviembre de 2026. Los otros campos y flags se conservan.
+No existe selector de idioma. El banco actual incluye 414 palabras: las 114 de
+las líneas DE de una palabra de `fuentes/vocabulario.txt`, copiado sin cambios
+del paquete, y 300 nuevas de alemán estándar en `fuentes/wortli-aleman.txt`.
+Las dos listas se mezclan y cada palabra conserva su etiqueta de idioma.
+Las referencias por palabra y el hash de la fuente con saltos LF están en
+`fuentes/wortli-aleman-referencias.json`. Los significados y géneros se contrastaron
+con Langenscheidt, Duden y PONS; los textos breves de los datos son redacción propia.
 
 `herramientas/generar-wortli.js` valida y, con `--escribir`, genera
 `data/wortli.json` y `server/suizamente/data/wortli.json`. Rechaza campos vacíos,
@@ -104,7 +108,7 @@ solo en una carpeta temporal; no se publica contenido de ejemplo.
 
 Chromium y WebKit prueban ambas direcciones del Álbum, sus límites, toque normal,
 gestos verticales y de dos dedos, sin lecturas adicionales. Wörtli se prueba en
-390 × 844 y 375 × 667, con las dos etiquetas (alemán solo fixture), palabra de
+390 × 844 y 375 × 667, con las dos etiquetas y el banco alemán real, palabra de
 15 letras, ayuda, casilla, significado, resolver fallado, resultado y sin bote,
 y otra sesión de la misma cuenta. Apagado, no aparece ni carga módulo/API.
 
@@ -113,8 +117,8 @@ comparaciones junto a `mejoras.html` en `output/wortli/comparaciones/`.
 
 ## Operación
 
-Wörtli se publica **apagado**, como se pidió. Para verlo localmente con el banco
-real y sin tocar producción:
+Wörtli está **encendido en producción** por petición expresa de Latido. Para
+probarlo localmente con el banco real y sin tocar producción:
 
 ```js
 const preview = await startSuizamentePreview(5762, {
@@ -122,11 +126,23 @@ const preview = await startSuizamentePreview(5762, {
 })
 ```
 
-Activarlo en otro entorno exige cambiar el flag en el archivo y en
-`suizamente_private.mejoras_configuracion.mejoras`. La lista alemana requiere
-entradas aprobadas por Latido y una nueva migración de datos. No se inventa ni
-se publica vocabulario alemán de prueba. El Álbum sí incorpora el gesto en
-producción desde esta versión.
+El interruptor sigue disponible: debe coincidir en el archivo,
+`suizamente_private.mejoras_configuracion.mejoras` y la configuración guardada
+del juego. La migración V53 añade las 300 palabras sin tocar las 114 existentes
+y activa solo Wörtli en ambas configuraciones. No cambia partidas ni premios.
+Al activarlo incrementa una vez la versión de configuración que ya consulta el
+juego. Así, una sesión abierta detecta el modo al volver a la app sin reinstalarla.
+Reaplicar la migración no vuelve a incrementar la versión ni duplica palabras.
+La publicación se reproduce con:
+
+```sh
+node herramientas/generar-wortli.js --escribir
+node scripts/generar-wortli-publicacion.mjs --salida supabase/suizamente_v53_wortli_activar_300.sql --activar
+```
+
+Los archivos SQL publicados no se sobrescriben con otro contenido. Para un
+lote posterior hay que utilizar un nombre nuevo. Sin `--activar`, la herramienta
+solo añade palabras y conserva los interruptores. No se publican fixtures.
 
 V50 y V51 se aplicaron en producción el 29 de noviembre de 2026. Se comprobaron
 114 palabras privadas, cero partidas de Wörtli y el flag apagado. Los hashes de
@@ -135,6 +151,6 @@ los movimientos, partidas y preguntas existentes. No hace falta SQL manual.
 
 V52 también está aplicada en producción. Ambas configuraciones guardadas tienen
 100 puntos, conversión de 10 puntos por moneda, 5 XP al resolver, 2 al perder y
-tope diario `null`. El flag sigue apagado. Se verificaron sin cambios los hashes
+tope diario `null`. En esa publicación el flag quedó apagado. Se verificaron sin cambios los hashes
 de las funciones anteriores, la configuración ajena a Wörtli, el libro de
 movimientos y las partidas; no se crearon jugadas de prueba en producción.

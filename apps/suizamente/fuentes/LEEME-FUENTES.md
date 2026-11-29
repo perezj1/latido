@@ -5,8 +5,13 @@
 `vocabulario.txt` es una copia exacta de la fuente editorial del paquete; Wörtli
 solo la lee y no la modifica. Las líneas DE de una sola palabra, de 3 a 16
 letras, conservan palabra, significado, emoji y dato. Las frases y otros idiomas
-no entran. `wortli-aleman.txt` usa la misma cabecera; Latido añadirá sus palabras
-de alemán estándar. Por ahora contiene solo comentarios y el ejemplo de formato.
+no entran. `wortli-aleman.txt` usa la misma cabecera y contiene 300 palabras de
+alemán estándar añadidas a petición de Latido el 29-11-2026. Se contrastaron los
+significados y géneros con Langenscheidt, Duden y PONS. Los datos breves explican
+el artículo y el género, con notas regionales cuando corresponde. Las referencias
+individuales y el hash SHA-256 del archivo con saltos LF se conservan en
+`wortli-aleman-referencias.json`. No se copian ejemplos ni definiciones extensas
+de los diccionarios. La lista suiza original conserva íntegros sus datos.
 
 `node herramientas/generar-wortli.js` comprueba sin escribir. Con `--escribir`
 genera `data/wortli.json` y la copia privada. Valida campos, longitudes, caracteres
@@ -17,6 +22,10 @@ privada `server/suizamente/data/juego.json`, bloque `mejoras.wortli`.
 Las palabras no se importan en el navegador. Cambiar una fuente después de
 publicar requiere generar el banco y una nueva migración de datos; V51 queda
 congelada. No se cambia el vocabulario para completar artificialmente la lista.
+V53 añade las 300 entradas alemanas y activa Wörtli por petición expresa de Latido.
+`node scripts/generar-wortli-publicacion.mjs --salida supabase/NUEVO_LOTE.sql`
+prepara futuras inserciones sin reemplazar datos existentes. `--activar` añade
+la activación explícita; no se usa para cambiar otros modos ni reglas.
 
 ## Misterios
 

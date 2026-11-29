@@ -23,6 +23,9 @@ export async function mejorasDatabase(flags=false,{inicioRapido=true}={}){
   await db.exec(await readFile('supabase/suizamente_v49_avisos_consentimiento.sql','utf8'))
   await db.exec(await readFile('supabase/suizamente_v50_wortli.sql','utf8'));await db.exec(await readFile('supabase/suizamente_v51_wortli_datos.sql','utf8'))
   await db.exec(await readFile('supabase/suizamente_v52_wortli_puntos.sql','utf8'))
+  await db.exec(await readFile('supabase/suizamente_v53_wortli_activar_300.sql','utf8'))
+  // Release V53 explicitly activates production. Tests retain their requested isolated flags.
+  await db.query('UPDATE suizamente_private.mejoras_configuracion SET mejoras=$1::jsonb',[JSON.stringify(config)])
   return {db,config}
  }catch(e){await db.close();throw e}
 }

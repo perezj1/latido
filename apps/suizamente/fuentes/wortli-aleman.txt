@@ -1,5 +1,306 @@
 # idioma | palabra | significado | emoji | dato
-# Alemán estándar. Latido escribe y aprueba las entradas. Sin líneas activas,
-# Wörtli utiliza exclusivamente el vocabulario de suizo alemán existente.
-# Ejemplo de formato, comentado y no publicado:
-# DE | Fahrrad | bicicleta | 🚲 | En alemán estándar, Fahrrad significa bicicleta.
+# Lote de 300 palabras de alemán estándar, solicitado por Latido el 29-11-2026.
+# Redacción propia. Significados y género contrastados con diccionarios; referencias por palabra en wortli-aleman-referencias.json.
+# No modifica vocabulario.txt ni el álbum. Solo se admiten palabras de 3 a 16 letras del teclado suizo.
+# Ejemplo de formato: DE | Fahrrad | bicicleta | 🚲 | Se dice «das Fahrrad»: es un sustantivo neutro.
+
+DE | Apfel | manzana | 🍎 | Se dice «der Apfel»: es un sustantivo masculino.
+DE | Brot | pan | 🍞 | Se dice «das Brot»: es un sustantivo neutro.
+DE | Haus | casa | 🏠 | Se dice «das Haus»: es un sustantivo neutro.
+DE | Teller | plato | 🍽️ | Se dice «der Teller»: es un sustantivo masculino.
+DE | Familie | familia | 👪 | Se dice «die Familie»: es un sustantivo femenino.
+DE | Sonne | sol | ☀️ | Se dice «die Sonne»: es un sustantivo femenino.
+DE | Hund | perro | 🐕 | Se dice «der Hund»: es un sustantivo masculino.
+DE | Fahrrad | bicicleta | 🚲 | Se dice «das Fahrrad»: es un sustantivo neutro.
+DE | Stadt | ciudad | 🏙️ | Se dice «die Stadt»: es un sustantivo femenino.
+DE | Arbeit | trabajo | 🛠️ | Se dice «die Arbeit»: es un sustantivo femenino.
+DE | Hose | pantalón | 👖 | Se dice «die Hose»: es un sustantivo femenino.
+DE | Kopf | cabeza | 🙂 | Se dice «der Kopf»: es un sustantivo masculino.
+DE | Tag | día | 📅 | Se dice «der Tag»: es un sustantivo masculino.
+DE | Buch | libro | 📖 | Se dice «das Buch»: es un sustantivo neutro.
+DE | Birne | pera | 🍐 | Se dice «die Birne»: es un sustantivo femenino.
+DE | Brötchen | panecillo | 🥖 | Se dice «das Brötchen»: es un sustantivo neutro.
+DE | Wohnung | vivienda o piso | 🏡 | Se dice «die Wohnung»: es un sustantivo femenino.
+DE | Tasse | taza | ☕ | Se dice «die Tasse»: es un sustantivo femenino.
+DE | Mutter | madre | 👩 | Se dice «die Mutter»: es un sustantivo femenino.
+DE | Mond | luna | 🌙 | Se dice «der Mond»: es un sustantivo masculino.
+DE | Katze | gato | 🐈 | Se dice «die Katze»: es un sustantivo femenino.
+DE | Auto | coche | 🚗 | Se dice «das Auto»: es un sustantivo neutro.
+DE | Dorf | pueblo | 🏘️ | Se dice «das Dorf»: es un sustantivo neutro.
+DE | Beruf | profesión | 💼 | Se dice «der Beruf»: es un sustantivo masculino.
+DE | Hemd | camisa | 👔 | Se dice «das Hemd»: es un sustantivo neutro.
+DE | Haar | pelo o cabello | 💇 | Se dice «das Haar»: es un sustantivo neutro.
+DE | Woche | semana | 📆 | Se dice «die Woche»: es un sustantivo femenino.
+DE | Heft | cuaderno | 📓 | Se dice «das Heft»: es un sustantivo neutro.
+DE | Banane | plátano | 🍌 | Se dice «die Banane»: es un sustantivo femenino.
+DE | Butter | mantequilla | 🧈 | Se dice «die Butter»: es un sustantivo femenino.
+DE | Zimmer | habitación | 🚪 | Se dice «das Zimmer»: es un sustantivo neutro.
+DE | Glas | vaso o vidrio | 🥛 | Se dice «das Glas»: es un sustantivo neutro.
+DE | Vater | padre | 👨 | Se dice «der Vater»: es un sustantivo masculino.
+DE | Stern | estrella | ⭐ | Se dice «der Stern»: es un sustantivo masculino.
+DE | Pferd | caballo | 🐎 | Se dice «das Pferd»: es un sustantivo neutro.
+DE | Bus | autobús | 🚌 | Se dice «der Bus»: es un sustantivo masculino.
+DE | Platz | plaza o lugar | 🏛️ | Se dice «der Platz»: es un sustantivo masculino.
+DE | Lehrer | profesor | 👨‍🏫 | Se dice «der Lehrer»: es un sustantivo masculino.
+DE | Bluse | blusa | 👚 | Se dice «die Bluse»: es un sustantivo femenino.
+DE | Gesicht | cara | 🙂 | Se dice «das Gesicht»: es un sustantivo neutro.
+DE | Monat | mes | 🗓️ | Se dice «der Monat»: es un sustantivo masculino.
+DE | Papier | papel | 📄 | Se dice «das Papier»: es un sustantivo neutro.
+DE | Orange | naranja | 🍊 | Se dice «die Orange»: es un sustantivo femenino.
+DE | Milch | leche | 🥛 | Se dice «die Milch»: es un sustantivo femenino.
+DE | Küche | cocina | 🍳 | Se dice «die Küche»: es un sustantivo femenino.
+DE | Flasche | botella | 🍾 | Se dice «die Flasche»: es un sustantivo femenino.
+DE | Schwester | hermana | 👧 | Se dice «die Schwester»: es un sustantivo femenino.
+DE | Himmel | cielo | 🌌 | Se dice «der Himmel»: es un sustantivo masculino.
+DE | Kuh | vaca | 🐄 | Se dice «die Kuh»: es un sustantivo femenino.
+DE | Zug | tren | 🚆 | Se dice «der Zug»: es un sustantivo masculino.
+DE | Park | parque | 🌳 | Se dice «der Park»: es un sustantivo masculino.
+DE | Lehrerin | profesora | 👩‍🏫 | Se dice «die Lehrerin»: es un sustantivo femenino.
+DE | Jacke | chaqueta | 🧥 | Se dice «die Jacke»: es un sustantivo femenino.
+DE | Auge | ojo | 👁️ | Se dice «das Auge»: es un sustantivo neutro.
+DE | Jahr | año | 📅 | Se dice «das Jahr»: es un sustantivo neutro.
+DE | Stift | lápiz o bolígrafo | 🖊️ | Se dice «der Stift»: es un sustantivo masculino.
+DE | Zitrone | limón | 🍋 | Se dice «die Zitrone»: es un sustantivo femenino.
+DE | Käse | queso | 🧀 | Se dice «der Käse»: es un sustantivo masculino.
+DE | Bad | baño | 🛁 | Se dice «das Bad»: es un sustantivo neutro.
+DE | Topf | olla | 🍲 | Se dice «der Topf»: es un sustantivo masculino.
+DE | Bruder | hermano | 👦 | Se dice «der Bruder»: es un sustantivo masculino.
+DE | Wolke | nube | ☁️ | Se dice «die Wolke»: es un sustantivo femenino.
+DE | Ziege | cabra | 🐐 | Se dice «die Ziege»: es un sustantivo femenino.
+DE | Tram | tranvía | 🚋 | Se dice «die Tram»: es un sustantivo femenino.
+DE | Museum | museo | 🏛️ | Se dice «das Museum»: es un sustantivo neutro.
+DE | Arzt | médico | 👨‍⚕️ | Se dice «der Arzt»: es un sustantivo masculino.
+DE | Mantel | abrigo | 🧥 | Se dice «der Mantel»: es un sustantivo masculino.
+DE | Ohr | oreja u oído | 👂 | Se dice «das Ohr»: es un sustantivo neutro.
+DE | Morgen | mañana, parte del día | 🌅 | Se dice «der Morgen»: es un sustantivo masculino.
+DE | Bleistift | lápiz | ✏️ | Se dice «der Bleistift»: es un sustantivo masculino.
+DE | Traube | uva | 🍇 | Se dice «die Traube»: es un sustantivo femenino.
+DE | Joghurt | yogur | 🥣 | Puedes decir «der Joghurt». En Suiza y Austria también se usa «das Joghurt».
+DE | Badezimmer | cuarto de baño | 🛀 | Se dice «das Badezimmer»: es un sustantivo neutro.
+DE | Pfanne | sartén | 🍳 | Se dice «die Pfanne»: es un sustantivo femenino.
+DE | Tochter | hija | 👧 | Se dice «die Tochter»: es un sustantivo femenino.
+DE | Regen | lluvia | 🌧️ | Se dice «der Regen»: es un sustantivo masculino.
+DE | Schaf | oveja | 🐑 | Se dice «das Schaf»: es un sustantivo neutro.
+DE | Bahnhof | estación de tren | 🚉 | Se dice «der Bahnhof»: es un sustantivo masculino.
+DE | Bibliothek | biblioteca | 📚 | Se dice «die Bibliothek»: es un sustantivo femenino.
+DE | Ärztin | médica | 👩‍⚕️ | Se dice «die Ärztin»: es un sustantivo femenino.
+DE | Pullover | jersey | 🧶 | Se dice «der Pullover»: es un sustantivo masculino.
+DE | Nase | nariz | 👃 | Se dice «die Nase»: es un sustantivo femenino.
+DE | Abend | tarde o anochecer | 🌆 | Se dice «der Abend»: es un sustantivo masculino.
+DE | Radiergummi | goma de borrar | 🧽 | Se dice «der Radiergummi»: es un sustantivo masculino.
+DE | Erdbeere | fresa | 🍓 | Se dice «die Erdbeere»: es un sustantivo femenino.
+DE | Sahne | nata | 🥛 | Se dice «die Sahne»: es un sustantivo femenino.
+DE | Schlafzimmer | dormitorio | 🛏️ | Se dice «das Schlafzimmer»: es un sustantivo neutro.
+DE | Messer | cuchillo | 🔪 | Se dice «das Messer»: es un sustantivo neutro.
+DE | Sohn | hijo | 👦 | Se dice «der Sohn»: es un sustantivo masculino.
+DE | Schnee | nieve | ❄️ | Se dice «der Schnee»: es un sustantivo masculino.
+DE | Schwein | cerdo | 🐖 | Se dice «das Schwein»: es un sustantivo neutro.
+DE | Flughafen | aeropuerto | 🛫 | Se dice «der Flughafen»: es un sustantivo masculino.
+DE | Schule | escuela | 🏫 | Se dice «die Schule»: es un sustantivo femenino.
+DE | Bäcker | panadero | 👨‍🍳 | Se dice «der Bäcker»: es un sustantivo masculino.
+DE | Kleid | vestido | 👗 | Se dice «das Kleid»: es un sustantivo neutro.
+DE | Mund | boca | 👄 | Se dice «der Mund»: es un sustantivo masculino.
+DE | Nacht | noche | 🌙 | Se dice «die Nacht»: es un sustantivo femenino.
+DE | Schere | tijeras | ✂️ | Se dice «die Schere»: es un sustantivo femenino.
+DE | Himbeere | frambuesa | 🔴 | Se dice «die Himbeere»: es un sustantivo femenino.
+DE | Quark | queso quark | 🥣 | Se dice «der Quark»: es un sustantivo masculino.
+DE | Wohnzimmer | sala de estar | 🛋️ | Se dice «das Wohnzimmer»: es un sustantivo neutro.
+DE | Gabel | tenedor | 🍴 | Se dice «die Gabel»: es un sustantivo femenino.
+DE | Tante | tía | 👩 | Se dice «die Tante»: es un sustantivo femenino.
+DE | Wind | viento | 🌬️ | Se dice «der Wind»: es un sustantivo masculino.
+DE | Huhn | gallina | 🐔 | Se dice «das Huhn»: es un sustantivo neutro.
+DE | Flugzeug | avión | ✈️ | Se dice «das Flugzeug»: es un sustantivo neutro.
+DE | Universität | universidad | 🎓 | Se dice «die Universität»: es un sustantivo femenino.
+DE | Koch | cocinero | 👨‍🍳 | Se dice «der Koch»: es un sustantivo masculino.
+DE | Rock | falda | 👗 | Se dice «der Rock»: es un sustantivo masculino.
+DE | Zahn | diente | 🦷 | Se dice «der Zahn»: es un sustantivo masculino.
+DE | Stunde | hora | 🕐 | Se dice «die Stunde»: es un sustantivo femenino.
+DE | Lineal | regla de medir | 📏 | Se dice «das Lineal»: es un sustantivo neutro.
+DE | Kirsche | cereza | 🍒 | Se dice «die Kirsche»: es un sustantivo femenino.
+DE | Reis | arroz | 🍚 | Se dice «der Reis»: es un sustantivo masculino.
+DE | Balkon | balcón | 🏢 | Se dice «der Balkon»: es un sustantivo masculino.
+DE | Löffel | cuchara | 🥄 | Se dice «der Löffel»: es un sustantivo masculino.
+DE | Onkel | tío | 👨 | Se dice «der Onkel»: es un sustantivo masculino.
+DE | Sturm | tormenta o temporal | ⛈️ | Se dice «der Sturm»: es un sustantivo masculino.
+DE | Hahn | gallo | 🐓 | Se dice «der Hahn»: es un sustantivo masculino.
+DE | Schiff | buque o barco | 🚢 | Se dice «das Schiff»: es un sustantivo neutro.
+DE | Krankenhaus | hospital | 🏥 | Se dice «das Krankenhaus»: es un sustantivo neutro.
+DE | Köchin | cocinera | 👩‍🍳 | Se dice «die Köchin»: es un sustantivo femenino.
+DE | Schuh | zapato | 👞 | Se dice «der Schuh»: es un sustantivo masculino.
+DE | Zunge | lengua | 👅 | Se dice «die Zunge»: es un sustantivo femenino.
+DE | Minute | minuto | ⏱️ | Se dice «die Minute»: es un sustantivo femenino.
+DE | Brief | carta | ✉️ | Se dice «der Brief»: es un sustantivo masculino.
+DE | Pfirsich | melocotón | 🍑 | Se dice «der Pfirsich»: es un sustantivo masculino.
+DE | Nudel | pasta alimenticia | 🍝 | Se dice «die Nudel»: es un sustantivo femenino.
+DE | Garten | jardín | 🌷 | Se dice «der Garten»: es un sustantivo masculino.
+DE | Schüssel | cuenco | 🥣 | Se dice «die Schüssel»: es un sustantivo femenino.
+DE | Cousine | prima | 👩 | Se dice «die Cousine»: es un sustantivo femenino.
+DE | Nebel | niebla | 🌫️ | Se dice «der Nebel»: es un sustantivo masculino.
+DE | Ente | pato | 🦆 | Se dice «die Ente»: es un sustantivo femenino.
+DE | Boot | barca o bote | 🚣 | Se dice «das Boot»: es un sustantivo neutro.
+DE | Apotheke | farmacia | 💊 | Se dice «die Apotheke»: es un sustantivo femenino.
+DE | Kellner | camarero | 🤵 | Se dice «der Kellner»: es un sustantivo masculino.
+DE | Stiefel | bota | 🥾 | Se dice «der Stiefel»: es un sustantivo masculino.
+DE | Hals | cuello o garganta | 🧣 | Se dice «der Hals»: es un sustantivo masculino.
+DE | Sekunde | segundo | ⏱️ | Se dice «die Sekunde»: es un sustantivo femenino.
+DE | Postkarte | postal | 📮 | Se dice «die Postkarte»: es un sustantivo femenino.
+DE | Aprikose | albaricoque | 🍑 | Se dice «die Aprikose»: es un sustantivo femenino.
+DE | Fleisch | carne | 🥩 | Se dice «das Fleisch»: es un sustantivo neutro.
+DE | Tür | puerta | 🚪 | Se dice «die Tür»: es un sustantivo femenino.
+DE | Ofen | horno | 🔥 | Se dice «der Ofen»: es un sustantivo masculino.
+DE | Cousin | primo | 👨 | Se dice «der Cousin»: es un sustantivo masculino.
+DE | Eis | hielo o helado | 🧊 | Se dice «das Eis»: es un sustantivo neutro.
+DE | Gans | ganso | 🪿 | Se dice «die Gans»: es un sustantivo femenino.
+DE | Motorrad | motocicleta | 🏍️ | Se dice «das Motorrad»: es un sustantivo neutro.
+DE | Bäckerei | panadería | 🥖 | Se dice «die Bäckerei»: es un sustantivo femenino.
+DE | Kellnerin | camarera | 🤵‍♀️ | Se dice «die Kellnerin»: es un sustantivo femenino.
+DE | Socke | calcetín | 🧦 | Se dice «die Socke»: es un sustantivo femenino.
+DE | Schulter | hombro | 💪 | Se dice «die Schulter»: es un sustantivo femenino.
+DE | Frühling | primavera | 🌷 | Se dice «der Frühling»: es un sustantivo masculino.
+DE | Zeitung | periódico | 📰 | Se dice «die Zeitung»: es un sustantivo femenino.
+DE | Pflaume | ciruela | 🟣 | Se dice «die Pflaume»: es un sustantivo femenino.
+DE | Hähnchen | pollo | 🍗 | Se dice «das Hähnchen»: es un sustantivo neutro.
+DE | Fenster | ventana | 🪟 | Se dice «das Fenster»: es un sustantivo neutro.
+DE | Herd | cocina o fogón | 🍳 | Se dice «der Herd»: es un sustantivo masculino.
+DE | Oma | abuela | 👵 | Se dice «die Oma»: es un sustantivo femenino.
+DE | Berg | montaña | ⛰️ | Se dice «der Berg»: es un sustantivo masculino.
+DE | Vogel | pájaro | 🐦 | Se dice «der Vogel»: es un sustantivo masculino.
+DE | Lastwagen | camión | 🚛 | Se dice «der Lastwagen»: es un sustantivo masculino.
+DE | Metzgerei | carnicería | 🥩 | Se dice «die Metzgerei»: es un sustantivo femenino.
+DE | Verkäufer | vendedor | 🧑‍💼 | Se dice «der Verkäufer»: es un sustantivo masculino.
+DE | Strumpf | media o calcetín alto | 🧦 | Se dice «der Strumpf»: es un sustantivo masculino.
+DE | Arm | brazo | 💪 | Se dice «der Arm»: es un sustantivo masculino.
+DE | Sommer | verano | ☀️ | Se dice «der Sommer»: es un sustantivo masculino.
+DE | Zeitschrift | revista | 📰 | Se dice «die Zeitschrift»: es un sustantivo femenino.
+DE | Melone | melón | 🍈 | Se dice «die Melone»: es un sustantivo femenino.
+DE | Fisch | pez o pescado | 🐟 | Se dice «der Fisch»: es un sustantivo masculino.
+DE | Wand | pared | 🧱 | Se dice «die Wand»: es un sustantivo femenino.
+DE | Kühlschrank | frigorífico | 🧊 | Se dice «der Kühlschrank»: es un sustantivo masculino.
+DE | Opa | abuelo | 👴 | Se dice «der Opa»: es un sustantivo masculino.
+DE | Tal | valle | 🏞️ | Se dice «das Tal»: es un sustantivo neutro.
+DE | Adler | águila | 🦅 | Se dice «der Adler»: es un sustantivo masculino.
+DE | Traktor | tractor | 🚜 | Se dice «der Traktor»: es un sustantivo masculino.
+DE | Supermarkt | supermercado | 🛒 | Se dice «der Supermarkt»: es un sustantivo masculino.
+DE | Verkäuferin | vendedora | 👩‍💼 | Se dice «die Verkäuferin»: es un sustantivo femenino.
+DE | Hut | sombrero | 🎩 | Se dice «der Hut»: es un sustantivo masculino.
+DE | Hand | mano | ✋ | Se dice «die Hand»: es un sustantivo femenino.
+DE | Herbst | otoño | 🍂 | Se dice «der Herbst»: es un sustantivo masculino.
+DE | Musik | música | 🎵 | Se dice «die Musik»: es un sustantivo femenino.
+DE | Ananas | piña | 🍍 | Se dice «die Ananas»: es un sustantivo femenino.
+DE | Schinken | jamón | 🥓 | Se dice «der Schinken»: es un sustantivo masculino.
+DE | Boden | suelo | 🏠 | Se dice «der Boden»: es un sustantivo masculino.
+DE | Spülmaschine | lavavajillas | 🍽️ | Se dice «die Spülmaschine»: es un sustantivo femenino.
+DE | Kind | niño o niña | 🧒 | Se dice «das Kind»: es un sustantivo neutro.
+DE | Wald | bosque | 🌲 | Se dice «der Wald»: es un sustantivo masculino.
+DE | Eule | búho o lechuza | 🦉 | Se dice «die Eule»: es un sustantivo femenino.
+DE | Taxi | taxi | 🚕 | Se dice «das Taxi»: es un sustantivo neutro.
+DE | Markt | mercado | 🛍️ | Se dice «der Markt»: es un sustantivo masculino.
+DE | Büro | oficina | 🏢 | Se dice «das Büro»: es un sustantivo neutro.
+DE | Mütze | gorro | 🧢 | Se dice «die Mütze»: es un sustantivo femenino.
+DE | Finger | dedo de la mano | ☝️ | Se dice «der Finger»: es un sustantivo masculino.
+DE | Winter | invierno | ❄️ | Se dice «der Winter»: es un sustantivo masculino.
+DE | Lied | canción | 🎶 | Se dice «das Lied»: es un sustantivo neutro.
+DE | Kartoffel | patata | 🥔 | Se dice «die Kartoffel»: es un sustantivo femenino.
+DE | Wurst | salchicha | 🌭 | Se dice «die Wurst»: es un sustantivo femenino.
+DE | Dach | tejado | 🏘️ | Se dice «das Dach»: es un sustantivo neutro.
+DE | Waschmaschine | lavadora | 🧺 | Se dice «die Waschmaschine»: es un sustantivo femenino.
+DE | Baby | bebé | 👶 | Se dice «das Baby»: es un sustantivo neutro.
+DE | Baum | árbol | 🌳 | Se dice «der Baum»: es un sustantivo masculino.
+DE | Schwan | cisne | 🦢 | Se dice «der Schwan»: es un sustantivo masculino.
+DE | Fahrkarte | billete de transporte | 🎫 | Se dice «die Fahrkarte»: es un sustantivo femenino.
+DE | Laden | tienda | 🏪 | Se dice «der Laden»: es un sustantivo masculino.
+DE | Computer | ordenador | 💻 | Se dice «der Computer»: es un sustantivo masculino.
+DE | Schal | bufanda | 🧣 | Se dice «der Schal»: es un sustantivo masculino.
+DE | Bauch | barriga | 🧍 | Se dice «der Bauch»: es un sustantivo masculino.
+DE | Montag | lunes | 📅 | Se dice «der Montag»: es un sustantivo masculino.
+DE | Gitarre | guitarra | 🎸 | Se dice «die Gitarre»: es un sustantivo femenino.
+DE | Karotte | zanahoria | 🥕 | Se dice «die Karotte»: es un sustantivo femenino.
+DE | Suppe | sopa | 🍲 | Se dice «die Suppe»: es un sustantivo femenino.
+DE | Treppe | escalera | 🪜 | Se dice «die Treppe»: es un sustantivo femenino.
+DE | Besen | escoba | 🧹 | Se dice «der Besen»: es un sustantivo masculino.
+DE | Mädchen | niña o chica | 👧 | Se dice «das Mädchen». La palabra es neutra en alemán, aunque significa niña o chica.
+DE | Blatt | hoja | 🍃 | Se dice «das Blatt»: es un sustantivo neutro.
+DE | Spatz | gorrión | 🐦 | Se dice «der Spatz»: es un sustantivo masculino.
+DE | Bahnsteig | andén | 🚉 | Se dice «der Bahnsteig»: es un sustantivo masculino.
+DE | Restaurant | restaurante | 🍽️ | Se dice «das Restaurant»: es un sustantivo neutro.
+DE | Tastatur | teclado | ⌨️ | Se dice «die Tastatur»: es un sustantivo femenino.
+DE | Handschuh | guante | 🧤 | Se dice «der Handschuh»: es un sustantivo masculino.
+DE | Rücken | espalda | 🧍 | Se dice «der Rücken»: es un sustantivo masculino.
+DE | Dienstag | martes | 📅 | Se dice «der Dienstag»: es un sustantivo masculino.
+DE | Klavier | piano | 🎹 | Se dice «das Klavier»: es un sustantivo neutro.
+DE | Tomate | tomate | 🍅 | Se dice «die Tomate»: es un sustantivo femenino.
+DE | Kuchen | pastel | 🍰 | Se dice «der Kuchen»: es un sustantivo masculino.
+DE | Aufzug | ascensor | 🛗 | Se dice «der Aufzug»: es un sustantivo masculino.
+DE | Eimer | cubo | 🪣 | Se dice «der Eimer»: es un sustantivo masculino.
+DE | Junge | niño o chico | 👦 | Se dice «der Junge»: es un sustantivo masculino.
+DE | Blume | flor | 🌷 | Se dice «die Blume»: es un sustantivo femenino.
+DE | Taube | paloma | 🕊️ | Se dice «die Taube»: es un sustantivo femenino.
+DE | Gleis | vía de tren | 🛤️ | Se dice «das Gleis»: es un sustantivo neutro.
+DE | Hotel | hotel | 🏨 | Se dice «das Hotel»: es un sustantivo neutro.
+DE | Bildschirm | pantalla | 🖥️ | Se dice «der Bildschirm»: es un sustantivo masculino.
+DE | Gürtel | cinturón | 👖 | Se dice «der Gürtel»: es un sustantivo masculino.
+DE | Bein | pierna | 🦵 | Se dice «das Bein»: es un sustantivo neutro.
+DE | Mittwoch | miércoles | 📅 | Se dice «der Mittwoch»: es un sustantivo masculino.
+DE | Kino | cine | 🎬 | Se dice «das Kino»: es un sustantivo neutro.
+DE | Gurke | pepino | 🥒 | Se dice «die Gurke»: es un sustantivo femenino.
+DE | Keks | galleta | 🍪 | Se dice «der Keks»: es un sustantivo masculino.
+DE | Schlüssel | llave | 🔑 | Se dice «der Schlüssel»: es un sustantivo masculino.
+DE | Handtuch | toalla | 🛁 | Se dice «das Handtuch»: es un sustantivo neutro.
+DE | Frau | mujer o señora | 👩 | Se dice «die Frau»: es un sustantivo femenino.
+DE | Gras | hierba | 🌱 | Se dice «das Gras»: es un sustantivo neutro.
+DE | Fuchs | zorro | 🦊 | Se dice «der Fuchs»: es un sustantivo masculino.
+DE | Haltestelle | parada de transporte | 🚏 | Se dice «die Haltestelle»: es un sustantivo femenino.
+DE | Kirche | iglesia | ⛪ | Se dice «die Kirche»: es un sustantivo femenino.
+DE | Drucker | impresora | 🖨️ | Se dice «der Drucker»: es un sustantivo masculino.
+DE | Tasche | bolso o bolsa | 👜 | Se dice «die Tasche»: es un sustantivo femenino.
+DE | Knie | rodilla | 🦵 | Se dice «das Knie»: es un sustantivo neutro.
+DE | Donnerstag | jueves | 📅 | Se dice «der Donnerstag»: es un sustantivo masculino.
+DE | Theater | teatro | 🎭 | Se dice «das Theater»: es un sustantivo neutro.
+DE | Zwiebel | cebolla | 🧅 | Se dice «die Zwiebel»: es un sustantivo femenino.
+DE | Schokolade | chocolate | 🍫 | Se dice «die Schokolade»: es un sustantivo femenino.
+DE | Tisch | mesa | 🪑 | Se dice «der Tisch»: es un sustantivo masculino.
+DE | Seife | jabón | 🧼 | Se dice «die Seife»: es un sustantivo femenino.
+DE | Mann | hombre | 👨 | Se dice «der Mann»: es un sustantivo masculino.
+DE | Stein | piedra | 🪨 | Se dice «der Stein»: es un sustantivo masculino.
+DE | Wolf | lobo | 🐺 | Se dice «der Wolf»: es un sustantivo masculino.
+DE | Ampel | semáforo | 🚦 | Se dice «die Ampel»: es un sustantivo femenino.
+DE | Polizei | policía | 👮 | Se dice «die Polizei»: es un sustantivo femenino.
+DE | Telefon | teléfono | ☎️ | Se dice «das Telefon»: es un sustantivo neutro.
+DE | Rucksack | mochila | 🎒 | Se dice «der Rucksack»: es un sustantivo masculino.
+DE | Herz | corazón | ❤️ | Se dice «das Herz»: es un sustantivo neutro.
+DE | Freitag | viernes | 📅 | Se dice «der Freitag»: es un sustantivo masculino.
+DE | Spiel | juego | 🎮 | Se dice «das Spiel»: es un sustantivo neutro.
+DE | Knoblauch | ajo | 🧄 | Se dice «der Knoblauch»: es un sustantivo masculino.
+DE | Zucker | azúcar | 🍬 | Se dice «der Zucker»: es un sustantivo masculino.
+DE | Stuhl | silla | 🪑 | Se dice «der Stuhl»: es un sustantivo masculino.
+DE | Zahnbürste | cepillo de dientes | 🪥 | Se dice «die Zahnbürste»: es un sustantivo femenino.
+DE | Freund | amigo | 🧑 | Se dice «der Freund»: es un sustantivo masculino.
+DE | Sand | arena | 🏖️ | Se dice «der Sand»: es un sustantivo masculino.
+DE | Bär | oso | 🐻 | Se dice «der Bär»: es un sustantivo masculino.
+DE | Brücke | puente | 🌉 | Se dice «die Brücke»: es un sustantivo femenino.
+DE | Feuerwehr | bomberos | 🚒 | Se dice «die Feuerwehr»: es un sustantivo femenino.
+DE | Handy | teléfono móvil | 📱 | Se dice «das Handy»: es un sustantivo neutro.
+DE | Brille | gafas | 👓 | Se dice «die Brille»: es un sustantivo femenino.
+DE | Haut | piel | ✋ | Se dice «die Haut»: es un sustantivo femenino.
+DE | Samstag | sábado | 📅 | Se dice «der Samstag»: es un sustantivo masculino.
+DE | Ball | pelota | ⚽ | Se dice «der Ball»: es un sustantivo masculino.
+DE | Salat | ensalada | 🥗 | Se dice «der Salat»: es un sustantivo masculino.
+DE | Salz | sal | 🧂 | Se dice «das Salz»: es un sustantivo neutro.
+DE | Sofa | sofá | 🛋️ | Se dice «das Sofa»: es un sustantivo neutro.
+DE | Freundin | amiga | 👩 | Se dice «die Freundin»: es un sustantivo femenino.
+DE | Erde | tierra | 🌍 | Se dice «die Erde»: es un sustantivo femenino.
+DE | Hase | liebre | 🐇 | Se dice «der Hase»: es un sustantivo masculino.
+DE | Sonntag | domingo | 📅 | Se dice «der Sonntag»: es un sustantivo masculino.
+DE | Geschenk | regalo | 🎁 | Se dice «das Geschenk»: es un sustantivo neutro.
+DE | Spinat | espinaca | 🥬 | Se dice «der Spinat»: es un sustantivo masculino.
+DE | Pfeffer | pimienta | 🧂 | Se dice «der Pfeffer»: es un sustantivo masculino.
+DE | Bett | cama | 🛏️ | Se dice «das Bett»: es un sustantivo neutro.
+DE | Nachbar | vecino | 🏘️ | Se dice «der Nachbar»: es un sustantivo masculino.
+DE | See | lago | 🏞️ | Se dice «der See»: es un sustantivo masculino.
+DE | Kaninchen | conejo | 🐰 | Se dice «das Kaninchen»: es un sustantivo neutro.
+DE | Kerze | vela | 🕯️ | Se dice «die Kerze»: es un sustantivo femenino.
+DE | Pilz | seta | 🍄 | Se dice «der Pilz»: es un sustantivo masculino.
+DE | Honig | miel | 🍯 | Se dice «der Honig»: es un sustantivo masculino.
+DE | Schrank | armario | 🚪 | Se dice «der Schrank»: es un sustantivo masculino.
+DE | Nachbarin | vecina | 🏘️ | Se dice «die Nachbarin»: es un sustantivo femenino.
+DE | Fluss | río | 🏞️ | Se dice «der Fluss»: es un sustantivo masculino.

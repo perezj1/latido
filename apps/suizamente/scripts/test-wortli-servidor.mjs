@@ -8,11 +8,13 @@ const noSecret=s=>{assert.ok(!('palabra' in s));assert.ok(!('dato'in s));assert.
 const word=async p=>(await db.query('SELECT payload FROM suizamente_private.wortli_partidas WHERE id=$1',[p.id])).rows[0].payload
 const guess=(p,a,b={})=>api(A,a,{id:p.id,version:p.version,clave:crypto.randomUUID(),...b})
 const enter=()=>api(A,'entrar',{clave:crypto.randomUUID()})
-async function pick(term){let p=await enter();for(let i=0;i<bank.length*2;i++){if((await word(p)).palabra===term)return p;await guess(p,'rendir');p=await enter()}throw Error('No word '+term)}
+// Deterministic approved-word fixtures for hint tests. Full no-repeat cycles are tested separately.
+async function pick(term){const p=await enter(),w=bank.find(w=>w.palabra===term);assert.ok(w);await db.query('UPDATE suizamente_private.wortli_partidas SET palabra=$2,payload=$3::jsonb WHERE id=$1',[p.id,w.id,JSON.stringify(w)]);return api(A,'ver',{id:p.id})}
 try{
  for(const [id,n]of [[A,'Alex'],[B,'Lu']]){await call(db,id,'guardar_jugador',profile(n));await call(db,id,'bienvenida')}
  const legacy=(await db.query("SELECT count(*) n FROM suizamente_private.suizamente_movimientos WHERE motivo<>'wortli'")).rows[0].n
- assert.deepEqual((await db.query("SELECT juego#>'{mejoras,wortli}' rules FROM suizamente_private.suizamente_configuracion")).rows[0].rules,{...config.wortli,activo:false},'Both stored configurations receive the new rules, preserving their existing activation')
+ assert.deepEqual((await db.query("SELECT juego#>'{mejoras,wortli}' rules FROM suizamente_private.suizamente_configuracion")).rows[0].rules,{...config.wortli,activo:true},'V53 explicitly activates the published configuration')
+ assert.equal((await db.query('SELECT count(*) n FROM suizamente_private.wortli_palabras')).rows[0].n,414)
  config.wortli.activo=false;await db.query('UPDATE suizamente_private.mejoras_configuracion SET mejoras=$1::jsonb',[JSON.stringify(config)]);await assert.rejects(()=>enter(),/SZV2:404:/)
  config.wortli.activo=true;await db.query('UPDATE suizamente_private.mejoras_configuracion SET mejoras=$1::jsonb',[JSON.stringify(config)])
  assert.equal((await mejoraCall(db,A,'resumen')).modos.find(m=>m.id==='wortli').linea,'Un toque y a jugar')
@@ -56,6 +58,8 @@ try{
  assert.equal((await db.query("SELECT has_table_privilege('authenticated','suizamente_private.wortli_palabras','SELECT') allowed")).rows[0].allowed,false)
  const snapshot=(await db.query('SELECT * FROM suizamente_private.wortli_partidas ORDER BY creada')).rows
  const ledger=(await db.query("SELECT * FROM suizamente_private.suizamente_movimientos ORDER BY motivo,ref")).rows
- for(const file of ['50_wortli','51_wortli_datos','52_wortli_puntos'])await db.exec(await readFile('supabase/suizamente_v'+file+'.sql','utf8'));assert.deepEqual((await db.query('SELECT * FROM suizamente_private.wortli_partidas ORDER BY creada')).rows,snapshot);assert.deepEqual((await db.query('SELECT * FROM suizamente_private.suizamente_movimientos ORDER BY motivo,ref')).rows,ledger);assert.equal((await enter()).explicacion,false)
+ const configVersion=(await db.query('SELECT economia_version v FROM suizamente_private.suizamente_configuracion')).rows[0].v
+ for(const file of ['50_wortli','51_wortli_datos','52_wortli_puntos','53_wortli_activar_300'])await db.exec(await readFile('supabase/suizamente_v'+file+'.sql','utf8'));assert.deepEqual((await db.query('SELECT * FROM suizamente_private.wortli_partidas ORDER BY creada')).rows,snapshot);assert.deepEqual((await db.query('SELECT * FROM suizamente_private.suizamente_movimientos ORDER BY motivo,ref')).rows,ledger);assert.equal((await enter()).explicacion,false);assert.equal((await db.query('SELECT count(*) n FROM suizamente_private.wortli_palabras')).rows[0].n,414,'Release seed is idempotent')
  console.log('PASS: private words, account introduction, resume/ownership, no-repeat cycles, exact costs, umlauts, one-cell hint, loss/surrender XP, ten small consecutive rewards, Zurich daily coins, optional cap, immutable legacy economy, retry/late/stale protection, additive migration replay')
+ assert.equal((await db.query('SELECT economia_version v FROM suizamente_private.suizamente_configuracion')).rows[0].v,configVersion,'Replaying the activation must not bump the config version again')
 }catch(e){console.error(e.message,e.where||'');process.exitCode=1}finally{await db.close()}

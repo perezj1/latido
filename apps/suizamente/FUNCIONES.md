@@ -735,13 +735,15 @@ anterior o siguiente, sin circular entre extremos ni pedir datos de nuevo.
 Se mantienen las flechas, el desplazamiento vertical y el zoom con dos dedos.
 Tocar una tarjeta abre su ficha; un deslizamiento no abre una ficha por accidente.
 
-Wörtli es aditivo y está apagado con `mejoras.wortli.activo: false`. Al activarlo,
+Wörtli es aditivo y está encendido con `mejoras.wortli.activo: true`, por petición
+expresa de Latido. El interruptor permite volver a apagarlo. Sus accesos en
 Inicio y Menú abren una palabra directamente; la explicación inicial se guarda
 en la cuenta. El servidor controla letras, casillas, significado, resolver,
 rendición, puntos y premios pequeños en cada palabra, y mantiene la palabra privada hasta el
 final. Las listas no se eligen por idioma y no repiten palabras antes de agotar
-el ciclo. La lista de alemán estándar está pendiente del contenido de Latido.
+el ciclo. El banco reúne 114 palabras suizas y 300 de alemán estándar con
+significado, emoji, dato y referencias editoriales; V53 publica el lote y activa el modo.
 V52 convierte los puntos en monedas (una por cada 10, hasta 10) y paga XP también
 al perder o rendirse; no activa ningún tope diario. Los snapshots de partidas
-anteriores conservan sus reglas. Archivos, migraciones V50/V51/V52, pruebas y
+anteriores conservan sus reglas. Archivos, migraciones V50/V51/V52/V53, pruebas y
 operación en `WORTLI-IMPLEMENTACION.md`.

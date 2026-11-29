@@ -1051,7 +1051,7 @@
       "sinAvisosHasta": "08:00"
     },
   "wortli": {
-   "activo": false,
+   "activo": true,
    "bote": 100,
    "fallo": 10,
    "significado": 20,

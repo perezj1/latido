@@ -1,0 +1,2110 @@
+{
+  "fechaRevision": "2026-11-29",
+  "solicitud": "Latido solicita activar Wörtli y añadir 300 palabras",
+  "sha256Fuente": "cae0c2c0de1133c3bacafc22b1bbec371d083402cad414888e34b8424f0e6975",
+  "palabras": [
+    {
+      "palabra": "Apfel",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/apfel"
+      ]
+    },
+    {
+      "palabra": "Brot",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/brot"
+      ]
+    },
+    {
+      "palabra": "Haus",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/haus"
+      ]
+    },
+    {
+      "palabra": "Teller",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/teller"
+      ]
+    },
+    {
+      "palabra": "Familie",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/familie"
+      ]
+    },
+    {
+      "palabra": "Sonne",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/sonne"
+      ]
+    },
+    {
+      "palabra": "Hund",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/hund"
+      ]
+    },
+    {
+      "palabra": "Fahrrad",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/fahrrad"
+      ]
+    },
+    {
+      "palabra": "Stadt",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/stadt"
+      ]
+    },
+    {
+      "palabra": "Arbeit",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/arbeit"
+      ]
+    },
+    {
+      "palabra": "Hose",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/hose"
+      ]
+    },
+    {
+      "palabra": "Kopf",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/kopf"
+      ]
+    },
+    {
+      "palabra": "Tag",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/tag"
+      ]
+    },
+    {
+      "palabra": "Buch",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/buch"
+      ]
+    },
+    {
+      "palabra": "Birne",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/birne"
+      ]
+    },
+    {
+      "palabra": "Brötchen",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/br%C3%B6tchen"
+      ]
+    },
+    {
+      "palabra": "Wohnung",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/wohnung"
+      ]
+    },
+    {
+      "palabra": "Tasse",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/tasse"
+      ]
+    },
+    {
+      "palabra": "Mutter",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/mutter"
+      ]
+    },
+    {
+      "palabra": "Mond",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/mond"
+      ]
+    },
+    {
+      "palabra": "Katze",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/katze"
+      ]
+    },
+    {
+      "palabra": "Auto",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/auto"
+      ]
+    },
+    {
+      "palabra": "Dorf",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/dorf"
+      ]
+    },
+    {
+      "palabra": "Beruf",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/beruf"
+      ]
+    },
+    {
+      "palabra": "Hemd",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/hemd"
+      ]
+    },
+    {
+      "palabra": "Haar",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/haar"
+      ]
+    },
+    {
+      "palabra": "Woche",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/woche"
+      ]
+    },
+    {
+      "palabra": "Heft",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/heft"
+      ]
+    },
+    {
+      "palabra": "Banane",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/banane"
+      ]
+    },
+    {
+      "palabra": "Butter",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/butter"
+      ]
+    },
+    {
+      "palabra": "Zimmer",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/zimmer"
+      ]
+    },
+    {
+      "palabra": "Glas",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/glas"
+      ]
+    },
+    {
+      "palabra": "Vater",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/vater"
+      ]
+    },
+    {
+      "palabra": "Stern",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/stern"
+      ]
+    },
+    {
+      "palabra": "Pferd",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/pferd"
+      ]
+    },
+    {
+      "palabra": "Bus",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/bus"
+      ]
+    },
+    {
+      "palabra": "Platz",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/platz"
+      ]
+    },
+    {
+      "palabra": "Lehrer",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/lehrer"
+      ]
+    },
+    {
+      "palabra": "Bluse",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/bluse"
+      ]
+    },
+    {
+      "palabra": "Gesicht",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/gesicht"
+      ]
+    },
+    {
+      "palabra": "Monat",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/monat"
+      ]
+    },
+    {
+      "palabra": "Papier",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/papier"
+      ]
+    },
+    {
+      "palabra": "Orange",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/orange"
+      ]
+    },
+    {
+      "palabra": "Milch",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/milch"
+      ]
+    },
+    {
+      "palabra": "Küche",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/k%C3%BCche"
+      ]
+    },
+    {
+      "palabra": "Flasche",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/flasche"
+      ]
+    },
+    {
+      "palabra": "Schwester",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/schwester"
+      ]
+    },
+    {
+      "palabra": "Himmel",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/himmel"
+      ]
+    },
+    {
+      "palabra": "Kuh",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/kuh"
+      ]
+    },
+    {
+      "palabra": "Zug",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/zug"
+      ]
+    },
+    {
+      "palabra": "Park",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/park"
+      ]
+    },
+    {
+      "palabra": "Lehrerin",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/lehrerin"
+      ]
+    },
+    {
+      "palabra": "Jacke",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/jacke"
+      ]
+    },
+    {
+      "palabra": "Auge",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/auge"
+      ]
+    },
+    {
+      "palabra": "Jahr",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/jahr"
+      ]
+    },
+    {
+      "palabra": "Stift",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/stift"
+      ]
+    },
+    {
+      "palabra": "Zitrone",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/zitrone"
+      ]
+    },
+    {
+      "palabra": "Käse",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/k%C3%A4se"
+      ]
+    },
+    {
+      "palabra": "Bad",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/bad"
+      ]
+    },
+    {
+      "palabra": "Topf",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/topf"
+      ]
+    },
+    {
+      "palabra": "Bruder",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/bruder"
+      ]
+    },
+    {
+      "palabra": "Wolke",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/wolke"
+      ]
+    },
+    {
+      "palabra": "Ziege",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/ziege"
+      ]
+    },
+    {
+      "palabra": "Tram",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/tram"
+      ]
+    },
+    {
+      "palabra": "Museum",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/museum"
+      ]
+    },
+    {
+      "palabra": "Arzt",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/arzt"
+      ]
+    },
+    {
+      "palabra": "Mantel",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/mantel"
+      ]
+    },
+    {
+      "palabra": "Ohr",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/ohr"
+      ]
+    },
+    {
+      "palabra": "Morgen",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/morgen"
+      ]
+    },
+    {
+      "palabra": "Bleistift",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/bleistift"
+      ]
+    },
+    {
+      "palabra": "Traube",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/traube"
+      ]
+    },
+    {
+      "palabra": "Joghurt",
+      "articulo": "der",
+      "referencias": [
+        "https://www.duden.de/rechtschreibung/Joghurt",
+        "https://de.langenscheidt.com/spanisch-deutsch/yogur"
+      ]
+    },
+    {
+      "palabra": "Badezimmer",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/badezimmer"
+      ]
+    },
+    {
+      "palabra": "Pfanne",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/pfanne"
+      ]
+    },
+    {
+      "palabra": "Tochter",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/tochter"
+      ]
+    },
+    {
+      "palabra": "Regen",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/regen"
+      ]
+    },
+    {
+      "palabra": "Schaf",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/schaf"
+      ]
+    },
+    {
+      "palabra": "Bahnhof",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/bahnhof"
+      ]
+    },
+    {
+      "palabra": "Bibliothek",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/bibliothek"
+      ]
+    },
+    {
+      "palabra": "Ärztin",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/%C3%A4rztin"
+      ]
+    },
+    {
+      "palabra": "Pullover",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/pullover"
+      ]
+    },
+    {
+      "palabra": "Nase",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/nase"
+      ]
+    },
+    {
+      "palabra": "Abend",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/abend"
+      ]
+    },
+    {
+      "palabra": "Radiergummi",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/radiergummi"
+      ]
+    },
+    {
+      "palabra": "Erdbeere",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/erdbeere"
+      ]
+    },
+    {
+      "palabra": "Sahne",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/sahne"
+      ]
+    },
+    {
+      "palabra": "Schlafzimmer",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/schlafzimmer"
+      ]
+    },
+    {
+      "palabra": "Messer",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/messer"
+      ]
+    },
+    {
+      "palabra": "Sohn",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/sohn"
+      ]
+    },
+    {
+      "palabra": "Schnee",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/schnee"
+      ]
+    },
+    {
+      "palabra": "Schwein",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/schwein"
+      ]
+    },
+    {
+      "palabra": "Flughafen",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/flughafen"
+      ]
+    },
+    {
+      "palabra": "Schule",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/schule"
+      ]
+    },
+    {
+      "palabra": "Bäcker",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/b%C3%A4cker"
+      ]
+    },
+    {
+      "palabra": "Kleid",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/kleid"
+      ]
+    },
+    {
+      "palabra": "Mund",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/mund"
+      ]
+    },
+    {
+      "palabra": "Nacht",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/nacht"
+      ]
+    },
+    {
+      "palabra": "Schere",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/schere"
+      ]
+    },
+    {
+      "palabra": "Himbeere",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/himbeere"
+      ]
+    },
+    {
+      "palabra": "Quark",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/quark"
+      ]
+    },
+    {
+      "palabra": "Wohnzimmer",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/wohnzimmer"
+      ]
+    },
+    {
+      "palabra": "Gabel",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/gabel"
+      ]
+    },
+    {
+      "palabra": "Tante",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/tante"
+      ]
+    },
+    {
+      "palabra": "Wind",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/wind"
+      ]
+    },
+    {
+      "palabra": "Huhn",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/huhn"
+      ]
+    },
+    {
+      "palabra": "Flugzeug",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/flugzeug"
+      ]
+    },
+    {
+      "palabra": "Universität",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/universit%C3%A4t"
+      ]
+    },
+    {
+      "palabra": "Koch",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/koch"
+      ]
+    },
+    {
+      "palabra": "Rock",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/rock"
+      ]
+    },
+    {
+      "palabra": "Zahn",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/zahn"
+      ]
+    },
+    {
+      "palabra": "Stunde",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/stunde"
+      ]
+    },
+    {
+      "palabra": "Lineal",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/lineal"
+      ]
+    },
+    {
+      "palabra": "Kirsche",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/kirsche"
+      ]
+    },
+    {
+      "palabra": "Reis",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/reis"
+      ]
+    },
+    {
+      "palabra": "Balkon",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/balkon"
+      ]
+    },
+    {
+      "palabra": "Löffel",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/l%C3%B6ffel"
+      ]
+    },
+    {
+      "palabra": "Onkel",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/onkel"
+      ]
+    },
+    {
+      "palabra": "Sturm",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/sturm"
+      ]
+    },
+    {
+      "palabra": "Hahn",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/hahn"
+      ]
+    },
+    {
+      "palabra": "Schiff",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/schiff"
+      ]
+    },
+    {
+      "palabra": "Krankenhaus",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/krankenhaus"
+      ]
+    },
+    {
+      "palabra": "Köchin",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/k%C3%B6chin"
+      ]
+    },
+    {
+      "palabra": "Schuh",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/schuh"
+      ]
+    },
+    {
+      "palabra": "Zunge",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/zunge"
+      ]
+    },
+    {
+      "palabra": "Minute",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/minute"
+      ]
+    },
+    {
+      "palabra": "Brief",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/brief"
+      ]
+    },
+    {
+      "palabra": "Pfirsich",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/pfirsich"
+      ]
+    },
+    {
+      "palabra": "Nudel",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/nudel"
+      ]
+    },
+    {
+      "palabra": "Garten",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/garten"
+      ]
+    },
+    {
+      "palabra": "Schüssel",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/sch%C3%BCssel"
+      ]
+    },
+    {
+      "palabra": "Cousine",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/cousine"
+      ]
+    },
+    {
+      "palabra": "Nebel",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/nebel"
+      ]
+    },
+    {
+      "palabra": "Ente",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/ente"
+      ]
+    },
+    {
+      "palabra": "Boot",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/boot"
+      ]
+    },
+    {
+      "palabra": "Apotheke",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/apotheke"
+      ]
+    },
+    {
+      "palabra": "Kellner",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/kellner"
+      ]
+    },
+    {
+      "palabra": "Stiefel",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/stiefel"
+      ]
+    },
+    {
+      "palabra": "Hals",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/hals"
+      ]
+    },
+    {
+      "palabra": "Sekunde",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/sekunde"
+      ]
+    },
+    {
+      "palabra": "Postkarte",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/postkarte"
+      ]
+    },
+    {
+      "palabra": "Aprikose",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/aprikose"
+      ]
+    },
+    {
+      "palabra": "Fleisch",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/fleisch"
+      ]
+    },
+    {
+      "palabra": "Tür",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/t%C3%BCr"
+      ]
+    },
+    {
+      "palabra": "Ofen",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/ofen"
+      ]
+    },
+    {
+      "palabra": "Cousin",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/cousin"
+      ]
+    },
+    {
+      "palabra": "Eis",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/eis"
+      ]
+    },
+    {
+      "palabra": "Gans",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/gans"
+      ]
+    },
+    {
+      "palabra": "Motorrad",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/motorrad"
+      ]
+    },
+    {
+      "palabra": "Bäckerei",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/b%C3%A4ckerei"
+      ]
+    },
+    {
+      "palabra": "Kellnerin",
+      "articulo": "die",
+      "referencias": [
+        "https://www.duden.de/rechtschreibung/Kellnerin",
+        "https://es.pons.com/traducci%C3%B3n/alem%C3%A1n-espa%C3%B1ol/Kellnerin"
+      ]
+    },
+    {
+      "palabra": "Socke",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/socke"
+      ]
+    },
+    {
+      "palabra": "Schulter",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/schulter"
+      ]
+    },
+    {
+      "palabra": "Frühling",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/fr%C3%BChling"
+      ]
+    },
+    {
+      "palabra": "Zeitung",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/zeitung"
+      ]
+    },
+    {
+      "palabra": "Pflaume",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/pflaume"
+      ]
+    },
+    {
+      "palabra": "Hähnchen",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/h%C3%A4hnchen"
+      ]
+    },
+    {
+      "palabra": "Fenster",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/fenster"
+      ]
+    },
+    {
+      "palabra": "Herd",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/herd"
+      ]
+    },
+    {
+      "palabra": "Oma",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/oma"
+      ]
+    },
+    {
+      "palabra": "Berg",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/berg"
+      ]
+    },
+    {
+      "palabra": "Vogel",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/vogel"
+      ]
+    },
+    {
+      "palabra": "Lastwagen",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/lastwagen"
+      ]
+    },
+    {
+      "palabra": "Metzgerei",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/metzgerei"
+      ]
+    },
+    {
+      "palabra": "Verkäufer",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/verk%C3%A4ufer"
+      ]
+    },
+    {
+      "palabra": "Strumpf",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/strumpf"
+      ]
+    },
+    {
+      "palabra": "Arm",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/arm"
+      ]
+    },
+    {
+      "palabra": "Sommer",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/sommer"
+      ]
+    },
+    {
+      "palabra": "Zeitschrift",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/zeitschrift"
+      ]
+    },
+    {
+      "palabra": "Melone",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/melone"
+      ]
+    },
+    {
+      "palabra": "Fisch",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/fisch"
+      ]
+    },
+    {
+      "palabra": "Wand",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/wand"
+      ]
+    },
+    {
+      "palabra": "Kühlschrank",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/k%C3%BChlschrank"
+      ]
+    },
+    {
+      "palabra": "Opa",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/opa"
+      ]
+    },
+    {
+      "palabra": "Tal",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/tal"
+      ]
+    },
+    {
+      "palabra": "Adler",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/adler"
+      ]
+    },
+    {
+      "palabra": "Traktor",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/traktor"
+      ]
+    },
+    {
+      "palabra": "Supermarkt",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/supermarkt"
+      ]
+    },
+    {
+      "palabra": "Verkäuferin",
+      "articulo": "die",
+      "referencias": [
+        "https://www.duden.de/rechtschreibung/Verkaeuferin",
+        "https://de.pons.com/daten/landingpages/bildwoerterbuch/PONS_Bildwoerterbuch_Download_S-D_alphabetisch.pdf"
+      ]
+    },
+    {
+      "palabra": "Hut",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/hut"
+      ]
+    },
+    {
+      "palabra": "Hand",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/hand"
+      ]
+    },
+    {
+      "palabra": "Herbst",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/herbst"
+      ]
+    },
+    {
+      "palabra": "Musik",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/musik"
+      ]
+    },
+    {
+      "palabra": "Ananas",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/ananas"
+      ]
+    },
+    {
+      "palabra": "Schinken",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/schinken"
+      ]
+    },
+    {
+      "palabra": "Boden",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/boden"
+      ]
+    },
+    {
+      "palabra": "Spülmaschine",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/sp%C3%BClmaschine"
+      ]
+    },
+    {
+      "palabra": "Kind",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/kind"
+      ]
+    },
+    {
+      "palabra": "Wald",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/wald"
+      ]
+    },
+    {
+      "palabra": "Eule",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/eule"
+      ]
+    },
+    {
+      "palabra": "Taxi",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/taxi"
+      ]
+    },
+    {
+      "palabra": "Markt",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/markt"
+      ]
+    },
+    {
+      "palabra": "Büro",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/b%C3%BCro"
+      ]
+    },
+    {
+      "palabra": "Mütze",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/m%C3%BCtze"
+      ]
+    },
+    {
+      "palabra": "Finger",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/finger"
+      ]
+    },
+    {
+      "palabra": "Winter",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/winter"
+      ]
+    },
+    {
+      "palabra": "Lied",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/lied"
+      ]
+    },
+    {
+      "palabra": "Kartoffel",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/kartoffel"
+      ]
+    },
+    {
+      "palabra": "Wurst",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/wurst"
+      ]
+    },
+    {
+      "palabra": "Dach",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/dach"
+      ]
+    },
+    {
+      "palabra": "Waschmaschine",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/waschmaschine"
+      ]
+    },
+    {
+      "palabra": "Baby",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/baby"
+      ]
+    },
+    {
+      "palabra": "Baum",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/baum"
+      ]
+    },
+    {
+      "palabra": "Schwan",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/schwan"
+      ]
+    },
+    {
+      "palabra": "Fahrkarte",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/fahrkarte"
+      ]
+    },
+    {
+      "palabra": "Laden",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/laden"
+      ]
+    },
+    {
+      "palabra": "Computer",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/computer"
+      ]
+    },
+    {
+      "palabra": "Schal",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/schal"
+      ]
+    },
+    {
+      "palabra": "Bauch",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/bauch"
+      ]
+    },
+    {
+      "palabra": "Montag",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/montag"
+      ]
+    },
+    {
+      "palabra": "Gitarre",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/gitarre"
+      ]
+    },
+    {
+      "palabra": "Karotte",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/karotte"
+      ]
+    },
+    {
+      "palabra": "Suppe",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/suppe"
+      ]
+    },
+    {
+      "palabra": "Treppe",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/treppe"
+      ]
+    },
+    {
+      "palabra": "Besen",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/besen"
+      ]
+    },
+    {
+      "palabra": "Mädchen",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/m%C3%A4dchen"
+      ]
+    },
+    {
+      "palabra": "Blatt",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/blatt"
+      ]
+    },
+    {
+      "palabra": "Spatz",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/spatz"
+      ]
+    },
+    {
+      "palabra": "Bahnsteig",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/bahnsteig"
+      ]
+    },
+    {
+      "palabra": "Restaurant",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/restaurant"
+      ]
+    },
+    {
+      "palabra": "Tastatur",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/tastatur"
+      ]
+    },
+    {
+      "palabra": "Handschuh",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/handschuh"
+      ]
+    },
+    {
+      "palabra": "Rücken",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/r%C3%BCcken"
+      ]
+    },
+    {
+      "palabra": "Dienstag",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/dienstag"
+      ]
+    },
+    {
+      "palabra": "Klavier",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/klavier"
+      ]
+    },
+    {
+      "palabra": "Tomate",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/tomate"
+      ]
+    },
+    {
+      "palabra": "Kuchen",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/kuchen"
+      ]
+    },
+    {
+      "palabra": "Aufzug",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/aufzug"
+      ]
+    },
+    {
+      "palabra": "Eimer",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/eimer"
+      ]
+    },
+    {
+      "palabra": "Junge",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/junge"
+      ]
+    },
+    {
+      "palabra": "Blume",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/blume"
+      ]
+    },
+    {
+      "palabra": "Taube",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/taube"
+      ]
+    },
+    {
+      "palabra": "Gleis",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/gleis"
+      ]
+    },
+    {
+      "palabra": "Hotel",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/hotel"
+      ]
+    },
+    {
+      "palabra": "Bildschirm",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/bildschirm"
+      ]
+    },
+    {
+      "palabra": "Gürtel",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/g%C3%BCrtel"
+      ]
+    },
+    {
+      "palabra": "Bein",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/bein"
+      ]
+    },
+    {
+      "palabra": "Mittwoch",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/mittwoch"
+      ]
+    },
+    {
+      "palabra": "Kino",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/kino"
+      ]
+    },
+    {
+      "palabra": "Gurke",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/gurke"
+      ]
+    },
+    {
+      "palabra": "Keks",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/keks"
+      ]
+    },
+    {
+      "palabra": "Schlüssel",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/schl%C3%BCssel"
+      ]
+    },
+    {
+      "palabra": "Handtuch",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/handtuch"
+      ]
+    },
+    {
+      "palabra": "Frau",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/frau"
+      ]
+    },
+    {
+      "palabra": "Gras",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/gras"
+      ]
+    },
+    {
+      "palabra": "Fuchs",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/fuchs"
+      ]
+    },
+    {
+      "palabra": "Haltestelle",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/haltestelle"
+      ]
+    },
+    {
+      "palabra": "Kirche",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/kirche"
+      ]
+    },
+    {
+      "palabra": "Drucker",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/drucker"
+      ]
+    },
+    {
+      "palabra": "Tasche",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/tasche"
+      ]
+    },
+    {
+      "palabra": "Knie",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/knie"
+      ]
+    },
+    {
+      "palabra": "Donnerstag",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/donnerstag"
+      ]
+    },
+    {
+      "palabra": "Theater",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/theater"
+      ]
+    },
+    {
+      "palabra": "Zwiebel",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/zwiebel"
+      ]
+    },
+    {
+      "palabra": "Schokolade",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/schokolade"
+      ]
+    },
+    {
+      "palabra": "Tisch",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/tisch"
+      ]
+    },
+    {
+      "palabra": "Seife",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/seife"
+      ]
+    },
+    {
+      "palabra": "Mann",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/mann"
+      ]
+    },
+    {
+      "palabra": "Stein",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/stein"
+      ]
+    },
+    {
+      "palabra": "Wolf",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/wolf"
+      ]
+    },
+    {
+      "palabra": "Ampel",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/ampel"
+      ]
+    },
+    {
+      "palabra": "Polizei",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/polizei"
+      ]
+    },
+    {
+      "palabra": "Telefon",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/telefon"
+      ]
+    },
+    {
+      "palabra": "Rucksack",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/rucksack"
+      ]
+    },
+    {
+      "palabra": "Herz",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/herz"
+      ]
+    },
+    {
+      "palabra": "Freitag",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/freitag"
+      ]
+    },
+    {
+      "palabra": "Spiel",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/spiel"
+      ]
+    },
+    {
+      "palabra": "Knoblauch",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/knoblauch"
+      ]
+    },
+    {
+      "palabra": "Zucker",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/zucker"
+      ]
+    },
+    {
+      "palabra": "Stuhl",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/stuhl"
+      ]
+    },
+    {
+      "palabra": "Zahnbürste",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/zahnb%C3%BCrste"
+      ]
+    },
+    {
+      "palabra": "Freund",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/freund"
+      ]
+    },
+    {
+      "palabra": "Sand",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/sand"
+      ]
+    },
+    {
+      "palabra": "Bär",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/b%C3%A4r"
+      ]
+    },
+    {
+      "palabra": "Brücke",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/br%C3%BCcke"
+      ]
+    },
+    {
+      "palabra": "Feuerwehr",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/feuerwehr"
+      ]
+    },
+    {
+      "palabra": "Handy",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/handy"
+      ]
+    },
+    {
+      "palabra": "Brille",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/brille"
+      ]
+    },
+    {
+      "palabra": "Haut",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/haut"
+      ]
+    },
+    {
+      "palabra": "Samstag",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/samstag"
+      ]
+    },
+    {
+      "palabra": "Ball",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/ball"
+      ]
+    },
+    {
+      "palabra": "Salat",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/salat"
+      ]
+    },
+    {
+      "palabra": "Salz",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/salz"
+      ]
+    },
+    {
+      "palabra": "Sofa",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/sofa"
+      ]
+    },
+    {
+      "palabra": "Freundin",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/freundin"
+      ]
+    },
+    {
+      "palabra": "Erde",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/erde"
+      ]
+    },
+    {
+      "palabra": "Hase",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/hase"
+      ]
+    },
+    {
+      "palabra": "Sonntag",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/sonntag"
+      ]
+    },
+    {
+      "palabra": "Geschenk",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/geschenk"
+      ]
+    },
+    {
+      "palabra": "Spinat",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/spinat"
+      ]
+    },
+    {
+      "palabra": "Pfeffer",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/pfeffer"
+      ]
+    },
+    {
+      "palabra": "Bett",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/bett"
+      ]
+    },
+    {
+      "palabra": "Nachbar",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/nachbar"
+      ]
+    },
+    {
+      "palabra": "See",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/see"
+      ]
+    },
+    {
+      "palabra": "Kaninchen",
+      "articulo": "das",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/kaninchen"
+      ]
+    },
+    {
+      "palabra": "Kerze",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/kerze"
+      ]
+    },
+    {
+      "palabra": "Pilz",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/pilz"
+      ]
+    },
+    {
+      "palabra": "Honig",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/honig"
+      ]
+    },
+    {
+      "palabra": "Schrank",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/schrank"
+      ]
+    },
+    {
+      "palabra": "Nachbarin",
+      "articulo": "die",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/nachbarin"
+      ]
+    },
+    {
+      "palabra": "Fluss",
+      "articulo": "der",
+      "referencias": [
+        "https://es.langenscheidt.com/aleman-espanol/fluss"
+      ]
+    }
+  ]
+}
