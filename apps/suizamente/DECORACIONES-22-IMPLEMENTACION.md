@@ -12,8 +12,10 @@ Implementación solicitada por Latido el 29 de noviembre de 2026.
   copias exactas del paquete. `scripts/ampliar-decoraciones-datos.mjs` comprueba
   matrices, geometrías y materiales de las ocho figuras iniciales antes de
   copiar. El cargador `suizamenteDecoraciones.js` versiona la URL del motor.
-- `MejorasDecorar.jsx`, `mejoras.css`: momento agrupado, inventario y dos más
-  cercanas por proporción de progreso, pestañas ordenadas y catálogo completo
+- `MejorasDecorar.jsx`, `mejoras.css`: momento agrupado y figuras en páginas de
+  nueve, con Anterior/Siguiente y la ficha de cómo conseguir cada una al tocarla.
+  Se incluyen las bloqueadas; cambiar de pestaña vuelve a la primera página.
+  Pestañas ordenadas y catálogo completo
   por colección. Prestigio solo aparece en Todo y en el catálogo. La comparación
   con amigos usa el total disponible. Se conserva la edición por cantón.
 - `MapPage3D.jsx`: texto del mapa actualizado. `HomeMapPhoto.jsx` descarta un
@@ -67,6 +69,7 @@ npm run build
 Las pruebas cubren las 14 condiciones, concesión retroactiva única, reclamación
 agrupada repetida, modos apagados, agua/aire y fechas del evento. Chromium y
 WebKit comprueban las pantallas a 390 × 844 y 375 × 667, el momento agrupado,
+las páginas de 9/9/4, las fichas de todas las páginas, una cuenta nueva sin figuras,
 las pestañas y las preferencias tras recargar. Con Decorar apagado no se pide su
 API, motor ni miniaturas y las otras pantallas siguen disponibles.
 

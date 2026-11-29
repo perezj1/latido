@@ -752,3 +752,12 @@ existente, con su límite y sus controles de quitar. El servidor solo permite
 guardar palabras propias terminadas. Los snapshots anteriores conservan sus
 reglas y premios. Archivos, migraciones V50/V51/V52/V53/V54, pruebas y
 operación en `WORTLI-IMPLEMENTACION.md`.
+
+En Decorar se muestran todas las figuras disponibles en páginas de nueve
+(9/9/4 con el catálogo de 22), con «Anterior» y «Siguiente». Las pestañas filtran
+el catálogo y vuelven a su primera página. Tocar una figura abre desde abajo
+su condición y progreso, también si aún no se ha conseguido.
+
+Wörtli no muestra botón «Resolver»: se juega tocando letras, y completar las
+casillas termina la palabra automáticamente. Se mantienen las pistas, la bolsa,
+los premios y el guardado en la Libreta, junto con los endpoints anteriores.

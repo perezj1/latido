@@ -105,6 +105,12 @@ bolsa, monedas y XP, «Otra palabra» y «Volver». El porcentaje no se muestra 
 el resultado nuevo; permanece disponible en el servidor. La vista de puntos
 se conserva para las partidas que empezaron bajo las reglas anteriores.
 
+La partida se juega únicamente con las letras del teclado y las pistas: no hay
+botón «Resolver» ni formulario de palabra completa. Al descubrir todas las
+casillas, el servidor termina y paga la partida automáticamente. El endpoint
+anterior de resolver se conserva para compatibilidad; las reglas y los snapshots
+de las partidas anteriores no cambian.
+
 El icono Ü se copia del SVG original a `wortli.svg` y al sprite. Home, Menú,
 MejorasShared, mejorasPreload, suizamenteModes y las rutas añaden únicamente los
 accesos bajo el flag. Con cuatro modos, la fila de Inicio permite deslizar y deja
