@@ -8,13 +8,13 @@ const photos=new Map()
 export function HomeMapPhoto(){
  const {map,player,config}=useSv(),box=useRef(null),[result,setResult]=useState(null),[size,setSize]=useState(null)
  useEffect(()=>{
-  let frame
+  let frame,active=true
   // The transparent crop removes part of the render: oversample for Retina even
   // after that crop, with a cap on the temporary GPU allocation.
-  const measure=()=>{const rect=box.current.getBoundingClientRect(),next={width:Math.round(rect.width),height:Math.round(rect.height),scale:Math.max(4,Math.min(6,Math.ceil((window.devicePixelRatio||1)*1.6)))};if(next.width&&next.height)setSize(old=>old&&old.width===next.width&&old.height===next.height&&old.scale===next.scale?old:next)}
-  const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(measure)}
+  const measure=()=>{if(!active||!box.current)return;const rect=box.current.getBoundingClientRect(),next={width:Math.round(rect.width),height:Math.round(rect.height),scale:Math.max(4,Math.min(6,Math.ceil((window.devicePixelRatio||1)*1.6)))};if(next.width&&next.height)setSize(old=>old&&old.width===next.width&&old.height===next.height&&old.scale===next.scale?old:next)}
+  const schedule=()=>{if(!active)return;cancelAnimationFrame(frame);frame=requestAnimationFrame(measure)}
   measure();const observer=new ResizeObserver(schedule);observer.observe(box.current);window.addEventListener('resize',schedule)
-  return()=>{observer.disconnect();cancelAnimationFrame(frame);window.removeEventListener('resize',schedule)}
+  return()=>{active=false;observer.disconnect();cancelAnimationFrame(frame);window.removeEventListener('resize',schedule)}
  },[])
  const key=map&&size?JSON.stringify([player.jugador_id,map.vuelta,map.region,Object.entries(map.niveles).sort(([a],[b])=>a.localeCompare(b)),size.width,size.height,size.scale]):null
  useEffect(()=>{

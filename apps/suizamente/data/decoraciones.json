@@ -1,0 +1,459 @@
+{
+  "_leeme": "Propuesta pendiente de aprobar por Latido (MEJORAS.md).",
+  "tipos": [
+    {
+      "nombre": "Tren regional",
+      "coleccion": "Trenes",
+      "hueco": "tierra",
+      "id": "tren",
+      "condicion": {
+        "contador": "victorias",
+        "meta": 10,
+        "texto": "Gana 10 partidas"
+      }
+    },
+    {
+      "nombre": "Vacas con cencerro",
+      "coleccion": "Animales",
+      "hueco": "tierra",
+      "id": "vacas",
+      "condicion": {
+        "contador": "cantones",
+        "meta": 1,
+        "texto": "Completa un cantón"
+      }
+    },
+    {
+      "nombre": "Globo",
+      "coleccion": "Aire",
+      "hueco": "aire",
+      "id": "globo",
+      "condicion": {
+        "contador": "racha",
+        "meta": 7,
+        "texto": "Juega 7 días seguidos"
+      }
+    },
+    {
+      "nombre": "Teleférico",
+      "coleccion": "Montaña",
+      "hueco": "tierra",
+      "id": "teleferico",
+      "condicion": {
+        "contador": "regiones",
+        "meta": 1,
+        "texto": "Completa una región"
+      }
+    },
+    {
+      "nombre": "Barco de vapor",
+      "coleccion": "Agua",
+      "hueco": "agua",
+      "id": "barco",
+      "condicion": {
+        "contador": "duelos",
+        "meta": 3,
+        "texto": "Gana 3 duelos de sellos"
+      }
+    },
+    {
+      "nombre": "Torre del reloj",
+      "coleccion": "Monumentos",
+      "hueco": "tierra",
+      "id": "torre",
+      "condicion": {
+        "contador": "colecciones",
+        "meta": 1,
+        "texto": "Completa una colección del álbum"
+      }
+    },
+    {
+      "nombre": "Vaca de oro",
+      "coleccion": "Prestigio",
+      "hueco": "tierra",
+      "id": "vacaOro",
+      "condicion": {
+        "contador": "ascensos",
+        "meta": 1,
+        "texto": "Sube de liga"
+      }
+    },
+    {
+      "nombre": "Abeto de Navidad",
+      "coleccion": "Fiestas",
+      "hueco": "tierra",
+      "id": "abeto",
+      "condicion": {
+        "contador": "navidad",
+        "meta": 1,
+        "texto": "Juega del 20 al 26 de diciembre",
+        "mes": 12,
+        "desde": 20,
+        "hasta": 26
+      }
+    },
+    {
+      "nombre": "Tren de cremallera",
+      "coleccion": "Trenes",
+      "hueco": "tierra",
+      "id": "cremallera",
+      "condicion": {
+        "contador": "vueltas",
+        "meta": 1,
+        "texto": "Termina una vuelta del mapa"
+      }
+    },
+    {
+      "nombre": "Perro San Bernardo",
+      "coleccion": "Animales",
+      "hueco": "tierra",
+      "id": "sanBernardo",
+      "condicion": {
+        "contador": "asaltos",
+        "meta": 5,
+        "texto": "Gana 5 asaltos"
+      }
+    },
+    {
+      "nombre": "Íbices en la roca",
+      "coleccion": "Animales",
+      "hueco": "tierra",
+      "id": "ibices",
+      "condicion": {
+        "contador": "regionCompleta",
+        "region": "Suiza oriental",
+        "meta": 1,
+        "texto": "Completa la región Suiza oriental"
+      }
+    },
+    {
+      "nombre": "Colmenas y flores",
+      "coleccion": "Animales",
+      "hueco": "tierra",
+      "id": "colmenas",
+      "condicion": {
+        "contador": "racha",
+        "meta": 14,
+        "texto": "Juega 14 días seguidos"
+      }
+    },
+    {
+      "nombre": "Búho sabio",
+      "coleccion": "Animales",
+      "hueco": "tierra",
+      "id": "buho",
+      "condicion": {
+        "contador": "misterioRacha",
+        "mejora": "misterio",
+        "meta": 7,
+        "texto": "Resuelve El misterio del día 7 días seguidos"
+      }
+    },
+    {
+      "nombre": "Cisnes del lago",
+      "coleccion": "Animales",
+      "hueco": "agua",
+      "id": "cisnes",
+      "condicion": {
+        "contador": "aciertosCategoria",
+        "categoria": "dia",
+        "meta": 100,
+        "texto": "Acierta 100 preguntas de Día a día"
+      }
+    },
+    {
+      "nombre": "Parapente",
+      "coleccion": "Aire",
+      "hueco": "aire",
+      "id": "parapente",
+      "condicion": {
+        "contador": "minutoRecord",
+        "mejora": "minuto",
+        "meta": 200,
+        "texto": "Llega a 200 en El minuto suizo"
+      }
+    },
+    {
+      "nombre": "Velero",
+      "coleccion": "Agua",
+      "hueco": "agua",
+      "id": "velero",
+      "condicion": {
+        "contador": "victorias",
+        "meta": 50,
+        "texto": "Gana 50 partidas"
+      }
+    },
+    {
+      "nombre": "Chalet con geranios",
+      "coleccion": "Montaña",
+      "hueco": "tierra",
+      "id": "chalet",
+      "condicion": {
+        "contador": "cantones",
+        "meta": 5,
+        "texto": "Completa 5 cantones"
+      }
+    },
+    {
+      "nombre": "Viñedo en terrazas",
+      "coleccion": "Montaña",
+      "hueco": "tierra",
+      "id": "vinedo",
+      "condicion": {
+        "contador": "regionCompleta",
+        "region": "Región del Lemán",
+        "meta": 1,
+        "texto": "Completa la Región del Lemán"
+      }
+    },
+    {
+      "nombre": "Fuente del pueblo",
+      "coleccion": "Monumentos",
+      "hueco": "tierra",
+      "id": "fuente",
+      "condicion": {
+        "contador": "espejoVictorias",
+        "mejora": "espejo",
+        "meta": 5,
+        "texto": "Gana 5 retos espejo"
+      }
+    },
+    {
+      "nombre": "Trompa alpina",
+      "coleccion": "Tradiciones",
+      "hueco": "tierra",
+      "id": "cuernoAlpino",
+      "condicion": {
+        "contador": "aciertosCategoria",
+        "categoria": "cultura",
+        "meta": 100,
+        "texto": "Acierta 100 preguntas de Cultura"
+      }
+    },
+    {
+      "nombre": "Fondue al fuego",
+      "coleccion": "Tradiciones",
+      "hueco": "tierra",
+      "id": "fondue",
+      "condicion": {
+        "contador": "aciertosCategoria",
+        "categoria": "comida",
+        "meta": 100,
+        "texto": "Acierta 100 preguntas de Comida y naturaleza"
+      }
+    },
+    {
+      "nombre": "Hoguera del 1 de agosto",
+      "coleccion": "Fiestas",
+      "hueco": "tierra",
+      "id": "hoguera",
+      "condicion": {
+        "contador": "evento",
+        "meta": 1,
+        "texto": "Juega del 31 de julio al 2 de agosto",
+        "desde": "07-31",
+        "hasta": "08-02"
+      }
+    }
+  ],
+  "huecos": [
+    "ZH-t1",
+    "ZH-t2",
+    "ZH-t3",
+    "ZH-t4",
+    "ZH-t5",
+    "ZH-t6",
+    "ZH-a1",
+    "ZH-v1",
+    "BE-t1",
+    "BE-t2",
+    "BE-t3",
+    "BE-t4",
+    "BE-t5",
+    "BE-t6",
+    "BE-a1",
+    "BE-v1",
+    "LU-t1",
+    "LU-t2",
+    "LU-t3",
+    "LU-t4",
+    "LU-t5",
+    "LU-t6",
+    "LU-a1",
+    "LU-v1",
+    "UR-t1",
+    "UR-t2",
+    "UR-t3",
+    "UR-t4",
+    "UR-t5",
+    "UR-t6",
+    "UR-a1",
+    "UR-v1",
+    "SZ-t1",
+    "SZ-t2",
+    "SZ-t3",
+    "SZ-t4",
+    "SZ-t5",
+    "SZ-t6",
+    "SZ-a1",
+    "SZ-v1",
+    "OW-t1",
+    "OW-t2",
+    "OW-t3",
+    "OW-t4",
+    "OW-t5",
+    "OW-t6",
+    "OW-v1",
+    "NW-t1",
+    "NW-t2",
+    "NW-t3",
+    "NW-t4",
+    "NW-t5",
+    "NW-t6",
+    "NW-a1",
+    "NW-v1",
+    "GL-t1",
+    "GL-t2",
+    "GL-t3",
+    "GL-t4",
+    "GL-t5",
+    "GL-t6",
+    "GL-v1",
+    "ZG-t1",
+    "ZG-t2",
+    "ZG-t3",
+    "ZG-t4",
+    "ZG-t5",
+    "ZG-t6",
+    "ZG-a1",
+    "ZG-v1",
+    "FR-t1",
+    "FR-t2",
+    "FR-t3",
+    "FR-t4",
+    "FR-t5",
+    "FR-t6",
+    "FR-a1",
+    "FR-v1",
+    "SO-t1",
+    "SO-t2",
+    "SO-t3",
+    "SO-t4",
+    "SO-t5",
+    "SO-t6",
+    "SO-v1",
+    "BS-t1",
+    "BS-t2",
+    "BS-t3",
+    "BS-t4",
+    "BS-t5",
+    "BS-t6",
+    "BS-v1",
+    "BL-t1",
+    "BL-t2",
+    "BL-t3",
+    "BL-t4",
+    "BL-t5",
+    "BL-t6",
+    "BL-v1",
+    "SH-t1",
+    "SH-t2",
+    "SH-t3",
+    "SH-t4",
+    "SH-t5",
+    "SH-t6",
+    "SH-v1",
+    "AR-t1",
+    "AR-t2",
+    "AR-t3",
+    "AR-t4",
+    "AR-t5",
+    "AR-t6",
+    "AR-v1",
+    "AI-t1",
+    "AI-t2",
+    "AI-t3",
+    "AI-t4",
+    "AI-t5",
+    "AI-t6",
+    "AI-v1",
+    "SG-t1",
+    "SG-t2",
+    "SG-t3",
+    "SG-t4",
+    "SG-t5",
+    "SG-t6",
+    "SG-a1",
+    "SG-v1",
+    "GR-t1",
+    "GR-t2",
+    "GR-t3",
+    "GR-t4",
+    "GR-t5",
+    "GR-t6",
+    "GR-v1",
+    "AG-t1",
+    "AG-t2",
+    "AG-t3",
+    "AG-t4",
+    "AG-t5",
+    "AG-t6",
+    "AG-v1",
+    "TG-t1",
+    "TG-t2",
+    "TG-t3",
+    "TG-t4",
+    "TG-t5",
+    "TG-t6",
+    "TG-a1",
+    "TG-v1",
+    "TI-t1",
+    "TI-t2",
+    "TI-t3",
+    "TI-t4",
+    "TI-t5",
+    "TI-t6",
+    "TI-a1",
+    "TI-v1",
+    "VD-t1",
+    "VD-t2",
+    "VD-t3",
+    "VD-t4",
+    "VD-t5",
+    "VD-t6",
+    "VD-a1",
+    "VD-v1",
+    "VS-t1",
+    "VS-t2",
+    "VS-t3",
+    "VS-t4",
+    "VS-t5",
+    "VS-t6",
+    "VS-a1",
+    "VS-v1",
+    "NE-t1",
+    "NE-t2",
+    "NE-t3",
+    "NE-t4",
+    "NE-t5",
+    "NE-t6",
+    "NE-a1",
+    "NE-v1",
+    "GE-t1",
+    "GE-t2",
+    "GE-t3",
+    "GE-t4",
+    "GE-t5",
+    "GE-t6",
+    "GE-a1",
+    "GE-v1",
+    "JU-t1",
+    "JU-t2",
+    "JU-t3",
+    "JU-t4",
+    "JU-t5",
+    "JU-t6",
+    "JU-v1"
+  ]
+}

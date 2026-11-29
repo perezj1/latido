@@ -10,7 +10,7 @@ import {useSv} from './Context'
 import {Avatar,Brand,Button,Card,Header,Logo,Sheet,Stamps} from './Shared'
 import {szApi,cantonNames,countryNames} from '../../../lib/suizamenteV2'
 import {normalizeSzSettings} from '../../../lib/suizamenteSettings'
-import {loadPushSettings,subscribeToPushNotifications} from '../../../lib/pushNotifications'
+import {activateAllGameNotices,GAME_NOTICE_OPTIONS} from '../../../lib/suizamentePushConsent'
 
 const years={menos1:'Menos de 1 año','1a3':'1–3 años','3a10':'3–10 años',mas10:'Más de 10 años'}
 const colors=['menta','naranja','rojo','azul','cielo','mar']
@@ -94,7 +94,7 @@ export function Settings(){
   }
   async function activatePush(){
     setBusy(true);setError('')
-    try{await subscribeToPushNotifications({user,settings:loadPushSettings(),userCanton:player.canton});await change('avisos',{...settings.avisos,turnos:true})}catch(e){setError(e.message)}finally{setBusy(false)}
+    try{await activateAllGameNotices({user,player,config,updateSettings})}catch(e){setError(e.message)}finally{setBusy(false)}
   }
   async function remove(){
     setBusy(true)
@@ -120,6 +120,7 @@ export function Settings(){
   return <section className="sv-screen"><Header title="Ajustes" back="/suizamente/menu"/><div className="sv-content sv-settings"><h2>Cuenta</h2><Link className="sv-settings-row" to="/suizamente/perfil/editar"><Avatar id={player.jugador_id} name={player.apodo} color={player.color}/><span>{player.apodo}<small>Editar perfil</small></span>›</Link>{!user&&<Button tone="quiet" to={'/auth?next='+encodeURIComponent('/suizamente/ajustes')}>Vincular con mi cuenta de Latido</Button>}<h2>Juego</h2>
     {[['musica','Música','Fuera de las preguntas'],['sonidos','Sonidos','Aciertos, fallos y premios'],['vibracion','Vibración'],['menosAnimaciones','Menos animaciones']].map(([key,label,description])=><label className="sv-settings-row" key={key}><span>{label}{description&&<small id={'sv-setting-'+key}>{description}</small>}</span><input type="checkbox" role="switch" aria-label={label} aria-describedby={description?'sv-setting-'+key:undefined} checked={key==='musica'?settings.musica!==false:!!settings[key]} onChange={e=>change(key,e.target.checked)}/></label>)}
     <h2>Avisos</h2><label className="sv-settings-row"><span>Te toca en una partida</span><input type="checkbox" role="switch" checked={settings.avisos?.turnos!==false} onChange={e=>change('avisos',{...settings.avisos,turnos:e.target.checked})}/></label>
+    {GAME_NOTICE_OPTIONS.map(([key,label])=><label className="sv-settings-row" key={key}><span>{label}</span><input type="checkbox" role="switch" aria-label={label} checked={key==='retoDia'?settings.avisos?.[key]===true:settings.avisos?.[key]!==false} onChange={e=>change('avisos',{...settings.avisos,[key]:e.target.checked})}/></label>)}
     {user&&<Button tone="quiet" disabled={busy} onClick={activatePush}><Icono nombre="aviso"/> Activar avisos en este dispositivo</Button>}
     {config.mejoras?.unToque?.activo&&<Link className="sv-settings-row" to="/suizamente/avisos"><span>Ideas para seguir</span><span aria-hidden="true">›</span></Link>}
     <h2>Privacidad</h2><label className="sv-settings-row"><span>Aparecer en los rankings</span><input type="checkbox" role="switch" checked={player.en_ranking} onChange={e=>privacy(e.target.checked)}/></label><p>Tus votos son anónimos. Tu rival solo ve tus sellos y tu barra.</p>

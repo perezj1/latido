@@ -29,7 +29,8 @@ try{
  await expect(page.getByRole('link',{name:'Elegir otro cantón',exact:true})).toHaveText('←')
  assert.ok((await page.locator('.sv-mj-slot').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('aria-label')))).every(label=>label.includes('LU-')))
  const types=(await mejoraCall(db,A,'decorar/inicio')).tipos
- for(const item of types){
+ const shownTypes=await page.getByRole('button',{name:/^Cómo conseguir /}).evaluateAll(nodes=>nodes.map(n=>n.getAttribute('aria-label').replace('Cómo conseguir ','')))
+ for(const item of types.filter(t=>shownTypes.includes(t.nombre))){
   const trigger=page.getByRole('button',{name:'Cómo conseguir '+item.nombre,exact:true});await trigger.tap()
   const details=page.getByRole('dialog',{name:item.nombre,exact:true});await expect(details).toBeVisible();await expect(details.getByRole('heading',{name:'Cómo conseguirla',exact:true})).toBeVisible();await expect(details.getByText(item.condicion.texto,{exact:true})).toBeVisible()
   if(item.tuya)await expect(details.getByText('Ya la has conseguido',{exact:true})).toBeVisible()

@@ -237,7 +237,7 @@ export async function getPushStatus(userId) {
   }
 }
 
-export async function subscribeToPushNotifications({ user, settings, userCanton }) {
+export async function subscribeToPushNotifications({ user, settings, userCanton, announce = true }) {
   if (!user?.id) throw new Error('Inicia sesión para activar las notificaciones.')
   if (!isPushSupported()) throw new Error('Este navegador no soporta push web en este contexto.')
 
@@ -258,7 +258,7 @@ export async function subscribeToPushNotifications({ user, settings, userCanton 
   localStorage.removeItem(PUSH_MANUAL_DISABLED_KEY)
   localStorage.setItem(VAPID_KEY_STORAGE_KEY, VAPID_PUBLIC_KEY)
   await syncPushPreferences({ user, settings, userCanton, messagesEnabled: true })
-  notifyPushStatusChanged()
+  if(announce)notifyPushStatusChanged()
 
   return { supported: true, permission, subscribed: true }
 }

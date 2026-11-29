@@ -707,3 +707,23 @@ Escape devuelve el foco al botón; tocar fuera cierra las opciones. La presentac
 del negocio gratuito muestra una maqueta ilustrativa de Zúrich con una figura y
 chincheta, identificada como ejemplo, sin crear negocios ni estadísticas reales.
 Detalles, SQL y pruebas: `MISTERIOS-MAPA-IMPLEMENTACION.md`.
+
+## Catálogo de 22 decoraciones y consentimiento de avisos
+
+Las 14 figuras adicionales usan las condiciones de la sección 4 de MEJORAS.md,
+guardadas en `data/decoraciones.json` y su copia privada. Los ocho tipos iniciales
+y los huecos se conservan. Las condiciones dependientes de un modo apagado no se
+muestran ni desbloquean. Las nuevas conseguidas aparecen en un único momento.
+Decorar enseña las tuyas y las dos más cercanas, con la pestaña Tradiciones y
+«Ver las {n} ›» debajo. El catálogo se agrupa por colección; la comparación con
+amigos usa el total disponible. Se elimina «Cómo conseguir más» junto al título.
+
+Al aceptar las notificaciones se activan los avisos de turno, reto diario, retos
+de amigos, asaltos, novedades, ideas y misterio. Es una acción explícita; la
+sincronización posterior conserva lo que desactives. Los controles están en
+Ajustes y en Ideas para seguir. El reto diario se recuerda una sola vez al día,
+sin respuestas y respetando el horario nocturno de Zúrich. El texto del Mapa es
+«Elige un cantón para subirlo de nivel o decorarlo».
+
+Migraciones V47, V48 y V49; detalles, comprobaciones y capturas en
+`DECORACIONES-22-IMPLEMENTACION.md`.
