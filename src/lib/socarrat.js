@@ -47,8 +47,8 @@ export const SOCARRAT_BUSINESS = {
 export const SOCARRAT_OFFERS = [
   {
     id: SOCARRAT_PAELLA_OFFER_ID,
-    title: '¡Una ración de paella GRATIS!',
-    description: 'Disfruta de una auténtica paella valenciana en Ginebra con esta oferta exclusiva de Socarrat Gastronòmic para la comunidad de Latido.ch.\n\nPor la compra de cuatro raciones de paella, recibirás una quinta ración completamente gratis. Una oportunidad perfecta para compartir el auténtico sabor de España con familiares y amigos.\n\nBeneficio: 5 × 4. Producto gratuito. Ahorro equivalente al 20 % sobre el precio de cinco raciones del mismo importe.\n\nCondiciones:\n• Compra mínima de cuatro raciones de paella.\n• Una ración adicional gratuita.\n• Oferta exclusiva para la comunidad de Latido.ch.\n• Consultar disponibilidad con el establecimiento.',
+    title: '¡Una ración extra de paella GRATIS!',
+    description: 'Disfruta de una auténtica paella valenciana en Ginebra con esta oferta exclusiva de Socarrat Gastronòmic para la comunidad de Latido.ch.\n\nPor cada paella para 4 personas que compres, recibirás una ración extra de paella completamente gratis. Una oportunidad perfecta para compartir el auténtico sabor de España con familiares y amigos.\n\nBeneficio: una ración extra de paella gratis por cada paella para 4 personas.\n\nCondiciones:\n• Compra de una paella para 4 personas.\n• Una ración extra de paella gratuita por cada paella para 4 personas.\n• Oferta exclusiva para la comunidad de Latido.ch.\n• Consultar disponibilidad con el establecimiento.',
     benefit_type: 'gift',
     benefit_value: null,
     minimum_spend: 0,
@@ -59,11 +59,11 @@ export const SOCARRAT_OFFERS = [
     activation_mode: 'manual',
     ends_at: 'infinity',
     presentation: {
-      subtitle: 'Compra 4 raciones y disfruta de la quinta gratis.',
-      benefitNumber: '5 × 4',
-      benefitUnit: 'paella',
-      benefitLabel: '5 × 4: una ración de paella gratis',
-      minimumLabel: 'Compra mínima: cuatro raciones de paella',
+      subtitle: 'Por cada paella para 4 personas, una ración extra gratis.',
+      benefitNumber: '+1',
+      benefitUnit: 'ración GRATIS',
+      benefitLabel: 'Una ración extra gratis por cada paella para 4 personas',
+      minimumLabel: 'Con cada paella para 4 personas',
       image: `${ASSETS}/paella-01.png`,
       imageAlt: 'Paella de Socarrat Gastronòmic Genève',
       imageCaption: 'Socarrat Gastronòmic Genève',
