@@ -32,10 +32,10 @@ export const EDITORIAL_PREMIUM_PARTNERS = [
   {
     id:'virtus360',
     providerId:'0e1e602e-dda4-4e78-aa67-5027cf43620b',
-    name:'Virtus360',
-    aliases:['360 virtus gmbh', 'virtus360'],
+    name:'Virtus 360 GmbH',
+    aliases:['360 virtus gmbh', 'virtus360', 'virtus 360', 'virtus 360 gmbh'],
     type:'asesoria_tramites',
-    city:'Horgen',
+    city:'Wallisellen',
     canton:'ZH',
     description:'Gestoría, finanzas, seguros, impuestos, contabilidad y trámites para vivir o emprender en Suiza.',
     services:['Gestoría', 'Finanzas', 'Seguros', 'Impuestos', 'Contabilidad'],

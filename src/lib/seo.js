@@ -48,7 +48,7 @@ export const SEARCHABLE_SITE_PAGES = [
   { id:'creadores', icon:'🎙️', title:'Creadores', section:'Comunidad', desc:'Personas, profesionales y negocios que comparten experiencias, información y proyectos sobre Suiza.', href:'/comunidades?view=creadores' },
   { id:'tienda', icon:'🛍️', title:'Tienda Latido', section:'Latido', desc:'Camisetas, sudaderas y bolsas con diseños originales de Latido.', href:'/tienda' },
   { id:'servicios-suiza', icon:'🇨🇭', title:'Servicios para vivir en Suiza', section:'Servicios', desc:'Seguro médico, tercer pilar y preparación para llegar a Suiza, con orientación en español.', href:'/servicios-suiza' },
-  { id:'servicios-virtus360', icon:'360', title:'Gestoría y finanzas con Virtus360', section:'Servicios', desc:'Trámites, impuestos, seguros, mudanza y contabilidad en colaboración con Virtus360.', href:'/servicios-virtus360' },
+  { id:'servicios-virtus360', icon:'360', title:'Gestoría y finanzas con Virtus 360 GmbH', section:'Servicios', desc:'Trámites, impuestos, seguros, mudanza y contabilidad en colaboración con Virtus 360 GmbH.', href:'/servicios-virtus360' },
   { id:'perfil', icon:'👤', title:'Perfil', section:'Cuenta', desc:'Datos personales, avatar, preferencias y configuración.', href:'/perfil' },
   { id:'mensajes', icon:'💬', title:'Mensajes', section:'Cuenta', desc:'Conversaciones con anunciantes, negocios y miembros de Latido.', href:'/mensajes' },
   { id:'privacidad', icon:'🔒', title:'Privacidad', section:'Legal', desc:'Cómo Latido trata los datos y protege la información.', href:'/privacidad' },
@@ -107,8 +107,8 @@ const ROUTE_SEO = [
   },
   {
     path:'/servicios-virtus360',
-    title:'Gestoría y finanzas en Suiza con Virtus360 | Latido.ch',
-    description:'Trámites, impuestos, seguros, mudanza, administración y contabilidad en Suiza, en colaboración con Virtus360.',
+    title:'Gestoría y finanzas en Suiza con Virtus 360 GmbH | Latido.ch',
+    description:'Trámites, impuestos, seguros, mudanza, administración y contabilidad en Suiza, en colaboración con Virtus 360 GmbH.',
     robots:'noindex, follow',
   },
   {

@@ -46,7 +46,7 @@ const SERVICES = [
 ]
 
 const TRUST_ITEMS = [
-  ['Zúrich - Horgen', 'Equipo local con base en Horgen.'],
+  ['Zúrich - Wallisellen', 'Equipo local con base en Wallisellen.'],
   ['+800 clientes', 'Experiencia acumulada con particulares y empresas.'],
   ['Multicultural', 'Acompañamiento pensado para personas internacionales.'],
   ['Banco y seguros', 'Red de apoyo para finanzas, seguros y administración.'],
@@ -123,7 +123,7 @@ export default function Virtus360Services() {
           <span className="see-cobar-x" aria-hidden="true">x</span>
           <a className="see-cobar-brand v360-cobar-partner" href={BASE_URL} target="_blank" rel="noopener noreferrer">
             <img src={`${ASSET_PATH}/logo.svg`} alt="" />
-            <span>Virtus360</span>
+            <span>Virtus 360 GmbH</span>
           </a>
         </div>
         <BackButton to="/" />
@@ -132,7 +132,7 @@ export default function Virtus360Services() {
       <section className="see-hero v360-hero">
         <div className="see-hero-inner">
           <div className="see-hero-copy">
-            <div className="see-hero-cobrand" aria-label="Latido en colaboracion con Virtus360">
+            <div className="see-hero-cobrand" aria-label="Latido en colaboracion con Virtus 360 GmbH">
               <span className="see-hero-cobrand-brand">
                 <span className="see-hero-cobrand-mark see-hero-cobrand-latido">
                   <img src="/favicon.svg" alt="" />
@@ -144,12 +144,12 @@ export default function Virtus360Services() {
                 <span className="see-hero-cobrand-mark v360-hero-cobrand-partner">
                   <img src={`${ASSET_PATH}/logo.svg`} alt="" />
                 </span>
-                <strong>Virtus360</strong>
+                <strong>Virtus 360 GmbH</strong>
               </a>
             </div>
             <div className="see-hero-label"><span /> Gestoría para la comunidad</div>
             <h1>Menos papeleo para <em>vivir en Suiza</em> con calma</h1>
-            <p>Trámites, impuestos, seguros, correspondencia y contabilidad con una gestoría multicultural desde Horgen.</p>
+            <p>Trámites, impuestos, seguros, correspondencia y contabilidad con una gestoría multicultural desde Wallisellen.</p>
             <div className="v360-hero-actions">
               <a className="see-hero-cta" href="#servicios">Ver los servicios →</a>
               <a className="v360-hero-contact" href={CONTACT_URL} target="_blank" rel="noopener noreferrer sponsored" onClick={() => trackContactClick('hero_contact')}>
@@ -159,7 +159,7 @@ export default function Virtus360Services() {
             <div className="see-hero-chips">
               <span><b>✓</b> Gestoría</span>
               <span><b>✓</b> Multicultural</span>
-              <span><b>✓</b> Zúrich - Horgen</span>
+              <span><b>✓</b> Zúrich - Wallisellen</span>
             </div>
             <div className="see-press v360-trust-strip">
               <span className="see-press-label">Especialistas en</span>
@@ -170,9 +170,9 @@ export default function Virtus360Services() {
           </div>
 
           <div className="see-hero-visual">
-            <div className="v360-hero-panel" aria-label="Servicios principales de Virtus360">
+            <div className="v360-hero-panel" aria-label="Servicios principales de Virtus 360 GmbH">
               <div className="v360-hero-logo-card">
-                <img src={`${ASSET_PATH}/logo.svg`} alt="Virtus360" />
+                <img src={`${ASSET_PATH}/logo.svg`} alt="Virtus 360 GmbH" />
               </div>
               <div className="v360-hero-service-list">
                 <span>Impuestos y formularios</span>
@@ -197,7 +197,7 @@ export default function Virtus360Services() {
         <div className="see-wrap">
           <div className="see-eyebrow">Los servicios</div>
           <h2>Tres formas de quitarte carga administrativa</h2>
-          <p className="see-services-sub">Elige el punto que necesitas resolver ahora. Virtus360 te orienta y te ayuda a ordenar la parte administrativa de tu vida o empresa en Suiza.</p>
+          <p className="see-services-sub">Elige el punto que necesitas resolver ahora. Virtus 360 GmbH te orienta y te ayuda a ordenar la parte administrativa de tu vida o empresa en Suiza.</p>
 
           <div className="see-services-grid">
             {SERVICES.map(service => (
@@ -230,7 +230,7 @@ export default function Virtus360Services() {
           <h2>Cómo funciona</h2>
           <div className="see-steps">
             <div className="see-step"><div className="see-step-number">1</div><h3>Explicas tu caso</h3><p>Cartas, impuestos, mudanza, seguros o empresa. Empiezas por lo urgente.</p></div>
-            <div className="see-step"><div className="see-step-number">2</div><h3>Ordenan el proceso</h3><p>Virtus360 traduce el papeleo suizo a pasos claros y gestionables.</p></div>
+            <div className="see-step"><div className="see-step-number">2</div><h3>Ordenan el proceso</h3><p>Virtus 360 GmbH traduce el papeleo suizo a pasos claros y gestionables.</p></div>
             <div className="see-step"><div className="see-step-number">3</div><h3>Delegas con control</h3><p>Recibes acompañamiento personal y decides el alcance del servicio.</p></div>
           </div>
         </div>
@@ -239,7 +239,7 @@ export default function Virtus360Services() {
       <section className="see-team v360-story">
         <div className="see-team-inner">
           <div className="v360-story-card">
-            <img src={`${ASSET_PATH}/logo.svg`} alt="Virtus360" />
+            <img src={`${ASSET_PATH}/logo.svg`} alt="Virtus 360 GmbH" />
             <div>
               <strong>Gestoría hispano-suiza</strong>
               <span>Entre clientes, administración pública, fiduciarias, bancos y seguros.</span>
@@ -247,9 +247,9 @@ export default function Virtus360Services() {
           </div>
           <div>
             <h2>Una gestoria creada para reducir burocracia</h2>
-            <p>Virtus360 adapta el concepto de gestoría al contexto suizo: un intermediario que ayuda a coordinar administración, fiduciaria, seguros, bancos y contabilidad.</p>
+            <p>Virtus 360 GmbH adapta el concepto de gestoría al contexto suizo: un intermediario que ayuda a coordinar administración, fiduciaria, seguros, bancos y contabilidad.</p>
             <p>La propuesta es sencilla: menos carga administrativa para particulares y empresas, más tiempo para la vida diaria y más claridad para tomar decisiones.</p>
-            <div className="see-team-signature">Virtus360 GmbH, Horgen</div>
+            <div className="see-team-signature">Virtus 360 GmbH, Wallisellen</div>
           </div>
         </div>
       </section>
@@ -273,7 +273,7 @@ export default function Virtus360Services() {
           <h2>Preguntas rápidas</h2>
           <div className="see-faq-list">
             <details>
-              <summary>¿Virtus360 atiende solo a empresas?</summary>
+              <summary>¿Virtus 360 GmbH atiende solo a empresas?</summary>
               <p>No. Tiene servicios para particulares y para empresas: desde burocracia diaria e impuestos hasta contabilidad, nóminas y administración empresarial.</p>
             </details>
             <details>
@@ -286,21 +286,21 @@ export default function Virtus360Services() {
             </details>
             <details>
               <summary>¿Como pido una consulta?</summary>
-              <p>Puedes abrir el formulario de contacto de Virtus360 desde esta página. Ellos revisan tu caso y te indican el servicio o paquete adecuado.</p>
+              <p>Puedes abrir el formulario de contacto de Virtus 360 GmbH desde esta página. Ellos revisan tu caso y te indican el servicio o paquete adecuado.</p>
             </details>
           </div>
 
           <div className="see-catch">
             <h3>¿Quieres que revisen tu caso?</h3>
-            <p>Cuéntales qué necesitas resolver y deja que Virtus360 te oriente con el siguiente paso.</p>
+            <p>Cuéntales qué necesitas resolver y deja que Virtus 360 GmbH te oriente con el siguiente paso.</p>
             <div>
-              <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer sponsored" onClick={() => trackContactClick('faq_contact')}>Contactar con Virtus360</a>
+              <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer sponsored" onClick={() => trackContactClick('faq_contact')}>Contactar con Virtus 360 GmbH</a>
               <a href={BASE_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackCrossClick('website')}>Ver la web oficial</a>
             </div>
           </div>
 
           <p className="see-finma">
-            Latido presenta esta colaboración como información orientativa. Los servicios, precios y condiciones dependen de Virtus360 y pueden variar según el caso concreto. Para asesoramiento fiscal, financiero, legal o de seguros, consulta directamente con Virtus360 o con profesionales certificados.
+            Latido presenta esta colaboración como información orientativa. Los servicios, precios y condiciones dependen de Virtus 360 GmbH y pueden variar según el caso concreto. Para asesoramiento fiscal, financiero, legal o de seguros, consulta directamente con Virtus 360 GmbH o con profesionales certificados.
           </p>
         </div>
       </section>
@@ -309,17 +309,17 @@ export default function Virtus360Services() {
         <div className="see-footer-content">
           <div className="see-footer-header">
             <div className="see-footer-logo v360-footer-logo">
-              <img src={`${ASSET_PATH}/logo.svg`} alt="Virtus360" />
-              Virtus360
+              <img src={`${ASSET_PATH}/logo.svg`} alt="Virtus 360 GmbH" />
+              Virtus 360 GmbH
             </div>
-            <p>Gestoría, administración, finanzas, seguros y contabilidad desde Horgen.</p>
+            <p>Gestoría, administración, finanzas, seguros y contabilidad desde Wallisellen.</p>
           </div>
           <div className="see-footer-main">
             <ul className="see-footer-links">
               <li><a href={`${BASE_URL}/privatkunden.html`} target="_blank" rel="noopener noreferrer">Particulares</a></li>
               <li><a href={`${BASE_URL}/privatkunden/aus-einwanderungen.html`} target="_blank" rel="noopener noreferrer">Entrada y salida</a></li>
               <li><a href={`${BASE_URL}/unternehmenskunden.html`} target="_blank" rel="noopener noreferrer">Empresas</a></li>
-              <li><a href={`${BASE_URL}/ueber-uns.html`} target="_blank" rel="noopener noreferrer">Sobre Virtus360</a></li>
+              <li><a href={`${BASE_URL}/ueber-uns.html`} target="_blank" rel="noopener noreferrer">Sobre Virtus 360 GmbH</a></li>
               <li><a href={CONTACT_URL} target="_blank" rel="noopener noreferrer">Contacto</a></li>
             </ul>
             <div className="see-footer-socials">
@@ -329,7 +329,7 @@ export default function Virtus360Services() {
             </div>
           </div>
           <div className="see-footer-bottom">
-            <p>360 Virtus GmbH, Oberdorfstrasse 33, 8810 Horgen. Esta página forma parte de la colaboración entre Latido y Virtus360 para facilitar servicios útiles a la comunidad hispanohablante en Suiza.</p>
+            <p>Virtus 360 GmbH, Grindelstrasse 5, 8304 Wallisellen. Esta página forma parte de la colaboración entre Latido y Virtus 360 GmbH para facilitar servicios útiles a la comunidad hispanohablante en Suiza.</p>
           </div>
         </div>
       </footer>

@@ -49,6 +49,11 @@
   letter-spacing: 0.02em;
   opacity: 0.8;
 }
+.lc-offer-value[data-custom-unit] .lc-offer-value-unit {
+  max-width: 54px;
+  line-height: 1.15;
+  text-align: center;
+}
 .lc-offer-brand-stripe {
   position: absolute;
   left: 0;

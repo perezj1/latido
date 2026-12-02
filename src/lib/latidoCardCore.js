@@ -1,3 +1,5 @@
+import { getSocarratOfferPresentation } from './socarrat.js'
+
 export function offerUsageLabel(offer, { compact = false } = {}) {
   if (offer.usage_period === 'unlimited') return compact ? 'Sin límite' : 'Sin límite de usos'
   const limit = offer.usage_limit || 1
@@ -27,6 +29,8 @@ export function offerComboLabel(offer) {
 }
 
 export function offerBenefitLabel(offer) {
+  const presentation = getSocarratOfferPresentation(offer)
+  if (presentation) return presentation.benefitLabel
   if (offer.benefit_type === 'percent') return `${Number(offer.benefit_value)} % de descuento`
   if (offer.benefit_type === 'fixed') return `CHF ${Number(offer.benefit_value)} de descuento`
   if (offer.benefit_type === 'two_for_one') return '2 × 1'

@@ -296,6 +296,26 @@
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
+.lc-discount-offer-image {
+  margin: 0 0 12px;
+}
+.lc-discount-offer-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.lc-discount-offer-image figcaption {
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 11px;
+}
+.lc-discount-details .lc-discount-subtitle {
+  margin-bottom: 12px;
+}
+.lc-discount-formatted-description {
+  white-space: pre-line;
+}
 .lc-discount-view-business {
   display: inline-block;
   margin-top: 16px;

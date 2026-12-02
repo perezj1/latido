@@ -30,7 +30,7 @@ export const PARTNER_ANALYTICS_PARTNERS = [
   },
   {
     id:'virtus360',
-    name:'Virtus360',
+    name:'Virtus 360 GmbH',
     logo:'/partners/virtus360/logo.svg',
     campaign:'virtus360-latido',
     legacyPartnerIds:[],

@@ -93,7 +93,7 @@ const LANDING_COLLABORATOR_LOGOS = [
   // Ajustes ópticos según las proporciones y el espacio interno de cada marca.
   { name: 'Punto Hispano', logo: '/partners/punto-hispano/logo-wide.png', width: 180, height: 66 },
   { name: 'Suiza en Español', logo: '/partners/suiza-en-espanol/logo-see.webp', width: 90, height: 80 },
-  { name: 'Virtus360', logo: '/partners/virtus360/logo.svg', width: 180, height: 76 },
+  { name: 'Virtus 360 GmbH', logo: '/partners/virtus360/logo.svg', width: 180, height: 76 },
   { name: 'Syna', logo: '/partners/syna/logo.svg', width: 124, height: 80 },
   { name: 'Bellini', logo: '/partners/bellini/logo-wide.svg', width: 180, height: 60 },
   { name: 'Gilda by de Matos', logo: '/partners/gilda/logo.png', width: 100, height: 88 },

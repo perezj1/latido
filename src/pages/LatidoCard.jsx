@@ -51,6 +51,7 @@ import './LatidoCard.css'
 import './LatidoCardCustomer.css'
 import './LatidoCardApp.css'
 import { CARD_MEMBERS_ENABLED } from '../lib/latidoCardLaunch'
+import { getSocarratOfferPresentation } from '../lib/socarrat'
 import LatidoCardPreview from './LatidoCardPreview'
 
 export function CardHeader({ alerts = false, onAlertsOpen }) {
@@ -116,8 +117,7 @@ export function OfferConditions({ offer }) {
         {offerUsageLabel(offer)}
         <br />
         {offerHasEnd(offer) ? `Válido hasta ${cardDate(offer.ends_at)}` : 'Sin fecha de fin'}
-        <br />
-        No acumulable con otros descuentos Latido.
+        {!getSocarratOfferPresentation(offer) && <><br />No acumulable con otros descuentos Latido.</>}
       </small>
     </>
   )

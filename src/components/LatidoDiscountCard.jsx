@@ -27,12 +27,13 @@ import {
 import './LatidoDiscountCard.css'
 import LinkedText from './LinkedText'
 import { offerDownload } from '../lib/latidoCardDownloads'
+import { getSocarratOfferPresentation } from '../lib/socarrat'
 
 const date = (value) => new Date(value).toLocaleDateString('es-CH', { timeZone: 'Europe/Zurich' })
 const minimum = (offer) =>
-  Number(offer.minimum_spend) > 0
+  getSocarratOfferPresentation(offer)?.minimumLabel || (Number(offer.minimum_spend) > 0
     ? `Compra mínima CHF ${Number(offer.minimum_spend)}`
-    : 'Sin compra mínima'
+    : 'Sin compra mínima')
 
 export function DiscountBusinessPhoto({ offer, small = false, avatar = false }) {
   const [failed, setFailed] = useState(null)
@@ -82,6 +83,7 @@ export default function LatidoDiscountCard({
   const location = useLocation()
   const detailsId = useId()
   const availability = offerAvailability(offer, { memberActive })
+  const presentation = getSocarratOfferPresentation(offer)
   const download = offerDownload(offer)
   const daysLeft = Math.ceil((Date.parse(offer.ends_at) - Date.now()) / 86400000)
   const action = (
@@ -210,14 +212,21 @@ export default function LatidoDiscountCard({
         {(!previewOnly || download) && action}
       </div>
       <div className="lc-discount-details" id={detailsId} hidden={!expanded}>
+        {presentation && (
+          <figure className="lc-discount-offer-image">
+            <img src={presentation.image} alt={presentation.imageAlt} loading="lazy" width={presentation.imageWidth} height={presentation.imageHeight} />
+            <figcaption>{presentation.imageCaption}</figcaption>
+          </figure>
+        )}
         <p className="lc-discount-full-title"><strong>{offer.title}</strong></p>
-        <p>
+        {presentation && <p className="lc-discount-subtitle"><strong>{presentation.subtitle}</strong></p>}
+        <p className={presentation ? 'lc-discount-formatted-description' : undefined}>
           <LinkedText>{offer.description || offerBenefitLabel(offer)}</LinkedText>
         </p>
         <ul>
           <li>
             <ReceiptText size={17} aria-hidden="true" />
-            <span>{minimum(offer)}</span>
+            <span>{presentation?.minimumLabel || minimum(offer)}</span>
           </li>
           <li>
             <Repeat2 size={17} aria-hidden="true" />

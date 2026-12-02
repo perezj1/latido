@@ -55,11 +55,11 @@ export default function Virtus360PartnerPromo({
       className={variant === 'public-featured' ? 'public-partner-tile partner-card--virtus360' : 'partner-card--virtus360'}
       brand={{
         partnerLogo:VIRTUS360_LOGO,
-        partnerName:'Virtus360',
+        partnerName:'Virtus 360 GmbH',
         logoWide:true,
       }}
       title={'Gestor\u00eda y finanzas para vivir en Suiza'}
-      description={'Apoyo personal para tr\u00e1mites, impuestos, seguros y burocracia diaria, con atenci\u00f3n multicultural desde Horgen.'}
+      description={'Apoyo personal para tr\u00e1mites, impuestos, seguros y burocracia diaria, con atenci\u00f3n multicultural desde Wallisellen.'}
       services={VIRTUS360_SERVICES.map(service => ({
         ...service,
         external:true,

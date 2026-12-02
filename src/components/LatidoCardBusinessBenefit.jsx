@@ -5,9 +5,11 @@ import { businessBenefit } from '../lib/latidoCardExperience'
 import { OfferBrandStripe } from './LatidoOfferVisual'
 import './LatidoCardBusinessBenefit.css'
 import { CARD_MEMBERS_ENABLED } from '../lib/latidoCardLaunch'
+import { SOCARRAT_PROVIDER_ID } from '../lib/socarrat'
 
 export default function LatidoCardBusinessBenefit({ providerId, block = false, pill = false }) {
-  const catalog = useCardCatalog(CARD_MEMBERS_ENABLED)
+  const showPublishedSocarratOffers = providerId === SOCARRAT_PROVIDER_ID
+  const catalog = useCardCatalog(CARD_MEMBERS_ENABLED || showPublishedSocarratOffers)
   const offers = catalog.filter((o) => o.provider_id === providerId)
   if (!offers.length) return null
   const benefit = businessBenefit(offers)
@@ -36,6 +38,7 @@ export default function LatidoCardBusinessBenefit({ providerId, block = false, p
         <span>
           Latido Club · {offers.length} {offers.length === 1 ? 'oferta' : 'ofertas'}
         </span>
+        {showPublishedSocarratOffers && offers.map(offer => <span key={offer.id}>{offer.title}</span>)}
       </span>
       <ChevronRight size={20} aria-hidden="true" />
       <OfferBrandStripe />

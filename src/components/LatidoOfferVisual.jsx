@@ -3,6 +3,7 @@ import { offerBenefitLabel, offerComboLabel, offerUsageLabel } from '../lib/lati
 import './LatidoOfferVisual.css'
 import './LatidoOfferCoupon.css'
 import { CARD_MEMBERS_ENABLED } from '../lib/latidoCardLaunch'
+import { getSocarratOfferPresentation } from '../lib/socarrat'
 
 const amount = (value) =>
   Number(value) > 0
@@ -23,10 +24,13 @@ export function OfferBenefitIcon({ type, size = 22 }) {
 }
 
 export function OfferBenefitBadge({ offer }) {
+  const presentation = getSocarratOfferPresentation(offer)
   const value = amount(offer.benefit_value)
   const combo = offerComboLabel(offer)
   const [number, unit] =
-    offer.benefit_type === 'percent'
+    presentation
+      ? [presentation.benefitNumber, presentation.benefitUnit]
+      : offer.benefit_type === 'percent'
       ? [`${value} %`, 'dto.']
       : offer.benefit_type === 'fixed'
         ? [value, 'CHF']
@@ -43,6 +47,7 @@ export function OfferBenefitBadge({ offer }) {
       role="img"
       aria-label={offerBenefitLabel(offer)}
       data-long={number.length > 6}
+      data-custom-unit={Boolean(presentation) || undefined}
       data-benefit={combo ? 'combo' : offer.benefit_type}
     >
       <span className="lc-offer-value-number">
