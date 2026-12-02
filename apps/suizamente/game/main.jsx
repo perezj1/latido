@@ -1,6 +1,7 @@
 import React,{lazy,Suspense} from 'react'
 import './installation'
 import {LoadingScreen} from './Loading'
+import {AppRecovery} from './Recovery'
 import {szApi} from './src/lib/suizamenteV2'
 import {warmDestination} from './src/components/suizamente/v2/preload'
 import {createRoot} from 'react-dom/client'
@@ -54,5 +55,5 @@ function App(){return <AuthProvider><EntryProvider><BrowserRouter><GameNavigatio
  <Route path="*" element={<Navigate replace to="/suizamente"/>}/>
  </Routes></Suspense><Toaster position="top-center" containerStyle={{top:'calc(12px + env(safe-area-inset-top, 0px))',zIndex:10000}}/></GameNavigationProvider></BrowserRouter></EntryProvider></AuthProvider>}
 initializeGameHistory()
-createRoot(document.getElementById('root')).render(<App/>)
+createRoot(document.getElementById('root')).render(<AppRecovery><App/></AppRecovery>)
 if('serviceWorker'in navigator&&import.meta.env.PROD)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').then(r=>r.update()).catch(()=>{}))

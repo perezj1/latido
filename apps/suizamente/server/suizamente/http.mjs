@@ -162,7 +162,7 @@ export function createSuizamenteHandler({ fetchImpl = fetch,mejorasConfig=()=>ge
         return send(503, { error:'No se pudo completar la acción. Inténtalo otra vez.' })
       }
       if (data?.conflicto) return send(409, { error:'El turno ha caducado', partida:data.partida })
-      if(action==='config')data={...data,mejoras:publicImprovementFlags(mejorasConfig(),mysteryToday()),mapa:{...data.mapa,barraCanton:barraCanton()},negocios:businessConfig}
+      if(action==='config')data={...data,preguntaDia:getSuizamenteConfig().juego.preguntaDia,mejoras:publicImprovementFlags(mejorasConfig(),mysteryToday()),mapa:{...data.mapa,barraCanton:barraCanton()},negocios:businessConfig}
       return send(200, data)
     } catch (error) {
       if(error.status)return send(error.status,{error:error.message})

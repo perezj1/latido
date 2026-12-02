@@ -761,3 +761,19 @@ su condición y progreso, también si aún no se ha conseguido.
 Wörtli no muestra botón «Resolver»: se juega tocando letras, y completar las
 casillas termina la palabra automáticamente. Se mantienen las pistas, la bolsa,
 los premios y el guardado en la Libreta, junto con los endpoints anteriores.
+
+La pantalla posterior al voto de la pregunta del día usa el diseño de juego con
+`preguntaDia.resultadoNuevo: true`. Con `false`, conserva la vista anterior.
+Muestra primer voto, pocos votos, mayoría, minoría o empate con los datos del
+servidor; los porcentajes y cada grupo del desglose siguen sujetos al mínimo
+existente. Conserva premio, libreta, correcciones y compartir, con una sola
+acción de compartir en la vista nueva. Por petición de Latido, no incorpora
+«Avísame cuando salga el resultado». La cuenta hasta mañana usa Zúrich,
+incluidos sus cambios de hora.
+
+Si falla la descarga de una pantalla, la app intenta recargar la misma ruta una
+vez en dos minutos, manteniendo la sesión y el progreso del servidor. Los fallos
+persistentes o al dibujar la pantalla muestran un botón para reintentar. Sin
+conexión espera a recuperarla. No recarga pantallas sanas al navegar ni por
+fallos de precargas en segundo plano. Detalles y pruebas en
+`PREGUNTA-DIA-RESULTADO-IMPLEMENTACION.md`.

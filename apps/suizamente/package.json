@@ -7,6 +7,8 @@
     "node": "22.x"
   },
   "scripts": {
+    "test:dia:resultado": "node scripts/test-dia-resultado-browser.mjs && node scripts/test-dia-resultado-browser.mjs --webkit",
+    "test:recuperacion": "node scripts/test-app-recovery-browser.mjs && node scripts/test-app-recovery-browser.mjs --webkit",
     "dev:mejoras": "node scripts/preview-mejoras.mjs",
     "test:mejoras:servidor": "node scripts/test-mejoras-servidor.mjs",
     "test:mejoras:contenido": "node scripts/test-mejoras-contenido.mjs",

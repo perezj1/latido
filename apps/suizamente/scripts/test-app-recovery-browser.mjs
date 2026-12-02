@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict'
+import {mkdir,writeFile} from 'node:fs/promises'
+import {chromium,webkit,expect as baseExpect} from '@playwright/test'
+import {startSuizamentePreview,testToken,testUser} from './lib/suizamente-v2-preview.mjs'
+import {A,call} from './lib/suizamente-v2-test-db.mjs'
+const engine=process.argv.includes('--webkit')?'webkit':'chromium',expect=baseExpect.configure({timeout:20000}),out='output/app-recovery/'+engine
+let browser,preview
+try{
+ await mkdir(out,{recursive:true});preview=await startSuizamentePreview(engine==='webkit'?5795:5794,{hmr:false});await call(preview.db,A,'regalo');await preview.db.exec('UPDATE suizamente_private.suizamente_novedades SET leida=true')
+ browser=await(engine==='webkit'?webkit:chromium).launch({headless:true})
+ async function context(){const ctx=await browser.newContext({viewport:{width:375,height:667},reducedMotion:'reduce'});await ctx.addInitScript(s=>{localStorage.setItem('sb-127-auth-token',JSON.stringify(s));sessionStorage.setItem('suizamente:apertura','1');Object.defineProperty(navigator,'standalone',{get:()=>true})},{access_token:testToken(A),refresh_token:'test',expires_at:Math.floor(Date.now()/1000)+86400,user:testUser(A,'Alex')});return ctx}
+ const path=preview.origin+'/suizamente/pregunta-del-dia'
+ // The recovery script runs even when the entry module cannot load.
+ const entry=await context();let entryRequests=0;await entry.route('**/game/main.jsx',route=>++entryRequests===1?route.abort():route.continue());const p=await entry.newPage();await p.goto(path,{waitUntil:'commit'});await expect(p.locator('.sv-day')).toBeVisible();assert.equal(entryRequests,2);assert.equal(p.url(),path);assert.ok(await p.evaluate(()=>sessionStorage.getItem('suizamente:recarga-recuperacion')));await entry.close()
+ // One failed lazy screen reloads; a persistent fault stops after one reload.
+ const lazy=await context();let chunks=0,fail=true;await lazy.route('**/Community.jsx',route=>{chunks++;return fail?route.abort():route.continue()});const q=await lazy.newPage();await q.goto(path,{waitUntil:'commit'});await expect(q.getByRole('alert')).toBeVisible();await expect(q.getByRole('button',{name:'Reintentar',exact:true})).toBeVisible();await q.waitForTimeout(2000);assert.equal(chunks,2,'No reload loop');await q.screenshot({path:out+'/fallo-recuperable-375.png'});fail=false;await q.getByRole('button',{name:'Reintentar',exact:true}).click();await expect(q.locator('.sv-day')).toBeVisible();assert.equal(chunks,3);await lazy.close()
+ // A render failure has an accessible fallback and manual retry, never a blank root.
+ const render=await context();let broken=true,documents=0;await render.route('**/Community.jsx',route=>broken?route.fulfill({contentType:'text/javascript',body:"export function DayQuestion(){throw new Error('Render failure fixture')}"}):route.continue());const r=await render.newPage();r.on('request',request=>{if(request.isNavigationRequest())documents++});await r.goto(path);await expect(r.getByRole('heading',{name:'No se pudo abrir esta pantalla'})).toBeVisible();await r.waitForTimeout(1000);assert.equal(documents,1);broken=false;await r.getByRole('button',{name:'Reintentar',exact:true}).click();await expect(r.locator('.sv-day')).toBeVisible()
+ // Unrelated errors/speculative preload failures never reload a working screen.
+ const before=documents;await r.evaluate(()=>{const event=new Event('vite:preloadError',{cancelable:true});event.payload=new Error('Failed to fetch dynamically imported module');window.dispatchEvent(event)});await r.waitForTimeout(500);assert.equal(documents,before)
+ // Blank foreground restoration reloads at most once, keeping account and route.
+ await r.evaluate(()=>{document.getElementById('root').replaceChildren();window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}))});await expect(r.locator('.sv-day')).toBeVisible();assert.equal(documents,before+1);await render.close()
+ // Offline module errors wait for connectivity instead of spending the retry.
+ const offline=await context();const s=await offline.newPage();await s.goto(path);await expect(s.locator('.sv-day')).toBeVisible();await s.evaluate(()=>{Object.defineProperty(navigator,'onLine',{configurable:true,get:()=>false});window.suizamenteRecovery.recover()});assert.equal(await s.evaluate(()=>sessionStorage.getItem('suizamente:recarga-recuperacion')),null);await s.evaluate(()=>{Object.defineProperty(navigator,'onLine',{configurable:true,get:()=>true});window.dispatchEvent(new Event('online'))});await s.waitForLoadState('domcontentloaded');await expect(s.locator('.sv-day')).toBeVisible();await expect.poll(async()=>{try{return await s.evaluate(()=>sessionStorage.getItem('suizamente:recarga-recuperacion'))}catch{return null}}).not.toBeNull();await offline.close()
+ await writeFile(out+'/resultado.json',JSON.stringify({engine,entryRecovery:true,lazyRecovery:true,noLoop:true,manualRetry:true,renderFallback:true,noBackgroundReload:true,blankResumeRecovery:true,offlineWait:true},null,2));console.log('PASS '+engine+': entry/lazy recovery, bounded reloads, retry, render fallback, no background reload, blank resume, offline wait')
+}catch(error){console.error(error.stack);process.exitCode=1}finally{await browser?.close();await preview?.close()}
