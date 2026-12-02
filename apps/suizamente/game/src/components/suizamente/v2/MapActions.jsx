@@ -16,7 +16,7 @@ export function MapActions({canton,canDecorate,businesses,decoration,newCount=0}
  return <div className="sv-map-actions" ref={root}>
   {open&&<nav id="sv-map-actions-list" aria-label="Acciones del mapa">
    {canDecorate&&<Link to={'/suizamente/mapa/decorar?canton='+encodeURIComponent(canton)+(decoration?'&decoracion='+encodeURIComponent(decoration):'')} onClick={()=>setOpen(false)} aria-label={'Decorar tu Suiza'+(newCount?': '+newCount+' decoraciones sin poner':'')}><Icono nombre="pincel"/>Decorar{newCount>0&&<b>{newCount}</b>}</Link>}
-   {businesses&&<Link to={'/suizamente/negocios/info'+(canton?'?canton='+encodeURIComponent(canton):'')} onClick={()=>setOpen(false)}><Icono nombre="negocio"/>Añadir mi negocio</Link>}
+   {businesses&&<Link to={'/suizamente/negocios/info'+(canton?'?canton='+encodeURIComponent(canton):'')} onClick={()=>setOpen(false)}><Icono nombre="tuNegocio"/>Añadir mi negocio</Link>}
   </nav>}
   <button type="button" ref={trigger} aria-label="Opciones del mapa" aria-expanded={open} aria-controls="sv-map-actions-list" onClick={()=>setOpen(v=>!v)}><span aria-hidden="true">{open?'×':'＋'}</span></button>
  </div>

@@ -69,6 +69,12 @@ región completada → cantón → Decorar o Compartir; terminar una partida y a
 el cofre sin salir del final; probar Compartir desde Minuto y Misterio. La
 bienvenida se puede repetir desde Ajustes sin volver a cobrar el regalo.
 
+Las tarjetas de «Juega ahora» reservan el mismo espacio para el título y la
+descripción, y alinean las pastillas al pie. La pastilla genérica de Reto espejo
+dice «Sin turnos»; los retos recibidos conservan su texto personal. El selector
+de regiones muestra la flecha en un círculo azul y «Añadir mi negocio» usa el
+icono propio `tuNegocio`, manteniendo sus destinos y acciones.
+
 ## Límites de verificación
 
 Los diálogos y los nombres accesibles se prueban con teclado, Escape, foco y
