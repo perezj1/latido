@@ -7,6 +7,12 @@
     "node": "22.x"
   },
   "scripts": {
+    "dev:experiencia": "node scripts/preview-experiencia.mjs",
+    "test:experiencia": "node scripts/test-experiencia.mjs",
+    "test:experiencia:browser": "node scripts/test-experiencia-browser.mjs && node scripts/test-experiencia-browser.mjs --webkit",
+    "test:experiencia:finales": "node scripts/test-experiencia-finales.mjs && node scripts/test-experiencia-finales.mjs --webkit",
+    "test:experiencia:apagada": "node scripts/test-experiencia-apagada.mjs",
+    "capturas:experiencia": "node scripts/comparar-experiencia.mjs",
     "test:dia:resultado": "node scripts/test-dia-resultado-browser.mjs && node scripts/test-dia-resultado-browser.mjs --webkit",
     "test:recuperacion": "node scripts/test-app-recovery-browser.mjs && node scripts/test-app-recovery-browser.mjs --webkit",
     "dev:mejoras": "node scripts/preview-mejoras.mjs",

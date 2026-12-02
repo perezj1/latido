@@ -30,6 +30,7 @@ export function publicSuizamenteConfig() {
     mapa:juego.mapa, asaltos:juego.asaltos, album:juego.album,
     minimoVotosParaPorcentajes:juego.minimoVotosParaPorcentajes,
     preguntaDia:juego.preguntaDia,
+    experiencia:juego.experiencia,
     mejoras:publicImprovementFlags(juego.mejoras),negocios:juego.negocios,
     recompensasComunidad:{dia:juego.recompensas.preguntaDelDia,valorar:juego.recompensas.valoracionPropuesta},
   }

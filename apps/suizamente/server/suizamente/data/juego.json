@@ -1,6 +1,13 @@
 {
  "_leeme": "Valores del juego de FUNCIONES.md (secciones 4 y 23). Son valores iniciales: Latido los puede ajustar aquí sin tocar el código. Los lee el servidor; el navegador solo recibe lo que necesita para pintar.",
  "zonaHoraria": "Europe/Zurich",
+ "experiencia": {
+  "mapaRegiones": true,
+  "juegaAhora": true,
+  "finales": true,
+  "compartir": true,
+  "primeraSesion": true
+ },
  "minimoVotosParaPorcentajes": 20,
  "preguntaDia": {
   "resultadoNuevo": true

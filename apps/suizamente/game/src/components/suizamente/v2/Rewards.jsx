@@ -1,7 +1,7 @@
 import {MusicButton} from './MusicButton'
 import {Icono,iconizar,UiIcon} from './Icono'
 import {ObjectArt} from './ObjectArt'
-import {useMoment} from './Moment'
+import {useMoment,momentSeen,rememberMoment} from './Moment'
 import {chestSteps,packSteps} from './moments'
 import {useEffect,useRef,useState} from 'react'
 import {useLocation,useNavigate,useParams} from 'react-router-dom'
@@ -78,6 +78,7 @@ export function Chest(){
   return <section className="sv-screen sv-chest sv-themed-screen"><LatidoBackdrop tint="#FEEDD1" scene={false}/><div className="sv-reward-heading"><span className="sv-store-object"><ObjectArt kind="chest"/></span><h1>{data?.titulo||'Tu cofre'}</h1><p>Esto es lo que había dentro</p></div><div className="sv-content">{data?rows.map(([e,note,desc])=><div className="sv-reward-row" key={note}><span><UiIcon value={e}/></span><div><b>{note}</b><small>{desc}</small></div></div>):!error&&<div className="sv-skeleton" role="status" aria-label="Abriendo cofre"/>}{data?.contenido?.escudosAlMaximo&&<p className="sv-muted"><Icono nombre="escudo"/> Ya tienes el máximo de escudos.</p>}{(error||pack.error)&&<p className="sv-error" role="alert">{error||pack.error}</p>}{error&&<Button tone="quiet" onClick={()=>{setError('');setRetry(n=>n+1)}}>Reintentar</Button>}</div><footer className="sv-footer">{data&&(player.inventario?.sobres||0)>0&&<Button disabled={pack.busy} onClick={pack.open}><Icono nombre="sobre"/> Abrir sobre de cartas</Button>}<Button tone="quiet" to={back}>Seguir</Button></footer></section>
 }
 export function Pack(){
+  const {config,player,pushSmallNotices}=useSv()
   const {id}=useParams(),{search}=useLocation(),back=backPath(search),{show}=useMoment(),[retry,setRetry]=useState(0),[data,setData]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[selected,setSelected]=useState(null),pending=useRef(false)
   useEffect(()=>{
     let active=true
@@ -91,7 +92,7 @@ export function Pack(){
         try{next=await szApi('sobres/'+id+'/girar',{method:'POST',body:{indice:next.giradas,todas:true}})}
         catch(e){if(e.status===409)next=await szApi('sobres/'+id);else throw e}
       }
-      if(active){setData(next);if(unopened)show(packSteps(next),{key:'sobre:'+id})}
+      if(active){setData(next);if(unopened)show(packSteps(next),{key:'sobre:'+id});if(unopened&&config.experiencia?.finales){const amount=next.cartas.filter(c=>!c.nueva).reduce((n,c)=>n+(c.monedas||0),0),key='repetidas:'+id;if(amount>0&&!momentSeen(player.jugador_id,key)){rememberMoment(player.jugador_id,key);pushSmallNotices([{id:key,tipo:'cartas_repetidas',datos:{texto:'Monedas por cartas repetidas: +'+amount}}],player.jugador_id)}}}
     })().catch(e=>{if(active)setError(e.message)}).finally(()=>{pending.current=false;if(active)setBusy(false)})
     return()=>{active=false}
   },[id,retry,show])

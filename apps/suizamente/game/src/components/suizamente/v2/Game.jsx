@@ -1,3 +1,4 @@
+import {ExperienceMatchFinish} from './ExperienceFinals'
 import {Icono,iconizar,Sello,powerIcon} from './Icono'
 import {QuestionOptions} from './QuestionOptions'
 import {FirstGameHint} from './FirstGameHint'
@@ -174,6 +175,7 @@ export function Game(){
   if(m.asalto?.estado==='pregunta')return <Navigate to={'/suizamente/asalto/'+m.asalto.id} replace/>
   if(!q&&!result&&m.duelo?.mostrarResultado)return <DuelResult match={m} act={act} busy={busy}/>
   if(globalConfig.negocios?.activo&&businessDone!==mid&&m.estado==='jugando'&&m.teToca&&m.fase==='girar'&&!q&&!result)return <Suspense fallback={<div className="sv-skeleton" role="status" aria-label="Preparando la partida"/>}><BusinessQuestion partida={mid} onDone={()=>setBusinessDone(mid)}/></Suspense>
+  if(ended&&globalConfig.experiencia?.finales)return <><ExperienceMatchFinish match={m} onShare={()=>setSharing(true)}/>{sharing&&<ShareSheet data={storyData('fin',{...m,categorias:categories})} onClose={()=>setSharing(false)}/>}</>
   return <section className={'sv-screen sv-game'+(themed?' sv-themed-screen '+(ended?'sv-game-finish':choosing?'sv-game-seal':'sv-game-board'):'')}>
     {themed&&<LatidoBackdrop tint={tint} deco={!ended&&!choosing&&m.fase!=='duelo'}/>}
     {ended&&m.ganador===m.tuId&&<Confetti/>}

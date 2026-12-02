@@ -1,3 +1,5 @@
+import {firstSessionHero} from '../../../lib/suizamenteExperience'
+import {ExperienceSummaryBanner} from './ExperienceFinals'
 import {MusicButton} from './MusicButton'
 import {Icono} from './Icono'
 import {useEffect,useRef,useState} from 'react'
@@ -20,8 +22,8 @@ import {initialModes} from '../../../lib/suizamenteModes'
 const icon=name=><Icono nombre={name}/>
 export function Home(){const {search}=useLocation();return new URLSearchParams(search).get('terminadas')==='1'?<MatchHistory/>:<HomeScene/>}
 function HomeScene(){
- const {player,config,map}=useSv()
- const oneTouch=mejoraActiva(config,'unToque'),playNow=oneTouch||mejoraActiva(config,'wortli'),{data:improvements}=useMejoraSummary(playNow),hero=oneTouch?improvements?.boton:null
+ const {player,config,map,smallNotices}=useSv()
+ const oneTouch=mejoraActiva(config,'unToque'),playNow=oneTouch||mejoraActiva(config,'wortli'),{data:improvements}=useMejoraSummary(playNow),baseHero=oneTouch?improvements?.boton:null
  const {data,error,reload}=useData('partidas',{refreshMs:15000})
  const {data:missions,error:missionError,reload:reloadMissions}=useData('misiones',{refreshMs:30000,reuseCached:true}),{data:league,error:leagueError,reload:reloadLeague}=useData('liga',{refreshMs:30000,reuseCached:true}),{data:day,error:dayError,reload:reloadDay}=useData('dia',{refreshMs:30000,reuseCached:true}),{data:shop,error:shopError,reload:reloadShop}=useData('tienda',{refreshMs:30000,reuseCached:true})
  const gift=useDailyGift(),pack=useOpenPack('/suizamente'),[busy,setBusy]=useState(false),[fault,setFault]=useState(''),lastChange=useRef(player.actualizado_en)
@@ -29,6 +31,8 @@ function HomeScene(){
  const region=config.mapa.regiones[Math.min(map?.region||0,config.mapa.regiones.length-1)],done=map?region.cantones.reduce((n,k)=>n+(map.niveles[k.id]||0),0):null,total=region.cantones.length*config.mapa.nivelesPorCanton
  const style=map?.estilo||config.vueltasMapa.vueltas[Math.min((map?.vuelta||1)-1,config.vueltasMapa.vueltas.length-1)]
  const matches=(data?.partidas||[]).filter(m=>['jugando','buscando'].includes(m.estado)),mine=matches.filter(m=>m.teToca&&m.rival).sort((a,b)=>Date.parse(a.plazo)-Date.parse(b.plazo)),theirs=matches.filter(m=>!m.teToca||!m.rival).sort((a,b)=>Date.parse(a.plazo)-Date.parse(b.plazo))
+ const {data:experienceHistory}=useData('partidas?terminadas=true',{enabled:config.experiencia?.primeraSesion===true,reuseCached:true})
+ const hero=config.experiencia?.primeraSesion&&data&&experienceHistory?firstSessionHero(baseHero,matches,experienceHistory.partidas):baseHero
  const division=league?.reglas.divisiones.find(d=>d.id===league.division),own=league?.filas.find(p=>p.tu),zone=own&&own.destino!==league.division?(league.reglas.divisiones.findIndex(d=>d.id===own.destino)>league.reglas.divisiones.findIndex(d=>d.id===league.division)?' ⬆️':' ⬇️'):''
  const event=data?.evento&&Date.parse(data.evento.fin)>Date.now()?data.evento:null,eventCategory=config.categorias.find(c=>c.id===event?.categoria)
  const completed=missions?.misiones.filter(m=>m.avance>=m.meta).length,sobres=player.inventario?.sobres||0,escudos=player.inventario?.escudos||0,remaining=m=>Math.max(0,config.partida.barraParaSello-m.tuBarra)
@@ -42,9 +46,10 @@ function HomeScene(){
  const tabs=useRef({})
  function selectFilter(value){setFilter(value);try{sessionStorage.setItem(filterKey,value)}catch{/* Storage can be unavailable in private sessions. */}}
  function filterKeys(e){if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const value=e.key==='Home'?'seguir':e.key==='End'?'espera':filter==='seguir'?'espera':'seguir';selectFilter(value);tabs.current[value]?.focus({preventScroll:true})}
- return <section className="sv-screen sv-home-screen sv-home-new"><h1 className="sv-sr-only">Hola, {player.apodo}</h1>
+ return <section className={"sv-screen sv-home-screen sv-home-new"+(config.experiencia?.finales&&smallNotices?.length?" sv-exp-home-summary":"")}><h1 className="sv-sr-only">Hola, {player.apodo}</h1>
   <section className="sv-home-stage sv-home-scene-stage" aria-label="Tu región"><div className="sv-home-scene-backdrop" data-chrome-color="#5FCDE8" aria-hidden="true" dangerouslySetInnerHTML={{__html:HOME_SCENE}}/>
    <header className="sv-home-header"><Link className="sv-home-profile" to="/suizamente/perfil" aria-label={'Tu perfil. Nivel '+player.nivel}><Avatar id={player.jugador_id} name={player.apodo} color={player.color} level={player.nivel}/></Link><span className="sv-home-datum" aria-label={'Racha de '+(player.racha||0)+' días'}><Icono nombre="racha" size={26}/>{player.racha||0}</span><i className="sv-home-separator" aria-hidden="true"/><Link className="sv-home-datum" to="/suizamente/tienda" aria-label={player.monedas+' monedas. Abrir Tienda'}><Icono nombre="moneda" size={26}/>{player.monedas}</Link><i className="sv-home-separator" aria-hidden="true"/><MusicButton home/><i className="sv-home-separator" aria-hidden="true"/><Link className="sv-home-menu" to="/suizamente/menu" aria-label="Menú">☰</Link></header>
+   <ExperienceSummaryBanner/>
    <Link className="sv-home-region" to="/suizamente/mapa" aria-label={'Tu mapa: '+region.nombre+', '+(done??'cargando')+' de '+total+' niveles. Cofre al completarla'}><span className="sv-home-region-name">{region.nombre}</span><span className="sv-home-region-main" aria-hidden="true"><span className="sv-home-minimap"><MapDrawing levels={map?.niveles} region={map?.region} vuelta={map?.vuelta} regionBadge/></span><span className="sv-home-region-bar"><i style={{width:100*(done||0)/total+'%',background:style.colores[3]}}/><b>{done??'…'}/{total}</b></span><Icono nombre="cofre" size={34}/></span></Link>
    <div className="sv-home-accesses left">
     <HomeBadge image={icon('regalo')} tint="#FEEDD1" chip={shop?(shop.regaloDisponible?'¡Ábrelo!':'✓ Mañana'):'…'} green={shop?.regaloDisponible} alert={shop?.regaloDisponible?'!':null} name="Regalo" label={shop?shop.regaloDisponible?'Regalo diario: ábrelo':'Regalo diario: ya lo has abierto. Vuelve mañana':'Regalo diario: cargando'} to={shop&&!shop.regaloDisponible?'/suizamente/tienda':undefined} onClick={openGift} disabled={busy||!shop}/>
@@ -58,7 +63,7 @@ function HomeScene(){
    </div>
 
    <Link className="sv-home-map-target" to="/suizamente/mapa" aria-label={region.nombre+' en 3D: '+(done??'cargando')+' de '+total+' niveles. Abrir el mapa'}><HomeMapPhoto/></Link>
-   <Link className={"sv-home-create"+(hero&&hero.id!=="nueva"?" sv-mj-best":"")} to={hero?.to||"/suizamente/nueva"} aria-label={hero?hero.titulo+(hero.linea?". "+hero.linea:""):undefined}><span className="sv-home-create-ring" aria-hidden="true"><i/></span><span className="sv-home-create-plus" aria-hidden="true">{hero&&hero.id!=="nueva"?"▶︎":"＋"}</span>{hero&&hero.id!=="nueva"?<span className="sv-mj-best-text"><b>{hero.titulo}</b><small>{hero.linea}</small></span>:"Nueva partida"}</Link>
+   <Link className={"sv-home-create"+(hero&&(hero.id!=="nueva"||!!hero.linea)?" sv-mj-best":"")} to={hero?.to||"/suizamente/nueva"} aria-label={hero?hero.titulo+(hero.linea?". "+hero.linea:""):undefined}><span className="sv-home-create-ring" aria-hidden="true"><i/></span><span className="sv-home-create-plus" aria-hidden="true">{hero&&(hero.id!=="nueva"||!!hero.linea)?"▶︎":"＋"}</span>{hero&&(hero.id!=="nueva"||hero.linea)?<span className="sv-mj-best-text"><b>{hero.titulo}</b><small>{hero.linea}</small></span>:"Nueva partida"}</Link>
   </section>
   {playNow&&<MejoraModes modes={improvements?.modos||initialModes(config)}/>}
   <section className="sv-home-matches" aria-label="Tus partidas">

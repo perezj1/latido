@@ -777,3 +777,12 @@ persistentes o al dibujar la pantalla muestran un botón para reintentar. Sin
 conexión espera a recuperarla. No recarga pantallas sanas al navegar ni por
 fallos de precargas en segundo plano. Detalles y pruebas en
 `PREGUNTA-DIA-RESULTADO-IMPLEMENTACION.md`.
+
+Las cinco propuestas de Experiencia se controlan de forma independiente con
+`experiencia.mapaRegiones`, `juegaAhora`, `finales`, `compartir` y `primeraSesion`.
+Latido ha pedido activarlas para probarlas en producción. Apagadas, conservan
+las vistas anteriores. Visitar regiones solo cambia la cámara y el estado local;
+abrir cofres y sobres usa las operaciones y premios existentes. Compartir crea
+imágenes locales y no concede premios. Las novedades pequeñas se agrupan por
+cuenta y se confirman con la cola de lectura existente. No añade SQL ni rutas.
+Archivos, pruebas y capturas en `EXPERIENCIA-IMPLEMENTACION.md`.

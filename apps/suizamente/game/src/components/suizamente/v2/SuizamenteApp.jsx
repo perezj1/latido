@@ -1,3 +1,4 @@
+import {smallExperienceNotice,savedExperienceNotices,saveExperienceNotices} from '../../../lib/suizamenteExperience'
 import {IconScope,IconText} from './Icono'
 import {lazy,Suspense,useCallback,useEffect,useRef,useState} from 'react'
 import {Link,Navigate,Route,Routes,useLocation} from 'react-router-dom'
@@ -23,7 +24,8 @@ import './screenChrome.css'
 import {Feedback,InstallMetadata} from './Finish'
 import {Missions,LapComplete} from './Duration'
 import {InstallBanner} from './InstallBanner'
-import {MomentProvider} from './Moment'
+import {MomentProvider,momentSeen,rememberMoment} from './Moment'
+import {queueMomentReads,flushMomentReads} from './momentReads'
 import {MomentArrival} from './MomentArrival'
 import {PushPrompt} from './PushPrompt'
 import {isAbsenceNotice} from './moments'
@@ -97,7 +99,10 @@ export default function SuizamenteApp(){
   const latestSettings=useRef(settings)
   latestSettings.current=settings
   const [opening,setOpening]=useState(()=>!sessionStorage.getItem('suizamente:apertura'))
-  const [notices,setNotices]=useState([])
+  const [notices,setNotices]=useState([]),[smallNotices,setSmallNotices]=useState([]),summaryOwner=useRef(user?.id)
+  summaryOwner.current=user?.id
+  const pushSmallNotices=useCallback((items,actor=summaryOwner.current)=>{const owner=summaryOwner.current;if(actor!==owner)return;const all=savedExperienceNotices(owner),next=[...all,...items.filter(n=>!all.some(p=>p.id===n.id))];saveExperienceNotices(owner,next);setSmallNotices(next)},[])
+  const clearSmallNotices=useCallback(ids=>{const owner=summaryOwner.current,next=savedExperienceNotices(owner).filter(n=>!ids.includes(n.id));saveExperienceNotices(owner,next);setSmallNotices(next)},[])
   const [arrival,setArrival]=useState(null)
   const arrivalSettled=useCallback(owner=>setArrival({owner,key:location.key}),[location.key])
   const [avatars,setAvatars]=useState({})
@@ -136,10 +141,12 @@ export default function SuizamenteApp(){
   const configRevision=useRef(-1)
   const refreshConfig=useCallback(async()=>{const d=await szApi('config',{fresh:true});configRevision.current=d.version??0;setConfig(d)},[])
   const seen=useRef(new Set())
-  const currentPlayer=useRef(null)
+  const currentPlayer=useRef(null),lastPlayerSnapshot=useRef(null)
+  const presentSmall=useCallback((owner,items)=>{if(owner!==summaryOwner.current)return;const fresh=items.filter(n=>smallExperienceNotice(n)&&!momentSeen(owner,'experiencia:'+n.id));if(!fresh.length)return;fresh.forEach(n=>rememberMoment(owner,'experiencia:'+n.id));pushSmallNotices(fresh,owner);queueMomentReads(owner,fresh,[]);flushMomentReads(owner)},[pushSmallNotices])
   const finishOpening=useCallback(()=>{sessionStorage.setItem('suizamente:apertura','1');setOpening(false)},[])
   useEffect(()=>{if(entered&&ready&&player&&opening)finishOpening()},[entered,ready,!!player,opening,finishOpening])
   const savePlayer=useCallback(data=>{
+    if(data.novedades)lastPlayerSnapshot.current=data
     if(data.avatares)setAvatars(old=>mergeAvatars(old,data.avatares))
     const old=currentPlayer.current,next=data.jugador
     if(old&&next&&old.jugador_id===next.jugador_id&&Date.parse(old.actualizado_en)>Date.parse(next.actualizado_en))return
@@ -162,13 +169,15 @@ export default function SuizamenteApp(){
       const fresh=(data.novedades||[]).filter(n=>!isAbsenceNotice(n)&&!seen.current.has(data.jugador.jugador_id+':'+n.id))
       if(fresh.length){
         fresh.forEach(n=>seen.current.add(data.jugador.jugador_id+':'+n.id))
-        setNotices(old=>[...old,...fresh])
+        if(config?.experiencia?.finales){presentSmall(data.jugador.jugador_id,fresh);setNotices(old=>[...old,...fresh.filter(n=>!smallExperienceNotice(n))])}else setNotices(old=>[...old,...fresh])
         szApi('novedades/leer',{method:'POST',body:{ids:fresh.map(n=>n.id)}}).catch(()=>{})
       }
     }
     window.addEventListener(SV_STATE,update)
     return()=>window.removeEventListener(SV_STATE,update)
-  },[user?.id,savePlayer,refreshConfig])
+  },[user?.id,savePlayer,refreshConfig,config?.experiencia?.finales,ready,presentSmall])
+  useEffect(()=>{const snapshot=lastPlayerSnapshot.current;if(ready&&player&&config?.experiencia?.finales&&snapshot?.jugador?.jugador_id===player.jugador_id)presentSmall(player.jugador_id,snapshot.novedades||[])},[ready,player?.jugador_id,config?.experiencia?.finales,presentSmall])
+  useEffect(()=>{if(!config?.experiencia?.finales)return;const small=notices.filter(smallExperienceNotice);if(!small.length)return;pushSmallNotices(small);setNotices(old=>old.filter(n=>!smallExperienceNotice(n)))},[config?.experiencia?.finales,notices,pushSmallNotices])
   useEffect(()=>{
     if(!notices.length)return
     const timer=setTimeout(()=>setNotices(old=>old.slice(1)),['nivel','logro','sello','mision'].includes(notices[0].tipo)?3000:10000)
@@ -184,7 +193,7 @@ export default function SuizamenteApp(){
     if(authLoading)return
     let active=true
     setReady(false);setPlayer(null);setError('')
-    currentPlayer.current=null;setMap(null);setNotices([]);setAvatars({})
+    currentPlayer.current=null;setMap(null);setNotices([]);setSmallNotices(savedExperienceNotices(user?.id));setAvatars({})
     if(!entered){setReady(true);return}
     ;(async()=>{
       if(user&&localStorage.getItem('suizamente:invitado-con-datos')){
@@ -247,7 +256,7 @@ export default function SuizamenteApp(){
   const admin=location.pathname.startsWith('/suizamente/admin'),showNavigation=!wordScreen&&!resetting&&!onboarding&&entered&&!!player&&ready&&!questionVisible&&!playing&&!rewardScreen
   const activeTab=['mapa','album','tienda','amigos'].find(tab=>location.pathname.startsWith('/suizamente/'+tab))||'inicio'
   const homePushReady=entered&&ready&&!onboarding&&!opening&&arrival?.owner===user?.id&&arrival?.key===location.key&&/^\/suizamente\/?$/.test(location.pathname)&&!location.search
-  return <SuizamenteContext.Provider value={{player,map,config,user,avatarUrl,avatars,latidoName:profileName,capabilities,refreshConfig,settings,reduced,savePlayer,updateSettings,signOut,setQuestionVisible,setAudioQuestionVisible}}><MomentProvider reduced={reduced} owner={player?.jugador_id}><MomentArrival enabled={!resetting&&!onboarding&&entered&&ready&&!!config&&!opening} onSettled={arrivalSettled}/>{homePushReady&&<PushPrompt key={user.id} enabled/>}<div className={'sv-root'+(admin?' sv-admin-root':'')+(showNavigation?' sv-has-nav':'')} onPointerDownCapture={warmLink} onFocusCapture={warmLink}>
+  return <SuizamenteContext.Provider value={{player,map,config,user,smallNotices,clearSmallNotices,pushSmallNotices,avatarUrl,avatars,latidoName:profileName,capabilities,refreshConfig,settings,reduced,savePlayer,updateSettings,signOut,setQuestionVisible,setAudioQuestionVisible}}><MomentProvider reduced={reduced} owner={player?.jugador_id}><MomentArrival enabled={!resetting&&!onboarding&&entered&&ready&&!!config&&!opening} onSettled={arrivalSettled}/>{homePushReady&&<PushPrompt key={user.id} enabled/>}<div className={'sv-root'+(admin?' sv-admin-root':'')+(showNavigation?' sv-has-nav':'')} onPointerDownCapture={warmLink} onFocusCapture={warmLink}>
     <Feedback music={ready&&!!config&&!authLoading&&backgroundMusicFor({pathname:location.pathname,onboarding,opening:opening&&onboarding,question:audioQuestionVisible})}/><InstallMetadata/>
     <InstallBanner hidden={wordScreen||onboarding||playing||rewardScreen||questionVisible&&/^\/suizamente\/(minuto|espejo)\//.test(location.pathname)||location.pathname==='/suizamente/perfil/nuevo'}/>
     {authLoading||resetting?<Loading/>:onboarding&&config?<Suspense fallback={<Loading/>}><Onboarding/></Suspense>:!entered?<Login/>:error?<section className="sv-screen"><div className="sv-welcome"><Logo size={90}/><h1>No se pudo abrir Suizamente</h1><p role="alert">{error}</p><Button onClick={()=>setRetry(n=>n+1)}>Reintentar</Button></div></section>:!config||!ready||!player&&!profileMetaLoaded?<Loading/>:

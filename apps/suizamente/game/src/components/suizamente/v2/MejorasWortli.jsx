@@ -1,3 +1,4 @@
+import {ExperienceCollectedNotices} from './ExperienceFinals'
 import {useEffect,useRef,useState} from 'react'
 import {useSv} from './Context'
 import {Button,Card} from './Shared'
@@ -43,6 +44,7 @@ export function Wortli(){
    </>:<>
     <div className={'sv-wt-finish'+(won?' won':' lost')}><div className="sv-wt-finish-title"><h2>{won?(bagMode?'¡Resuelta!':'¡Palabra resuelta!'):bagMode?'Se vació la bolsa':state.estado==='rendida'?'Otra palabra te espera':'Se acabaron los puntos'}</h2><Language id={state.idioma}/></div>{!won&&<small>Era…</small>}<div className="sv-wt-answer" aria-label={state.palabra}>{[...state.palabra.toLocaleUpperCase('de-CH')].map((l,i)=><span className={!won&&!state.casillas[i]?'missing':''} key={i}>{l}</span>)}</div><b className="sv-wt-definition" data-sz-content><span>{state.emoji}</span> {state.significado}</b><p data-sz-content>{state.dato}</p></div>
     {bagMode?<BagResult state={state} rules={rules} burst={burst} reduced={reduced}/>:won?<Card className="sv-wt-account"><h2>Te llevas</h2>{state.premio?.monedas!==undefined?<strong><span><Icono nombre="moneda"/> +{state.premio.monedas}</span><span><Icono nombre="xp"/> +{state.premio.xp} XP</span></strong>:<p>Esta partida conserva el límite de premios de su versión anterior.</p>}<p>Puntos: {initial} − {state.fallos} fallos × {rules.fallo} − {state.pistasCasillas} casillas × {state.costeCasilla}{state.significadoComprado?' − '+rules.significado+' de significado':''}{state.resolverFallos?' − '+state.resolverFallos+' intentos × '+rules.resolverMal:''} = <b>{points}</b>{rules.puntosPorMoneda&&<> → <Icono nombre="moneda"/> {state.premio?.monedas??0}, una por cada {rules.puntosPorMoneda}</>}</p></Card>:<Card><p>Esta vez no hay monedas{state.premio?.xp?<>, pero te llevas <Icono nombre="xp"/> +{state.premio.xp} XP por jugar</>:''}, y nunca pierdes monedas tuyas.</p></Card>}
+    {config.experiencia?.finales&&<ExperienceCollectedNotices card/>}
     {!bagMode&&state.porcentaje!==null&&<p className="sv-wt-note">El {state.porcentaje} % resolvió esta palabra.</p>}
     <Button disabled={busy} onClick={begin}>▶︎ Otra palabra</Button>{!bagMode&&won?<Button tone="quiet" onClick={share}><Icono nombre="compartir"/> Compartir</Button>:<Button tone="quiet" to="/suizamente">{bagMode?'Volver':'Volver a Inicio'}</Button>}
    </>}

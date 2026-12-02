@@ -14,10 +14,10 @@ export async function flatMapPhoto(state,config,selected){
   const host=document.createElement('div');host.style.cssText='position:fixed;left:-3000px;top:0;width:400px;height:320px';host.append(svg);document.body.append(host)
   try{const b=svg.getBBox();svg.setAttribute('viewBox',`${b.x-5} ${b.y-5} ${b.width+10} ${b.height+10}`);return {foto:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg)),ajuste:'contener'}}finally{host.remove()}
 }
-export async function scenePhoto(state,config,{selected,whole=false}={}){
+export async function scenePhoto(state,config,{selected,whole=false,decorations=true,onlySelected=false}={}){
   try{
-    const [{Mapa3D},datos]=await loadMapAssets(),regiones=config.mapa.regiones.map(r=>({c:r.cantones.map(k=>k.id)}))
-    if(config.mejoras?.decorar?.activo){
+    const [{Mapa3D},all]=await loadMapAssets(),datos=onlySelected&&selected?{...all,cantones:{[selected]:all.cantones[selected]}}:all,regiones=config.mapa.regiones.map(r=>({c:r.cantones.map(k=>k.id)}))
+    if(decorations&&config.mejoras?.decorar?.activo){
       const [{szApi},{loadDecorations}]=await Promise.all([import('../../../lib/suizamenteV2'),import('../../../lib/suizamenteDecoraciones')]),data=await szApi('mejoras/decorar'),placed=data.puestas.filter(h=>h.vuelta===state.vuelta)
       if(placed.length){
         const engine=await loadDecorations(),host=document.createElement('div');host.style.cssText='position:fixed;left:-600px;top:0;width:400px;height:'+(whole?'320':'400')+'px';document.body.append(host);let world

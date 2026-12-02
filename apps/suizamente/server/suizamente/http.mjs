@@ -25,7 +25,7 @@ const methods = {
   'POST denuncias':'denunciar','POST reportes':'reportar',
   'GET misiones':'misiones','POST misiones/cambiar':'cambiar_mision','GET liga':'liga','GET mapa/vuelta':'vuelta',
 }
-export function createSuizamenteHandler({ fetchImpl = fetch,mejorasConfig=()=>getSuizamenteConfig().juego.mejoras,negociosConfig=()=>getSuizamenteConfig().juego.negocios,barraCanton=()=>getSuizamenteConfig().juego.mapa.barraCanton,payments=createBusinessPayments({fetchImpl}),mysteryToday=()=>undefined } = {}) {
+export function createSuizamenteHandler({ fetchImpl = fetch,experienciaConfig=()=>getSuizamenteConfig().juego.experiencia,mejorasConfig=()=>getSuizamenteConfig().juego.mejoras,negociosConfig=()=>getSuizamenteConfig().juego.negocios,barraCanton=()=>getSuizamenteConfig().juego.mapa.barraCanton,payments=createBusinessPayments({fetchImpl}),mysteryToday=()=>undefined } = {}) {
   return async function handler(req, res) {
     const send = (status, data) => {
       res.statusCode = status
@@ -162,7 +162,7 @@ export function createSuizamenteHandler({ fetchImpl = fetch,mejorasConfig=()=>ge
         return send(503, { error:'No se pudo completar la acción. Inténtalo otra vez.' })
       }
       if (data?.conflicto) return send(409, { error:'El turno ha caducado', partida:data.partida })
-      if(action==='config')data={...data,preguntaDia:getSuizamenteConfig().juego.preguntaDia,mejoras:publicImprovementFlags(mejorasConfig(),mysteryToday()),mapa:{...data.mapa,barraCanton:barraCanton()},negocios:businessConfig}
+      if(action==='config')data={...data,experiencia:experienciaConfig(),preguntaDia:getSuizamenteConfig().juego.preguntaDia,mejoras:publicImprovementFlags(mejorasConfig(),mysteryToday()),mapa:{...data.mapa,barraCanton:barraCanton()},negocios:businessConfig}
       return send(200, data)
     } catch (error) {
       if(error.status)return send(error.status,{error:error.message})
