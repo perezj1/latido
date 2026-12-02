@@ -75,6 +75,11 @@ dice «Sin turnos»; los retos recibidos conservan su texto personal. El selecto
 de regiones muestra la flecha en un círculo azul y «Añadir mi negocio» usa el
 icono propio `tuNegocio`, manteniendo sus destinos y acciones.
 
+Por indicación de Latido, se unifica también el resto de la identidad de
+Negocios con `tuNegocio`: presentación gratuita y de pago, filas de negocio,
+fichas, plazas y marcadores del mapa. Las figuras 3D y sus miniaturas siguen
+representando el tipo y el color elegidos por cada negocio.
+
 ## Límites de verificación
 
 Los diálogos y los nombres accesibles se prueban con teclado, Escape, foco y
