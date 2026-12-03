@@ -5,6 +5,28 @@ Los dos interruptores están en `true` en `server/suizamente/data/juego.json`:
 los ejemplos de MODOS.md, sección 6, autorizados por Latido para esta entrega.
 No se cambian las claves anteriores ni el banco de preguntas publicado.
 
+## Cambio de tema al fallar
+
+Por indicación posterior de Latido, `modos.masOMenos.cambiarTemaAlFallar` está en
+`true`. En las rondas normales, un fallo conserva lo ya contestado y prepara las
+comparaciones restantes empezando por otro tema y dos cosas que aún no han
+salido en esa ronda. No termina la ronda, no altera los aciertos ni sus premios.
+La nueva selección queda guardada: reintentar una respuesta o cambiar de
+dispositivo no vuelve a sortearla. También se aplica a rondas que ya estaban
+abiertas antes de instalar esta actualización.
+
+Las pills se muestran al revelar la cifra: «Sale» para la de arriba y «Se queda»
+para la de abajo cuando vaya a pasar arriba. Si la siguiente comparación cambia
+de tema se indica «Nuevo tema», con su nombre debajo; al terminar, «Fin de ronda».
+Los retos conservan las diez comparaciones y su orden, incluso cuando alguien
+falla, para que ambas personas reciban exactamente la misma secuencia.
+
+Esta actualización añade `supabase/suizamente_v57_masmenos_cambio_tema.sql`;
+no modifica v55 ni v56. Se instala después de ambas y admite repetición.
+Si se vuelve a generar contenido/configuración, el script escribe
+`supabase/suizamente_modos_datos_actualizar.sql` para conservar intacta la
+migración v56 ya publicada.
+
 ## Contenido
 
 Verdadero o falso: **469 frases**, 369 de los manuales de Latido con su id `v_…`
@@ -89,8 +111,8 @@ advierte y el servidor no usa contenido sin revisar.
   su funcionamiento. Los siete iconos se añaden al sprite sin regenerarlo, y los
   77 símbolos anteriores se conservan íntegros.
 
-Aplicar v55 y después v56 al mismo proyecto Supabase antes de publicar el frontend.
-Las dos migraciones admiten repetición. Las rondas caducan a medianoche de Zúrich;
+Aplicar v55, v56 y después v57 al mismo proyecto Supabase antes de publicar el frontend.
+Las tres migraciones admiten repetición. Las rondas caducan a medianoche de Zúrich;
 los premios se anotan una vez con motivo `modo-verdadero`/`modo-masmenos` y ref de
 la ronda. Las tres primeras rondas terminadas por modo y día dan premio. Un reto
 con una frase ya vista ese día en una partida se puede abrir al día siguiente,

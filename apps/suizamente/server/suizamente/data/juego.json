@@ -1134,6 +1134,7 @@
   },
   "masOMenos": {
     "activo": true,
+    "cambiarTemaAlFallar": true,
     "cifras": 10,
     "temasPorRonda": 3,
     "diasSinRepetir": 30,

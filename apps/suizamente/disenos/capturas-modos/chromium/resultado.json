@@ -8,5 +8,7 @@
   "dates": true,
   "noPrematureAnswers": true,
   "offScreens": true,
-  "errors": []
+  "errors": [],
+  "cambioTemaTrasFallo": true,
+  "pills": true
 }
