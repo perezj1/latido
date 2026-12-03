@@ -1,7 +1,7 @@
 import {useEffect,useState} from 'react'
 import {useNavigate} from 'react-router-dom'
 import {useSv} from './Context'
-import {Avatar,Button,Card,Earnings,LatidoBackdrop,Sheet,Stamps} from './Shared'
+import {Avatar,Button,Card,Earnings,LatidoBackdrop,Stamps} from './Shared'
 import {Icono,IconText} from './Icono'
 import {useData} from './useData'
 import {useMoment} from './Moment'
@@ -13,13 +13,6 @@ import './experience.css'
 export function ExperienceActionGroup({active,children}){return active?<div className="sv-exp-final-secondary">{children}</div>:<>{children}</>}
 const noticeText=n=>String(n.datos?.texto||n.texto||'').replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u,'')
 export function ExperienceNoticeList({items=[]}){return items.length?<ul className="sv-exp-notice-list">{items.map(n=><li key={n.id}><Icono nombre={n.tipo==='logro'?'trofeo':n.tipo==='liga'?'pradera':n.tipo==='nivel'?'xp':n.tipo==='mision'?'misiones':'moneda'} size={30}/><span><b><IconText>{noticeText(n)}</IconText></b>{n.datos?.detalle&&<small><IconText>{n.datos.detalle}</IconText></small>}</span></li>)}</ul>:null}
-export function ExperienceSummaryBanner(){
- const {config,smallNotices=[],clearSmallNotices}=useSv(),[open,setOpen]=useState(false)
- if(!config.experiencia?.finales||!smallNotices.length)return null
- const types=[...new Set(smallNotices.map(n=>({mision:'Misión',logro:'logro',liga:'liga',nivel:'nivel'}[n.tipo]||'monedas')))]
- const close=()=>{clearSmallNotices(smallNotices.map(n=>n.id));setOpen(false)}
- return <><div className="sv-exp-summary-banner" role="status"><Icono nombre="regalo" size={28}/><span><b>{smallNotices.length} novedades</b><small>{new Intl.ListFormat('es').format(types)}</small></span><button onClick={()=>setOpen(true)}>Ver</button><button aria-label="Cerrar novedades" onClick={close}>✕</button></div>{open&&<Sheet title="Lo que has conseguido" onClose={close} footerClose={false}><p>Ya está en tu cuenta</p><ExperienceNoticeList items={smallNotices}/><Button onClick={close}>Seguir</Button></Sheet>}</>
-}
 export function useCollectedNotices(active){
  const {smallNotices=[],clearSmallNotices}=useSv(),[items,setItems]=useState([])
  useEffect(()=>{if(!active||!smallNotices.length)return;setItems(old=>[...old,...smallNotices.filter(n=>!old.some(p=>p.id===n.id))]);clearSmallNotices(smallNotices.map(n=>n.id))},[active,smallNotices,clearSmallNotices])

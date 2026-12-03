@@ -17,6 +17,8 @@ probarlos en producción. Cada uno admite `false` independientemente.
   `MejorasEspejo.jsx`, `MejorasMisterio.jsx`, `MejorasWortli.jsx`,
   `Duels.jsx`, `Rewards.jsx` y `SuizamenteApp.jsx`:
   finales, cofre dentro del resumen, sobre explícito y novedades agrupadas.
+  Inicio no muestra el aviso de novedades ni reserva espacio para él; los avisos
+  pequeños siguen disponibles en los resúmenes de resultados.
   Las confirmaciones de lectura reutilizan la cola existente con reintento.
 - `ExperienceShare.jsx`, `experienceStory.js`, `ShareImage.jsx` y `mapPhotos.js`:
   imágenes locales 390 × 693, radios, apodo opcional y fotos del cantón sin
