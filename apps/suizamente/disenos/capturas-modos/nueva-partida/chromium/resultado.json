@@ -1,0 +1,14 @@
+{
+  "engine": "chromium",
+  "home": true,
+  "modeRoutes": true,
+  "rouletteBack": true,
+  "mirrorPlayed": true,
+  "badges": true,
+  "resume": true,
+  "dark": true,
+  "small": true,
+  "singleModes": true,
+  "offScreens": true,
+  "errors": []
+}

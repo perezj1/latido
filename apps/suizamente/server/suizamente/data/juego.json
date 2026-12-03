@@ -1116,6 +1116,11 @@
   }
  },
  "modos": {
+    "nuevaPartida": {
+      "activo": true,
+      "ordenSolo": ["misterio", "verdaderoFalso", "masOMenos", "minuto", "wortli"],
+      "ordenParaDos": ["espejo"]
+    },
   "_leeme": "MODOS.md. Valores de ejemplo autorizados por Latido el 3 de diciembre de 2026. Configurables sin cambiar el código.",
   "verdaderoFalso": {
     "activo": true,

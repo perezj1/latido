@@ -9,6 +9,7 @@ import {notify} from '../../../lib/suizamenteNotices'
 import {useData} from './useData'
 import {LoadingCards} from '../../../../Loading'
 import './newGame.css'
+import {modesPageEnabled,roulettePath} from '../../../lib/suizamenteModes'
 
 export function NewGame({invitation}){
  const {user,config}=useSv(),navigate=useNavigate()
@@ -21,7 +22,7 @@ export function NewGame({invitation}){
  const term=query.trim().toLocaleLowerCase('es'),local=friends.filter(p=>p.apodo.toLocaleLowerCase('es').includes(term.replace(/^@/,'')))
  const results=term?[...new Map([...local,...players].map(p=>[p.id,friends.find(f=>f.id===p.id)||p])).values()].sort((a,b)=>Number(!!b.online)-Number(!!a.online)):friends.slice(0,3)
  const matchWith=p=>matchData?.partidas.find(m=>['jugando','buscando'].includes(m.estado)&&m.rival?.id===p.id)
- const login=()=>navigate('/auth?next='+encodeURIComponent('/suizamente/nueva'))
+ const login=()=>navigate('/auth?next='+encodeURIComponent(roulettePath(config)))
  function prepareInvite(){
   if(!inviteRequest.current){setInviteLoading(!peekInvitation(user.id));inviteRequest.current=prepareInvitation(user.id,'game',config.partida.invitacionDias).then(data=>{const url=location.origin+data.enlace;setInvite(url);return url}).catch(e=>{inviteRequest.current=null;throw e}).finally(()=>setInviteLoading(false))}
   return inviteRequest.current
@@ -49,12 +50,12 @@ export function NewGame({invitation}){
   return <div role="listitem" key={p.id}>{match?<Link className="sv-np-friend" aria-label={label} to={'/suizamente/partida/'+match.id}>{content}</Link>:<button type="button" className="sv-np-friend" aria-label={label} disabled={busy||!matchData} onClick={()=>start(p.id)}>{content}</button>}</div>
  }
  const problem=error||matchesError||friendsError
- return <section className={'sv-screen sv-lobby'+(!invitation?' sv-new-game':'')}><Header title={invitation?'Te han invitado':'Nueva partida'} right={!invitation?<Wallet/>:undefined}/>
+ return <section className={'sv-screen sv-lobby'+(!invitation?' sv-new-game':'')}><Header title={invitation?'Te han invitado':modesPageEnabled(config)?<><Icono nombre="ruleta" size={26}/>Elige rival</>:'Nueva partida'} backTo={!invitation&&modesPageEnabled(config)?'/suizamente/nueva':undefined} right={!invitation?<Wallet/>:undefined}/>
   {invitation?<div className="sv-content"><Card className="sv-empty"><span aria-hidden="true">📨</span><h2>Tu partida te espera</h2><p>Acepta la invitación y juega tu primer turno.</p><Button disabled={busy} onClick={()=>start(invitation)}>▶ Aceptar invitación</Button></Card></div>:<div className="sv-np-sections">
    <section aria-labelledby="sv-np-amigos" className="sv-np-section">
     <div className="sv-np-heading"><Icono nombre="amigos" size={26}/><h2 id="sv-np-amigos">Tus amigos</h2>{online>0&&<span className="sv-np-online"><i aria-hidden="true"/>{online} en línea</span>}</div>
     <label className="sv-np-search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg><input type="search" aria-label="Buscar entre tus amigos y en Latido" placeholder="Busca por nombre o @usuario" value={query} onChange={e=>setQuery(e.target.value)} disabled={!user}/></label>
-    {!user?<Link className="sv-np-login" to={'/auth?next='+encodeURIComponent('/suizamente/nueva')}>Entra con Latido para buscar jugadores</Link>:!friendData&&!friendsError?<LoadingCards label="Cargando tus amigos"/>:<div role="list" aria-label={term?'Jugadores encontrados':'Tus amigos'} className="sv-np-friends" aria-busy={searching}>
+    {!user?<Link className="sv-np-login" to={'/auth?next='+encodeURIComponent(roulettePath(config))}>Entra con Latido para buscar jugadores</Link>:!friendData&&!friendsError?<LoadingCards label="Cargando tus amigos"/>:<div role="list" aria-label={term?'Jugadores encontrados':'Tus amigos'} className="sv-np-friends" aria-busy={searching}>
      {results.map(friend)}{!results.length&&!searching&&<p role="listitem" className="sv-np-empty">{term?'No encontramos ese apodo. Prueba otro o comparte una invitación.':'Invita a alguien de Latido para jugar.'}</p>}
      {!term&&friends.length>3&&<div role="listitem"><Link className="sv-np-more" to="/suizamente/amigos">Ver tus {friends.length} amigos <span aria-hidden="true">›</span></Link></div>}
     </div>}

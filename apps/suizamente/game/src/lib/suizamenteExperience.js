@@ -1,3 +1,4 @@
+import {roulettePath} from './suizamenteModes.js'
 export const experienceOn=(config,key)=>config?.experiencia?.[key]===true
 export const smallExperienceNotice=n=>['mision','logro','liga','nivel','carta_repetida','cartas_repetidas','duplicada'].includes(n.tipo)
 const summaryKey=owner=>'suizamente:experiencia:resumen:'+owner
@@ -9,8 +10,8 @@ export function regionStates(config,map,decorations=[]){return config.mapa.regio
  const done=region.cantones.reduce((n,k)=>n+(map.niveles[k.id]||0),0),total=region.cantones.length*config.mapa.nivelesPorCanton
  return {...region,index,done,total,current:index===map.region,complete:index<map.region&&done===total,decorations:decorations.filter(d=>d.vuelta===map.vuelta&&region.cantones.some(k=>k.id===d.canton)).length}
 })}
-export function firstSessionHero(hero,matches=[],history=[]){
- if(!matches.length&&!history.length)return {id:'nueva',titulo:'Juega tu primera partida',linea:'Empiezas tú: gira la ruleta',to:'/suizamente/nueva'}
+export function firstSessionHero(hero,matches=[],history=[],config){
+ if(!matches.length&&!history.length)return {id:'nueva',titulo:'Juega tu primera partida',linea:'Empiezas tú: gira la ruleta',to:roulettePath(config)}
  if(hero?.id==='misterio'&&!nextTurn(matches)){
   // Existing list is ordered by creation descending within each turn group.
   const waiting=matches.find(m=>m.estado==='jugando'&&!m.teToca&&m.rival)

@@ -4,6 +4,7 @@ import {mejoraRoute} from './mejoras-routes.mjs'
 import {modoRoute} from './modos-routes.mjs'
 import {negocioRoute} from './negocios-routes.mjs'
 import {createBusinessPayments,isBusinessPaymentRoute} from './negocios-pagos.mjs'
+import {modePageView} from './modos-pagina.mjs'
 
 const COOKIE = 'szm_invitado'
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
@@ -18,7 +19,7 @@ const methods = {
   'GET tienda':'tienda', 'POST tienda/comprar':'comprar', 'POST tienda/regalo':'regalo',
   'GET mapa':'mapa', 'POST mapa/construir':'construir',
   'GET album':'album', 'POST sobres':'abrir_sobre',
-  'GET nueva':'nueva','GET config':'config','GET capacidades':'capacidades','GET portada':'portada',
+  'GET nueva':'nueva','GET modos/pagina':'modos_pagina','GET config':'config','GET capacidades':'capacidades','GET portada':'portada',
   'GET dia':'dia','POST dia/voto':'votar_dia','GET amigos':'amigos','GET amigos/buscar':'buscar','POST amigos':'amistad',
   'POST amigos/invitaciones':'invitar_amigo','POST amigos/invitaciones/aceptar':'aceptar_amigo',
   'GET ranking':'ranking','GET libreta':'libreta','PUT libreta':'guardar_dato',
@@ -51,6 +52,7 @@ export function createSuizamenteHandler({ fetchImpl = fetch,modosConfig=()=>getS
       if (!['GET','POST','PUT','DELETE'].includes(req.method)) return send(405, { error:'Método no disponible' })
       if (req.method !== 'GET' && req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) return send(403, { error:'Origen no permitido' })
       let action = methods[req.method + ' ' + route]
+      if(action==='modos_pagina'&&modosConfig()?.nuevaPartida?.activo!==true)return send(404,{error:'Ruta no disponible'})
       const improvement=mejoraRoute(req.method,route)
       if(improvement)action='mejoras'
       const soloMode=modoRoute(req.method,route)
@@ -130,7 +132,7 @@ export function createSuizamenteHandler({ fetchImpl = fetch,modosConfig=()=>getS
       const rpc=async(operation,parameters)=>{
         const rpcBody=JSON.stringify({p_action:soloMode?.action||business?.action||improvement?.action||operation,p_args:parameters,p_guest_id:session.id,p_guest_token:session.token})
         for(let attempt=0;;attempt++){
-          const response=await fetchImpl(endpoint + '/rest/v1/rpc/'+(soloMode?'suizamente_modos':business?'suizamente_negocios':improvement?'suizamente_mejoras':focusedRead?'suizamente_lectura':'suizamente_v2'), {
+          const response=await fetchImpl(endpoint + '/rest/v1/rpc/'+(action==='modos_pagina'?'suizamente_modos_pagina':soloMode?'suizamente_modos':business?'suizamente_negocios':improvement?'suizamente_mejoras':focusedRead?'suizamente_lectura':'suizamente_v2'), {
             method:'POST',
             headers:{ apikey:anon, Authorization:operation==='config'?'Bearer '+anon:auth || 'Bearer ' + anon, 'Content-Type':'application/json' },
             body:rpcBody,
@@ -167,6 +169,7 @@ export function createSuizamenteHandler({ fetchImpl = fetch,modosConfig=()=>getS
       }
       if (data?.conflicto) return send(409, { error:'El turno ha caducado', partida:data.partida })
       if(action==='config')data={...data,modos:modosConfig(),experiencia:experienciaConfig(),preguntaDia:getSuizamenteConfig().juego.preguntaDia,mejoras:publicImprovementFlags(mejorasConfig(),mysteryToday()),mapa:{...data.mapa,barraCanton:barraCanton()},negocios:businessConfig}
+      if(action==='modos_pagina')data=modePageView(data,modosConfig(),mejorasConfig())
       return send(200, data)
     } catch (error) {
       if(error.status)return send(error.status,{error:error.message})

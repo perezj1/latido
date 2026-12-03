@@ -1,4 +1,9 @@
 // Labels can render with the public configuration; personal counters arrive later.
+export const modesPageEnabled=config=>config?.modos?.nuevaPartida?.activo===true
+export const roulettePath=config=>modesPageEnabled(config)?'/suizamente/nueva/ruleta':'/suizamente/nueva'
+export const modeDescriptions={minuto:'Acierta todo lo que puedas en 60 s',wortli:'Adivina una palabra en alemán o suizo alemán',misterio:'Uno nuevo cada día. Descúbrelo con pistas',espejo:'Las mismas preguntas, cada persona cuando quiera',ruleta:'Gira la ruleta y juega contra un rival'}
+export const modeDescription=m=>['verdadero','masmenos','minuto'].includes(m.id)?m.linea||modeDescriptions[m.id]:modeDescriptions[m.id]
+export const modeChip=m=>m.ficha??(['verdadero','masmenos'].includes(m.id)?(m.nuevo?'Nuevo':''):m.id==='wortli'?'Letra a letra':m.id==='espejo'&&(!m.linea||m.linea==='Las mismas preguntas, cuando quieras')?'Sin turnos':m.linea)
 export function homeModes(modes){
  const order=['wortli','verdadero','masmenos','minuto','ruleta','misterio','espejo']
  const items=[...modes.filter(m=>m.id!=='ruleta'),{id:'ruleta',nombre:'Ruleta',linea:'Empieza una partida nueva',icono:'dado',to:'/suizamente/nueva'}]

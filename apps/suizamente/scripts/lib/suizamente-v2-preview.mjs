@@ -1,4 +1,5 @@
 // Isolated local QA only. Uses the real SQL engine in memory, never remote Supabase.
+/* global structuredClone */
 import {createServer} from 'vite'
 import {realpathSync} from 'node:fs'
 import react from '@vitejs/plugin-react'
@@ -8,7 +9,7 @@ import {mejorasDatabase,mejoraCall} from './mejoras-test-db.mjs'
 import {negociosDatabase,negocioCall,cobroCall} from './negocios-test-db.mjs'
 import {createBusinessPayments} from '../../server/suizamente/negocios-pagos.mjs'
 import {getSuizamenteConfig} from '../../server/suizamente/config.mjs'
-import {installModes,modoCall} from './modos-test-db.mjs'
+import {installModes,modoCall,modePageCall} from './modos-test-db.mjs'
 export function testUser(id,name){
   return {id,aud:'authenticated',role:'authenticated',email:name.toLowerCase()+'@suizamente.test',app_metadata:{provider:'email',providers:['email']},user_metadata:{name,canton:'ZH',latido_onboarding_completed:true},created_at:'2026-01-01T00:00:00Z'}
 }
@@ -16,9 +17,9 @@ export function testToken(id){
   const b64=value=>Buffer.from(JSON.stringify(value)).toString('base64url')
   return b64({alg:'HS256',typ:'JWT'})+'.'+b64({sub:id,aud:'authenticated',role:'authenticated',exp:Math.floor(Date.now()/1000)+86400})+'.test-signature'
 }
-export async function startSuizamentePreview(port=5265,{demo=false,host='127.0.0.1',hmr=demo,pushPrompt=demo,mejoras=false,negocios=false,barraCanton=false,cobroAutomatico=false,negociosGratis=false,misterioHoy=false,experiencia=false,modos=false}={}){
+export async function startSuizamentePreview(port=5265,{demo=false,host='127.0.0.1',hmr=demo,pushPrompt=demo,mejoras=false,negocios=false,barraCanton=false,cobroAutomatico=false,negociosGratis=false,misterioHoy=false,experiencia=false,modos=false,nuevaPartida=false}={}){
   const extras=negocios?await negociosDatabase(negocios===true,mejoras,{payments:cobroAutomatico,gratis:negociosGratis}):mejoras?await mejorasDatabase(mejoras):null,db=extras?.db||await database({emparejamiento:true})
-  if(modos)await installModes(db)
+  if(modos||nuevaPartida)await installModes(db)
   for(const [id,name] of [[A,'Alex'],[B,'Lu'],[C,'Caro']]){
     await call(db,id,'guardar_jugador',profile(name))
     await call(db,id,'bienvenida')
@@ -36,12 +37,12 @@ export async function startSuizamentePreview(port=5265,{demo=false,host='127.0.0
   process.env.SUPABASE_ANON_KEY='test-anon'
   const sqlFetch=async(_url,options)=>{
     const b=JSON.parse(options.body),actor=actorFrom(options.headers.Authorization)
-    try{return Response.json(await(_url.endsWith('/suizamente_modos')?modoCall(db,actor,b.p_action,b.p_args):_url.endsWith('/suizamente_lectura')?lecturaCall(db,actor,b.p_action,b.p_args):_url.endsWith('/suizamente_negocios_cobros')?cobroCall(db,actor,b.p_action,b.p_args):_url.endsWith('/suizamente_negocios')?negocioCall(db,actor,b.p_action,b.p_args):_url.endsWith('/suizamente_mejoras')?mejoraCall(db,actor,b.p_action,b.p_args):call(db,actor,b.p_action,b.p_args,b.p_guest_id,b.p_guest_token)))}
+    try{return Response.json(await(_url.endsWith('/suizamente_modos_pagina')?modePageCall(db,actor):_url.endsWith('/suizamente_modos')?modoCall(db,actor,b.p_action,b.p_args):_url.endsWith('/suizamente_lectura')?lecturaCall(db,actor,b.p_action,b.p_args):_url.endsWith('/suizamente_negocios_cobros')?cobroCall(db,actor,b.p_action,b.p_args):_url.endsWith('/suizamente_negocios')?negocioCall(db,actor,b.p_action,b.p_args):_url.endsWith('/suizamente_mejoras')?mejoraCall(db,actor,b.p_action,b.p_args):call(db,actor,b.p_action,b.p_args,b.p_guest_id,b.p_guest_token)))}
     catch(e){if(!e.message.startsWith('SZV2:'))console.error('QA SQL:',e.message,e.where||'');return Response.json({message:e.message,code:e.code},{status:400})}
   }
   const previewMejoras=structuredClone(getSuizamenteConfig().juego.mejoras)
   for(const key of ['minuto','espejo','misterio','decorar','unToque','wortli'])previewMejoras[key].activo=mejoras===true?key!=='wortli':!!mejoras?.[key]
-  const handler=createSuizamenteHandler({modosConfig:()=>{const config=structuredClone(getSuizamenteConfig().juego.modos);for(const k of ['verdaderoFalso','masOMenos'])config[k].activo=!!modos;return config},experienciaConfig:()=>Object.fromEntries(Object.keys(getSuizamenteConfig().juego.experiencia).map(k=>[k,experiencia===true||experiencia?.[k]===true])),mysteryToday:()=>misterioHoy,fetchImpl:sqlFetch,payments:createBusinessPayments({fetchImpl:sqlFetch}),barraCanton:()=>barraCanton,negociosConfig:()=>({...getSuizamenteConfig().juego.negocios,activo:negocios===true,cobroAutomatico,gratis:negociosGratis}),mejorasConfig:()=>extras?.config||previewMejoras})
+  const handler=createSuizamenteHandler({modosConfig:()=>{const config=structuredClone(getSuizamenteConfig().juego.modos);for(const k of ['verdaderoFalso','masOMenos'])config[k].activo=!!modos;config.nuevaPartida.activo=!!nuevaPartida;return config},experienciaConfig:()=>Object.fromEntries(Object.keys(getSuizamenteConfig().juego.experiencia).map(k=>[k,experiencia===true||experiencia?.[k]===true])),mysteryToday:()=>misterioHoy,fetchImpl:sqlFetch,payments:createBusinessPayments({fetchImpl:sqlFetch}),barraCanton:()=>barraCanton,negociosConfig:()=>({...getSuizamenteConfig().juego.negocios,activo:negocios===true,cobroAutomatico,gratis:negociosGratis}),mejorasConfig:()=>extras?.config||previewMejoras})
   const server=await createServer({
     css:{postcss:{plugins:[]}},configFile:false,envDir:'output/no-env-loaded',plugins:[react(),{
       name:'suizamente-isolated-sql-api',

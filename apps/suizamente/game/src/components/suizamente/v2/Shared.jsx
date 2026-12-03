@@ -17,9 +17,9 @@ export function Avatar({id,name='',color='menta',level,marco,photo}){
   const safe=typeof image==='string'&&/^(https:\/\/|data:image\/jpeg;base64,)/.test(image)
   return <span className={'sv-avatar '+color} style={frame?{outline:'3px solid '+frame.colores.at(-1),outlineOffset:3}:undefined} aria-label={level?'Nivel '+level:undefined}>{safe&&failed!==image?<>{loaded!==image&&<i className="sv-avatar-loading" aria-hidden="true"/>}<img className={loaded===image?'sv-image-ready':'sv-image-pending'} src={image} alt="" decoding="async" referrerPolicy="no-referrer" onLoad={()=>setLoaded(image)} onError={()=>setFailed(image)}/></>:name==='🔍'?name:name.slice(0,1).toUpperCase()}{level&&<small>{level}</small>}</span>
 }
-export function Header({title,subtitle,back='/suizamente',right,close=false}){
+export function Header({title,subtitle,back='/suizamente',backTo,right,close=false}){
   const navigate=useNavigate()
-  return <header className="sv-header"><button type="button" className="sv-icon-button" onClick={()=>window.history.state?.idx>0?navigate(-1):navigate(back,{replace:true})} aria-label="Volver">{close?'×':'←'}</button>{subtitle?<div className="sv-header-heading"><h1><IconText>{title}</IconText></h1><p>{subtitle}</p></div>:<h1><IconText>{title}</IconText></h1>}{right||<span className="sv-icon-space"/>}</header>
+  return <header className="sv-header"><button type="button" className="sv-icon-button" onClick={()=>backTo?navigate(backTo):window.history.state?.idx>0?navigate(-1):navigate(back,{replace:true})} aria-label="Volver">{close?'×':'←'}</button>{subtitle?<div className="sv-header-heading"><h1><IconText>{title}</IconText></h1><p>{subtitle}</p></div>:<h1><IconText>{title}</IconText></h1>}{right||<span className="sv-icon-space"/>}</header>
 }
 export function Card({children,className='',...props}){return <div className={'sv-card '+className} {...props}>{children}</div>}
 export function Chip({children,...props}){return <span className="sv-chip" {...props}><IconText>{children}</IconText></span>}

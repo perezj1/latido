@@ -786,3 +786,7 @@ abrir cofres y sobres usa las operaciones y premios existentes. Compartir crea
 imágenes locales y no concede premios. Las novedades pequeñas se agrupan por
 cuenta y se confirman con la cola de lectura existente. No añade SQL ni rutas.
 Archivos, pruebas y capturas en `EXPERIENCIA-IMPLEMENTACION.md`.
+
+## Nueva partida con todos los modos (modos.nuevaPartida)
+
+Con el interruptor activo, /suizamente/nueva reúne Ruleta, los modos para jugar solo y Reto espejo. Elige rival conserva su componente en /suizamente/nueva/ruleta. Inicio oculta el carrusel existente y muestra el total de retos recibidos en Nueva partida. Con false se recupera la navegación anterior. Configuración, API, migración aditiva, pruebas y capturas: NUEVA-PARTIDA-IMPLEMENTACION.md.

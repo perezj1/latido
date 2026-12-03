@@ -13,6 +13,7 @@ import {SuizamenteContext} from './Context'
 import {Brand,Button,Logo,Navigation} from './Shared'
 import {HowTo,Login,Menu,ProfileForm,Settings,Welcome} from './Account'
 import {NewGame} from './Lobby'
+import {NewGamePage} from './ModePage'
 import './suizamente.css'
 import './community.css'
 import './world.css'
@@ -256,7 +257,8 @@ export default function SuizamenteApp(){
   const bypassOnboarding=/^\/suizamente\/(amigo|invitar|pregunta|pregunta-del-dia|partida|asalto|ataque|entrar|bienvenida)(\/|$)/.test(location.pathname)||config?.mejoras?.espejo?.activo&&/^\/suizamente\/reto\//.test(location.pathname)||new URLSearchParams(location.search).has('p')
   const onboarding=entered&&(location.pathname==='/suizamente/primera-vez'||!bypassOnboarding&&ready&&(player?!player.ajustes?.onboarding:!localStorage.getItem('suizamente:bienvenida-pendiente')))
   const soloScreen=(config?.modos?.verdaderoFalso?.activo&&/^\/suizamente\/verdadero(?:\/|$)/.test(location.pathname))||(config?.modos?.masOMenos?.activo&&/^\/suizamente\/masmenos(?:\/|$)/.test(location.pathname))
-  const wordScreen=soloScreen||config?.mejoras?.wortli?.activo&&location.pathname==='/suizamente/wortli'
+  const modePageScreen=config?.modos?.nuevaPartida?.activo&&/^\/suizamente\/nueva\/?$/.test(location.pathname)
+  const wordScreen=modePageScreen||soloScreen||config?.mejoras?.wortli?.activo&&location.pathname==='/suizamente/wortli'
   const admin=location.pathname.startsWith('/suizamente/admin'),showNavigation=!wordScreen&&!resetting&&!onboarding&&entered&&!!player&&ready&&!questionVisible&&!playing&&!rewardScreen
   const activeTab=['mapa','album','tienda','amigos'].find(tab=>location.pathname.startsWith('/suizamente/'+tab))||'inicio'
   const homePushReady=entered&&ready&&!onboarding&&!opening&&arrival?.owner===user?.id&&arrival?.key===location.key&&/^\/suizamente\/?$/.test(location.pathname)&&!location.search
@@ -296,7 +298,8 @@ export default function SuizamenteApp(){
       <Route path="proponer" element={gate(<Proposals form/>)}/>
       <Route path="menu" element={gate(<Menu/>)}/>
       <Route path="ajustes" element={gate(<Settings/>)}/>
-      <Route path="nueva" element={gate(<NewGame/>)}/>
+      <Route path="nueva" element={gate(<NewGamePage/>)}/>
+      <Route path="nueva/ruleta" element={gate(<NewGame/>)}/>
       <Route path="invitar/:codigo" element={gate(<Invitation/>)}/>
       <Route path="partida/:id" element={gate(<Game key={location.pathname}/>)}/>
       <Route path="minuto" element={improvement('minuto',<Minute/>)}/>

@@ -9,6 +9,7 @@ import {QuestionOptions} from './QuestionOptions'
 import {useMoment} from './Moment'
 import {welcomeSteps} from './moments'
 import {szApi} from '../../../lib/suizamenteV2'
+import {roulettePath} from '../../../lib/suizamenteModes'
 import {feedback} from '../../../lib/suizamenteFeedback'
 import './onboarding.css'
 
@@ -47,8 +48,8 @@ export function Onboarding(){
     localStorage.setItem('suizamente:onboarding',result.onboarding||result.jugador?.ajustes.onboarding||new Date().toISOString())
     if(result.pendientePerfil)localStorage.setItem('suizamente:bienvenida-pendiente','1')
    }})
-   sessionStorage.setItem('suizamente:despues-perfil',experience?'/suizamente':'/suizamente/nueva')
-   navigate(player?(experience?'/suizamente':'/suizamente/nueva'):'/suizamente/perfil/nuevo')
+   sessionStorage.setItem('suizamente:despues-perfil',experience?'/suizamente':roulettePath(config))
+   navigate(player?(experience?'/suizamente':roulettePath(config)):'/suizamente/perfil/nuevo')
   }catch(e){setError(e.message)}finally{pending.current=false;setBusy(false)}
  }
  const result=data?.resultado,words=step===0&&result?[result.ok?'¡Correcto! 🎉':'¡Casi!',result.dato]:experience&&step===1?['Así se juega','Lo demás lo descubres jugando.']:copy[step]

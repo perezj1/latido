@@ -11,9 +11,9 @@ export function HomeBadge({to,onClick,label,image,tint,chip,name,alert,green,dis
 export function HomeRow({label,children}){
  return <div className="sv-home-list" role="list" aria-label={label}>{children}</div>
 }
-export function HomeAction({to,onClick,icon,children,label,subtitle}){
+export function HomeAction({to,onClick,icon,children,label,subtitle,badge=0}){
  const props={className:'sv-home-action '+icon,'aria-label':label}
- const content=<><span className="sv-home-action-icon" aria-hidden="true"><Icono nombre={icon} size={24}/></span><span className="sv-home-row-text"><b>{children}</b><span>{subtitle}</span></span><span className="sv-home-chevron" aria-hidden="true">›</span></>
+ const content=<><span className="sv-home-action-icon" aria-hidden="true"><Icono nombre={icon} size={24}/></span><span className="sv-home-row-text"><b>{children}</b><span>{subtitle}</span></span><span className="sv-home-chevron" aria-hidden="true">›</span>{badge>0&&<i className="sv-mode-badge" aria-hidden="true">{badge}</i>}</>
  return <div role="listitem">{to?<Link {...props} to={to}>{content}</Link>:<button type="button" {...props} onClick={onClick}>{content}</button>}</div>
 }
 export function HomeMatch({match:m,mine,sealText}){

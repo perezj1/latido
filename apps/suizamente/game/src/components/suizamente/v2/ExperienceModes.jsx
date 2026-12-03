@@ -2,8 +2,8 @@ import {useRef,useState} from 'react'
 import {Link} from 'react-router-dom'
 import {Icono} from './Icono'
 import './experience.css'
+import {modeChip} from '../../../lib/suizamenteModes'
 const descriptions={minuto:'Acierta todo lo que puedas en 60 s',wortli:'Adivina una palabra en alemán o suizo alemán',misterio:'Descúbrelo con pistas',espejo:'Las mismas preguntas que tu rival',ruleta:'Gira la ruleta y juega contra un rival'}
-const modeChip=m=>['verdadero','masmenos'].includes(m.id)?(m.nuevo?'Nuevo':''):m.id==='wortli'?'Letra a letra':m.id==='espejo'&&(!m.linea||m.linea==='Las mismas preguntas, cuando quieras')?'Sin turnos':m.linea
 export function ExperienceModes({modes,title=true}){
  const [index,setIndex]=useState(0),row=useRef(null),items=modes
  if(!items.length)return null

@@ -1,12 +1,13 @@
 # Nuevos modos de juego: «¿Verdadero o falso?» y «¿Más o menos?»
 
-Propuesta de la «Page 5 · Nuevos modos de juego» del lienzo. El diseño exacto está en `disenos/modos.html`: 20
-pantallas. Son dos modos para jugar solo, en uno o dos minutos, con un toque o un deslizamiento por respuesta. Los
-premios y los números son **ejemplos pendientes de aprobar por Latido**.
+Propuesta de la «Page 5 · Nuevos modos de juego» del lienzo. El diseño exacto está en `disenos/modos.html`: 22
+pantallas. Son dos modos para jugar solo, en uno o dos minutos, con un toque o un deslizamiento por respuesta. Y
+**todos los modos pasan a «Nueva partida»** (sección 7): Inicio ya no los enseña. Los premios y los números son
+**ejemplos pendientes de aprobar por Latido**.
 
 | Modo | Pantallas (`modos.html#…`) |
 |---|---|
-| Inicio con los dos modos | `Inicio` |
+| «Nueva partida» con todos los modos (sección 7) | `Inicio`, `Modos`, `NuevaPartida` |
 | «¿Verdadero o falso?» | `VerdadIntro`, `VerdadJuego`, `VerdadDesliza`, `VerdadDeslizaFalso`, `VerdadAcierto`, `VerdadFallo`, `VerdadFin`, `ImagenVerdad`, `VerdadReglas` |
 | «¿Más o menos?» | `MasMenosIntro`, `MasMenosJuego`, `MasMenosDesliza`, `MasMenosDeslizaMenos`, `MasMenosFechas`, `MasMenosAcierto`, `MasMenosFallo`, `MasMenosFin`, `ImagenMasMenos`, `MasMenosReglas` |
 
@@ -21,17 +22,18 @@ premios y los números son **ejemplos pendientes de aprobar por Latido**.
   - `modos.html?foto=VerdadJuego&ancho=375&tema=oscuro` enseña una sola pantalla sin el visor (para capturas).
 - **El lienzo:** «Page 5 · Nuevos modos de juego». Con ▶ se prueba cualquier pantalla. El círculo gris de las
   pantallas «deslizando» es el dedo.
-- **Capturas:** en `capturas-modos/`, junto a esta carpeta (no van en el zip): las 20 pantallas en 390 y 375 de
-  ancho, claras y oscuras, y 4 hojas `_hoja-…` para verlas de un vistazo.
-- **Iconos:** `disenos/iconos.html`, en «Nuevos modos».
+- **Capturas:** en `capturas-modos/`, junto a esta carpeta (no van en el zip): las 22 pantallas en 390 y 375 de
+  ancho, claras y oscuras, y 6 hojas `_hoja-…` para verlas de un vistazo.
+- **Iconos:** `disenos/iconos.html`, en «Modos de juego: la ruleta y los nuevos».
 
 ## 0 · Reglas para los dos
 
 1. **Se añade, no se quita nada.** Partidas, preguntas, El minuto suizo, Reto espejo, El misterio del día, Wörtli,
    Inicio, Menú… siguen igual, con sus pantallas, rutas, tablas, claves de `data/juego.json`, generadores, reglas y
-   textos. Las migraciones solo añaden. Los tests que ya hay siguen pasando.
-2. **Un interruptor por modo** en el bloque nuevo `modos` de `data/juego.json` (sección 6):
-   - `modos.verdaderoFalso.activo` y `modos.masOMenos.activo`;
+   textos. Las migraciones solo añaden. Los tests que ya hay siguen pasando. La única excepción la ha pedido Latido:
+   con `modos.nuevaPartida.activo`, la fila «Juega ahora» deja de pintarse en Inicio (sección 7); su código se queda.
+2. **Un interruptor por cambio** en el bloque nuevo `modos` de `data/juego.json` (sección 6):
+   - `modos.verdaderoFalso.activo`, `modos.masOMenos.activo` y `modos.nuevaPartida.activo`;
    - con `false`, la app queda exactamente como hoy;
    - **en esta entrega van en `true`**, porque Latido quiere poder jugarlos ya.
 3. **El servidor manda:**
@@ -45,8 +47,9 @@ premios y los números son **ejemplos pendientes de aprobar por Latido**.
    - «¿Más o menos?»: azul `#4A76EF` / `#DFE7FC`, con la «o» del medio en amarillo `#F9A719`;
    - **los iconos nuevos ya están en el paquete** (`disenos/iconos/` y el sprite `iconos.svg`, de
      `herramientas/generar-iconos.py`): `verdadero-falso` y `mas-o-menos` (los modos), `verdadero` y `falso` (los botones y
-     los puntos de la ronda), `arriba` y `abajo` (Más y Menos, o Antes y Después) y `desliza` (el gesto). No se
-     llaman `mas` ni `check`, porque esos nombres ya los usan los iconos de `MEJORAS.md`;
+     los puntos de la ronda), `arriba` y `abajo` (Más y Menos, o Antes y Después), `desliza` (el gesto) y `ruleta`
+     (el modo principal, en «Nueva partida»). No se llaman `mas` ni `check`, porque esos nombres ya los usan los
+     iconos de `MEJORAS.md`;
    - nada de emojis de interfaz ni de banderas. Los emojis de las frases y de las cosas son contenido.
 6. **Textos:** cortos, de «tú», sin dar por hecho el género, «hispanohablantes en Suiza» y **nunca cuántas frases o
    cifras hay en total**.
@@ -99,13 +102,14 @@ qué vas a responder. Pocos elementos, pero que todo se entienda.
 otras, al revés. Después de cada una, el dato. Sin reloj.
 
 **Accesos:**
-- Inicio, «Juega ahora»: la tarjeta «¿Verdadero o falso?», «10 frases curiosas sobre Suiza», con la ficha «Nuevo»;
+- «Nueva partida» (sección 7), en «Para jugar solo»: la losa «¿Verdadero o falso?», «10 frases curiosas sobre
+  Suiza», con la ficha «Nuevo» (con `modos.nuevaPartida.activo` en `false`, la tarjeta de «Juega ahora» en Inicio);
 - Menú, «Juega y participa»: una fila después de Wörtli, con el mismo componente que las demás (no está dibujada);
 - el enlace de un reto.
 
 **Pantallas:**
 - `#VerdadIntro`: solo **la primera vez**. «Así se juega» con los dos botones y la línea del gesto, y la
-  clasificación de hoy entre tus amigos. Después, la tarjeta de Inicio empieza la ronda directamente. Que la has
+  clasificación de hoy entre tus amigos. Después, su losa de «Nueva partida» empieza la ronda directamente. Que la has
   visto se guarda en la cuenta, no en el navegador.
 - `#VerdadJuego`: la barra de 10 tramos, «Frase 3 de 10», tus aciertos, el tema, el emoji, la frase y los dos
   botones. Nada más.
@@ -132,7 +136,7 @@ otras, al revés. Después de cada una, el dato. Sin reloj.
   - las frases que también son preguntas «¿Verdad o mito?» del banco: si una sale en tu ronda, ese día no sale en tus
     partidas, y al revés.
 - **«El X %»:** de todas las primeras respuestas a esa frase en este modo, el porcentaje que acertó.
-- **Si sales con ✕**, la ronda queda a medias: desde Inicio sigues donde ibas, hasta las 00:00 (Europe/Zurich). Sin
+- **Si sales con ✕**, la ronda queda a medias: desde su losa sigues donde ibas, hasta las 00:00 (Europe/Zurich). Sin
   terminar no hay premio.
 - **Premio:** `monedasPorAcierto` y `xpPorAcierto` por acierto, solo en las `rondasConPremioAlDia` primeras rondas que
   terminas cada día. Las demás se juegan igual, sin premio. Nunca se quitan monedas.
@@ -148,8 +152,8 @@ otras, al revés. Después de cada una, el dato. Sin reloj.
 ¿La de abajo es más o menos? Con fechas: ¿antes o después? 10 cifras por ronda, **siempre de temas variados** y
 **si fallas, sigues**.
 
-**Accesos:** como «¿Verdadero o falso?»: la tarjeta de Inicio («10 cifras de Suiza para comparar», «Nuevo»), la fila
-del Menú y el enlace de un reto.
+**Accesos:** como «¿Verdadero o falso?»: la losa de «Nueva partida» («10 cifras de Suiza para comparar», «Nuevo»), la
+fila del Menú y el enlace de un reto.
 
 **Pantallas:**
 - `#MasMenosIntro`: solo la primera vez, como `#VerdadIntro`, con tu récord y «Reta a alguien».
@@ -320,27 +324,85 @@ las `rondasConPremioAlDia` primeras que terminas hoy.
   "masOMenos": { "activo": true, "cifras": 10, "temasPorRonda": 3, "diasSinRepetir": 30,
                  "monedasPorAcierto": 1, "xpPorAcierto": 2, "rondasConPremioAlDia": 3,
                  "retoHoras": 48, "diasConFichaNuevo": 14, "soloRevisadas": false,
-                 "archivo": "data/cifras.json" }
+                 "archivo": "data/cifras.json" },
+  "nuevaPartida": { "activo": true,
+                    "ordenSolo": ["misterio", "verdaderoFalso", "masOMenos", "minuto", "wortli"],
+                    "ordenParaDos": ["espejo"] }
 }
 ```
 
-La ficha «Nuevo» de Inicio se quita cuando juegas una ronda o pasados `diasConFichaNuevo` días.
+La ficha «Nuevo» (en «Nueva partida», o en «Juega ahora» con `nuevaPartida.activo` en `false`) se quita cuando juegas
+una ronda o pasados `diasConFichaNuevo` días.
+
+## 7 · «Nueva partida» abre todos los modos
+
+**Ahora:** Inicio enseña los modos en «Juega ahora», una fila de tarjetas que se desliza, y «Nueva partida» abre
+directamente «Elige rival». Con seis modos, la fila ocupa mucho y los últimos casi no se ven.
+
+**Propuesta** (`Inicio`, `Modos`, `NuevaPartida`), pedida por Latido:
+
+- **Inicio ya no enseña los modos.** La fila «Juega ahora» no se pinta. Lo demás sigue igual: el botón grande
+  («Tu turno contra Lu»), «Seguir jugando / En espera», «Para ti», los accesos de la escena y la barra de abajo.
+- **«Nueva partida» abre la página de los modos.** En el dibujo es la primera fila de «Seguir jugando» (también en
+  «En espera»):
+  - el icono `ruleta`, «Nueva partida» y «Ruleta y más modos de juego», en tinte azul `#DFE7FC`;
+  - con el globo rojo de los retos por jugar, si hay; el `aria-label` lo dice («… 1 reto por jugar»);
+  - si la app tiene el botón grande «＋ Nueva partida» (`FUNCIONES.md` 23.21), ese botón abre la misma página.
+- **La página «Nueva partida»** (`#Modos`, ruta `/suizamente/nueva`), con «Volver» a Inicio y tus monedas arriba:
+  1. **Ruleta, el modo principal**, grande: la ficha «El modo principal», «Ruleta», «1 contra 1 por turnos. Gira,
+     acierta y consigue los 6 sellos.», los 6 sellos, el botón con el aro de colores «Elegir rival» y, debajo, «Con
+     amigos, por enlace o al azar». El botón abre «Elige rival». La ruleta grande de la esquina es decorativa.
+  2. **«Para jugar solo»**, con la ficha «Sin esperar a nadie»: una rejilla de 2 columnas con El misterio del día
+     (ancho, arriba, porque es del día), «¿Verdadero o falso?», «¿Más o menos?», El minuto suizo y Wörtli. Cada losa
+     lleva su icono, una frase y su ficha viva (las de «Juega ahora», `EXPERIENCIA.md` 2: «Récord 180», «Nuevo»,
+     «Hoy · 3 pistas», «Letra a letra», «Sigue: frase 4 de 10»), y el globo «!» del misterio sin resolver. Toda la
+     losa se toca y abre el modo, igual que su tarjeta de «Juega ahora».
+  3. **«Para dos»**, con la ficha «También 1 contra 1»: el Reto espejo con «Retar» (abre `Espejo`) y, debajo, una
+     fila por cada reto que te han mandado y aún no has jugado («Lu te ha retado · Quedan 2 d», «Jugar»). El icono
+     lleva el globo con cuántos hay.
+- **«Elige rival»** (`#NuevaPartida`, ruta nueva `/suizamente/nueva/ruleta`) es la pantalla de siempre: tus amigos,
+  invitar y rival al azar. Solo cambian el título («Elige rival», con el icono de la ruleta) y «Volver», que vuelve a
+  «Nueva partida».
+
+**Reglas:**
+
+- **Solo salen los modos activos.** La ruleta, siempre. Los demás, según su interruptor: `mejoras.misterio`,
+  `modos.verdaderoFalso`, `modos.masOMenos`, `mejoras.minuto`, `mejoras.wortli` y `mejoras.espejo`. Si una sección se
+  queda sin modos, no sale.
+- **El orden** sale de `modos.nuevaPartida.ordenSolo` y `ordenParaDos`; lo que no está en la lista va al final. Si
+  en «Para jugar solo» hay un número impar de modos, el primero va ancho.
+- **Las fichas y los globos** se calculan como los de «Juega ahora» (`EXPERIENCIA.md` 2, `MEJORAS.md` y las secciones
+  2 y 3), en el servidor.
+- **El globo de «Nueva partida»** cuenta los retos que te han mandado y aún puedes jugar: los del Reto espejo y los
+  de los modos nuevos. Un reto de un modo nuevo sale en su losa: la ficha dice «Lu te ha retado» y lleva el mismo
+  globo. El «!» del misterio no cuenta aquí.
+- **Lo que ya es una partida de ruleta va directo, como hoy:** el onboarding, «Revancha», «Jugar» con un amigo desde
+  Amigos o su perfil y las invitaciones van a «Elige rival» o a la partida, sin pasar por esta página.
+- **Con `modos.nuevaPartida.activo` en `false`**, todo queda como en la página 4 del lienzo: «Juega ahora» en Inicio y
+  «Nueva partida» abre «Elige rival» en `/suizamente/nueva`. **En esta entrega va en `true`.** Si «Juega ahora» ya
+  está programado, no se borra: con `true` no se pinta, y sus tarjetas, fichas y globos se reutilizan en las losas.
+- **Accesible:** cada losa es un enlace con nombre («¿Verdadero o falso?: 10 frases curiosas sobre Suiza. Nuevo»);
+  las secciones tienen `aria-label`; todo lo que se toca mide 44 px o más; con «menos animaciones», el aro de
+  «Elegir rival» no gira.
 
 ## Archivos y pantallas
 
 **Nuevos:**
 - `disenos/modos.html`: el diseño y el prototipo navegable;
 - `MODOS.md`: este archivo;
-- los 7 iconos de los modos en `disenos/iconos/`, el sprite y el catálogo `disenos/iconos.html`;
-- `../capturas-modos/`: 80 capturas y 4 hojas;
-- en el lienzo, «Page 5 · Nuevos modos de juego»: 20 tableros `*-v5.dc.html`.
+- los 8 iconos de los modos en `disenos/iconos/` (los 7 de los modos nuevos y `ruleta`), el sprite y el catálogo
+  `disenos/iconos.html`;
+- `../capturas-modos/`: 88 capturas y 6 hojas;
+- en el lienzo, «Page 5 · Nuevos modos de juego»: 22 tableros `*-v5.dc.html`.
 
 **Sin cambios:** `pantallas.html`, `mejoras.html`, `experiencia.html`, `negocios.html`, las páginas 1 a 4 del lienzo, la
 app, el servidor, el SQL y los datos.
 
 **Lo que tiene que crear Codex** (prompt `prompts-codex/48-modos-verdadero-mas-menos.md`): el bloque `modos`, los dos
 archivos de fuentes con su contenido, `REVISAR-MODOS.md`, el generador y el validador, los dos JSON, las tablas y
-llamadas, el componente del gesto, las pantallas, los accesos y las imágenes para compartir.
+llamadas, el componente del gesto, las pantallas, los accesos y las imágenes para compartir. Con el prompt
+`prompts-codex/49-nueva-partida-modos.md`: la página «Nueva partida» con todos los modos, «Elige rival» en su ruta
+nueva e Inicio sin «Juega ahora» (sección 7).
 
 ## Lo que se ha comprobado
 
@@ -348,6 +410,9 @@ llamadas, el componente del gesto, las pantallas, los accesos y las imágenes pa
 - **Contraste:** los textos nuevos tienen 4,5:1 o más, en claro y en oscuro. La «o» del medio lleva tinta sobre
   amarillo y el «+1» del marcador, blanco sobre verde oscuro `#03776A`.
 - **Táctil y nombres:** los botones de respuesta miden 64 px; todo lo que se toca mide 44 px o más y tiene nombre.
+- **«Nueva partida» (sección 7):** `Modos` cabe en 390 y en 375, claro y oscuro. Los textos de sus losas tienen
+  4,5:1 o más; los globos rojos, «Retar» y «Jugar» usan los colores de siempre de la app (blanco sobre rojo o azul,
+  azul sobre blanco), como los de Inicio.
 - **Iconos:** se leen desde 24 px, en claro y en oscuro.
 - **Lo que no se ha tocado:** los avatares de «Hoy, entre tus amigos» son el componente de siempre. En la vista
   oscura de prueba su inicial queda con poco contraste; en la app, el modo oscuro sale de los colores de «Sistema».
