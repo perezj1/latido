@@ -89,7 +89,11 @@
     "test:decoraciones:22": "node scripts/test-decoraciones-22.mjs && node scripts/test-decoraciones-22-browser.mjs && node scripts/test-decoraciones-22-browser.mjs --webkit",
     "test:avisos:consentimiento": "node scripts/test-avisos-consentimiento.mjs && node scripts/test-suizamente-top-controls-browser.mjs && node scripts/test-suizamente-top-controls-browser.mjs --webkit",
     "test:album:swipe": "node scripts/test-album-swipe-browser.mjs && node scripts/test-album-swipe-browser.mjs --webkit",
-    "test:wortli": "node scripts/test-wortli-contenido.mjs && node scripts/test-wortli-publicacion.mjs && node scripts/test-wortli-bolsa-servidor.mjs && node scripts/test-wortli-servidor.mjs && node scripts/test-wortli-browser.mjs && node scripts/test-wortli-browser.mjs --webkit && node scripts/test-wortli-bolsa-browser.mjs && node scripts/test-wortli-bolsa-browser.mjs --webkit && node scripts/test-wortli-apagado.mjs"
+    "test:wortli": "node scripts/test-wortli-contenido.mjs && node scripts/test-wortli-publicacion.mjs && node scripts/test-wortli-bolsa-servidor.mjs && node scripts/test-wortli-servidor.mjs && node scripts/test-wortli-browser.mjs && node scripts/test-wortli-browser.mjs --webkit && node scripts/test-wortli-bolsa-browser.mjs && node scripts/test-wortli-bolsa-browser.mjs --webkit && node scripts/test-wortli-apagado.mjs",
+    "generar:modos": "node herramientas/generar-modos.js --escribir && node scripts/generar-modos-sql.mjs",
+    "test:modos:contenido": "node herramientas/generar-modos.js && node herramientas/validar-modos.js && node scripts/test-modos-contenido.mjs",
+    "test:modos:servidor": "node scripts/test-modos-servidor.mjs",
+    "test:modos:browser": "node scripts/test-modos-browser.mjs && node scripts/test-modos-browser.mjs --webkit"
   },
   "dependencies": {
     "@fontsource/poppins": "^5.2.7",

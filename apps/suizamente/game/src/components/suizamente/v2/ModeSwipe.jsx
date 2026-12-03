@@ -1,0 +1,13 @@
+import {useEffect,useRef,useState} from 'react'
+export function ModeSwipe({axis,labels,disabled,reduced,onAnswer,children}){
+ const gesture=useRef(null),skipClick=useRef(false),releaseTimer=useRef(null),[motion,setMotion]=useState({side:null,p:0,armed:false})
+ useEffect(()=>()=>clearTimeout(releaseTimer.current),[])
+ useEffect(()=>{if(disabled){gesture.current=null;setMotion({side:null,p:0,armed:false})}},[disabled])
+ useEffect(()=>{const key=e=>{if(disabled||document.querySelector('[role="dialog"]')||e.altKey||e.ctrlKey||e.metaKey)return;const value=axis==='x'?{ArrowLeft:0,ArrowRight:1}:{ArrowUp:0,ArrowDown:1};if(value[e.key]!==undefined){e.preventDefault();onAnswer(value[e.key])}};document.addEventListener('keydown',key);return()=>document.removeEventListener('keydown',key)},[axis,disabled,onAnswer])
+ function down(e){skipClick.current=false;clearTimeout(releaseTimer.current);if(disabled||e.isPrimary===false||e.button!==0)return;gesture.current={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,axis:null,vibrated:false,moved:false}}
+ function move(e){const g=gesture.current;if(!g||g.id!==e.pointerId||disabled)return;const x=e.clientX-g.x,y=e.clientY-g.y;if(!g.axis&&Math.hypot(x,y)>=10){g.axis=Math.abs(x)>Math.abs(y)?'x':'y';e.currentTarget.setPointerCapture(e.pointerId)}if(!g.axis)return;g.moved=true;if(g.axis!==axis)return;const d=axis==='x'?x:y,side=d<0?0:1,distance=Math.abs(d),speed=distance/Math.max(1,e.timeStamp-g.t),armed=distance>=120||distance>=10&&speed>.5;if(armed&&!g.vibrated){navigator.vibrate?.(10);g.vibrated=true}g.choice=side;g.armed=armed;setMotion({side,p:armed?1:Math.min(1,distance/120),armed})}
+ function end(e,cancel=false){const g=gesture.current;if(!g||g.id!==e.pointerId)return;gesture.current=null;if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId);if(g.moved){skipClick.current=true;clearTimeout(releaseTimer.current);releaseTimer.current=setTimeout(()=>{skipClick.current=false},400)}setMotion({side:null,p:0,armed:false});if(!cancel&&!disabled&&g.axis===axis&&g.armed)onAnswer(g.choice)}
+ return <div className={'sv-mode-swipe axis-'+axis+(reduced?' reduced':'')+(motion.side!==null?' side-'+motion.side:'')+(motion.armed?' armed':'')} style={{'--swipe-p':motion.p}} onPointerDown={down} onPointerMove={move} onPointerUp={e=>end(e)} onPointerCancel={e=>end(e,true)} onClickCapture={e=>{if(skipClick.current){e.preventDefault();e.stopPropagation();skipClick.current=false}}}>
+  {children(motion)}<div className="sv-mode-release" role="status">{motion.armed?'Suelta para decir «'+labels[motion.side]+'»':''}</div>
+ </div>
+}

@@ -31,6 +31,7 @@ export function publicSuizamenteConfig() {
     minimoVotosParaPorcentajes:juego.minimoVotosParaPorcentajes,
     preguntaDia:juego.preguntaDia,
     experiencia:juego.experiencia,
+    modos:juego.modos,
     mejoras:publicImprovementFlags(juego.mejoras),negocios:juego.negocios,
     recompensasComunidad:{dia:juego.recompensas.preguntaDelDia,valorar:juego.recompensas.valoracionPropuesta},
   }

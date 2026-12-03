@@ -4,7 +4,7 @@ import {execFileSync} from 'node:child_process'
 import {experienceOn,nextTurn,firstSessionHero,regionStates,smallExperienceNotice,savedExperienceNotices,saveExperienceNotices} from '../game/src/lib/suizamenteExperience.js'
 import {publicSuizamenteConfig} from '../server/suizamente/config.mjs'
 const config=JSON.parse(await readFile('server/suizamente/data/juego.json','utf8')),old=JSON.parse(execFileSync('git',['show','506b2c1:apps/suizamente/server/suizamente/data/juego.json'],{encoding:'utf8'})),without=structuredClone(config)
-assert.deepEqual(config.experiencia,{mapaRegiones:true,juegaAhora:true,finales:true,compartir:true,primeraSesion:true});delete without.experiencia;assert.deepEqual(without,old);assert.deepEqual(publicSuizamenteConfig().experiencia,config.experiencia)
+assert.deepEqual(config.experiencia,{mapaRegiones:true,juegaAhora:true,finales:true,compartir:true,primeraSesion:true});delete without.experiencia;delete without.modos;assert.deepEqual(without,old);assert.deepEqual(publicSuizamenteConfig().experiencia,config.experiencia)
 assert.equal(experienceOn(config,'mapaRegiones'),true);assert.equal(experienceOn({experiencia:{mapaRegiones:true}},'mapaRegiones'),true)
 const make=(id,seals,bar,deadline,own=true)=>({id,estado:'jugando',teToca:own,rival:{apodo:id},tusSellos:Array.from({length:seals},(_,i)=>i),tuBarra:bar,plazo:deadline})
 const matches=[make('urgent',0,0,'2026-12-02'),make('most-seals',5,0,'2026-12-04'),make('most-seals-bar',5,2,'2026-12-05'),make('not-my-turn',6,3,'2026-12-01',false)]

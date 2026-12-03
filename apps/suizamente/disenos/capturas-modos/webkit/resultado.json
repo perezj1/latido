@@ -1,0 +1,12 @@
+{
+  "engine": "webkit",
+  "buttons": true,
+  "swipe": true,
+  "keyboard": true,
+  "crossDevice": true,
+  "resume": true,
+  "dates": true,
+  "noPrematureAnswers": true,
+  "offScreens": true,
+  "errors": []
+}

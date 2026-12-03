@@ -1,7 +1,7 @@
 import {smallExperienceNotice,savedExperienceNotices,saveExperienceNotices} from '../../../lib/suizamenteExperience'
 import {IconScope,IconText} from './Icono'
-import {lazy,Suspense,useCallback,useEffect,useRef,useState} from 'react'
-import {Link,Navigate,Route,Routes,useLocation} from 'react-router-dom'
+import {lazy,Suspense,useContext,useCallback,useEffect,useRef,useState} from 'react'
+import {Link,Navigate,Route,Routes,useLocation,useParams} from 'react-router-dom'
 import {useAuth} from '../../../hooks/useAuth'
 import {useEntry} from '../../../../entry'
 import {useGameNavigation} from '../../../../navigation'
@@ -59,6 +59,9 @@ const Businesses=lazy(()=>import('./Negocios').then(m=>({default:m.Businesses}))
 const VictoryAttack=screen('VictoryAttack','VictoryAttack')
 const improvementScreen=(group,name)=>lazy(()=>import('./mejorasPreload').then(m=>m.loadImprovement(group)).then(m=>({default:m[name]})))
 const Wortli=improvementScreen('MejorasWortli','Wortli')
+const SoloMode=lazy(()=>import('./SoloModes').then(m=>({default:m.SoloMode})))
+const SoloModeLink=lazy(()=>import('./SoloModes').then(m=>({default:m.SoloModeLink})))
+function ChallengeLink(){const {codigo}=useParams(),{config}=useContext(SuizamenteContext);return codigo?.startsWith('m-')?<SoloModeLink/>:config.mejoras?.espejo?.activo?<MirrorLink/>:<Navigate to="/suizamente" replace/>}
 const Minute=improvementScreen('MejorasMinuto','Minute'),Mirror=improvementScreen('MejorasEspejo','Mirror'),MirrorLink=improvementScreen('MejorasEspejo','MirrorLink'),Mystery=improvementScreen('MejorasMisterio','Mystery')
 const Decorate=improvementScreen('MejorasDecorar','Decorate'),Decorations=improvementScreen('MejorasDecorar','Decorations'),FriendSwitzerland=improvementScreen('MejorasDecorar','FriendSwitzerland'),DecorationArrival=improvementScreen('MejorasDecorar','DecorationArrival'),IdeaNotices=improvementScreen('MejorasAvisos','IdeaNotices')
 
@@ -252,7 +255,8 @@ export default function SuizamenteApp(){
   const reduced=!!settings.menosAnimaciones||systemReduced
   const bypassOnboarding=/^\/suizamente\/(amigo|invitar|pregunta|pregunta-del-dia|partida|asalto|ataque|entrar|bienvenida)(\/|$)/.test(location.pathname)||config?.mejoras?.espejo?.activo&&/^\/suizamente\/reto\//.test(location.pathname)||new URLSearchParams(location.search).has('p')
   const onboarding=entered&&(location.pathname==='/suizamente/primera-vez'||!bypassOnboarding&&ready&&(player?!player.ajustes?.onboarding:!localStorage.getItem('suizamente:bienvenida-pendiente')))
-  const wordScreen=config?.mejoras?.wortli?.activo&&location.pathname==='/suizamente/wortli'
+  const soloScreen=(config?.modos?.verdaderoFalso?.activo&&/^\/suizamente\/verdadero(?:\/|$)/.test(location.pathname))||(config?.modos?.masOMenos?.activo&&/^\/suizamente\/masmenos(?:\/|$)/.test(location.pathname))
+  const wordScreen=soloScreen||config?.mejoras?.wortli?.activo&&location.pathname==='/suizamente/wortli'
   const admin=location.pathname.startsWith('/suizamente/admin'),showNavigation=!wordScreen&&!resetting&&!onboarding&&entered&&!!player&&ready&&!questionVisible&&!playing&&!rewardScreen
   const activeTab=['mapa','album','tienda','amigos'].find(tab=>location.pathname.startsWith('/suizamente/'+tab))||'inicio'
   const homePushReady=entered&&ready&&!onboarding&&!opening&&arrival?.owner===user?.id&&arrival?.key===location.key&&/^\/suizamente\/?$/.test(location.pathname)&&!location.search
@@ -299,7 +303,9 @@ export default function SuizamenteApp(){
       <Route path="minuto/:id" element={improvement('minuto',<Minute/>)}/>
       <Route path="espejo" element={improvement('espejo',<Mirror/>)}/>
       <Route path="espejo/:id" element={improvement('espejo',<Mirror/>)}/>
-      <Route path="reto/:codigo" element={improvement('espejo',<MirrorLink/>)}/>
+      <Route path="reto/:codigo" element={gate(<ChallengeLink/>)}/>
+      <Route path="verdadero/:id?" element={config.modos?.verdaderoFalso?.activo?gate(<SoloMode key="verdadero" mode="verdadero"/>):<Navigate to="/suizamente" replace/>}/>
+      <Route path="masmenos/:id?" element={config.modos?.masOMenos?.activo?gate(<SoloMode key="masmenos" mode="masmenos"/>):<Navigate to="/suizamente" replace/>}/>
       <Route path="wortli" element={improvement('wortli',<Wortli/>)}/>
       <Route path="misterio" element={improvement('misterio',<Mystery/>)}/>
       <Route path="mapa/decorar" element={improvement('decorar',<Decorate/>)}/>

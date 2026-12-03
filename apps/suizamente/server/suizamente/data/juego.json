@@ -1114,5 +1114,36 @@
    "codigo": 12,
    "pregunta": 110
   }
- }
+ },
+ "modos": {
+  "_leeme": "MODOS.md. Valores de ejemplo autorizados por Latido el 3 de diciembre de 2026. Configurables sin cambiar el código.",
+  "verdaderoFalso": {
+    "activo": true,
+    "frases": 10,
+    "verdaderasMin": 4,
+    "verdaderasMax": 6,
+    "maxPorTema": 3,
+    "diasSinRepetir": 30,
+    "monedasPorAcierto": 1,
+    "xpPorAcierto": 2,
+    "rondasConPremioAlDia": 3,
+    "retoHoras": 48,
+    "diasConFichaNuevo": 14,
+    "soloRevisadas": false,
+    "archivo": "data/verdadero-falso.json"
+  },
+  "masOMenos": {
+    "activo": true,
+    "cifras": 10,
+    "temasPorRonda": 3,
+    "diasSinRepetir": 30,
+    "monedasPorAcierto": 1,
+    "xpPorAcierto": 2,
+    "rondasConPremioAlDia": 3,
+    "retoHoras": 48,
+    "diasConFichaNuevo": 14,
+    "soloRevisadas": false,
+    "archivo": "data/cifras.json"
+  }
+}
 }

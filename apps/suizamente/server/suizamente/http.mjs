@@ -1,6 +1,7 @@
 import { randomBytes, randomUUID } from 'node:crypto'
 import { publicSuizamenteConfig,getSuizamenteConfig,publicImprovementFlags } from './config.mjs'
 import {mejoraRoute} from './mejoras-routes.mjs'
+import {modoRoute} from './modos-routes.mjs'
 import {negocioRoute} from './negocios-routes.mjs'
 import {createBusinessPayments,isBusinessPaymentRoute} from './negocios-pagos.mjs'
 
@@ -25,7 +26,7 @@ const methods = {
   'POST denuncias':'denunciar','POST reportes':'reportar',
   'GET misiones':'misiones','POST misiones/cambiar':'cambiar_mision','GET liga':'liga','GET mapa/vuelta':'vuelta',
 }
-export function createSuizamenteHandler({ fetchImpl = fetch,experienciaConfig=()=>getSuizamenteConfig().juego.experiencia,mejorasConfig=()=>getSuizamenteConfig().juego.mejoras,negociosConfig=()=>getSuizamenteConfig().juego.negocios,barraCanton=()=>getSuizamenteConfig().juego.mapa.barraCanton,payments=createBusinessPayments({fetchImpl}),mysteryToday=()=>undefined } = {}) {
+export function createSuizamenteHandler({ fetchImpl = fetch,modosConfig=()=>getSuizamenteConfig().juego.modos,experienciaConfig=()=>getSuizamenteConfig().juego.experiencia,mejorasConfig=()=>getSuizamenteConfig().juego.mejoras,negociosConfig=()=>getSuizamenteConfig().juego.negocios,barraCanton=()=>getSuizamenteConfig().juego.mapa.barraCanton,payments=createBusinessPayments({fetchImpl}),mysteryToday=()=>undefined } = {}) {
   return async function handler(req, res) {
     const send = (status, data) => {
       res.statusCode = status
@@ -52,6 +53,8 @@ export function createSuizamenteHandler({ fetchImpl = fetch,experienciaConfig=()
       let action = methods[req.method + ' ' + route]
       const improvement=mejoraRoute(req.method,route)
       if(improvement)action='mejoras'
+      const soloMode=modoRoute(req.method,route)
+      if(soloMode){action='modos';const key={verdadero:'verdaderoFalso',masmenos:'masOMenos'}[soloMode.args.modo];if(key&&modosConfig()?.[key]?.activo!==true)return send(404,{error:'Modo no disponible'})}
       const business=negocioRoute(req.method,route)
       if(business)action='negocios'
       const adminRoute=route==='admin'||route.startsWith('admin/')
@@ -98,6 +101,7 @@ export function createSuizamenteHandler({ fetchImpl = fetch,experienciaConfig=()
       if(paymentRoute)return send(200,await payments.handle({req,route,body,config:businessConfig}))
       const args = { ...Object.fromEntries(url.searchParams), ...body }
       if(improvement)Object.assign(args,improvement.args)
+      if(soloMode)Object.assign(args,soloMode.args)
       if(business)Object.assign(args,business.args)
       if (match) args.id = match[1]
       if (attackRoute) args.id=attackRoute[1]
@@ -118,15 +122,15 @@ export function createSuizamenteHandler({ fetchImpl = fetch,experienciaConfig=()
       }
       const endpoint = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL
       const anon = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY
-      if (!endpoint || !anon) return action==='config'?send(200,publicSuizamenteConfig()):send(503, { error:'Falta configurar la conexión de Supabase' })
+      if (!endpoint || !anon) return action==='config'?send(200,{...publicSuizamenteConfig(),modos:modosConfig()}):send(503, { error:'Falta configurar la conexión de Supabase' })
       const auth = req.headers.authorization
       if (auth && !/^Bearer [A-Za-z0-9._-]+$/.test(auth)) return send(401, { error:'Sesión de Latido no válida' })
       const deadline=Date.now()+15000
       const focusedRead=req.method==='GET'&&['tienda','album','amigos','nueva'].includes(action)
       const rpc=async(operation,parameters)=>{
-        const rpcBody=JSON.stringify({p_action:business?.action||improvement?.action||operation,p_args:parameters,p_guest_id:session.id,p_guest_token:session.token})
+        const rpcBody=JSON.stringify({p_action:soloMode?.action||business?.action||improvement?.action||operation,p_args:parameters,p_guest_id:session.id,p_guest_token:session.token})
         for(let attempt=0;;attempt++){
-          const response=await fetchImpl(endpoint + '/rest/v1/rpc/'+(business?'suizamente_negocios':improvement?'suizamente_mejoras':focusedRead?'suizamente_lectura':'suizamente_v2'), {
+          const response=await fetchImpl(endpoint + '/rest/v1/rpc/'+(soloMode?'suizamente_modos':business?'suizamente_negocios':improvement?'suizamente_mejoras':focusedRead?'suizamente_lectura':'suizamente_v2'), {
             method:'POST',
             headers:{ apikey:anon, Authorization:operation==='config'?'Bearer '+anon:auth || 'Bearer ' + anon, 'Content-Type':'application/json' },
             body:rpcBody,
@@ -151,7 +155,7 @@ export function createSuizamenteHandler({ fetchImpl = fetch,experienciaConfig=()
         }
       }
       if (!response.ok) {
-        if(action==='config')return send(200,publicSuizamenteConfig())
+        if(action==='config')return send(200,{...publicSuizamenteConfig(),modos:modosConfig()})
         const message = String(data.message || '')
         const known = message.match(/SZV2:(400|401|402|403|404|409|429|503):(.+)/)
         if (known) return send(Number(known[1]), { error:known[2] })
@@ -162,7 +166,7 @@ export function createSuizamenteHandler({ fetchImpl = fetch,experienciaConfig=()
         return send(503, { error:'No se pudo completar la acción. Inténtalo otra vez.' })
       }
       if (data?.conflicto) return send(409, { error:'El turno ha caducado', partida:data.partida })
-      if(action==='config')data={...data,experiencia:experienciaConfig(),preguntaDia:getSuizamenteConfig().juego.preguntaDia,mejoras:publicImprovementFlags(mejorasConfig(),mysteryToday()),mapa:{...data.mapa,barraCanton:barraCanton()},negocios:businessConfig}
+      if(action==='config')data={...data,modos:modosConfig(),experiencia:experienciaConfig(),preguntaDia:getSuizamenteConfig().juego.preguntaDia,mejoras:publicImprovementFlags(mejorasConfig(),mysteryToday()),mapa:{...data.mapa,barraCanton:barraCanton()},negocios:businessConfig}
       return send(200, data)
     } catch (error) {
       if(error.status)return send(error.status,{error:error.message})

@@ -1,0 +1,314 @@
+# Cifras históricas verificadas contra el fichero oficial BFS. Años visibles en cada tarjeta.
+T|poblacion|Habitantes|habitantes|¿{b} tenía más o menos habitantes que {a}?|5%
+C|poblacion|🏘️|El cantón de Zúrich|1539275|Población residente en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|poblacion|🏘️|El cantón de Berna|1039474|Población residente en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|poblacion|🏘️|El cantón de Lucerna|413120|Población residente en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|poblacion|🏘️|El cantón de Uri|36703|Población residente en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|poblacion|🏘️|El cantón de Schwyz|160480|Población residente en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|poblacion|🏘️|El cantón de Obwalden|37930|Población residente en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|poblacion|🏘️|El cantón de Nidwalden|43087|Población residente en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|poblacion|🏘️|El cantón de Glaris|40590|Población residente en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|poblacion|🏘️|El cantón de Zug|127642|Población residente en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|poblacion|🏘️|El cantón de Friburgo|321783|Población residente en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|poblacion|🏘️|El cantón de Soleura|275247|Población residente en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|poblacion|🏘️|El cantón de Basilea-Ciudad|195844|Población residente en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|poblacion|🏘️|El cantón de Basilea-Campiña|289468|Población residente en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|poblacion|🏘️|El cantón de Schaffhausen|82348|Población residente en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|poblacion|🏘️|El cantón de Appenzell R. Exteriores|55445|Población residente en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|poblacion|🏘️|El cantón de Appenzell R. Interiores|16128|Población residente en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|poblacion|🏘️|El cantón de San Galo|510734|Población residente en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|poblacion|🏘️|El cantón de Grisones|199021|Población residente en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|poblacion|🏘️|El cantón de Argovia|685845|Población residente en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|poblacion|🏘️|El cantón de Turgovia|279547|Población residente en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|poblacion|🏘️|El cantón de Tesino|351491|Población residente en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|poblacion|🏘️|El cantón de Vaud|805098|Población residente en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|poblacion|🏘️|El cantón de Valais|345525|Población residente en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|poblacion|🏘️|El cantón de Neuchâtel|176496|Población residente en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|poblacion|🏘️|El cantón de Ginebra|504128|Población residente en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|poblacion|🏘️|El cantón de Jura|73584|Población residente en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+T|hogares|Hogares|hogares|¿{b} tenía más o menos hogares que {a}?|5%
+C|hogares|🏠|El cantón de Zúrich|691687|Hogares privados en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|hogares|🏠|El cantón de Berna|474607|Hogares privados en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|hogares|🏠|El cantón de Lucerna|179274|Hogares privados en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|hogares|🏠|El cantón de Uri|15499|Hogares privados en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|hogares|🏠|El cantón de Schwyz|69332|Hogares privados en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|hogares|🏠|El cantón de Obwalden|16192|Hogares privados en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|hogares|🏠|El cantón de Nidwalden|19112|Hogares privados en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|hogares|🏠|El cantón de Glaris|18064|Hogares privados en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|hogares|🏠|El cantón de Zug|54949|Hogares privados en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|hogares|🏠|El cantón de Friburgo|133515|Hogares privados en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|hogares|🏠|El cantón de Soleura|122863|Hogares privados en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|hogares|🏠|El cantón de Basilea-Ciudad|97490|Hogares privados en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|hogares|🏠|El cantón de Basilea-Campiña|128744|Hogares privados en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|hogares|🏠|El cantón de Schaffhausen|37719|Hogares privados en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|hogares|🏠|El cantón de Appenzell R. Exteriores|24008|Hogares privados en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|hogares|🏠|El cantón de Appenzell R. Interiores|6508|Hogares privados en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|hogares|🏠|El cantón de San Galo|222993|Hogares privados en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|hogares|🏠|El cantón de Grisones|92439|Hogares privados en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|hogares|🏠|El cantón de Argovia|297256|Hogares privados en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|hogares|🏠|El cantón de Turgovia|121701|Hogares privados en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|hogares|🏠|El cantón de Tesino|163671|Hogares privados en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|hogares|🏠|El cantón de Vaud|354496|Hogares privados en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|hogares|🏠|El cantón de Valais|152632|Hogares privados en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|hogares|🏠|El cantón de Neuchâtel|81535|Hogares privados en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|hogares|🏠|El cantón de Ginebra|202628|Hogares privados en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|hogares|🏠|El cantón de Jura|32392|Hogares privados en 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+T|bosques|Bosques|%|¿{b} tenía más o menos porcentaje de bosque que {a}?|5%
+C|bosques|🌲|El cantón de Zúrich|30.4|Superficie arbolada, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bosques|🌲|El cantón de Berna|31.3|Superficie arbolada, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bosques|🌲|El cantón de Lucerna|29.9|Superficie arbolada, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bosques|🌲|El cantón de Uri|20.1|Superficie arbolada, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bosques|🌲|El cantón de Schwyz|33.7|Superficie arbolada, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bosques|🌲|El cantón de Obwalden|40.7|Superficie arbolada, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bosques|🌲|El cantón de Nidwalden|33.3|Superficie arbolada, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bosques|🌲|El cantón de Glaris|30.8|Superficie arbolada, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bosques|🌲|El cantón de Zug|27.4|Superficie arbolada, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bosques|🌲|El cantón de Friburgo|26.9|Superficie arbolada, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bosques|🌲|El cantón de Soleura|42.7|Superficie arbolada, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bosques|🌲|El cantón de Basilea-Ciudad|12.4|Superficie arbolada, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bosques|🌲|El cantón de Basilea-Campiña|41.3|Superficie arbolada, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bosques|🌲|El cantón de Schaffhausen|43.4|Superficie arbolada, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bosques|🌲|El cantón de Appenzell R. Exteriores|34.5|Superficie arbolada, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bosques|🌲|El cantón de Appenzell R. Interiores|32.0|Superficie arbolada, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bosques|🌲|El cantón de San Galo|30.5|Superficie arbolada, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bosques|🌲|El cantón de Grisones|27.6|Superficie arbolada, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bosques|🌲|El cantón de Argovia|36.4|Superficie arbolada, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bosques|🌲|El cantón de Turgovia|21.4|Superficie arbolada, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bosques|🌲|El cantón de Tesino|50.7|Superficie arbolada, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bosques|🌲|El cantón de Vaud|32.1|Superficie arbolada, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bosques|🌲|El cantón de Valais|24.0|Superficie arbolada, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bosques|🌲|El cantón de Neuchâtel|38.5|Superficie arbolada, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bosques|🌲|El cantón de Ginebra|12.4|Superficie arbolada, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bosques|🌲|El cantón de Jura|43.5|Superficie arbolada, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+T|agricultura|Tierras agrícolas|%|¿{b} tenía más o menos superficie agrícola en % que {a}?|5%
+C|agricultura|🌾|El cantón de Zúrich|41.7|Porcentaje agrícola, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|agricultura|🌾|El cantón de Berna|42.6|Porcentaje agrícola, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|agricultura|🌾|El cantón de Lucerna|53.4|Porcentaje agrícola, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|agricultura|🌾|El cantón de Uri|24.2|Porcentaje agrícola, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|agricultura|🌾|El cantón de Schwyz|40.5|Porcentaje agrícola, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|agricultura|🌾|El cantón de Obwalden|36.9|Porcentaje agrícola, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|agricultura|🌾|El cantón de Nidwalden|37.0|Porcentaje agrícola, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|agricultura|🌾|El cantón de Glaris|30.0|Porcentaje agrícola, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|agricultura|🌾|El cantón de Zug|43.4|Porcentaje agrícola, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|agricultura|🌾|El cantón de Friburgo|56.3|Porcentaje agrícola, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|agricultura|🌾|El cantón de Soleura|42.3|Porcentaje agrícola, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|agricultura|🌾|El cantón de Basilea-Ciudad|12.0|Porcentaje agrícola, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|agricultura|🌾|El cantón de Basilea-Campiña|40.5|Porcentaje agrícola, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|agricultura|🌾|El cantón de Schaffhausen|43.9|Porcentaje agrícola, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|agricultura|🌾|El cantón de Appenzell R. Exteriores|54.8|Porcentaje agrícola, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|agricultura|🌾|El cantón de Appenzell R. Interiores|53.7|Porcentaje agrícola, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|agricultura|🌾|El cantón de San Galo|46.5|Porcentaje agrícola, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|agricultura|🌾|El cantón de Grisones|28.8|Porcentaje agrícola, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|agricultura|🌾|El cantón de Argovia|44.1|Porcentaje agrícola, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|agricultura|🌾|El cantón de Turgovia|51.9|Porcentaje agrícola, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|agricultura|🌾|El cantón de Tesino|12.9|Porcentaje agrícola, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|agricultura|🌾|El cantón de Vaud|42.4|Porcentaje agrícola, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|agricultura|🌾|El cantón de Valais|19.0|Porcentaje agrícola, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|agricultura|🌾|El cantón de Neuchâtel|41.7|Porcentaje agrícola, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|agricultura|🌾|El cantón de Ginebra|39.5|Porcentaje agrícola, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|agricultura|🌾|El cantón de Jura|48.7|Porcentaje agrícola, 2004/09|2004/09|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+T|bio|Agricultura ecológica|%|¿{b} tenía más o menos porcentaje de tierra bio que {a}?|5%
+C|bio|🍏|El cantón de Zúrich|14.6|Tierra agrícola bio, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bio|🍏|El cantón de Berna|13.4|Tierra agrícola bio, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bio|🍏|El cantón de Lucerna|10.7|Tierra agrícola bio, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bio|🍏|El cantón de Uri|15.4|Tierra agrícola bio, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bio|🍏|El cantón de Schwyz|12.3|Tierra agrícola bio, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bio|🍏|El cantón de Obwalden|35.0|Tierra agrícola bio, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bio|🍏|El cantón de Nidwalden|20.8|Tierra agrícola bio, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bio|🍏|El cantón de Glaris|31.5|Tierra agrícola bio, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bio|🍏|El cantón de Zug|16.3|Tierra agrícola bio, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bio|🍏|El cantón de Friburgo|8.9|Tierra agrícola bio, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bio|🍏|El cantón de Soleura|16.7|Tierra agrícola bio, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bio|🍏|El cantón de Basilea-Ciudad|41.0|Tierra agrícola bio, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bio|🍏|El cantón de Basilea-Campiña|18.0|Tierra agrícola bio, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bio|🍏|El cantón de Schaffhausen|6.5|Tierra agrícola bio, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bio|🍏|El cantón de Appenzell R. Exteriores|23.9|Tierra agrícola bio, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bio|🍏|El cantón de Appenzell R. Interiores|6.4|Tierra agrícola bio, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bio|🍏|El cantón de San Galo|13.8|Tierra agrícola bio, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bio|🍏|El cantón de Grisones|65.8|Tierra agrícola bio, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bio|🍏|El cantón de Argovia|11.3|Tierra agrícola bio, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bio|🍏|El cantón de Turgovia|15.8|Tierra agrícola bio, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bio|🍏|El cantón de Tesino|22.2|Tierra agrícola bio, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bio|🍏|El cantón de Vaud|10.6|Tierra agrícola bio, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bio|🍏|El cantón de Valais|21.2|Tierra agrícola bio, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bio|🍏|El cantón de Neuchâtel|9.7|Tierra agrícola bio, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bio|🍏|El cantón de Ginebra|14.1|Tierra agrícola bio, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|bio|🍏|El cantón de Jura|19.7|Tierra agrícola bio, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+T|granjas|Tamaño de las granjas|ha|¿{b} tenía granjas con más o menos hectáreas que {a}?|5%
+C|granjas|🚜|El cantón de Zúrich|22.3|Superficie útil media por granja, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|granjas|🚜|El cantón de Berna|18.7|Superficie útil media por granja, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|granjas|🚜|El cantón de Lucerna|16.8|Superficie útil media por granja, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|granjas|🚜|El cantón de Uri|12.4|Superficie útil media por granja, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|granjas|🚜|El cantón de Schwyz|15.4|Superficie útil media por granja, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|granjas|🚜|El cantón de Obwalden|12.8|Superficie útil media por granja, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|granjas|🚜|El cantón de Nidwalden|14.1|Superficie útil media por granja, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|granjas|🚜|El cantón de Glaris|19.6|Superficie útil media por granja, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|granjas|🚜|El cantón de Zug|19.4|Superficie útil media por granja, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|granjas|🚜|El cantón de Friburgo|27.5|Superficie útil media por granja, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|granjas|🚜|El cantón de Soleura|23.5|Superficie útil media por granja, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|granjas|🚜|El cantón de Basilea-Ciudad|35.2|Superficie útil media por granja, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|granjas|🚜|El cantón de Basilea-Campiña|23.6|Superficie útil media por granja, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|granjas|🚜|El cantón de Schaffhausen|29.7|Superficie útil media por granja, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|granjas|🚜|El cantón de Appenzell R. Exteriores|17.2|Superficie útil media por granja, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|granjas|🚜|El cantón de Appenzell R. Interiores|16.0|Superficie útil media por granja, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|granjas|🚜|El cantón de San Galo|18.2|Superficie útil media por granja, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|granjas|🚜|El cantón de Grisones|25.0|Superficie útil media por granja, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|granjas|🚜|El cantón de Argovia|19.2|Superficie útil media por granja, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|granjas|🚜|El cantón de Turgovia|19.5|Superficie útil media por granja, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|granjas|🚜|El cantón de Tesino|12.9|Superficie útil media por granja, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|granjas|🚜|El cantón de Vaud|30.0|Superficie útil media por granja, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|granjas|🚜|El cantón de Valais|13.5|Superficie útil media por granja, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|granjas|🚜|El cantón de Neuchâtel|40.5|Superficie útil media por granja, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|granjas|🚜|El cantón de Ginebra|29.1|Superficie útil media por granja, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|granjas|🚜|El cantón de Jura|40.0|Superficie útil media por granja, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+T|turismo|Noches de hotel|noches|¿{b} registró más o menos noches de hotel que {a}?|5%
+C|turismo|🛏️|El cantón de Zúrich|5960145|Hoteles y balnearios, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|turismo|🛏️|El cantón de Berna|5634247|Hoteles y balnearios, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|turismo|🛏️|El cantón de Lucerna|2217819|Hoteles y balnearios, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|turismo|🛏️|El cantón de Uri|297279|Hoteles y balnearios, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|turismo|🛏️|El cantón de Schwyz|566849|Hoteles y balnearios, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|turismo|🛏️|El cantón de Obwalden|638622|Hoteles y balnearios, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|turismo|🛏️|El cantón de Nidwalden|330908|Hoteles y balnearios, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|turismo|🛏️|El cantón de Glaris|134958|Hoteles y balnearios, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|turismo|🛏️|El cantón de Zug|278756|Hoteles y balnearios, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|turismo|🛏️|El cantón de Friburgo|481899|Hoteles y balnearios, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|turismo|🛏️|El cantón de Soleura|435355|Hoteles y balnearios, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|turismo|🛏️|El cantón de Basilea-Ciudad|1423481|Hoteles y balnearios, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|turismo|🛏️|El cantón de Basilea-Campiña|283106|Hoteles y balnearios, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|turismo|🛏️|El cantón de Schaffhausen|148298|Hoteles y balnearios, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|turismo|🛏️|El cantón de Appenzell R. Exteriores|111803|Hoteles y balnearios, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|turismo|🛏️|El cantón de Appenzell R. Interiores|161150|Hoteles y balnearios, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|turismo|🛏️|El cantón de San Galo|978598|Hoteles y balnearios, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|turismo|🛏️|El cantón de Grisones|5256016|Hoteles y balnearios, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|turismo|🛏️|El cantón de Argovia|751363|Hoteles y balnearios, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|turismo|🛏️|El cantón de Turgovia|402889|Hoteles y balnearios, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|turismo|🛏️|El cantón de Tesino|2309518|Hoteles y balnearios, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|turismo|🛏️|El cantón de Vaud|2959356|Hoteles y balnearios, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|turismo|🛏️|El cantón de Valais|4259950|Hoteles y balnearios, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|turismo|🛏️|El cantón de Neuchâtel|230001|Hoteles y balnearios, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|turismo|🛏️|El cantón de Ginebra|3202974|Hoteles y balnearios, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|turismo|🛏️|El cantón de Jura|106699|Hoteles y balnearios, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+T|coches|Coches por habitante|coches/1000 hab.|¿{b} tenía más o menos coches por habitante que {a}?|5%
+C|coches|🚗|El cantón de Zúrich|488.1|Coches por 1000 habitantes, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|coches|🚗|El cantón de Berna|519.8|Coches por 1000 habitantes, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|coches|🚗|El cantón de Lucerna|532.3|Coches por 1000 habitantes, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|coches|🚗|El cantón de Uri|554.2|Coches por 1000 habitantes, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|coches|🚗|El cantón de Schwyz|646.1|Coches por 1000 habitantes, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|coches|🚗|El cantón de Obwalden|604.7|Coches por 1000 habitantes, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|coches|🚗|El cantón de Nidwalden|625.0|Coches por 1000 habitantes, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|coches|🚗|El cantón de Glaris|588.4|Coches por 1000 habitantes, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|coches|🚗|El cantón de Zug|681.0|Coches por 1000 habitantes, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|coches|🚗|El cantón de Friburgo|591.0|Coches por 1000 habitantes, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|coches|🚗|El cantón de Soleura|581.3|Coches por 1000 habitantes, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|coches|🚗|El cantón de Basilea-Ciudad|337.0|Coches por 1000 habitantes, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|coches|🚗|El cantón de Basilea-Campiña|518.0|Coches por 1000 habitantes, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|coches|🚗|El cantón de Schaffhausen|562.1|Coches por 1000 habitantes, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|coches|🚗|El cantón de Appenzell R. Exteriores|579.5|Coches por 1000 habitantes, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|coches|🚗|El cantón de Appenzell R. Interiores|609.0|Coches por 1000 habitantes, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|coches|🚗|El cantón de San Galo|557.2|Coches por 1000 habitantes, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|coches|🚗|El cantón de Grisones|574.5|Coches por 1000 habitantes, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|coches|🚗|El cantón de Argovia|588.8|Coches por 1000 habitantes, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|coches|🚗|El cantón de Turgovia|632.3|Coches por 1000 habitantes, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|coches|🚗|El cantón de Tesino|632.2|Coches por 1000 habitantes, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|coches|🚗|El cantón de Vaud|521.7|Coches por 1000 habitantes, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|coches|🚗|El cantón de Valais|644.0|Coches por 1000 habitantes, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|coches|🚗|El cantón de Neuchâtel|547.0|Coches por 1000 habitantes, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|coches|🚗|El cantón de Ginebra|438.9|Coches por 1000 habitantes, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|coches|🚗|El cantón de Jura|595.5|Coches por 1000 habitantes, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+T|vivienda|Espacio para vivir|m²/persona|¿{b} tenía más o menos espacio por persona que {a}?|5%
+C|vivienda|🛋️|El cantón de Zúrich|44.7|Superficie habitable por persona, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|vivienda|🛋️|El cantón de Berna|46.0|Superficie habitable por persona, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|vivienda|🛋️|El cantón de Lucerna|46.7|Superficie habitable por persona, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|vivienda|🛋️|El cantón de Uri|46.7|Superficie habitable por persona, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|vivienda|🛋️|El cantón de Schwyz|49.9|Superficie habitable por persona, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|vivienda|🛋️|El cantón de Obwalden|48.4|Superficie habitable por persona, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|vivienda|🛋️|El cantón de Nidwalden|50.0|Superficie habitable por persona, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|vivienda|🛋️|El cantón de Glaris|50.0|Superficie habitable por persona, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|vivienda|🛋️|El cantón de Zug|47.4|Superficie habitable por persona, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|vivienda|🛋️|El cantón de Friburgo|45.3|Superficie habitable por persona, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|vivienda|🛋️|El cantón de Soleura|49.9|Superficie habitable por persona, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|vivienda|🛋️|El cantón de Basilea-Ciudad|41.4|Superficie habitable por persona, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|vivienda|🛋️|El cantón de Basilea-Campiña|47.9|Superficie habitable por persona, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|vivienda|🛋️|El cantón de Schaffhausen|51.2|Superficie habitable por persona, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|vivienda|🛋️|El cantón de Appenzell R. Exteriores|51.1|Superficie habitable por persona, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|vivienda|🛋️|El cantón de Appenzell R. Interiores|50.1|Superficie habitable por persona, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|vivienda|🛋️|El cantón de San Galo|47.8|Superficie habitable por persona, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|vivienda|🛋️|El cantón de Grisones|47.3|Superficie habitable por persona, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|vivienda|🛋️|El cantón de Argovia|50.0|Superficie habitable por persona, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|vivienda|🛋️|El cantón de Turgovia|51.7|Superficie habitable por persona, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|vivienda|🛋️|El cantón de Tesino|48.3|Superficie habitable por persona, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|vivienda|🛋️|El cantón de Vaud|43.0|Superficie habitable por persona, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|vivienda|🛋️|El cantón de Valais|46.1|Superficie habitable por persona, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|vivienda|🛋️|El cantón de Neuchâtel|45.1|Superficie habitable por persona, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|vivienda|🛋️|El cantón de Ginebra|36.5|Superficie habitable por persona, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+C|vivienda|🛋️|El cantón de Jura|47.7|Superficie habitable por persona, 2019|2019|https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master|no
+T|superficies|Superficie cantonal|km²|¿{b} tiene más o menos superficie que {a}?|5%
+C|superficies|🗺️|El cantón de Zúrich|1728.94|Superficie oficial, 1-1-2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|superficies|🗺️|El cantón de Berna|5958.51|Superficie oficial, 1-1-2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|superficies|🗺️|El cantón de Lucerna|1493.52|Superficie oficial, 1-1-2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|superficies|🗺️|El cantón de Uri|1076.53|Superficie oficial, 1-1-2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|superficies|🗺️|El cantón de Schwyz|907.88|Superficie oficial, 1-1-2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|superficies|🗺️|El cantón de Obwalden|490.58|Superficie oficial, 1-1-2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|superficies|🗺️|El cantón de Nidwalden|275.84|Superficie oficial, 1-1-2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|superficies|🗺️|El cantón de Glaris|685.31|Superficie oficial, 1-1-2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|superficies|🗺️|El cantón de Zug|238.73|Superficie oficial, 1-1-2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|superficies|🗺️|El cantón de Friburgo|1672.43|Superficie oficial, 1-1-2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|superficies|🗺️|El cantón de Soleura|790.46|Superficie oficial, 1-1-2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|superficies|🗺️|El cantón de Basilea-Ciudad|36.95|Superficie oficial, 1-1-2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|superficies|🗺️|El cantón de Basilea-Campiña|517.67|Superficie oficial, 1-1-2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|superficies|🗺️|El cantón de Schaffhausen|298.42|Superficie oficial, 1-1-2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|superficies|🗺️|El cantón de Appenzell R. Exteriores|242.84|Superficie oficial, 1-1-2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|superficies|🗺️|El cantón de Appenzell R. Interiores|172.48|Superficie oficial, 1-1-2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|superficies|🗺️|El cantón de San Galo|2028.2|Superficie oficial, 1-1-2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|superficies|🗺️|El cantón de Grisones|7105.3|Superficie oficial, 1-1-2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|superficies|🗺️|El cantón de Argovia|1403.8|Superficie oficial, 1-1-2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|superficies|🗺️|El cantón de Turgovia|994.33|Superficie oficial, 1-1-2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|superficies|🗺️|El cantón de Tesino|2812.15|Superficie oficial, 1-1-2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|superficies|🗺️|El cantón de Vaud|3212.02|Superficie oficial, 1-1-2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|superficies|🗺️|El cantón de Valais|5224.64|Superficie oficial, 1-1-2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|superficies|🗺️|El cantón de Neuchâtel|802.16|Superficie oficial, 1-1-2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|superficies|🗺️|El cantón de Ginebra|282.49|Superficie oficial, 1-1-2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|superficies|🗺️|El cantón de Jura|838.51|Superficie oficial, 1-1-2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+T|alturas|Cota máxima del relieve|m|¿{b} alcanza más o menos altitud que {a}?|5%
+C|alturas|🏔️|El cantón de Zúrich|1291|Modelo de elevaciones BFS, 2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|alturas|🏔️|El cantón de Berna|4273|Modelo de elevaciones BFS, 2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|alturas|🏔️|El cantón de Lucerna|2349|Modelo de elevaciones BFS, 2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|alturas|🏔️|El cantón de Uri|3630|Modelo de elevaciones BFS, 2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|alturas|🏔️|El cantón de Schwyz|2802|Modelo de elevaciones BFS, 2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|alturas|🏔️|El cantón de Obwalden|3238|Modelo de elevaciones BFS, 2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|alturas|🏔️|El cantón de Nidwalden|2900|Modelo de elevaciones BFS, 2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|alturas|🏔️|El cantón de Glaris|3611|Modelo de elevaciones BFS, 2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|alturas|🏔️|El cantón de Zug|1579|Modelo de elevaciones BFS, 2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|alturas|🏔️|El cantón de Friburgo|2389|Modelo de elevaciones BFS, 2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|alturas|🏔️|El cantón de Soleura|1445|Modelo de elevaciones BFS, 2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|alturas|🏔️|El cantón de Basilea-Ciudad|522|Modelo de elevaciones BFS, 2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|alturas|🏔️|El cantón de Basilea-Campiña|1168|Modelo de elevaciones BFS, 2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|alturas|🏔️|El cantón de Schaffhausen|912|Modelo de elevaciones BFS, 2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|alturas|🏔️|El cantón de Appenzell R. Exteriores|2502|Modelo de elevaciones BFS, 2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|alturas|🏔️|El cantón de Appenzell R. Interiores|2502|Modelo de elevaciones BFS, 2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|alturas|🏔️|El cantón de San Galo|3239|Modelo de elevaciones BFS, 2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|alturas|🏔️|El cantón de Grisones|4048|Modelo de elevaciones BFS, 2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|alturas|🏔️|El cantón de Argovia|907|Modelo de elevaciones BFS, 2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|alturas|🏔️|El cantón de Turgovia|991|Modelo de elevaciones BFS, 2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|alturas|🏔️|El cantón de Tesino|3402|Modelo de elevaciones BFS, 2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|alturas|🏔️|El cantón de Vaud|3210|Modelo de elevaciones BFS, 2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|alturas|🏔️|El cantón de Valais|4632|Modelo de elevaciones BFS, 2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|alturas|🏔️|El cantón de Neuchâtel|1550|Modelo de elevaciones BFS, 2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|alturas|🏔️|El cantón de Ginebra|517|Modelo de elevaciones BFS, 2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+C|alturas|🏔️|El cantón de Jura|1299|Modelo de elevaciones BFS, 2025|2025|https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons|no
+T|fechas|Fechas e inventos|año|¿{b} es de antes o de después que {a}?|5
+C|fechas|🚂|El tren Vitznau-Rigi|1871|Inauguración|2026|https://www.rigi.ch/en/about-us/history/railway-history|no
+C|fechas|🚞|La llegada del tren a Rigi Kulm|1873|Apertura del tramo final|2026|https://www.rigi.ch/en/about-us/history/railway-history|no
+C|fechas|🚆|El tren Arth-Rigi|1875|Inauguración|2026|https://www.rigi.ch/en/about-us/history/railway-history|no
+C|fechas|❄️|El Arth-Rigi todo el año|1884|Inicio del servicio anual|2026|https://www.rigi.ch/en/about-us/history/railway-history|no
+C|fechas|🏔️|El invierno del Vitznau-Rigi|1906|Inicio de los viajes de invierno|2026|https://www.rigi.ch/en/about-us/history/railway-history|no
+C|fechas|⚡|La electrificación del Arth-Rigi|1907|Línea Goldau-Rigi Kulm|2026|https://www.rigi.ch/en/about-us/history/railway-history|no
+C|fechas|🚂|El tren al Jungfraujoch|1912|Llegada del primer tren|2026|https://www.nb.admin.ch/en/the-jungfrau-railway|no
+C|fechas|🌲|El Parque Nacional Suizo|1914|Fundación|2026|https://nationalpark.ch/en/about/national-park/|no
+C|fechas|🥔|El pelador Rex|1947|Invención y patente|2026|https://www.aboutswitzerland.eda.admin.ch/en/from-switzerland-to-the-world-inventions-that-have-become-indispensable|no
+C|fechas|🍫|El chocolate con leche de Vevey|1875|Creación del chocolate con leche|2026|https://www.chocosuisse.ch/en/swiss-chocolate/history|no
+C|fechas|☕|El lanzamiento de Nescafé|1938|Lanzamiento comercial|2026|https://www.aboutswitzerland.eda.admin.ch/en/from-switzerland-to-the-world-inventions-that-have-become-indispensable|no
+C|fechas|🧥|La cremallera de Winterhalter|1925|Diseño de dientes entrelazados|2026|https://www.aboutswitzerland.eda.admin.ch/en/from-switzerland-to-the-world-inventions-that-have-become-indispensable|no
+C|fechas|🧷|La idea del velcro|1941|Inspirada en semillas con ganchos|2026|https://www.aboutswitzerland.eda.admin.ch/en/from-switzerland-to-the-world-inventions-that-have-become-indispensable|no
+C|fechas|🧵|La empresa de cremalleras Riri|1936|Fundación de Riri SA|2026|https://www.aboutswitzerland.eda.admin.ch/en/from-switzerland-to-the-world-inventions-that-have-become-indispensable|no
+C|fechas|🚀|El velcro en el Apolo|1969|Uso a bordo de la nave espacial|2026|https://www.aboutswitzerland.eda.admin.ch/en/from-switzerland-to-the-world-inventions-that-have-become-indispensable|no

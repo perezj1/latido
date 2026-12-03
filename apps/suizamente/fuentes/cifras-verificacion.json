@@ -1,0 +1,2477 @@
+{
+  "verificado": "2026-12-03",
+  "descripcion": "Transcripción de valores oficiales. CSV/XML original verificado antes de generar; cada cifra conserva la celda y el año. Los valores decimales se redondean a una cifra decimal. Datos históricos, no estimaciones actuales.",
+  "sha256_xlsx": "5ef895d0c650c3f5e1b20821493703d37e03b428899d403a588ab9338a9fdd5d",
+  "valores": [
+    {
+      "tema": "poblacion",
+      "cosa": "El cantón de Zúrich",
+      "celda": "D8",
+      "original": "1539.2750000000001",
+      "factor": 1000,
+      "cifra": "1539275",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "poblacion",
+      "cosa": "El cantón de Berna",
+      "celda": "E8",
+      "original": "1039.4739999999999",
+      "factor": 1000,
+      "cifra": "1039474",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "poblacion",
+      "cosa": "El cantón de Lucerna",
+      "celda": "F8",
+      "original": "413.12",
+      "factor": 1000,
+      "cifra": "413120",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "poblacion",
+      "cosa": "El cantón de Uri",
+      "celda": "G8",
+      "original": "36.703000000000003",
+      "factor": 1000,
+      "cifra": "36703",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "poblacion",
+      "cosa": "El cantón de Schwyz",
+      "celda": "H8",
+      "original": "160.47999999999999",
+      "factor": 1000,
+      "cifra": "160480",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "poblacion",
+      "cosa": "El cantón de Obwalden",
+      "celda": "I8",
+      "original": "37.93",
+      "factor": 1000,
+      "cifra": "37930",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "poblacion",
+      "cosa": "El cantón de Nidwalden",
+      "celda": "J8",
+      "original": "43.087000000000003",
+      "factor": 1000,
+      "cifra": "43087",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "poblacion",
+      "cosa": "El cantón de Glaris",
+      "celda": "K8",
+      "original": "40.590000000000003",
+      "factor": 1000,
+      "cifra": "40590",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "poblacion",
+      "cosa": "El cantón de Zug",
+      "celda": "L8",
+      "original": "127.642",
+      "factor": 1000,
+      "cifra": "127642",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "poblacion",
+      "cosa": "El cantón de Friburgo",
+      "celda": "M8",
+      "original": "321.78300000000002",
+      "factor": 1000,
+      "cifra": "321783",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "poblacion",
+      "cosa": "El cantón de Soleura",
+      "celda": "N8",
+      "original": "275.24700000000001",
+      "factor": 1000,
+      "cifra": "275247",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "poblacion",
+      "cosa": "El cantón de Basilea-Ciudad",
+      "celda": "O8",
+      "original": "195.84399999999999",
+      "factor": 1000,
+      "cifra": "195844",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "poblacion",
+      "cosa": "El cantón de Basilea-Campiña",
+      "celda": "P8",
+      "original": "289.46800000000002",
+      "factor": 1000,
+      "cifra": "289468",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "poblacion",
+      "cosa": "El cantón de Schaffhausen",
+      "celda": "Q8",
+      "original": "82.347999999999999",
+      "factor": 1000,
+      "cifra": "82348",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "poblacion",
+      "cosa": "El cantón de Appenzell R. Exteriores",
+      "celda": "R8",
+      "original": "55.445",
+      "factor": 1000,
+      "cifra": "55445",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "poblacion",
+      "cosa": "El cantón de Appenzell R. Interiores",
+      "celda": "S8",
+      "original": "16.128",
+      "factor": 1000,
+      "cifra": "16128",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "poblacion",
+      "cosa": "El cantón de San Galo",
+      "celda": "T8",
+      "original": "510.73399999999998",
+      "factor": 1000,
+      "cifra": "510734",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "poblacion",
+      "cosa": "El cantón de Grisones",
+      "celda": "U8",
+      "original": "199.02099999999999",
+      "factor": 1000,
+      "cifra": "199021",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "poblacion",
+      "cosa": "El cantón de Argovia",
+      "celda": "V8",
+      "original": "685.84500000000003",
+      "factor": 1000,
+      "cifra": "685845",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "poblacion",
+      "cosa": "El cantón de Turgovia",
+      "celda": "W8",
+      "original": "279.54700000000003",
+      "factor": 1000,
+      "cifra": "279547",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "poblacion",
+      "cosa": "El cantón de Tesino",
+      "celda": "X8",
+      "original": "351.49099999999999",
+      "factor": 1000,
+      "cifra": "351491",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "poblacion",
+      "cosa": "El cantón de Vaud",
+      "celda": "Y8",
+      "original": "805.09799999999996",
+      "factor": 1000,
+      "cifra": "805098",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "poblacion",
+      "cosa": "El cantón de Valais",
+      "celda": "Z8",
+      "original": "345.52499999999998",
+      "factor": 1000,
+      "cifra": "345525",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "poblacion",
+      "cosa": "El cantón de Neuchâtel",
+      "celda": "AA8",
+      "original": "176.49600000000001",
+      "factor": 1000,
+      "cifra": "176496",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "poblacion",
+      "cosa": "El cantón de Ginebra",
+      "celda": "AB8",
+      "original": "504.12799999999999",
+      "factor": 1000,
+      "cifra": "504128",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "poblacion",
+      "cosa": "El cantón de Jura",
+      "celda": "AC8",
+      "original": "73.584000000000003",
+      "factor": 1000,
+      "cifra": "73584",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "hogares",
+      "cosa": "El cantón de Zúrich",
+      "celda": "D22",
+      "original": "691.68700000000001",
+      "factor": 1000,
+      "cifra": "691687",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "hogares",
+      "cosa": "El cantón de Berna",
+      "celda": "E22",
+      "original": "474.60700000000003",
+      "factor": 1000,
+      "cifra": "474607",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "hogares",
+      "cosa": "El cantón de Lucerna",
+      "celda": "F22",
+      "original": "179.274",
+      "factor": 1000,
+      "cifra": "179274",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "hogares",
+      "cosa": "El cantón de Uri",
+      "celda": "G22",
+      "original": "15.499000000000001",
+      "factor": 1000,
+      "cifra": "15499",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "hogares",
+      "cosa": "El cantón de Schwyz",
+      "celda": "H22",
+      "original": "69.331999999999994",
+      "factor": 1000,
+      "cifra": "69332",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "hogares",
+      "cosa": "El cantón de Obwalden",
+      "celda": "I22",
+      "original": "16.192",
+      "factor": 1000,
+      "cifra": "16192",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "hogares",
+      "cosa": "El cantón de Nidwalden",
+      "celda": "J22",
+      "original": "19.111999999999998",
+      "factor": 1000,
+      "cifra": "19112",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "hogares",
+      "cosa": "El cantón de Glaris",
+      "celda": "K22",
+      "original": "18.064",
+      "factor": 1000,
+      "cifra": "18064",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "hogares",
+      "cosa": "El cantón de Zug",
+      "celda": "L22",
+      "original": "54.948999999999998",
+      "factor": 1000,
+      "cifra": "54949",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "hogares",
+      "cosa": "El cantón de Friburgo",
+      "celda": "M22",
+      "original": "133.51499999999999",
+      "factor": 1000,
+      "cifra": "133515",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "hogares",
+      "cosa": "El cantón de Soleura",
+      "celda": "N22",
+      "original": "122.863",
+      "factor": 1000,
+      "cifra": "122863",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "hogares",
+      "cosa": "El cantón de Basilea-Ciudad",
+      "celda": "O22",
+      "original": "97.49",
+      "factor": 1000,
+      "cifra": "97490",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "hogares",
+      "cosa": "El cantón de Basilea-Campiña",
+      "celda": "P22",
+      "original": "128.744",
+      "factor": 1000,
+      "cifra": "128744",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "hogares",
+      "cosa": "El cantón de Schaffhausen",
+      "celda": "Q22",
+      "original": "37.719000000000001",
+      "factor": 1000,
+      "cifra": "37719",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "hogares",
+      "cosa": "El cantón de Appenzell R. Exteriores",
+      "celda": "R22",
+      "original": "24.007999999999999",
+      "factor": 1000,
+      "cifra": "24008",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "hogares",
+      "cosa": "El cantón de Appenzell R. Interiores",
+      "celda": "S22",
+      "original": "6.508",
+      "factor": 1000,
+      "cifra": "6508",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "hogares",
+      "cosa": "El cantón de San Galo",
+      "celda": "T22",
+      "original": "222.99299999999999",
+      "factor": 1000,
+      "cifra": "222993",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "hogares",
+      "cosa": "El cantón de Grisones",
+      "celda": "U22",
+      "original": "92.438999999999993",
+      "factor": 1000,
+      "cifra": "92439",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "hogares",
+      "cosa": "El cantón de Argovia",
+      "celda": "V22",
+      "original": "297.25599999999997",
+      "factor": 1000,
+      "cifra": "297256",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "hogares",
+      "cosa": "El cantón de Turgovia",
+      "celda": "W22",
+      "original": "121.70099999999999",
+      "factor": 1000,
+      "cifra": "121701",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "hogares",
+      "cosa": "El cantón de Tesino",
+      "celda": "X22",
+      "original": "163.67099999999999",
+      "factor": 1000,
+      "cifra": "163671",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "hogares",
+      "cosa": "El cantón de Vaud",
+      "celda": "Y22",
+      "original": "354.49599999999998",
+      "factor": 1000,
+      "cifra": "354496",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "hogares",
+      "cosa": "El cantón de Valais",
+      "celda": "Z22",
+      "original": "152.63200000000001",
+      "factor": 1000,
+      "cifra": "152632",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "hogares",
+      "cosa": "El cantón de Neuchâtel",
+      "celda": "AA22",
+      "original": "81.534999999999997",
+      "factor": 1000,
+      "cifra": "81535",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "hogares",
+      "cosa": "El cantón de Ginebra",
+      "celda": "AB22",
+      "original": "202.62799999999999",
+      "factor": 1000,
+      "cifra": "202628",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "hogares",
+      "cosa": "El cantón de Jura",
+      "celda": "AC22",
+      "original": "32.392000000000003",
+      "factor": 1000,
+      "cifra": "32392",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bosques",
+      "cosa": "El cantón de Zúrich",
+      "celda": "D42",
+      "original": "30.3508112329",
+      "factor": 1,
+      "cifra": "30.4",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bosques",
+      "cosa": "El cantón de Berna",
+      "celda": "E42",
+      "original": "31.332348894199999",
+      "factor": 1,
+      "cifra": "31.3",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bosques",
+      "cosa": "El cantón de Lucerna",
+      "celda": "F42",
+      "original": "29.9320957891",
+      "factor": 1,
+      "cifra": "29.9",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bosques",
+      "cosa": "El cantón de Uri",
+      "celda": "G42",
+      "original": "20.0984855524",
+      "factor": 1,
+      "cifra": "20.1",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bosques",
+      "cosa": "El cantón de Schwyz",
+      "celda": "H42",
+      "original": "33.736770811500001",
+      "factor": 1,
+      "cifra": "33.7",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bosques",
+      "cosa": "El cantón de Obwalden",
+      "celda": "I42",
+      "original": "40.695825860100001",
+      "factor": 1,
+      "cifra": "40.7",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bosques",
+      "cosa": "El cantón de Nidwalden",
+      "celda": "J42",
+      "original": "33.311589476000002",
+      "factor": 1,
+      "cifra": "33.3",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bosques",
+      "cosa": "El cantón de Glaris",
+      "celda": "K42",
+      "original": "30.8288227828",
+      "factor": 1,
+      "cifra": "30.8",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bosques",
+      "cosa": "El cantón de Zug",
+      "celda": "L42",
+      "original": "27.351179255200002",
+      "factor": 1,
+      "cifra": "27.4",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bosques",
+      "cosa": "El cantón de Friburgo",
+      "celda": "M42",
+      "original": "26.949149500099999",
+      "factor": 1,
+      "cifra": "26.9",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bosques",
+      "cosa": "El cantón de Soleura",
+      "celda": "N42",
+      "original": "42.742006908199997",
+      "factor": 1,
+      "cifra": "42.7",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bosques",
+      "cosa": "El cantón de Basilea-Ciudad",
+      "celda": "O42",
+      "original": "12.4121146566",
+      "factor": 1,
+      "cifra": "12.4",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bosques",
+      "cosa": "El cantón de Basilea-Campiña",
+      "celda": "P42",
+      "original": "41.331556379699997",
+      "factor": 1,
+      "cifra": "41.3",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bosques",
+      "cosa": "El cantón de Schaffhausen",
+      "celda": "Q42",
+      "original": "43.3569011158",
+      "factor": 1,
+      "cifra": "43.4",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bosques",
+      "cosa": "El cantón de Appenzell R. Exteriores",
+      "celda": "R42",
+      "original": "34.501070311200003",
+      "factor": 1,
+      "cifra": "34.5",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bosques",
+      "cosa": "El cantón de Appenzell R. Interiores",
+      "celda": "S42",
+      "original": "31.950809211700001",
+      "factor": 1,
+      "cifra": "32.0",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bosques",
+      "cosa": "El cantón de San Galo",
+      "celda": "T42",
+      "original": "30.498884637500002",
+      "factor": 1,
+      "cifra": "30.5",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bosques",
+      "cosa": "El cantón de Grisones",
+      "celda": "U42",
+      "original": "27.640957072500001",
+      "factor": 1,
+      "cifra": "27.6",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bosques",
+      "cosa": "El cantón de Argovia",
+      "celda": "V42",
+      "original": "36.397307596399997",
+      "factor": 1,
+      "cifra": "36.4",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bosques",
+      "cosa": "El cantón de Turgovia",
+      "celda": "W42",
+      "original": "21.3895976843",
+      "factor": 1,
+      "cifra": "21.4",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bosques",
+      "cosa": "El cantón de Tesino",
+      "celda": "X42",
+      "original": "50.693572762000002",
+      "factor": 1,
+      "cifra": "50.7",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bosques",
+      "cosa": "El cantón de Vaud",
+      "celda": "Y42",
+      "original": "32.137064513200002",
+      "factor": 1,
+      "cifra": "32.1",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bosques",
+      "cosa": "El cantón de Valais",
+      "celda": "Z42",
+      "original": "23.976366423799998",
+      "factor": 1,
+      "cifra": "24.0",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bosques",
+      "cosa": "El cantón de Neuchâtel",
+      "celda": "AA42",
+      "original": "38.478797397400001",
+      "factor": 1,
+      "cifra": "38.5",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bosques",
+      "cosa": "El cantón de Ginebra",
+      "celda": "AB42",
+      "original": "12.3937376027",
+      "factor": 1,
+      "cifra": "12.4",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bosques",
+      "cosa": "El cantón de Jura",
+      "celda": "AC42",
+      "original": "43.5160563313",
+      "factor": 1,
+      "cifra": "43.5",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "agricultura",
+      "cosa": "El cantón de Zúrich",
+      "celda": "D40",
+      "original": "41.654278855900003",
+      "factor": 1,
+      "cifra": "41.7",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "agricultura",
+      "cosa": "El cantón de Berna",
+      "celda": "E40",
+      "original": "42.578783098999999",
+      "factor": 1,
+      "cifra": "42.6",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "agricultura",
+      "cosa": "El cantón de Lucerna",
+      "celda": "F40",
+      "original": "53.4494535519",
+      "factor": 1,
+      "cifra": "53.4",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "agricultura",
+      "cosa": "El cantón de Uri",
+      "celda": "G40",
+      "original": "24.176344885300001",
+      "factor": 1,
+      "cifra": "24.2",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "agricultura",
+      "cosa": "El cantón de Schwyz",
+      "celda": "H40",
+      "original": "40.543814631700002",
+      "factor": 1,
+      "cifra": "40.5",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "agricultura",
+      "cosa": "El cantón de Obwalden",
+      "celda": "I40",
+      "original": "36.857981412000001",
+      "factor": 1,
+      "cifra": "36.9",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "agricultura",
+      "cosa": "El cantón de Nidwalden",
+      "celda": "J40",
+      "original": "37.026165108400001",
+      "factor": 1,
+      "cifra": "37.0",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "agricultura",
+      "cosa": "El cantón de Glaris",
+      "celda": "K40",
+      "original": "30.042455101200002",
+      "factor": 1,
+      "cifra": "30.0",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "agricultura",
+      "cosa": "El cantón de Zug",
+      "celda": "L40",
+      "original": "43.425076452600003",
+      "factor": 1,
+      "cifra": "43.4",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "agricultura",
+      "cosa": "El cantón de Friburgo",
+      "celda": "M40",
+      "original": "56.253253319099997",
+      "factor": 1,
+      "cifra": "56.3",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "agricultura",
+      "cosa": "El cantón de Soleura",
+      "celda": "N40",
+      "original": "42.310563406999997",
+      "factor": 1,
+      "cifra": "42.3",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "agricultura",
+      "cosa": "El cantón de Basilea-Ciudad",
+      "celda": "O40",
+      "original": "12.0335316387",
+      "factor": 1,
+      "cifra": "12.0",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "agricultura",
+      "cosa": "El cantón de Basilea-Campiña",
+      "celda": "P40",
+      "original": "40.506818094000003",
+      "factor": 1,
+      "cifra": "40.5",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "agricultura",
+      "cosa": "El cantón de Schaffhausen",
+      "celda": "Q40",
+      "original": "43.8896893744",
+      "factor": 1,
+      "cifra": "43.9",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "agricultura",
+      "cosa": "El cantón de Appenzell R. Exteriores",
+      "celda": "R40",
+      "original": "54.791700971499999",
+      "factor": 1,
+      "cifra": "54.8",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "agricultura",
+      "cosa": "El cantón de Appenzell R. Interiores",
+      "celda": "S40",
+      "original": "53.721213527499998",
+      "factor": 1,
+      "cifra": "53.7",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "agricultura",
+      "cosa": "El cantón de San Galo",
+      "celda": "T40",
+      "original": "46.4975649151",
+      "factor": 1,
+      "cifra": "46.5",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "agricultura",
+      "cosa": "El cantón de Grisones",
+      "celda": "U40",
+      "original": "28.761857846600002",
+      "factor": 1,
+      "cifra": "28.8",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "agricultura",
+      "cosa": "El cantón de Argovia",
+      "celda": "V40",
+      "original": "44.059261369700003",
+      "factor": 1,
+      "cifra": "44.1",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "agricultura",
+      "cosa": "El cantón de Turgovia",
+      "celda": "W40",
+      "original": "51.9389617856",
+      "factor": 1,
+      "cifra": "51.9",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "agricultura",
+      "cosa": "El cantón de Tesino",
+      "celda": "X40",
+      "original": "12.943728331399999",
+      "factor": 1,
+      "cifra": "12.9",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "agricultura",
+      "cosa": "El cantón de Vaud",
+      "celda": "Y40",
+      "original": "42.407874952100002",
+      "factor": 1,
+      "cifra": "42.4",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "agricultura",
+      "cosa": "El cantón de Valais",
+      "celda": "Z40",
+      "original": "18.987247285500001",
+      "factor": 1,
+      "cifra": "19.0",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "agricultura",
+      "cosa": "El cantón de Neuchâtel",
+      "celda": "AA40",
+      "original": "41.6947124374",
+      "factor": 1,
+      "cifra": "41.7",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "agricultura",
+      "cosa": "El cantón de Ginebra",
+      "celda": "AB40",
+      "original": "39.533153867999999",
+      "factor": 1,
+      "cifra": "39.5",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "agricultura",
+      "cosa": "El cantón de Jura",
+      "celda": "AC40",
+      "original": "48.736599849800001",
+      "factor": 1,
+      "cifra": "48.7",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bio",
+      "cosa": "El cantón de Zúrich",
+      "celda": "D62",
+      "original": "14.592212248399999",
+      "factor": 1,
+      "cifra": "14.6",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bio",
+      "cosa": "El cantón de Berna",
+      "celda": "E62",
+      "original": "13.379625349399999",
+      "factor": 1,
+      "cifra": "13.4",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bio",
+      "cosa": "El cantón de Lucerna",
+      "celda": "F62",
+      "original": "10.6568119935",
+      "factor": 1,
+      "cifra": "10.7",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bio",
+      "cosa": "El cantón de Uri",
+      "celda": "G62",
+      "original": "15.390674347699999",
+      "factor": 1,
+      "cifra": "15.4",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bio",
+      "cosa": "El cantón de Schwyz",
+      "celda": "H62",
+      "original": "12.2703579347",
+      "factor": 1,
+      "cifra": "12.3",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bio",
+      "cosa": "El cantón de Obwalden",
+      "celda": "I62",
+      "original": "35.0391104176",
+      "factor": 1,
+      "cifra": "35.0",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bio",
+      "cosa": "El cantón de Nidwalden",
+      "celda": "J62",
+      "original": "20.770969319799999",
+      "factor": 1,
+      "cifra": "20.8",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bio",
+      "cosa": "El cantón de Glaris",
+      "celda": "K62",
+      "original": "31.533805255699999",
+      "factor": 1,
+      "cifra": "31.5",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bio",
+      "cosa": "El cantón de Zug",
+      "celda": "L62",
+      "original": "16.2818324357",
+      "factor": 1,
+      "cifra": "16.3",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bio",
+      "cosa": "El cantón de Friburgo",
+      "celda": "M62",
+      "original": "8.9036791619999995",
+      "factor": 1,
+      "cifra": "8.9",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bio",
+      "cosa": "El cantón de Soleura",
+      "celda": "N62",
+      "original": "16.667712634499999",
+      "factor": 1,
+      "cifra": "16.7",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bio",
+      "cosa": "El cantón de Basilea-Ciudad",
+      "celda": "O62",
+      "original": "40.998420569899999",
+      "factor": 1,
+      "cifra": "41.0",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bio",
+      "cosa": "El cantón de Basilea-Campiña",
+      "celda": "P62",
+      "original": "18.006864688699999",
+      "factor": 1,
+      "cifra": "18.0",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bio",
+      "cosa": "El cantón de Schaffhausen",
+      "celda": "Q62",
+      "original": "6.4957350112999999",
+      "factor": 1,
+      "cifra": "6.5",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bio",
+      "cosa": "El cantón de Appenzell R. Exteriores",
+      "celda": "R62",
+      "original": "23.944263220300002",
+      "factor": 1,
+      "cifra": "23.9",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bio",
+      "cosa": "El cantón de Appenzell R. Interiores",
+      "celda": "S62",
+      "original": "6.3729564587",
+      "factor": 1,
+      "cifra": "6.4",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bio",
+      "cosa": "El cantón de San Galo",
+      "celda": "T62",
+      "original": "13.834619846100001",
+      "factor": 1,
+      "cifra": "13.8",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bio",
+      "cosa": "El cantón de Grisones",
+      "celda": "U62",
+      "original": "65.770918272399996",
+      "factor": 1,
+      "cifra": "65.8",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bio",
+      "cosa": "El cantón de Argovia",
+      "celda": "V62",
+      "original": "11.3054753082",
+      "factor": 1,
+      "cifra": "11.3",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bio",
+      "cosa": "El cantón de Turgovia",
+      "celda": "W62",
+      "original": "15.806085127499999",
+      "factor": 1,
+      "cifra": "15.8",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bio",
+      "cosa": "El cantón de Tesino",
+      "celda": "X62",
+      "original": "22.229056303499998",
+      "factor": 1,
+      "cifra": "22.2",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bio",
+      "cosa": "El cantón de Vaud",
+      "celda": "Y62",
+      "original": "10.5734137506",
+      "factor": 1,
+      "cifra": "10.6",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bio",
+      "cosa": "El cantón de Valais",
+      "celda": "Z62",
+      "original": "21.238784130300001",
+      "factor": 1,
+      "cifra": "21.2",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bio",
+      "cosa": "El cantón de Neuchâtel",
+      "celda": "AA62",
+      "original": "9.6797621058000001",
+      "factor": 1,
+      "cifra": "9.7",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bio",
+      "cosa": "El cantón de Ginebra",
+      "celda": "AB62",
+      "original": "14.0823785135",
+      "factor": 1,
+      "cifra": "14.1",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "bio",
+      "cosa": "El cantón de Jura",
+      "celda": "AC62",
+      "original": "19.721378448999999",
+      "factor": 1,
+      "cifra": "19.7",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "granjas",
+      "cosa": "El cantón de Zúrich",
+      "celda": "D63",
+      "original": "22.255138213599999",
+      "factor": 1,
+      "cifra": "22.3",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "granjas",
+      "cosa": "El cantón de Berna",
+      "celda": "E63",
+      "original": "18.712908045599999",
+      "factor": 1,
+      "cifra": "18.7",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "granjas",
+      "cosa": "El cantón de Lucerna",
+      "celda": "F63",
+      "original": "16.8323300178",
+      "factor": 1,
+      "cifra": "16.8",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "granjas",
+      "cosa": "El cantón de Uri",
+      "celda": "G63",
+      "original": "12.3790532967",
+      "factor": 1,
+      "cifra": "12.4",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "granjas",
+      "cosa": "El cantón de Schwyz",
+      "celda": "H63",
+      "original": "15.3945009097",
+      "factor": 1,
+      "cifra": "15.4",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "granjas",
+      "cosa": "El cantón de Obwalden",
+      "celda": "I63",
+      "original": "12.796912972099999",
+      "factor": 1,
+      "cifra": "12.8",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "granjas",
+      "cosa": "El cantón de Nidwalden",
+      "celda": "J63",
+      "original": "14.082897862199999",
+      "factor": 1,
+      "cifra": "14.1",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "granjas",
+      "cosa": "El cantón de Glaris",
+      "celda": "K63",
+      "original": "19.554422535200001",
+      "factor": 1,
+      "cifra": "19.6",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "granjas",
+      "cosa": "El cantón de Zug",
+      "celda": "L63",
+      "original": "19.378453916200002",
+      "factor": 1,
+      "cifra": "19.4",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "granjas",
+      "cosa": "El cantón de Friburgo",
+      "celda": "M63",
+      "original": "27.500547212000001",
+      "factor": 1,
+      "cifra": "27.5",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "granjas",
+      "cosa": "El cantón de Soleura",
+      "celda": "N63",
+      "original": "23.508018175",
+      "factor": 1,
+      "cifra": "23.5",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "granjas",
+      "cosa": "El cantón de Basilea-Ciudad",
+      "celda": "O63",
+      "original": "35.186741666700001",
+      "factor": 1,
+      "cifra": "35.2",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "granjas",
+      "cosa": "El cantón de Basilea-Campiña",
+      "celda": "P63",
+      "original": "23.611269129",
+      "factor": 1,
+      "cifra": "23.6",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "granjas",
+      "cosa": "El cantón de Schaffhausen",
+      "celda": "Q63",
+      "original": "29.723395318400001",
+      "factor": 1,
+      "cifra": "29.7",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "granjas",
+      "cosa": "El cantón de Appenzell R. Exteriores",
+      "celda": "R63",
+      "original": "17.201058260899998",
+      "factor": 1,
+      "cifra": "17.2",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "granjas",
+      "cosa": "El cantón de Appenzell R. Interiores",
+      "celda": "S63",
+      "original": "15.9695964126",
+      "factor": 1,
+      "cifra": "16.0",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "granjas",
+      "cosa": "El cantón de San Galo",
+      "celda": "T63",
+      "original": "18.245381352500001",
+      "factor": 1,
+      "cifra": "18.2",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "granjas",
+      "cosa": "El cantón de Grisones",
+      "celda": "U63",
+      "original": "24.9677320889",
+      "factor": 1,
+      "cifra": "25.0",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "granjas",
+      "cosa": "El cantón de Argovia",
+      "celda": "V63",
+      "original": "19.1894776181",
+      "factor": 1,
+      "cifra": "19.2",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "granjas",
+      "cosa": "El cantón de Turgovia",
+      "celda": "W63",
+      "original": "19.526751560600001",
+      "factor": 1,
+      "cifra": "19.5",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "granjas",
+      "cosa": "El cantón de Tesino",
+      "celda": "X63",
+      "original": "12.898417483799999",
+      "factor": 1,
+      "cifra": "12.9",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "granjas",
+      "cosa": "El cantón de Vaud",
+      "celda": "Y63",
+      "original": "30.0075615427",
+      "factor": 1,
+      "cifra": "30.0",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "granjas",
+      "cosa": "El cantón de Valais",
+      "celda": "Z63",
+      "original": "13.5485861642",
+      "factor": 1,
+      "cifra": "13.5",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "granjas",
+      "cosa": "El cantón de Neuchâtel",
+      "celda": "AA63",
+      "original": "40.471302190700001",
+      "factor": 1,
+      "cifra": "40.5",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "granjas",
+      "cosa": "El cantón de Ginebra",
+      "celda": "AB63",
+      "original": "29.101188630500001",
+      "factor": 1,
+      "cifra": "29.1",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "granjas",
+      "cosa": "El cantón de Jura",
+      "celda": "AC63",
+      "original": "39.990052854299996",
+      "factor": 1,
+      "cifra": "40.0",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "turismo",
+      "cosa": "El cantón de Zúrich",
+      "celda": "D73",
+      "original": "5960.1450000000004",
+      "factor": 1000,
+      "cifra": "5960145",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "turismo",
+      "cosa": "El cantón de Berna",
+      "celda": "E73",
+      "original": "5634.2470000000003",
+      "factor": 1000,
+      "cifra": "5634247",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "turismo",
+      "cosa": "El cantón de Lucerna",
+      "celda": "F73",
+      "original": "2217.819",
+      "factor": 1000,
+      "cifra": "2217819",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "turismo",
+      "cosa": "El cantón de Uri",
+      "celda": "G73",
+      "original": "297.279",
+      "factor": 1000,
+      "cifra": "297279",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "turismo",
+      "cosa": "El cantón de Schwyz",
+      "celda": "H73",
+      "original": "566.84900000000005",
+      "factor": 1000,
+      "cifra": "566849",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "turismo",
+      "cosa": "El cantón de Obwalden",
+      "celda": "I73",
+      "original": "638.62199999999996",
+      "factor": 1000,
+      "cifra": "638622",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "turismo",
+      "cosa": "El cantón de Nidwalden",
+      "celda": "J73",
+      "original": "330.90800000000002",
+      "factor": 1000,
+      "cifra": "330908",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "turismo",
+      "cosa": "El cantón de Glaris",
+      "celda": "K73",
+      "original": "134.958",
+      "factor": 1000,
+      "cifra": "134958",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "turismo",
+      "cosa": "El cantón de Zug",
+      "celda": "L73",
+      "original": "278.75599999999997",
+      "factor": 1000,
+      "cifra": "278756",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "turismo",
+      "cosa": "El cantón de Friburgo",
+      "celda": "M73",
+      "original": "481.899",
+      "factor": 1000,
+      "cifra": "481899",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "turismo",
+      "cosa": "El cantón de Soleura",
+      "celda": "N73",
+      "original": "435.35500000000002",
+      "factor": 1000,
+      "cifra": "435355",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "turismo",
+      "cosa": "El cantón de Basilea-Ciudad",
+      "celda": "O73",
+      "original": "1423.481",
+      "factor": 1000,
+      "cifra": "1423481",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "turismo",
+      "cosa": "El cantón de Basilea-Campiña",
+      "celda": "P73",
+      "original": "283.10599999999999",
+      "factor": 1000,
+      "cifra": "283106",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "turismo",
+      "cosa": "El cantón de Schaffhausen",
+      "celda": "Q73",
+      "original": "148.298",
+      "factor": 1000,
+      "cifra": "148298",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "turismo",
+      "cosa": "El cantón de Appenzell R. Exteriores",
+      "celda": "R73",
+      "original": "111.803",
+      "factor": 1000,
+      "cifra": "111803",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "turismo",
+      "cosa": "El cantón de Appenzell R. Interiores",
+      "celda": "S73",
+      "original": "161.15",
+      "factor": 1000,
+      "cifra": "161150",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "turismo",
+      "cosa": "El cantón de San Galo",
+      "celda": "T73",
+      "original": "978.59799999999996",
+      "factor": 1000,
+      "cifra": "978598",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "turismo",
+      "cosa": "El cantón de Grisones",
+      "celda": "U73",
+      "original": "5256.0159999999996",
+      "factor": 1000,
+      "cifra": "5256016",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "turismo",
+      "cosa": "El cantón de Argovia",
+      "celda": "V73",
+      "original": "751.36300000000006",
+      "factor": 1000,
+      "cifra": "751363",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "turismo",
+      "cosa": "El cantón de Turgovia",
+      "celda": "W73",
+      "original": "402.88900000000001",
+      "factor": 1000,
+      "cifra": "402889",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "turismo",
+      "cosa": "El cantón de Tesino",
+      "celda": "X73",
+      "original": "2309.518",
+      "factor": 1000,
+      "cifra": "2309518",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "turismo",
+      "cosa": "El cantón de Vaud",
+      "celda": "Y73",
+      "original": "2959.3560000000002",
+      "factor": 1000,
+      "cifra": "2959356",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "turismo",
+      "cosa": "El cantón de Valais",
+      "celda": "Z73",
+      "original": "4259.95",
+      "factor": 1000,
+      "cifra": "4259950",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "turismo",
+      "cosa": "El cantón de Neuchâtel",
+      "celda": "AA73",
+      "original": "230.001",
+      "factor": 1000,
+      "cifra": "230001",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "turismo",
+      "cosa": "El cantón de Ginebra",
+      "celda": "AB73",
+      "original": "3202.9740000000002",
+      "factor": 1000,
+      "cifra": "3202974",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "turismo",
+      "cosa": "El cantón de Jura",
+      "celda": "AC73",
+      "original": "106.699",
+      "factor": 1000,
+      "cifra": "106699",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "coches",
+      "cosa": "El cantón de Zúrich",
+      "celda": "D76",
+      "original": "488.10231379999999",
+      "factor": 1,
+      "cifra": "488.1",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "coches",
+      "cosa": "El cantón de Berna",
+      "celda": "E76",
+      "original": "519.79995689999998",
+      "factor": 1,
+      "cifra": "519.8",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "coches",
+      "cosa": "El cantón de Lucerna",
+      "celda": "F76",
+      "original": "532.34592499999997",
+      "factor": 1,
+      "cifra": "532.3",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "coches",
+      "cosa": "El cantón de Uri",
+      "celda": "G76",
+      "original": "554.22281999999996",
+      "factor": 1,
+      "cifra": "554.2",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "coches",
+      "cosa": "El cantón de Schwyz",
+      "celda": "H76",
+      "original": "646.1156661",
+      "factor": 1,
+      "cifra": "646.1",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "coches",
+      "cosa": "El cantón de Obwalden",
+      "celda": "I76",
+      "original": "604.74088949999998",
+      "factor": 1,
+      "cifra": "604.7",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "coches",
+      "cosa": "El cantón de Nidwalden",
+      "celda": "J76",
+      "original": "624.99132410000004",
+      "factor": 1,
+      "cifra": "625.0",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "coches",
+      "cosa": "El cantón de Glaris",
+      "celda": "K76",
+      "original": "588.3969012",
+      "factor": 1,
+      "cifra": "588.4",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "coches",
+      "cosa": "El cantón de Zug",
+      "celda": "L76",
+      "original": "680.97637120000002",
+      "factor": 1,
+      "cifra": "681.0",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "coches",
+      "cosa": "El cantón de Friburgo",
+      "celda": "M76",
+      "original": "591.0220448",
+      "factor": 1,
+      "cifra": "591.0",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "coches",
+      "cosa": "El cantón de Soleura",
+      "celda": "N76",
+      "original": "581.27557709999996",
+      "factor": 1,
+      "cifra": "581.3",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "coches",
+      "cosa": "El cantón de Basilea-Ciudad",
+      "celda": "O76",
+      "original": "337.04034589999998",
+      "factor": 1,
+      "cifra": "337.0",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "coches",
+      "cosa": "El cantón de Basilea-Campiña",
+      "celda": "P76",
+      "original": "518.03687200000002",
+      "factor": 1,
+      "cifra": "518.0",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "coches",
+      "cosa": "El cantón de Schaffhausen",
+      "celda": "Q76",
+      "original": "562.07388619999995",
+      "factor": 1,
+      "cifra": "562.1",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "coches",
+      "cosa": "El cantón de Appenzell R. Exteriores",
+      "celda": "R76",
+      "original": "579.49813519999998",
+      "factor": 1,
+      "cifra": "579.5",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "coches",
+      "cosa": "El cantón de Appenzell R. Interiores",
+      "celda": "S76",
+      "original": "608.98110870000005",
+      "factor": 1,
+      "cifra": "609.0",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "coches",
+      "cosa": "El cantón de San Galo",
+      "celda": "T76",
+      "original": "557.16303230000005",
+      "factor": 1,
+      "cifra": "557.2",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "coches",
+      "cosa": "El cantón de Grisones",
+      "celda": "U76",
+      "original": "574.54166020000002",
+      "factor": 1,
+      "cifra": "574.5",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "coches",
+      "cosa": "El cantón de Argovia",
+      "celda": "V76",
+      "original": "588.81580399999996",
+      "factor": 1,
+      "cifra": "588.8",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "coches",
+      "cosa": "El cantón de Turgovia",
+      "celda": "W76",
+      "original": "632.28102669999998",
+      "factor": 1,
+      "cifra": "632.3",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "coches",
+      "cosa": "El cantón de Tesino",
+      "celda": "X76",
+      "original": "632.17044060000001",
+      "factor": 1,
+      "cifra": "632.2",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "coches",
+      "cosa": "El cantón de Vaud",
+      "celda": "Y76",
+      "original": "521.73385310000003",
+      "factor": 1,
+      "cifra": "521.7",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "coches",
+      "cosa": "El cantón de Valais",
+      "celda": "Z76",
+      "original": "643.96796089999998",
+      "factor": 1,
+      "cifra": "644.0",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "coches",
+      "cosa": "El cantón de Neuchâtel",
+      "celda": "AA76",
+      "original": "547.01724630000001",
+      "factor": 1,
+      "cifra": "547.0",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "coches",
+      "cosa": "El cantón de Ginebra",
+      "celda": "AB76",
+      "original": "438.89445019999999",
+      "factor": 1,
+      "cifra": "438.9",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "coches",
+      "cosa": "El cantón de Jura",
+      "celda": "AC76",
+      "original": "595.47256159999995",
+      "factor": 1,
+      "cifra": "595.5",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "vivienda",
+      "cosa": "El cantón de Zúrich",
+      "celda": "D68",
+      "original": "44.7",
+      "factor": 1,
+      "cifra": "44.7",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "vivienda",
+      "cosa": "El cantón de Berna",
+      "celda": "E68",
+      "original": "46",
+      "factor": 1,
+      "cifra": "46.0",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "vivienda",
+      "cosa": "El cantón de Lucerna",
+      "celda": "F68",
+      "original": "46.7",
+      "factor": 1,
+      "cifra": "46.7",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "vivienda",
+      "cosa": "El cantón de Uri",
+      "celda": "G68",
+      "original": "46.7",
+      "factor": 1,
+      "cifra": "46.7",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "vivienda",
+      "cosa": "El cantón de Schwyz",
+      "celda": "H68",
+      "original": "49.9",
+      "factor": 1,
+      "cifra": "49.9",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "vivienda",
+      "cosa": "El cantón de Obwalden",
+      "celda": "I68",
+      "original": "48.4",
+      "factor": 1,
+      "cifra": "48.4",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "vivienda",
+      "cosa": "El cantón de Nidwalden",
+      "celda": "J68",
+      "original": "50",
+      "factor": 1,
+      "cifra": "50.0",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "vivienda",
+      "cosa": "El cantón de Glaris",
+      "celda": "K68",
+      "original": "50",
+      "factor": 1,
+      "cifra": "50.0",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "vivienda",
+      "cosa": "El cantón de Zug",
+      "celda": "L68",
+      "original": "47.4",
+      "factor": 1,
+      "cifra": "47.4",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "vivienda",
+      "cosa": "El cantón de Friburgo",
+      "celda": "M68",
+      "original": "45.3",
+      "factor": 1,
+      "cifra": "45.3",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "vivienda",
+      "cosa": "El cantón de Soleura",
+      "celda": "N68",
+      "original": "49.9",
+      "factor": 1,
+      "cifra": "49.9",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "vivienda",
+      "cosa": "El cantón de Basilea-Ciudad",
+      "celda": "O68",
+      "original": "41.4",
+      "factor": 1,
+      "cifra": "41.4",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "vivienda",
+      "cosa": "El cantón de Basilea-Campiña",
+      "celda": "P68",
+      "original": "47.9",
+      "factor": 1,
+      "cifra": "47.9",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "vivienda",
+      "cosa": "El cantón de Schaffhausen",
+      "celda": "Q68",
+      "original": "51.2",
+      "factor": 1,
+      "cifra": "51.2",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "vivienda",
+      "cosa": "El cantón de Appenzell R. Exteriores",
+      "celda": "R68",
+      "original": "51.1",
+      "factor": 1,
+      "cifra": "51.1",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "vivienda",
+      "cosa": "El cantón de Appenzell R. Interiores",
+      "celda": "S68",
+      "original": "50.1",
+      "factor": 1,
+      "cifra": "50.1",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "vivienda",
+      "cosa": "El cantón de San Galo",
+      "celda": "T68",
+      "original": "47.8",
+      "factor": 1,
+      "cifra": "47.8",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "vivienda",
+      "cosa": "El cantón de Grisones",
+      "celda": "U68",
+      "original": "47.3",
+      "factor": 1,
+      "cifra": "47.3",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "vivienda",
+      "cosa": "El cantón de Argovia",
+      "celda": "V68",
+      "original": "50",
+      "factor": 1,
+      "cifra": "50.0",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "vivienda",
+      "cosa": "El cantón de Turgovia",
+      "celda": "W68",
+      "original": "51.7",
+      "factor": 1,
+      "cifra": "51.7",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "vivienda",
+      "cosa": "El cantón de Tesino",
+      "celda": "X68",
+      "original": "48.3",
+      "factor": 1,
+      "cifra": "48.3",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "vivienda",
+      "cosa": "El cantón de Vaud",
+      "celda": "Y68",
+      "original": "43",
+      "factor": 1,
+      "cifra": "43.0",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "vivienda",
+      "cosa": "El cantón de Valais",
+      "celda": "Z68",
+      "original": "46.1",
+      "factor": 1,
+      "cifra": "46.1",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "vivienda",
+      "cosa": "El cantón de Neuchâtel",
+      "celda": "AA68",
+      "original": "45.1",
+      "factor": 1,
+      "cifra": "45.1",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "vivienda",
+      "cosa": "El cantón de Ginebra",
+      "celda": "AB68",
+      "original": "36.5",
+      "factor": 1,
+      "cifra": "36.5",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "vivienda",
+      "cosa": "El cantón de Jura",
+      "celda": "AC68",
+      "original": "47.7",
+      "factor": 1,
+      "cifra": "47.7",
+      "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master"
+    },
+    {
+      "tema": "superficies",
+      "cosa": "El cantón de Zúrich",
+      "original": "172894",
+      "cifra": "1728.94",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "superficies",
+      "cosa": "El cantón de Berna",
+      "original": "595851",
+      "cifra": "5958.51",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "superficies",
+      "cosa": "El cantón de Lucerna",
+      "original": "149352",
+      "cifra": "1493.52",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "superficies",
+      "cosa": "El cantón de Uri",
+      "original": "107653",
+      "cifra": "1076.53",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "superficies",
+      "cosa": "El cantón de Schwyz",
+      "original": "90788",
+      "cifra": "907.88",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "superficies",
+      "cosa": "El cantón de Obwalden",
+      "original": "49058",
+      "cifra": "490.58",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "superficies",
+      "cosa": "El cantón de Nidwalden",
+      "original": "27584",
+      "cifra": "275.84",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "superficies",
+      "cosa": "El cantón de Glaris",
+      "original": "68531",
+      "cifra": "685.31",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "superficies",
+      "cosa": "El cantón de Zug",
+      "original": "23873",
+      "cifra": "238.73",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "superficies",
+      "cosa": "El cantón de Friburgo",
+      "original": "167243",
+      "cifra": "1672.43",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "superficies",
+      "cosa": "El cantón de Soleura",
+      "original": "79046",
+      "cifra": "790.46",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "superficies",
+      "cosa": "El cantón de Basilea-Ciudad",
+      "original": "3695",
+      "cifra": "36.95",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "superficies",
+      "cosa": "El cantón de Basilea-Campiña",
+      "original": "51767",
+      "cifra": "517.67",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "superficies",
+      "cosa": "El cantón de Schaffhausen",
+      "original": "29842",
+      "cifra": "298.42",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "superficies",
+      "cosa": "El cantón de Appenzell R. Exteriores",
+      "original": "24284",
+      "cifra": "242.84",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "superficies",
+      "cosa": "El cantón de Appenzell R. Interiores",
+      "original": "17248",
+      "cifra": "172.48",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "superficies",
+      "cosa": "El cantón de San Galo",
+      "original": "202820",
+      "cifra": "2028.2",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "superficies",
+      "cosa": "El cantón de Grisones",
+      "original": "710530",
+      "cifra": "7105.3",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "superficies",
+      "cosa": "El cantón de Argovia",
+      "original": "140380",
+      "cifra": "1403.8",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "superficies",
+      "cosa": "El cantón de Turgovia",
+      "original": "99433",
+      "cifra": "994.33",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "superficies",
+      "cosa": "El cantón de Tesino",
+      "original": "281215",
+      "cifra": "2812.15",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "superficies",
+      "cosa": "El cantón de Vaud",
+      "original": "321202",
+      "cifra": "3212.02",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "superficies",
+      "cosa": "El cantón de Valais",
+      "original": "522464",
+      "cifra": "5224.64",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "superficies",
+      "cosa": "El cantón de Neuchâtel",
+      "original": "80216",
+      "cifra": "802.16",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "superficies",
+      "cosa": "El cantón de Ginebra",
+      "original": "28249",
+      "cifra": "282.49",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "superficies",
+      "cosa": "El cantón de Jura",
+      "original": "83851",
+      "cifra": "838.51",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "alturas",
+      "cosa": "El cantón de Zúrich",
+      "original": "1291",
+      "cifra": "1291",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "alturas",
+      "cosa": "El cantón de Berna",
+      "original": "4273",
+      "cifra": "4273",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "alturas",
+      "cosa": "El cantón de Lucerna",
+      "original": "2349",
+      "cifra": "2349",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "alturas",
+      "cosa": "El cantón de Uri",
+      "original": "3630",
+      "cifra": "3630",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "alturas",
+      "cosa": "El cantón de Schwyz",
+      "original": "2802",
+      "cifra": "2802",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "alturas",
+      "cosa": "El cantón de Obwalden",
+      "original": "3238",
+      "cifra": "3238",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "alturas",
+      "cosa": "El cantón de Nidwalden",
+      "original": "2900",
+      "cifra": "2900",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "alturas",
+      "cosa": "El cantón de Glaris",
+      "original": "3611",
+      "cifra": "3611",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "alturas",
+      "cosa": "El cantón de Zug",
+      "original": "1579",
+      "cifra": "1579",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "alturas",
+      "cosa": "El cantón de Friburgo",
+      "original": "2389",
+      "cifra": "2389",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "alturas",
+      "cosa": "El cantón de Soleura",
+      "original": "1445",
+      "cifra": "1445",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "alturas",
+      "cosa": "El cantón de Basilea-Ciudad",
+      "original": "522",
+      "cifra": "522",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "alturas",
+      "cosa": "El cantón de Basilea-Campiña",
+      "original": "1168",
+      "cifra": "1168",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "alturas",
+      "cosa": "El cantón de Schaffhausen",
+      "original": "912",
+      "cifra": "912",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "alturas",
+      "cosa": "El cantón de Appenzell R. Exteriores",
+      "original": "2502",
+      "cifra": "2502",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "alturas",
+      "cosa": "El cantón de Appenzell R. Interiores",
+      "original": "2502",
+      "cifra": "2502",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "alturas",
+      "cosa": "El cantón de San Galo",
+      "original": "3239",
+      "cifra": "3239",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "alturas",
+      "cosa": "El cantón de Grisones",
+      "original": "4048",
+      "cifra": "4048",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "alturas",
+      "cosa": "El cantón de Argovia",
+      "original": "907",
+      "cifra": "907",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "alturas",
+      "cosa": "El cantón de Turgovia",
+      "original": "991",
+      "cifra": "991",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "alturas",
+      "cosa": "El cantón de Tesino",
+      "original": "3402",
+      "cifra": "3402",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "alturas",
+      "cosa": "El cantón de Vaud",
+      "original": "3210",
+      "cifra": "3210",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "alturas",
+      "cosa": "El cantón de Valais",
+      "original": "4632",
+      "cifra": "4632",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "alturas",
+      "cosa": "El cantón de Neuchâtel",
+      "original": "1550",
+      "cifra": "1550",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "alturas",
+      "cosa": "El cantón de Ginebra",
+      "original": "517",
+      "cifra": "517",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    },
+    {
+      "tema": "alturas",
+      "cosa": "El cantón de Jura",
+      "original": "1299",
+      "cifra": "1299",
+      "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons"
+    }
+  ]
+}

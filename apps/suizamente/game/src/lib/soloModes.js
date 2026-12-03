@@ -1,0 +1,5 @@
+export const SOLO_MODES={verdadero:{key:'verdaderoFalso',nombre:'¿Verdadero o falso?',icono:'verdadero-falso',linea:'frases curiosas sobre Suiza'},masmenos:{key:'masOMenos',nombre:'¿Más o menos?',icono:'mas-o-menos',linea:'cifras de Suiza para comparar'}}
+export const soloEnabled=(config,id)=>config?.modos?.[SOLO_MODES[id]?.key]?.activo===true
+export function soloModeCards(config,summary){return Object.entries(SOLO_MODES).filter(([id])=>soloEnabled(config,id)).map(([id,m])=>({id,...m,linea:(config.modos[m.key].frases||config.modos[m.key].cifras)+' '+m.linea,to:'/suizamente/'+id,nuevo:summary?.find(x=>x.id===id)?.nuevo===true}))}
+export const modeNumber=value=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:2,useGrouping:Math.abs(value)>=10000}).format(value).replaceAll('.',' ')
+export function comparisonDifference(q,difference,solution){const dates=q.unidad==='año';return modeNumber(difference)+' '+(dates?'años':q.unidad)+' '+(dates?(solution==='arriba'?'antes':'después'):(solution==='arriba'?'más':'menos'))+' que '+q.a.cosa.replace(/^(El|La|Los|Las) /,s=>s.toLowerCase())}

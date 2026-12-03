@@ -1,0 +1,544 @@
+{
+  "fecha": "2026-12-03",
+  "muestra": {
+    "frases": [
+      {
+        "id": "vf_1bj80gl",
+        "tema": "transporte",
+        "emoji": "🐕",
+        "frase": "El billete de un perro se calcula con la tarifa reducida de segunda clase.",
+        "verdadera": true,
+        "dato": "La regla de SBB es la media tarifa de segunda clase o la tarifa mínima correspondiente.",
+        "fuente": "https://www.sbb.ch/en/travel-information/individual-needs/travelling-with-dogs.html",
+        "revisado": false,
+        "original": false
+      },
+      {
+        "id": "vf_1sdrgs7",
+        "tema": "comida",
+        "emoji": "🍫",
+        "frase": "El conchado contribuyó a crear un chocolate que se funde mejor en la boca.",
+        "verdadera": true,
+        "dato": "Ese proceso se desarrolló en Berna en 1879 y marcó un hito en la textura del chocolate.",
+        "fuente": "https://www.chocosuisse.ch/en/swiss-chocolate/history",
+        "revisado": false,
+        "original": false
+      },
+      {
+        "id": "vf_1i0bi2a",
+        "tema": "cultura",
+        "emoji": "🔧",
+        "frase": "El cuerpo del pelador Rex original se fabrica con una pieza de aluminio.",
+        "verdadera": true,
+        "dato": "El diseño ligero de 1947 parte de una sola pieza de aluminio.",
+        "fuente": "https://www.aboutswitzerland.eda.admin.ch/en/from-switzerland-to-the-world-inventions-that-have-become-indispensable",
+        "revisado": false,
+        "original": false
+      },
+      {
+        "id": "vf_4jmpvj",
+        "tema": "transporte",
+        "emoji": "🚆",
+        "frase": "Un billete de trayecto puede ser de ida o de ida y vuelta.",
+        "verdadera": true,
+        "dato": "Los billetes Point-to-Point de SBB cubren ambas opciones.",
+        "fuente": "https://www.sbb.ch/en/offers/point-to-point-ticket",
+        "revisado": false,
+        "original": false
+      },
+      {
+        "id": "vf_8pbefs",
+        "tema": "social",
+        "emoji": "🌱",
+        "frase": "Las hectáreas por explotación y el porcentaje de agricultura ecológica miden cosas diferentes.",
+        "verdadera": true,
+        "dato": "Uno describe el tamaño de las granjas; el otro, el peso de la superficie ecológica.",
+        "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master",
+        "revisado": false,
+        "original": false
+      },
+      {
+        "id": "vf_rb5f38",
+        "tema": "trabajo",
+        "emoji": "🗓️",
+        "frase": "En Suiza siempre eliges unilateralmente tus fechas de vacaciones y la empresa debe aceptarlas.",
+        "verdadera": false,
+        "dato": "En general, la empresa organiza las vacaciones teniendo en cuenta tus deseos y las necesidades del trabajo.",
+        "fuente": "https://www.kmu.admin.ch/en/planning-vacations",
+        "revisado": false,
+        "original": false
+      },
+      {
+        "id": "vf_n4fhji",
+        "tema": "idioma",
+        "emoji": "🔤",
+        "frase": "Todos los documentos federales se traducen obligatoriamente al romanche.",
+        "verdadera": false,
+        "dato": "La obligación general de publicar los textos federales comprende alemán, francés e italiano. El romanche tiene un uso oficial específico.",
+        "fuente": "https://www.aboutswitzerland.eda.admin.ch/en/multilingualism",
+        "revisado": false,
+        "original": false
+      },
+      {
+        "id": "vf_11p1fz4",
+        "tema": "trabajo",
+        "emoji": "⏸️",
+        "frase": "Las pausas también cuentan al comprobar el marco diario del trabajo diurno y vespertino.",
+        "verdadera": true,
+        "dato": "La SECO explica que trabajo y pausas deben caber dentro de un marco de 14 horas.",
+        "fuente": "https://www.seco.admin.ch/en/posting-regulation-of-working-hours",
+        "revisado": false,
+        "original": false
+      },
+      {
+        "id": "vf_ugm0e9",
+        "tema": "cultura",
+        "emoji": "🥔",
+        "frase": "La cuchilla del pelador Rex original se diseñó para cambiarse cada semana.",
+        "verdadera": false,
+        "dato": "El modelo original tiene una cuchilla que no se sustituye. La fuente cuenta incluso el caso de un ejemplar usado durante décadas.",
+        "fuente": "https://www.aboutswitzerland.eda.admin.ch/en/from-switzerland-to-the-world-inventions-that-have-become-indispensable",
+        "revisado": false,
+        "original": false
+      },
+      {
+        "id": "vf_dbkm3v",
+        "tema": "social",
+        "emoji": "🌾",
+        "frase": "En 2019 las granjas del Tesino tenían más superficie útil media que las de Ginebra.",
+        "verdadera": false,
+        "dato": "La media del BFS era de 12,9 hectáreas por granja en el Tesino y de 29,1 en Ginebra.",
+        "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master",
+        "revisado": false,
+        "original": false
+      },
+      {
+        "id": "vf_6yuukx",
+        "tema": "casa",
+        "emoji": "🪞",
+        "frase": "Un espejo roto puede ir al mismo contenedor que una botella vacía.",
+        "verdadera": false,
+        "dato": "El vidrio de espejos y ventanas no corresponde al contenedor del vidrio de envases.",
+        "fuente": "https://www.bafu.admin.ch/en/packaging-glass",
+        "revisado": false,
+        "original": false
+      },
+      {
+        "id": "vf_vm9lrl",
+        "tema": "cultura",
+        "emoji": "🏭",
+        "frase": "Una de las primeras fábricas mecanizadas de chocolate suizas abrió cerca de Vevey.",
+        "verdadera": true,
+        "dato": "La fábrica de Corsier abrió en 1819. La mecanización también forma parte de la historia del chocolate.",
+        "fuente": "https://www.chocosuisse.ch/en/swiss-chocolate/history",
+        "revisado": false,
+        "original": false
+      },
+      {
+        "id": "vf_116jcf5",
+        "tema": "cultura",
+        "emoji": "🧵",
+        "frase": "La empresa suiza de cremalleras Riri se fundó en 1936.",
+        "verdadera": true,
+        "dato": "Riri SA nació después de perfeccionarse la cremallera de dientes entrelazados.",
+        "fuente": "https://www.aboutswitzerland.eda.admin.ch/en/from-switzerland-to-the-world-inventions-that-have-become-indispensable",
+        "revisado": false,
+        "original": false
+      },
+      {
+        "id": "vf_gsrt3d",
+        "tema": "transporte",
+        "emoji": "🎫",
+        "frase": "Un abono Half Fare impide comprar billetes ordinarios desde la aplicación.",
+        "verdadera": false,
+        "dato": "Los billetes de trayecto se pueden comprar por SBB Mobile, incluida la opción a media tarifa.",
+        "fuente": "https://www.sbb.ch/en/offers/point-to-point-ticket",
+        "revisado": false,
+        "original": false
+      },
+      {
+        "id": "vf_2mgyl0",
+        "tema": "naturaleza",
+        "emoji": "🏔️",
+        "frase": "La cota máxima del cantón de Berna supera a la del Valais.",
+        "verdadera": false,
+        "dato": "El modelo del BFS de 2025 registra 4273 m en Berna y 4632 m en el Valais.",
+        "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons",
+        "revisado": false,
+        "original": false
+      },
+      {
+        "id": "vf_u69ofi",
+        "tema": "trabajo",
+        "emoji": "👨‍👩‍👧",
+        "frase": "Al organizar las vacaciones, la empresa debe tener en cuenta los deseos del personal.",
+        "verdadera": true,
+        "dato": "La planificación corresponde en general a la empresa, tomando en consideración los deseos de quienes trabajan.",
+        "fuente": "https://www.kmu.admin.ch/en/planning-vacations",
+        "revisado": false,
+        "original": false
+      },
+      {
+        "id": "vf_1tacm5z",
+        "tema": "transporte",
+        "emoji": "⚡",
+        "frase": "La electrificación del Arth-Rigi comenzó después de la llegada del tren al Jungfraujoch.",
+        "verdadera": false,
+        "dato": "El tramo Goldau-Rigi Kulm se electrificó en 1907, antes de la llegada al Jungfraujoch en 1912.",
+        "fuente": "https://www.rigi.ch/en/about-us/history/railway-history",
+        "revisado": false,
+        "original": false
+      },
+      {
+        "id": "vf_xv9tkg",
+        "tema": "cultura",
+        "emoji": "⚡",
+        "frase": "La línea Goldau-Rigi Kulm se electrificó por primera vez en los años ochenta.",
+        "verdadera": false,
+        "dato": "La electrificación de ese tramo del Arth-Rigi data de 1907.",
+        "fuente": "https://www.rigi.ch/en/about-us/history/railway-history",
+        "revisado": false,
+        "original": false
+      },
+      {
+        "id": "vf_15evlnc",
+        "tema": "cultura",
+        "emoji": "🍫",
+        "frase": "Todas las primeras fábricas de chocolate suizas estaban en la parte de habla alemana.",
+        "verdadera": false,
+        "dato": "También las hubo en Vevey, Neuchâtel, Ginebra y Lausana.",
+        "fuente": "https://www.chocosuisse.ch/en/swiss-chocolate/history",
+        "revisado": false,
+        "original": false
+      },
+      {
+        "id": "vf_1c1l4sk",
+        "tema": "trabajo",
+        "emoji": "🏭",
+        "frase": "El BFS distingue empleos de los sectores primario, secundario y terciario.",
+        "verdadera": true,
+        "dato": "Los retratos cantonales incluyen el empleo de cada sector, además del total.",
+        "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master",
+        "revisado": false,
+        "original": false
+      }
+    ],
+    "cifras": [
+      {
+        "id": "c_1nzmbbe",
+        "tema": "alturas",
+        "emoji": "🏔️",
+        "cosa": "El cantón de Ginebra",
+        "cifra": 517,
+        "detalle": "Modelo de elevaciones BFS, 2025",
+        "fecha": "2025",
+        "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons",
+        "revisado": false
+      },
+      {
+        "id": "c_1ylkmbs",
+        "tema": "alturas",
+        "emoji": "🏔️",
+        "cosa": "El cantón de Zúrich",
+        "cifra": 1291,
+        "detalle": "Modelo de elevaciones BFS, 2025",
+        "fecha": "2025",
+        "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons",
+        "revisado": false
+      },
+      {
+        "id": "c_w9gtz5",
+        "tema": "agricultura",
+        "emoji": "🌾",
+        "cosa": "El cantón de Berna",
+        "cifra": 42.6,
+        "detalle": "Porcentaje agrícola, 2004/09",
+        "fecha": "2004/09",
+        "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master",
+        "revisado": false
+      },
+      {
+        "id": "c_rf0buw",
+        "tema": "superficies",
+        "emoji": "🗺️",
+        "cosa": "El cantón de Glaris",
+        "cifra": 685.31,
+        "detalle": "Superficie oficial, 1-1-2025",
+        "fecha": "2025",
+        "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons",
+        "revisado": false
+      },
+      {
+        "id": "c_ib8lxw",
+        "tema": "bio",
+        "emoji": "🍏",
+        "cosa": "El cantón de Glaris",
+        "cifra": 31.5,
+        "detalle": "Tierra agrícola bio, 2019",
+        "fecha": "2019",
+        "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master",
+        "revisado": false
+      },
+      {
+        "id": "c_1u31rd0",
+        "tema": "poblacion",
+        "emoji": "🏘️",
+        "cosa": "El cantón de Appenzell R. Exteriores",
+        "cifra": 55445,
+        "detalle": "Población residente en 2019",
+        "fecha": "2019",
+        "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master",
+        "revisado": false
+      },
+      {
+        "id": "c_ljkh5f",
+        "tema": "hogares",
+        "emoji": "🏠",
+        "cosa": "El cantón de Basilea-Ciudad",
+        "cifra": 97490,
+        "detalle": "Hogares privados en 2019",
+        "fecha": "2019",
+        "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master",
+        "revisado": false
+      },
+      {
+        "id": "c_1khzjt2",
+        "tema": "vivienda",
+        "emoji": "🛋️",
+        "cosa": "El cantón de Zug",
+        "cifra": 47.4,
+        "detalle": "Superficie habitable por persona, 2019",
+        "fecha": "2019",
+        "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master",
+        "revisado": false
+      },
+      {
+        "id": "c_1682t9h",
+        "tema": "hogares",
+        "emoji": "🏠",
+        "cosa": "El cantón de Nidwalden",
+        "cifra": 19112,
+        "detalle": "Hogares privados en 2019",
+        "fecha": "2019",
+        "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master",
+        "revisado": false
+      },
+      {
+        "id": "c_ax3rjp",
+        "tema": "bosques",
+        "emoji": "🌲",
+        "cosa": "El cantón de Appenzell R. Interiores",
+        "cifra": 32,
+        "detalle": "Superficie arbolada, 2004/09",
+        "fecha": "2004/09",
+        "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master",
+        "revisado": false
+      },
+      {
+        "id": "c_1mfkpzo",
+        "tema": "superficies",
+        "emoji": "🗺️",
+        "cosa": "El cantón de Vaud",
+        "cifra": 3212.02,
+        "detalle": "Superficie oficial, 1-1-2025",
+        "fecha": "2025",
+        "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons",
+        "revisado": false
+      },
+      {
+        "id": "c_kldqpt",
+        "tema": "agricultura",
+        "emoji": "🌾",
+        "cosa": "El cantón de Obwalden",
+        "cifra": 36.9,
+        "detalle": "Porcentaje agrícola, 2004/09",
+        "fecha": "2004/09",
+        "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master",
+        "revisado": false
+      },
+      {
+        "id": "c_1pc88it",
+        "tema": "bosques",
+        "emoji": "🌲",
+        "cosa": "El cantón de Schaffhausen",
+        "cifra": 43.4,
+        "detalle": "Superficie arbolada, 2004/09",
+        "fecha": "2004/09",
+        "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master",
+        "revisado": false
+      },
+      {
+        "id": "c_jlb6gb",
+        "tema": "hogares",
+        "emoji": "🏠",
+        "cosa": "El cantón de Lucerna",
+        "cifra": 179274,
+        "detalle": "Hogares privados en 2019",
+        "fecha": "2019",
+        "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master",
+        "revisado": false
+      },
+      {
+        "id": "c_6s02je",
+        "tema": "alturas",
+        "emoji": "🏔️",
+        "cosa": "El cantón de Tesino",
+        "cifra": 3402,
+        "detalle": "Modelo de elevaciones BFS, 2025",
+        "fecha": "2025",
+        "fuente": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons",
+        "revisado": false
+      },
+      {
+        "id": "c_eslo7p",
+        "tema": "granjas",
+        "emoji": "🚜",
+        "cosa": "El cantón de Turgovia",
+        "cifra": 19.5,
+        "detalle": "Superficie útil media por granja, 2019",
+        "fecha": "2019",
+        "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master",
+        "revisado": false
+      },
+      {
+        "id": "c_1d7afeh",
+        "tema": "turismo",
+        "emoji": "🛏️",
+        "cosa": "El cantón de Grisones",
+        "cifra": 5256016,
+        "detalle": "Hoteles y balnearios, 2019",
+        "fecha": "2019",
+        "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master",
+        "revisado": false
+      },
+      {
+        "id": "c_dskwue",
+        "tema": "turismo",
+        "emoji": "🛏️",
+        "cosa": "El cantón de San Galo",
+        "cifra": 978598,
+        "detalle": "Hoteles y balnearios, 2019",
+        "fecha": "2019",
+        "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master",
+        "revisado": false
+      },
+      {
+        "id": "c_l7rbp1",
+        "tema": "hogares",
+        "emoji": "🏠",
+        "cosa": "El cantón de Valais",
+        "cifra": 152632,
+        "detalle": "Hogares privados en 2019",
+        "fecha": "2019",
+        "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master",
+        "revisado": false
+      },
+      {
+        "id": "c_r1t3vz",
+        "tema": "bio",
+        "emoji": "🍏",
+        "cosa": "El cantón de Argovia",
+        "cifra": 11.3,
+        "detalle": "Tierra agrícola bio, 2019",
+        "fecha": "2019",
+        "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master",
+        "revisado": false
+      }
+    ]
+  },
+  "urls": [
+    {
+      "url": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master",
+      "estado": 200,
+      "urlFinal": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/15864481/master",
+      "sha256": "5ef895d0c650c3f5e1b20821493703d37e03b428899d403a588ab9338a9fdd5d",
+      "bytes": 40756
+    },
+    {
+      "url": "https://nationalpark.ch/en/about/national-park/",
+      "estado": 200,
+      "urlFinal": "https://nationalpark.ch/en/about/national-park/",
+      "sha256": "f81167914697da9e6f116970fe1c38d9b55c9d596550db02ea2167ed04013e1c",
+      "bytes": 101593
+    },
+    {
+      "url": "https://www.aboutswitzerland.eda.admin.ch/en/from-switzerland-to-the-world-inventions-that-have-become-indispensable",
+      "estado": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.aboutswitzerland.eda.admin.ch/en/geography",
+      "estado": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.aboutswitzerland.eda.admin.ch/en/language",
+      "estado": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.aboutswitzerland.eda.admin.ch/en/multilingualism",
+      "estado": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons",
+      "estado": 200,
+      "urlFinal": "https://www.agvchapp.bfs.admin.ch/de/kennzahlen/results?IncArea=True&IncAlt=True&SnapshotDate=01.01.2025&Unit=Cantons",
+      "sha256": "3c8a7020f17d9ec074421642aa9b48c68a60ebe9f3b9a42d4311dbd98d1026c8",
+      "bytes": 51575
+    },
+    {
+      "url": "https://www.bafu.admin.ch/en/packaging-glass",
+      "estado": 200,
+      "urlFinal": "https://www.bafu.admin.ch/en/packaging-glass",
+      "sha256": "8e61aabc1369e446eea1b1a620301c22ca99afe224d341ca600beb3203e6cd6e",
+      "bytes": 407624
+    },
+    {
+      "url": "https://www.chocosuisse.ch/en/swiss-chocolate/history",
+      "estado": 200,
+      "urlFinal": "https://www.chocosuisse.ch/en/swiss-chocolate/history",
+      "sha256": "ab3e00f6859a0d528f714d35011269ec1662cd915f6c0d23a50bfc1e7402193d",
+      "bytes": 35920
+    },
+    {
+      "url": "https://www.kmu.admin.ch/en/planning-vacations",
+      "estado": 200,
+      "urlFinal": "https://www.kmu.admin.ch/en/planning-vacations",
+      "sha256": "d176b83b7e8963181399f01e3552ff2da07c34ae66bd0b3155fcf3d46955e391",
+      "bytes": 328588
+    },
+    {
+      "url": "https://www.nb.admin.ch/en/the-jungfrau-railway",
+      "estado": 200,
+      "urlFinal": "https://www.nb.admin.ch/en/the-jungfrau-railway",
+      "sha256": "8ea74a7d1281c0275cf8fb5d98b3d4566151b10b56e0090de678da7ea7f72f62",
+      "bytes": 246789
+    },
+    {
+      "url": "https://www.rigi.ch/en/about-us/history/railway-history",
+      "estado": 200,
+      "urlFinal": "https://www.rigi.ch/en/about-us/history/railway-history",
+      "sha256": "a4a8e17231e9500caff0ccceced7c03ecdbf4dd7f0e1015d20900c8892db7deb",
+      "bytes": 120314
+    },
+    {
+      "url": "https://www.sbb.ch/en/offers/point-to-point-ticket",
+      "estado": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.sbb.ch/en/travel-information/individual-needs/travelling-with-children/tickets-travelcards.html",
+      "estado": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.sbb.ch/en/travel-information/individual-needs/travelling-with-dogs.html",
+      "estado": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.seco.admin.ch/en/posting-regulation-of-working-hours",
+      "estado": 200,
+      "urlFinal": "https://www.seco.admin.ch/en/posting-regulation-of-working-hours",
+      "sha256": "3184191251bb7fc2e9c51c9d691b8155c7a62ea79a24071e1799bcc2cc1c106d",
+      "bytes": 231201
+    }
+  ],
+  "cifrasContrastadasConDescargaOficial": 286,
+  "politica": "La comprobación técnica no cambia revisado: no. La revisión editorial de Latido sigue pendiente."
+}

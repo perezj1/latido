@@ -1,0 +1,5 @@
+import {readFile} from 'node:fs/promises'
+import {mejorasDatabase} from './mejoras-test-db.mjs'
+export async function installModes(db,{active=true}={}){for(const name of ['55_modos','56_modos_datos'])await db.exec(await readFile('supabase/suizamente_v'+name+'.sql','utf8'));if(!active)await db.exec("UPDATE suizamente_private.modos_configuracion SET modos=jsonb_set(jsonb_set(modos,'{verdaderoFalso,activo}','false'),'{masOMenos,activo}','false')");return db}
+export async function modosDatabase(options){const {db}=await mejorasDatabase(true);try{return await installModes(db,options)}catch(e){await db.close();throw e}}
+export async function modoCall(db,actor,action,args={}){await db.exec('DELETE FROM suizamente_private.suizamente_limites');return db.transaction(async tx=>{await tx.query("SELECT set_config('test.uid',$1,true)",[actor||'']);await tx.exec('SET LOCAL ROLE '+(actor?'authenticated':'anon'));return(await tx.query('SELECT public.suizamente_modos($1,$2::jsonb) result',[action,JSON.stringify(args)])).rows[0].result})}
