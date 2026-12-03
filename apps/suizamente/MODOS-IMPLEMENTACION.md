@@ -143,6 +143,18 @@ capturan Inicio y Menú con ambos interruptores en false.
 Las capturas de los modos están junto al diseño, en `disenos/capturas-modos/`.
 Las salidas detalladas de la ejecución local están en `output/modos/`.
 
+Los nombres geográficos se muestran en alemán mediante `suizamentePlaces.js`
+(Luzern, Zürich, Bern, Genf, etc.), también en mapas, preguntas y contenido para
+compartir. El formato se aplica a las respuestas de la API: no modifica los
+bancos publicados, los identificadores ni el orden de las opciones. Los apodos,
+nombres de negocios y enlaces conservan su texto original.
+En «Juega ahora», las primeras cuatro tarjetas son Wörtli, Verdadero o falso,
+Más o menos y El minuto suizo. La tarjeta Ruleta abre `/suizamente/nueva`, la
+pantalla existente para elegir rival y empezar una partida. El orden y el acceso
+se comparten con el diseño anterior del carrusel.
+Se comprueba con `node scripts/test-home-places.mjs` y con la navegación inicial
+de `scripts/test-modos-browser.mjs` en Chromium y WebKit.
+
 El generador y validador originales de preguntas siguen produciendo 2000
 preguntas, sin modificar el archivo. Pasan las pruebas de experiencia y Wörtli
 de contenido y la prueba de independencia de las notificaciones de Latido.

@@ -10,7 +10,7 @@ import {copyInvitationText} from '../../../lib/suizamenteInvitations'
 import {notify} from '../../../lib/suizamenteNotices'
 import {SHARE_URL} from './shareData'
 import './mejoras.css'
-import {initialModes} from '../../../lib/suizamenteModes'
+import {homeModes,initialModes} from '../../../lib/suizamenteModes'
 import {useSoloCards} from './SoloModeCards'
 
 export const mejoraActiva=(config,key)=>config?.mejoras?.[key]?.activo===true
@@ -51,7 +51,7 @@ export function MejoraRanking({rows=[]}){
  return <ol className="sv-mj-ranking">{rows.map(p=><li key={p.id} className={p.tuyo?'own':''}><b>{p.puesto}</b><Avatar id={p.id} name={p.apodo} color={p.color} photo={p.foto}/><span>{p.tuyo?'Tú':p.apodo}</span><strong>{p.puntos}</strong></li>)}</ol>
 }
 export function MejoraModeLink({mode,compact=false}){return <Link className={compact?'sv-mj-mode compact':'sv-mj-mode'} to={mode.to}><span className="sv-mj-mode-icon"><Icono nombre={mode.icono} size={compact?28:38}/></span><span><b>{mode.nombre}</b><small>{mode.linea}</small></span>{!!mode.globo&&<i>{mode.globo}</i>}{compact&&<span aria-hidden="true">›</span>}</Link>}
-export function MejoraModes({modes=[],title=true}){const {config}=useSv();if(config.experiencia?.juegaAhora)return <ExperienceModes modes={modes} title={title}/>;return modes.length?<section className="sv-mj-now" aria-label="Juega ahora">{title&&<div className="sv-mj-section-title"><h2>Juega ahora</h2><span>Sin esperar a nadie</span></div>}<div className={'sv-mj-modes'+(modes.some(m=>['wortli','verdadero','masmenos'].includes(m.id))?' with-wortli':'')}>{(modes.some(m=>['wortli','verdadero','masmenos'].includes(m.id))?[...modes].sort((a,b)=>['minuto','verdadero','masmenos','wortli','misterio','espejo'].indexOf(a.id)-['minuto','verdadero','masmenos','wortli','misterio','espejo'].indexOf(b.id)):modes).map(m=><MejoraModeLink key={m.id} mode={m}/>)}</div></section>:null}
+export function MejoraModes({modes=[],title=true}){const {config}=useSv(),items=homeModes(modes);if(config.experiencia?.juegaAhora)return <ExperienceModes modes={items} title={title}/>;return <section className="sv-mj-now" aria-label="Juega ahora">{title&&<div className="sv-mj-section-title"><h2>Juega ahora</h2><span>Sin esperar a nadie</span></div>}<div className={'sv-mj-modes'+(items.length>=3?' with-wortli':'')}>{items.map(m=><MejoraModeLink key={m.id} mode={m}/>)}</div></section>}
 export function MejoraIdeas({ideas=[]}){return ideas.length?<section className="sv-mj-ideas" aria-label="Para ti"><div className="sv-mj-section-title"><h2>Para ti</h2><span>Lo que tienes más cerca</span></div><ul>{ideas.map(i=><li key={i.id}><Icono nombre={i.icono} size={30}/><span><b>{i.titulo}</b><small>{i.linea}</small></span><Link to={i.to}>{i.boton}</Link></li>)}</ul></section>:null}
 export function useMejoraSummary(enabled){return useData('mejoras/resumen',{enabled,refreshMs:30000,reuseCached:true})}
 export function MejoraMenuRows(){const {config}=useSv(),enabled=['minuto','espejo','misterio','wortli'].some(k=>mejoraActiva(config,k)),{data}=useMejoraSummary(enabled),solo=useSoloCards();const modes=[...(data?.modos||initialModes(config)),...solo],order=['minuto','wortli','verdadero','masmenos','espejo','misterio'],rows=modes.some(m=>['wortli','verdadero','masmenos'].includes(m.id))?[...modes].sort((a,b)=>(order.indexOf(a.id)<0?6:order.indexOf(a.id))-(order.indexOf(b.id)<0?6:order.indexOf(b.id))):modes;return rows.map(m=><div role="listitem" key={m.id}><MejoraModeLink compact mode={m}/></div>)}

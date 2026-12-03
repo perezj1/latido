@@ -2,6 +2,8 @@
 import {supabase,recoverSupabaseSession,invalidateSupabaseSession} from './supabase'
 import {notify} from './suizamenteNotices'
 import {normalizeSzSettings} from './suizamenteSettings'
+import {withGermanPlaces} from './suizamentePlaces'
+export {cantonNames} from './suizamentePlaces'
 const pendingReads=new Map()
 const handoffs=new Map()
 const recentReads=new Map(),readTtl={'mejoras/resumen':1500,'mejoras/decorar':1500,negocios:1500,config:30000,jugador:1000,partidas:1000,emparejamiento:1000,mapa:1500,album:1500,tienda:1500,amigos:1500,perfil:3000,logros:5000,misiones:3000,liga:5000,dia:1000}
@@ -67,7 +69,7 @@ export async function szApi(path, {method='GET',body,fresh=false,priority='auto'
   const current=reader===actor&&(method!=='GET'||revision===startedRevision)
   if(current)window.dispatchEvent(new Event('suizamente:conexion-restablecida'))
   const billingView=/^negocios\/[0-9a-f-]{36}\/panel(?:\?|$)/i.test(path)?data:null
-  data=withoutFlags(data)
+  data=withGermanPlaces(withoutFlags(data))
   // Only the new, server-authorized business panel may show its invoice email.
   // Every legacy response and every public business profile keeps the old filter.
   if(billingView?.negocio?.datos?.email&&data.negocio?.datos)data.negocio.datos.email=billingView.negocio.datos.email
@@ -112,9 +114,6 @@ function withoutFlags(value){
 }
 export function szSettings() {
   try{return normalizeSzSettings(JSON.parse(localStorage.getItem('suizamente:ajustes')||'{}'))}catch{return normalizeSzSettings()}
-}
-export const cantonNames={
-  ZH:'Zúrich',BE:'Berna',LU:'Lucerna',UR:'Uri',SZ:'Schwyz',OW:'Obwalden',NW:'Nidwalden',GL:'Glaris',ZG:'Zug',FR:'Friburgo',SO:'Soleura',BS:'Basilea-Ciudad',BL:'Basilea-Campiña',SH:'Schaffhausen',AR:'Appenzell Rodas Exteriores',AI:'Appenzell Rodas Interiores',SG:'San Galo',GR:'Grisones',AG:'Argovia',TG:'Turgovia',TI:'Tesino',VD:'Vaud',VS:'Valais',NE:'Neuchâtel',GE:'Ginebra',JU:'Jura',
 }
 export const countryNames={AR:'Argentina',BO:'Bolivia',CL:'Chile',CO:'Colombia',CR:'Costa Rica',CU:'Cuba',DO:'República Dominicana',EC:'Ecuador',SV:'El Salvador',GQ:'Guinea Ecuatorial',ES:'España',GT:'Guatemala',HN:'Honduras',MX:'México',NI:'Nicaragua',PA:'Panamá',PY:'Paraguay',PE:'Perú',PR:'Puerto Rico',UY:'Uruguay',VE:'Venezuela',CH:'Suiza, nací aquí',otro:'Otro país'}
 export function timeLeft(when,now=Date.now()) {
