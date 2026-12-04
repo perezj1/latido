@@ -14,7 +14,6 @@ import {HomeMapPhoto} from './HomeMapPhoto'
 import {MapDrawing} from './Map'
 import {HOME_SCENE} from './homeScene'
 import {HomeBadge,HomeRow,HomeAction,HomeMatch} from './HomeSceneParts'
-import {FriendInviteSheet} from './Sharing'
 import {MatchHistory} from './MatchHistory'
 import './home.css'
 import {mejoraActiva,useMejoraSummary,MejoraModes,MejoraIdeas} from './MejorasShared'
@@ -46,7 +45,6 @@ function HomeScene(){
  async function openGift(){if(busy)return;setBusy(true);setFault('');try{await gift();reloadShop()}catch(e){setFault(e.message)}finally{setBusy(false)}}
  const problems=error||missionError||leagueError||dayError||shopError||fault||pack.error
 
- const [inviting,setInviting]=useState(false)
  const filterKey='suizamente:inicio-filtro:'+player.jugador_id
  const [filter,setFilter]=useState(()=>{try{return sessionStorage.getItem(filterKey)==='espera'?'espera':'seguir'}catch{return 'seguir'}})
  const tabs=useRef({})
@@ -77,7 +75,7 @@ function HomeScene(){
     {[['seguir','Seguir jugando',mine.length+resume.length],['espera','En espera',theirs.length+waiting.length]].map(([key,label,count])=><button key={key} ref={el=>tabs.current[key]=el} type="button" role="tab" id={'sv-home-tab-'+key} aria-selected={filter===key} aria-controls={'sv-home-panel-'+key} tabIndex={filter===key?0:-1} aria-label={label+': '+count+' '+(count===1?'partida':'partidas')} onClick={()=>{selectFilter(key);tabs.current[key]?.focus({preventScroll:true})}}>{label}{count>0&&<span className={'sv-home-count '+key} aria-hidden="true">{count}</span>}</button>)}
    </div>
    <div role="tabpanel" id="sv-home-panel-seguir" aria-labelledby="sv-home-tab-seguir" hidden={filter!=='seguir'}>
-    <HomeRow label="Partidas en las que te toca">{newModes?<HomeAction to="/suizamente/nueva" icon="ruleta" label={'Nueva partida: Ruleta y más modos de juego. '+pendingChallenges+' '+(pendingChallenges===1?'reto por jugar':'retos por jugar')} subtitle="Ruleta y más modos de juego" badge={pendingChallenges}>Nueva partida</HomeAction>:oneTouch?<HomeAction to="/suizamente/nueva" icon="mas" label="Nueva partida: con amigos, por enlace o al azar" subtitle="Con amigos, por enlace o al azar">Nueva partida</HomeAction>:<HomeAction onClick={()=>setInviting(true)} icon="amigos" label="Invitar a alguien a jugar" subtitle="Comparte tu enlace para jugar">Invitar a alguien</HomeAction>}{!data&&!error?<div role="listitem" className="sv-home-empty sv-skeleton" aria-label="Cargando partidas"/>:mine.length||resume.length?<>{resume.map(g=><HomeAction key={g.modo+':'+g.id} to={g.to} icon={g.icono} label={'Continuar '+g.nombre+'. '+g.linea} subtitle={'Continuar · '+g.linea}>{g.nombre}</HomeAction>)}{mine.map(m=><HomeMatch key={m.id} match={m} mine sealText={sealText(m)}/>)}</>:data&&<div role="listitem" className="sv-home-empty"><span className="sv-home-empty-icon" aria-hidden="true">{anyGames?'🎉':'👋'}</span><span className="sv-home-row-text"><b>{anyGames?'Estás al día':'Aún no tienes partidas'}</b><span>{anyGames?'Ninguna partida espera tu turno':'Empieza una con «＋ Nueva partida»'}</span></span></div>}</HomeRow>
+    <HomeRow label="Partidas en las que te toca">{!data&&!error?<div role="listitem" className="sv-home-empty sv-skeleton" aria-label="Cargando partidas"/>:mine.length||resume.length?<>{resume.map(g=><HomeAction key={g.modo+':'+g.id} to={g.to} icon={g.icono} label={'Continuar '+g.nombre+'. '+g.linea} subtitle={'Continuar · '+g.linea}>{g.nombre}</HomeAction>)}{mine.map(m=><HomeMatch key={m.id} match={m} mine sealText={sealText(m)}/>)}</>:data&&<div role="listitem" className="sv-home-empty"><span className="sv-home-empty-icon" aria-hidden="true">{anyGames?'🎉':'👋'}</span><span className="sv-home-row-text"><b>{anyGames?'Estás al día':'Aún no tienes partidas'}</b><span>{anyGames?'Ninguna partida espera tu turno':'Empieza una con «＋ Nueva partida»'}</span></span></div>}</HomeRow>
    </div>
    <div role="tabpanel" id="sv-home-panel-espera" aria-labelledby="sv-home-tab-espera" hidden={filter!=='espera'}>
     <HomeRow label="Partidas terminadas y las que esperan el turno de la otra persona">{newModes&&<HomeAction to="/suizamente/nueva" icon="ruleta" label={'Nueva partida: Ruleta y más modos de juego. '+pendingChallenges+' '+(pendingChallenges===1?'reto por jugar':'retos por jugar')} subtitle="Ruleta y más modos de juego" badge={pendingChallenges}>Nueva partida</HomeAction>}<HomeAction to="/suizamente/amigos?terminadas=1" icon="trofeo" label="Partidas terminadas: resultados y revancha" subtitle="Resultados y revancha">Partidas terminadas</HomeAction>{theirs.map(m=><HomeMatch key={m.id} match={m}/>)}{waiting.map(g=><HomeAction key={g.modo+':'+g.id} to={g.to} icon={g.icono} label={g.nombre+'. '+g.linea} subtitle={g.linea}>{g.nombre}</HomeAction>)}</HomeRow>
@@ -86,6 +84,5 @@ function HomeScene(){
   {problems&&<div className="sv-home-failure" role="alert">{problems} <button className="sv-text-button" onClick={()=>{setFault('');reload();reloadMissions();reloadLeague();reloadDay();reloadShop()}}>Reintentar</button></div>}
   {oneTouch&&<MejoraIdeas ideas={improvements?.ideas}/>}
   <HomeBusinessCall invitation={data?.llamadaNegocio} onDismiss={invitation=>setData(old=>({...old,llamadaNegocio:invitation}))}/>
-  {inviting&&<FriendInviteSheet onClose={()=>setInviting(false)}/>}
  </section>
 }

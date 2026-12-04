@@ -810,3 +810,5 @@ Misiones añade cuatro retos sin caducidad: cinco invitaciones aceptadas, Ruleta
 ## Seguir jugando: rondas de todos los modos
 
 Inicio añade las rondas propias abiertas de verdadero/falso, comparaciones, Wörtli, Minuto, misterio y espejo al listado «Seguir jugando» y su contador. Se recupera la misma partida y la siguiente pregunta pendiente también en otro dispositivo; no vuelven las preguntas respondidas. Las terminadas o caducadas no aparecen y un espejo con tu parte terminada pasa a «En espera». Minuto conserva su reloj original. Se mantienen las filas de Ruleta, los interruptores de modos, los premios y los plazos. Metadatos privados, migración aditiva v62 y pruebas en `SEGUIR-JUGANDO-IMPLEMENTACION.md`.
+
+«Seguir jugando» contiene solo partidas empezadas o pendientes de tu turno; no incluye filas para crear partidas o invitar. El botón principal de Inicio sigue siendo el acceso para empezar una partida.
