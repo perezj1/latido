@@ -26,3 +26,5 @@
 .sv-np-empty,.sv-np-login,.sv-np-error{font-size:13px;line-height:1.4}.sv-np-empty{padding:12px;border-radius:18px;background:#FFF;color:#5A6577}.sv-np-error{padding:0 16px 16px}
 .sv-root:has(>.sv-new-game)>.sv-nav{padding-top:8px}.sv-root:has(>.sv-new-game)>.sv-nav .sv-nav-icon.home{width:46px;height:46px;margin-top:-8px;margin-bottom:0}
 @media(max-width:360px){.sv-new-game>.sv-header{gap:6px;padding-inline:12px}.sv-new-game>.sv-header>h1{font-size:19px}.sv-root .sv-new-game>.sv-header>.sv-coins{font-size:14px;padding-inline:8px}.sv-np-online{font-size:11px;padding-inline:8px}.sv-np-play{padding-inline:10px}.sv-root .sv-np-invite-actions>button{font-size:13px;gap:5px}}
+
+.sv-root .sv-np-search:focus-within{box-shadow:0 0 0 2px #4A76EF}.sv-root .sv-new-game .sv-np-search>input:focus,.sv-root .sv-new-game .sv-np-search>input:focus-visible{outline:none;box-shadow:none}

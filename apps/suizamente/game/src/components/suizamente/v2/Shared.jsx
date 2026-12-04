@@ -4,6 +4,7 @@ import {createPortal} from 'react-dom'
 import {Link,useNavigate} from 'react-router-dom'
 import {useSv} from './Context'
 import {warmDestination} from './preload'
+import {useGameNavigation} from '../../../../navigation'
 export {LatidoBackdrop} from './LatidoBackdrop'
 export {MatchWheel} from './MatchWheel'
 
@@ -19,7 +20,8 @@ export function Avatar({id,name='',color='menta',level,marco,photo}){
 }
 export function Header({title,subtitle,back='/suizamente',backTo,right,close=false}){
   const navigate=useNavigate()
-  return <header className="sv-header"><button type="button" className="sv-icon-button" onClick={()=>backTo?navigate(backTo):window.history.state?.idx>0?navigate(-1):navigate(back,{replace:true})} aria-label="Volver">{close?'×':'←'}</button>{subtitle?<div className="sv-header-heading"><h1><IconText>{title}</IconText></h1><p>{subtitle}</p></div>:<h1><IconText>{title}</IconText></h1>}{right||<span className="sv-icon-space"/>}</header>
+  const {back:previousScreen}=useGameNavigation()
+  return <header className="sv-header"><button type="button" className="sv-icon-button" onClick={()=>backTo?navigate(backTo):previousScreen(back)} aria-label="Volver">{close?'×':'←'}</button>{subtitle?<div className="sv-header-heading"><h1><IconText>{title}</IconText></h1><p>{subtitle}</p></div>:<h1><IconText>{title}</IconText></h1>}{right||<span className="sv-icon-space"/>}</header>
 }
 export function Card({children,className='',...props}){return <div className={'sv-card '+className} {...props}>{children}</div>}
 export function Chip({children,...props}){return <span className="sv-chip" {...props}><IconText>{children}</IconText></span>}
