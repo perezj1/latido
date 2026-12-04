@@ -19,6 +19,7 @@ const configuration=JSON.parse(await readFile('server/suizamente/data/juego.json
 const priorConfig=JSON.parse(previous('server/suizamente/data/juego.json'))
 assert.deepEqual(configuration.modos.nuevaPartida.ordenSolo,['misterio','wortli','verdaderoFalso','masOMenos','minuto'])
 priorConfig.modos.nuevaPartida.ordenSolo=configuration.modos.nuevaPartida.ordenSolo
+priorConfig.misiones.incluirModos=configuration.misiones.incluirModos
 assert.deepEqual(configuration,priorConfig,'Only the solo order changes in configuration; all switches stay on')
 // Expanding grouped selectors proves all CSS except tile backgrounds/shadows stays identical.
 function unchangedCss(source){

@@ -798,3 +798,7 @@ La fila compartida del cofre sin abrir aparece antes de los sobres en el Álbum 
 ## Mapa: elegir Toda Suiza
 
 En el selector «Tus regiones», «Toda Suiza» abre la vista completa de los 26 cantones. El título muestra «Toda Suiza» y se conserva la región actual y su progreso. Elegir una región vuelve a acercar su maqueta. Esta selección solo cambia la cámara: las regiones pendientes siguen bloqueadas y las reglas de construcción no cambian.
+
+## Gesto de tarjetas y misiones compatibles
+
+Los dos modos nuevos usan el gesto de tarjetas de MODOS.md: movimiento continuo sin renders por cada puntero, velo sobre la pantalla, dos tarjetas vacías detrás, salida de 300 ms y respuesta del servidor. Las misiones de aciertos y rachas incluyen las respuestas compatibles de los modos nuevos con `misiones.incluirModos: true`, aprobado por Latido, conservando metas y premios. Sellos, duelos, victorias, ligas y logros específicos mantienen sus reglas. Migración v60, alcance exacto, adaptaciones al prototipo y pruebas en `GESTO-Y-RECOMPENSAS-IMPLEMENTACION.md`.

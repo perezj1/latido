@@ -22,6 +22,7 @@ export function Missions(){
   const event=data?data.evento:config.evento
   return <section className="sv-screen"><Header title="🎯 Misiones" right={<Wallet/>}/><div className="sv-content">
     <p className="sv-muted">{data?.renuevaEn?'Se renuevan en '+timeLeft(data.renuevaEn,Date.parse(data.servidorAhora))+', a medianoche de Zürich.':'Se renuevan a medianoche, hora de Zürich.'} Puedes cambiar una al día.</p>
+    {config.misiones.incluirModos&&<p className="sv-muted">El minuto suizo, Reto espejo y ¿Verdadero o falso? también cuentan para los aciertos y las rachas. ¿Más o menos? cuenta para las rachas.</p>}
     {data?.misiones.map(m=><Card className={'sv-mission '+(m.cobrada?'complete':'')} key={m.dificultad}>
       <span className="sv-mission-icon" aria-hidden="true"><UiIcon value={icons[m.tipo]||'🎯'}/></span><div className="sv-mission-main"><small className="sv-sr-only">{({facil:'Fácil',media:'Media',dificil:'Difícil'})[m.dificultad]}</small><h2>{m.texto}</h2><div className="sv-mission-progress"><div className="sv-xp-bar" role="progressbar" aria-label={m.texto} aria-valuenow={m.avance} aria-valuemin={0} aria-valuemax={m.meta}><i style={{width:100*m.avance/m.meta+'%'}}/></div><b>{m.avance}/{m.meta}</b></div></div>
       <div className="sv-mission-side"><span className="sv-chip"><Icono nombre="moneda"/> {m.premio.monedas}{iconizar(m.premio.sobres?' · 🃏 '+m.premio.sobres:'')}</span>{m.cobrada?<b>✓ Cobrada</b>:<button className="sv-mini-button" disabled={busy||!data.cambiosRestantes} onClick={()=>change(m)}>🔄 Cambiar</button>}</div>

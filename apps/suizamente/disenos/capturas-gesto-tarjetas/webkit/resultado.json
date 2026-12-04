@@ -1,0 +1,10 @@
+{
+  "engine": "webkit",
+  "checks": [
+    "verdadero follows the pointer at half/threshold, both directions, themes and sizes; no future text in the stack",
+    "masmenos follows the pointer at half/threshold, both directions, themes and sizes; no future text in the stack",
+    "quick short swipe, cancellation, wrong axis, both ordinary buttons, exactly one POST, dates and reduced motion"
+  ],
+  "posts": 6,
+  "errors": []
+}

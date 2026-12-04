@@ -26,7 +26,7 @@ try{
   for(let round=2;round<=4;round++){let next=await play(A,mode,'empezar',{clave:crypto.randomUUID()}),row=await snapshot(next.id);for(let i=0;i<10;i++)next=await play(A,mode,'responder',{id:next.id,posicion:i,respuesta:answerOf(row.elementos[i])});assert.equal(next.premiada,round<=3);assert.equal(next.premio.monedas,round<=3?10:undefined)}
   await db.query('UPDATE suizamente_private.suizamente_jugadores SET en_ranking=false WHERE jugador_id=$1',[A]);assert.equal((await play(A,mode,'ver',{id:first.id})).clasificacion.some(p=>p.id===A),false);await db.query('UPDATE suizamente_private.suizamente_jugadores SET en_ranking=true WHERE jugador_id=$1',[A])
  }
- const now=(await call(db,A,'jugador')).jugador.monedas;assert.equal(now-before,58,'Only first three rounds per mode reward 9+10+10')
+ const now=(await call(db,A,'jugador')).jugador.monedas;const missions=(await db.query("SELECT coalesce(sum(monedas),0)::integer n FROM suizamente_private.suizamente_movimientos WHERE jugador_id=$1 AND motivo='mision'",[A])).rows[0].n;assert.equal(now-before-missions,58,'Only first three rounds per mode reward 9+10+10; compatible missions pay separately')
  // Shared bank exclusion: reserve an old V question in a solo round, then query the legacy picker repeatedly.
  const round=await modoCall(db,A,'empezar',{modo:'verdadero',clave:crypto.randomUUID()}),reserved=(await snapshot(round.id)).elementos.filter(q=>q.original).map(q=>q.id)
  for(let i=0;i<25;i++){const q=(await db.query("SELECT suizamente_private.v4_elegir($1,'dia') q",[A])).rows[0].q;assert.ok(!reserved.includes(q.id))}

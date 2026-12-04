@@ -1,0 +1,40 @@
+/* The game is one stacking context: screen, blank cards, veil, moving card/choice. */
+.sv-solo-game .sv-solo-toolbar{position:relative;z-index:0}
+.sv-solo-game .sv-swipe-stack{position:relative;display:flex;flex:1;min-height:0}
+.sv-solo-game.verdadero .sv-swipe-stack{max-height:440px}
+.sv-solo-game.masmenos:not(.feedback) .sv-swipe-stack{margin-top:6px}
+.sv-solo-game .sv-swipe-stack>[data-swipe-card]{width:100%;z-index:2;transform-origin:50% 85%;transition:none;will-change:transform,opacity}
+.sv-solo-game .sv-swipe-stack>.sv-solo-truth-card{isolation:auto}
+.sv-solo-game .sv-swipe-stack>.sv-solo-truth-card:before,.sv-solo-game .sv-swipe-stack>.sv-solo-truth-card:after{display:none}
+.sv-solo-game .sv-swipe-back{position:absolute;inset:0;z-index:0;border-radius:28px;background:#FFF;transform-origin:50% 100%;pointer-events:none}
+.sv-solo-game.masmenos .sv-swipe-back{border-radius:24px}
+.sv-solo-game .sv-swipe-back>span{position:absolute;inset:0;border-radius:inherit;background:#EEF1F5}
+.sv-solo-game .sv-swipe-back.back-2>span{background:#E4E8EF}
+.sv-solo-game .back-1{transform:translateY(7px) scale(.94)}
+.sv-solo-game .back-2{transform:translateY(14px) scale(.88)}
+.sv-solo-game.feedback .sv-swipe-stack{display:contents}
+.sv-solo-game.feedback .sv-swipe-back{display:none}
+.sv-swipe-shade,.sv-swipe-light{position:fixed;inset:0;z-index:1;opacity:0;pointer-events:none;will-change:opacity}
+.sv-swipe-shade{background:rgba(15,26,43,.66)}
+.axis-x .light-0{background:linear-gradient(to right,rgba(250,47,53,.45),rgba(250,47,53,0) 65%)}
+.axis-x .light-1{background:linear-gradient(to left,rgba(3,170,152,.5),rgba(3,170,152,0) 65%)}
+.axis-y .light-0{background:linear-gradient(to bottom,rgba(74,118,239,.5),rgba(74,118,239,0) 60%)}
+.axis-y .light-1{background:linear-gradient(to top,rgba(74,118,239,.5),rgba(74,118,239,0) 60%)}
+.sv-solo-game .sv-solo-stamp{top:48px;padding:3px 12px;border-width:4px;border-radius:12px;font-size:22px;line-height:1.2;letter-spacing:.08em;white-space:nowrap;opacity:0;transform-origin:center;pointer-events:none}
+.sv-solo-game .sv-solo-stamp.stamp-0{left:auto;right:18px;color:#FA2F35;border-color:#FA2F35;transform:rotate(12deg) scale(.8)}
+.sv-solo-game .sv-solo-stamp.stamp-1{left:18px;right:auto;color:#03776A;border-color:#03AA98;transform:rotate(-12deg) scale(.8)}
+.sv-solo-game:not(.feedback) .moving>.sv-solo-or,.sv-solo-game .sv-swipe-word{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);margin:0;z-index:3;white-space:nowrap;pointer-events:none}
+.sv-solo-game .sv-swipe-word{display:flex;align-items:center;justify-content:center;gap:6px;height:46px;padding:0 20px 0 12px;border-radius:999px;background:#4A76EF;box-shadow:0 0 0 4px #FFF,0 8px 20px #4A76EF59;color:#FFF;font-size:21px;font-weight:800;opacity:0}
+.sv-solo-game .sv-swipe-word svg{width:24px;height:24px}
+.sv-solo-game .sv-solo-answer-buttons button{position:relative;z-index:0}
+.sv-solo-game .sv-solo-answer-buttons [data-swipe-state=on]{z-index:3;transform:scale(1.03);outline:5px solid #4A76EF55}
+.sv-solo-game.verdadero .sv-solo-answer-buttons .choice-0[data-swipe-state=on]{outline-color:#FA2F3555}
+.sv-solo-game.verdadero .sv-solo-answer-buttons .choice-1[data-swipe-state=on]{outline-color:#03AA9855}
+.sv-solo-game .sv-solo-answer-buttons [data-swipe-state=off]{background:#EEF1F5;border-color:#BCC4CF;box-shadow:0 4px 0 #BCC4CF;filter:grayscale(1)}
+.sv-solo-game .sv-mode-release{bottom:106px;min-height:22px;z-index:3;font-size:15px;line-height:1.45;color:#FFF;opacity:0}
+@media(max-height:760px){.sv-solo-game .sv-mode-release{bottom:98px}}
+html[data-suizamente-theme=oscura] .sv-solo-game .sv-swipe-back{background:var(--sv-card)}
+html[data-suizamente-theme=oscura] .sv-solo-game .sv-swipe-back>span{background:var(--sv-line)}
+.sv-solo-game .sv-mode-swipe.reduced [data-swipe-card],.sv-solo-game .sv-mode-swipe.reduced [data-swipe-state=on]{transform:none!important}
+/* Reduced motion keeps the requested opacity fade, with no translation or rotation. */
+.sv-solo-game .sv-mode-swipe.reduced[data-flying] [data-swipe-card]{transition:opacity 300ms cubic-bezier(.45,0,.9,.55)!important}

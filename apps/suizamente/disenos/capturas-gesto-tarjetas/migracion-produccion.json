@@ -1,0 +1,12 @@
+{
+  "migration": "suizamente_v60_misiones_modos.sql",
+  "missionGoalsAndPrizesUnchanged": true,
+  "verification": {
+    "rls": true,
+    "flag": true,
+    "triggers": 3,
+    "playersCannotRead": true,
+    "anonymousCannotRead": true,
+    "playersCannotExecutePrivateProgress": true
+  }
+}

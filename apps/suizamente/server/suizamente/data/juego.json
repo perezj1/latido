@@ -661,6 +661,7 @@
   "multiplicadorDesdeLa5": "2,5 + 0,5 × (vuelta − 4)"
  },
  "misiones": {
+  "incluirModos": true,
   "porDia": 3,
   "renuevan": "00:00 (Europe/Zurich)",
   "cambiosPorDia": 1,

@@ -117,7 +117,7 @@ try{
  const periods=(await db.query("SELECT ($1::date::timestamp AT TIME ZONE 'Europe/Zurich') today,(date_trunc('week',$1::date::timestamp) AT TIME ZONE 'Europe/Zurich') week_start,(date_trunc('month',$1::date::timestamp) AT TIME ZONE 'Europe/Zurich') month_start",[today])).rows[0]
  await score(B,100,periods.today);await score(C,100,new Date(Date.parse(periods.today)+1000));await score(B,1000,new Date(Date.parse(periods.month_start)-1000));await score(C,900,new Date(Date.parse(periods.week_start)-1000))
  const todayRanks=(await api(A,'minuto/inicio',{periodo:'hoy'})).clasificacion;assert.deepEqual(todayRanks.slice(0,2).map(p=>p.id),[B,C]);assert.equal(todayRanks[0].puntos,100)
- const weekRanks=(await api(A,'minuto/inicio',{periodo:'semana'})).clasificacion;assert.equal(weekRanks[0].puntos,100)
+ const weekRanks=(await api(A,'minuto/inicio',{periodo:'semana'})).clasificacion;assert.equal(weekRanks[0].puntos,Date.parse(periods.month_start)-1000>=Date.parse(periods.week_start)?1000:100)
  const monthRanks=(await api(A,'minuto/inicio',{periodo:'mes'})).clasificacion;assert.ok(monthRanks.every(p=>p.puntos<1000));assert.equal(monthRanks[0].puntos,Date.parse(periods.week_start)-1000>=Date.parse(periods.month_start)?900:100)
  await db.query('UPDATE suizamente_private.suizamente_jugadores SET en_ranking=false WHERE jugador_id=$1',[B]);assert.ok((await api(A,'minuto/inicio',{periodo:'mes'})).clasificacion.every(p=>p.id!==B));assert.ok(!JSON.stringify(monthRanks).includes('email'))
  checks.push('Zurich midnight, Monday and month boundaries; best score per period, equal scores ordered by earliest finish and friend ranking opt-out')
