@@ -1,4 +1,5 @@
 export function negocioRoute(method,route){
+ if(method==='POST'&&route==='negocios/llamada-inicio/ocultar')return {action:'llamada_inicio_ocultar',args:{}}
  if(method==='GET'&&route==='negocios')return {action:'inicio',args:{}}
  if(method==='GET'&&route==='negocios/ciudades')return {action:'postales',args:{}}
  if(method==='GET'&&route==='negocios/admin')return {action:'admin',args:{}}

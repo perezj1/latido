@@ -1,13 +1,15 @@
 # Nuevos modos de juego: «¿Verdadero o falso?» y «¿Más o menos?»
 
-Propuesta de la «Page 5 · Nuevos modos de juego» del lienzo. El diseño exacto está en `disenos/modos.html`: 22
+Propuesta de la «Page 5 · Nuevos modos de juego» del lienzo. El diseño exacto está en `disenos/modos.html`: 24
 pantallas. Son dos modos para jugar solo, en uno o dos minutos, con un toque o un deslizamiento por respuesta. Y
-**todos los modos pasan a «Nueva partida»** (sección 7): Inicio ya no los enseña. Los premios y los números son
-**ejemplos pendientes de aprobar por Latido**.
+**todos los modos pasan a «Nueva partida»** (sección 7): Inicio ya no los enseña. La sección 8 son **retoques**: el
+cofre sin abrir que no se pierde, «¿Tienes un negocio?» en Inicio y el sello de Papeles y dinero con la moneda
+blanca. Los premios y los números son **ejemplos pendientes de aprobar por Latido**.
 
 | Modo | Pantallas (`modos.html#…`) |
 |---|---|
 | «Nueva partida» con todos los modos (sección 7) | `Inicio`, `Modos`, `NuevaPartida` |
+| Retoques (sección 8) | `InicioAvisos`, `AlbumCofre` |
 | «¿Verdadero o falso?» | `VerdadIntro`, `VerdadJuego`, `VerdadDesliza`, `VerdadDeslizaFalso`, `VerdadAcierto`, `VerdadFallo`, `VerdadFin`, `ImagenVerdad`, `VerdadReglas` |
 | «¿Más o menos?» | `MasMenosIntro`, `MasMenosJuego`, `MasMenosDesliza`, `MasMenosDeslizaMenos`, `MasMenosFechas`, `MasMenosAcierto`, `MasMenosFallo`, `MasMenosFin`, `ImagenMasMenos`, `MasMenosReglas` |
 
@@ -16,14 +18,14 @@ pantallas. Son dos modos para jugar solo, en uno o dos minutos, con un toque o u
 ## Cómo verlo
 
 - **`disenos/modos.html`**, con un servidor local, como `pantallas.html`:
-  - «Ir a» lleva a una pantalla y «Ver todas» enseña las dos filas;
+  - «Ir a» lleva a una pantalla y «Ver todas» enseña las cuatro filas;
   - los enlaces llevan de una pantalla a otra, así que es un prototipo navegable;
   - «Oscuro» enseña los colores de la hoja «Sistema» y «375 px» estrecha todas las pantallas;
   - `modos.html?foto=VerdadJuego&ancho=375&tema=oscuro` enseña una sola pantalla sin el visor (para capturas).
 - **El lienzo:** «Page 5 · Nuevos modos de juego». Con ▶ se prueba cualquier pantalla. El círculo gris de las
   pantallas «deslizando» es el dedo.
-- **Capturas:** en `capturas-modos/`, junto a esta carpeta (no van en el zip): las 22 pantallas en 390 y 375 de
-  ancho, claras y oscuras, y 6 hojas `_hoja-…` para verlas de un vistazo.
+- **Capturas:** en `capturas-modos/`, junto a esta carpeta (no van en el zip): las 24 pantallas en 390 y 375 de
+  ancho, claras y oscuras, y 8 hojas `_hoja-…` para verlas de un vistazo (`_hoja-retoques-…`, la sección 8).
 - **Iconos:** `disenos/iconos.html`, en «Modos de juego: la ruleta y los nuevos».
 
 ## 0 · Reglas para los dos
@@ -385,6 +387,65 @@ directamente «Elige rival». Con seis modos, la fila ocupa mucho y los últimos
   las secciones tienen `aria-label`; todo lo que se toca mide 44 px o más; con «menos animaciones», el aro de
   «Elegir rival» no gira.
 
+## 8 · Retoques: el cofre sin abrir, «¿Tienes un negocio?» y el sello de Papeles
+
+**Ahora**, en la app:
+- en el Álbum, la fila del cofre sin abrir va la última, debajo de los sobres, y la barra de abajo la tapa: no se ve
+  ni se toca bien;
+- un cofre sin abrir solo se ve en el Mapa y en el Álbum, así que se olvida;
+- «Añadir mi negocio» solo está en el menú del mapa;
+- el sello de Papeles y dinero lleva una moneda amarilla y rompe con los demás sellos, que tienen todo el dibujo en
+  blanco.
+
+**Propuesta** (`InicioAvisos`, `AlbumCofre`, la cuarta fila de `modos.html`):
+
+1. **Nada queda debajo de la barra.** En todas las pantallas con la barra de abajo (Inicio, Mapa, Álbum, Tienda,
+   Amigos y las demás), lo último de la página acaba **al menos 16 px por encima del borde de arriba de la barra**,
+   contando:
+   - el botón redondo de Inicio, que sobresale;
+   - el área segura del móvil (`env(safe-area-inset-bottom)`);
+   - el aviso de instalar la app, si está abierto.
+2. **El cofre sin abrir, en una fila que se ve.** Es el mismo componente en Inicio y en el Álbum:
+   - fondo `#FEEDD1`, borde de 2 px `#F9A719`, esquinas de 20 px y 64 px de alto como mínimo;
+   - a la izquierda, el icono `cofre` de 36 px en una placa blanca de 48 px con un punto rojo `#FA2F35`. El cofre late
+     suave (`sz-latido`) y con «menos animaciones» se queda quieto;
+   - en el centro, «Cofre sin abrir» y, debajo, de dónde viene: «De tu victoria contra Lu», «De la región Suiza
+     central»… Ese texto lo da el servidor;
+   - a la derecha, la píldora «Abrir» (tinta sobre `#F9A719`, 40 px de alto). Toda la fila es un enlace: abre el
+     cofre (`/suizamente/cofre/{id}`), con `volver` a la pantalla de donde sales;
+   - con varios cofres, una sola fila: «3 cofres sin abrir» y de dónde viene el primero, que es el que abre. Al
+     abrirlo, la fila pasa al siguiente. Sin cofres, no sale;
+   - `aria-label`: «Cofre sin abrir: De tu victoria contra Lu. Abrir»;
+   - **en Inicio** (`#InicioAvisos`) va debajo del botón grande y encima de «Seguir jugando / En espera»;
+   - **en el Álbum** (`#AlbumCofre`) va encima del botón de los sobres, en lugar de la lista de cofres que hoy va al
+     final;
+   - **en el Mapa**, la lista de cofres sigue como hoy.
+3. **«¿Tienes un negocio?» en Inicio** (`#InicioAvisos`), una tarjeta blanca al final, después de «Para ti»:
+   - el icono `tuNegocio` en una placa azul `#DFE7FC` de 56 px, «¿Tienes un negocio?» y «Ponlo en el mapa de
+     Suizamente, donde juegan hispanohablantes en Suiza.»;
+   - «Agrega tu negocio» (azul, 46 px) abre la presentación `#NegocioInfo` (`NEGOCIOS.md` 3.2);
+   - «Ahora no» la oculta `ocultarDias` días. Se guarda en el servidor con el jugador, para que no vuelva a salir en
+     otro móvil;
+   - sale solo con `negocios.activo` y `negocios.llamadaInicio.activo` en `true`, y si la cuenta no tiene ya un
+     negocio (en revisión, activo o en la lista de espera);
+   - el «Añadir mi negocio» del mapa sigue igual.
+4. **El sello de Papeles y dinero, con la moneda blanca.** La moneda pasa de amarilla a blanca, con el aro y el
+   centro en el verde del sello (`#03AA98`), como el resto del dibujo de los sellos. En gris, el borde es gris claro
+   (`#E4E8EF`). Ya está en `herramientas/generar-iconos.py`, `disenos/iconos/sello-papeles.svg`,
+   `sello-papeles-gris.svg`, el sprite `iconos.svg` y en todos los diseños (`pantallas.html`, `juego.html`,
+   `experiencia.html`, `mejoras.html`, `modos.html` y el lienzo).
+
+**El bloque de `data/juego.json`** (los valores son ejemplos), sin tocar lo demás:
+
+```json
+"experiencia": { "cofreEnInicio": true },
+"negocios": { "llamadaInicio": { "activo": true, "ocultarDias": 30 } }
+```
+
+- Las dos claves se añaden a los bloques que ya hay.
+- Con `cofreEnInicio: false` y `llamadaInicio.activo: false`, Inicio queda como hoy.
+- El arreglo de la barra, la fila del cofre en el Álbum y el sello no van detrás de un interruptor: son arreglos.
+
 ## Archivos y pantallas
 
 **Nuevos:**
@@ -392,17 +453,21 @@ directamente «Elige rival». Con seis modos, la fila ocupa mucho y los últimos
 - `MODOS.md`: este archivo;
 - los 8 iconos de los modos en `disenos/iconos/` (los 7 de los modos nuevos y `ruleta`), el sprite y el catálogo
   `disenos/iconos.html`;
-- `../capturas-modos/`: 88 capturas y 6 hojas;
-- en el lienzo, «Page 5 · Nuevos modos de juego»: 22 tableros `*-v5.dc.html`.
+- `../capturas-modos/`: 96 capturas y 8 hojas;
+- en el lienzo, «Page 5 · Nuevos modos de juego»: 24 tableros `*-v5.dc.html`.
 
-**Sin cambios:** `pantallas.html`, `mejoras.html`, `experiencia.html`, `negocios.html`, las páginas 1 a 4 del lienzo, la
-app, el servidor, el SQL y los datos.
+**Cambiado solo por la moneda blanca del sello de Papeles** (sección 8): `sello-papeles.svg`,
+`sello-papeles-gris.svg`, el sprite, `pantallas.html`, `juego.html`, `experiencia.html`, `mejoras.html` y los
+tableros del lienzo donde sale ese sello.
+
+**Sin cambios:** `negocios.html`, lo demás de las páginas 1 a 4 del lienzo, la app, el servidor, el SQL y los datos.
 
 **Lo que tiene que crear Codex** (prompt `prompts-codex/48-modos-verdadero-mas-menos.md`): el bloque `modos`, los dos
 archivos de fuentes con su contenido, `REVISAR-MODOS.md`, el generador y el validador, los dos JSON, las tablas y
 llamadas, el componente del gesto, las pantallas, los accesos y las imágenes para compartir. Con el prompt
 `prompts-codex/49-nueva-partida-modos.md`: la página «Nueva partida» con todos los modos, «Elige rival» en su ruta
-nueva e Inicio sin «Juega ahora» (sección 7).
+nueva e Inicio sin «Juega ahora» (sección 7). Con el prompt `prompts-codex/50-retoques-cofre-negocio-sello.md`:
+solo los retoques de la sección 8.
 
 ## Lo que se ha comprobado
 
@@ -413,6 +478,9 @@ nueva e Inicio sin «Juega ahora» (sección 7).
 - **«Nueva partida» (sección 7):** `Modos` cabe en 390 y en 375, claro y oscuro. Los textos de sus losas tienen
   4,5:1 o más; los globos rojos, «Retar» y «Jugar» usan los colores de siempre de la app (blanco sobre rojo o azul,
   azul sobre blanco), como los de Inicio.
+- **Retoques (sección 8):** `InicioAvisos` y `AlbumCofre` caben en 390 y en 375, claro y oscuro, y lo último acaba
+  por encima de la barra. La fila del cofre y la tarjeta del negocio tienen 4,5:1 o más, y lo que se toca mide 44 px
+  o más.
 - **Iconos:** se leen desde 24 px, en claro y en oscuro.
 - **Lo que no se ha tocado:** los avatares de «Hoy, entre tus amigos» son el componente de siempre. En la vista
   oscura de prueba su inicial queda con poco contraste; en la app, el modo oscuro sale de los colores de «Sistema».

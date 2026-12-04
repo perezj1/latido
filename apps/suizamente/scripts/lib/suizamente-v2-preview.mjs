@@ -2,6 +2,7 @@
 /* global structuredClone */
 import {createServer} from 'vite'
 import {realpathSync} from 'node:fs'
+import {readFile} from 'node:fs/promises'
 import react from '@vitejs/plugin-react'
 import {createSuizamenteHandler} from '../../server/suizamente/http.mjs'
 import {database,call,lecturaCall,profile,A,B,C} from './suizamente-v2-test-db.mjs'
@@ -17,9 +18,10 @@ export function testToken(id){
   const b64=value=>Buffer.from(JSON.stringify(value)).toString('base64url')
   return b64({alg:'HS256',typ:'JWT'})+'.'+b64({sub:id,aud:'authenticated',role:'authenticated',exp:Math.floor(Date.now()/1000)+86400})+'.test-signature'
 }
-export async function startSuizamentePreview(port=5265,{demo=false,host='127.0.0.1',hmr=demo,pushPrompt=demo,mejoras=false,negocios=false,barraCanton=false,cobroAutomatico=false,negociosGratis=false,misterioHoy=false,experiencia=false,modos=false,nuevaPartida=false}={}){
+export async function startSuizamentePreview(port=5265,{demo=false,host='127.0.0.1',hmr=demo,pushPrompt=demo,mejoras=false,negocios=false,barraCanton=false,cobroAutomatico=false,negociosGratis=false,misterioHoy=false,experiencia=false,modos=false,nuevaPartida=false,retoques=false}={}){
   const extras=negocios?await negociosDatabase(negocios===true,mejoras,{payments:cobroAutomatico,gratis:negociosGratis}):mejoras?await mejorasDatabase(mejoras):null,db=extras?.db||await database({emparejamiento:true})
   if(modos||nuevaPartida)await installModes(db)
+  if(retoques)await db.exec(await readFile('supabase/suizamente_v59_retoques_inicio.sql','utf8'))
   for(const [id,name] of [[A,'Alex'],[B,'Lu'],[C,'Caro']]){
     await call(db,id,'guardar_jugador',profile(name))
     await call(db,id,'bienvenida')

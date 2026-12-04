@@ -1,9 +1,10 @@
 /* Persistent player navigation, including standalone support/reward screens. */
 .sv-root{--sv-nav-height:calc(102px + env(safe-area-inset-bottom,0px))}
-.sv-has-nav{padding-bottom:var(--sv-nav-height)}
+.sv-root.sv-has-nav{padding-bottom:var(--sv-bottom-clearance,calc(var(--sv-nav-height) + 16px))!important}
+.sv-root.sv-has-nav>.sv-screen.sv-home-new{height:calc(100dvh - var(--sv-top-inset,0px) - var(--sv-bottom-clearance,var(--sv-nav-height)));min-height:0}
 .sv-has-nav>.sv-screen{min-height:calc(100dvh - var(--sv-nav-height))}
 .sv-root>.sv-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:var(--sv-nav-height);margin:0;z-index:30;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));box-shadow:none}
-.sv-has-nav .sv-footer{bottom:var(--sv-nav-height);padding-bottom:16px}
+.sv-has-nav .sv-footer{bottom:var(--sv-bottom-clearance,var(--sv-nav-height));padding-bottom:16px}
 .sv-root .sv-nav-icon:not(.home){width:24px;height:24px;border-radius:0;background:transparent}
 .sv-root .sv-nav a[aria-current=page]{color:var(--sv-action,#315BC9);font-weight:700}
 .sv-root .sv-nav a[aria-current=page] .sv-nav-icon{transform:translateY(-1px) scale(1.05)}

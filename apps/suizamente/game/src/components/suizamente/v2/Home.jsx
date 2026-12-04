@@ -19,6 +19,8 @@ import './home.css'
 import {mejoraActiva,useMejoraSummary,MejoraModes,MejoraIdeas} from './MejorasShared'
 import {initialModes,modesPageEnabled} from '../../../lib/suizamenteModes'
 import {useModePage} from './ModePage'
+import {PendingChest} from './PendingChest'
+import {HomeBusinessCall} from './HomeBusinessCall'
 import {useSoloCards} from './SoloModeCards'
 const icon=name=><Icono nombre={name}/>
 export function Home(){const {search}=useLocation();return new URLSearchParams(search).get('terminadas')==='1'?<MatchHistory/>:<HomeScene/>}
@@ -26,7 +28,7 @@ function HomeScene(){
  const {player,config,map}=useSv()
  const newModes=modesPageEnabled(config),soloCards=useSoloCards(!newModes),{data:modePage}=useModePage(),pendingChallenges=modePage?.totalRetos||0
  const oneTouch=mejoraActiva(config,'unToque'),playNow=oneTouch||mejoraActiva(config,'wortli'),{data:improvements}=useMejoraSummary(playNow),baseHero=oneTouch?improvements?.boton:null
- const {data,error,reload}=useData('partidas',{refreshMs:15000})
+ const {data,setData,error,reload}=useData('partidas',{refreshMs:15000})
  const {data:missions,error:missionError,reload:reloadMissions}=useData('misiones',{refreshMs:30000,reuseCached:true}),{data:league,error:leagueError,reload:reloadLeague}=useData('liga',{refreshMs:30000,reuseCached:true}),{data:day,error:dayError,reload:reloadDay}=useData('dia',{refreshMs:30000,reuseCached:true}),{data:shop,error:shopError,reload:reloadShop}=useData('tienda',{refreshMs:30000,reuseCached:true})
  const gift=useDailyGift(),pack=useOpenPack('/suizamente'),[busy,setBusy]=useState(false),[fault,setFault]=useState(''),lastChange=useRef(player.actualizado_en)
  useEffect(()=>{if(lastChange.current===player.actualizado_en)return;lastChange.current=player.actualizado_en;reloadShop();reloadMissions();reloadDay();reloadLeague()},[player.actualizado_en])
@@ -66,6 +68,7 @@ function HomeScene(){
    <Link className="sv-home-map-target" to="/suizamente/mapa" aria-label={region.nombre+' en 3D: '+(done??'cargando')+' de '+total+' niveles. Abrir el mapa'}><HomeMapPhoto/></Link>
    <Link className={"sv-home-create"+(hero&&(hero.id!=="nueva"||!!hero.linea)?" sv-mj-best":"")} to={hero?.to||"/suizamente/nueva"} aria-label={hero?hero.titulo+(hero.linea?". "+hero.linea:""):undefined}><span className="sv-home-create-ring" aria-hidden="true"><i/></span><span className="sv-home-create-plus" aria-hidden="true">{hero&&(hero.id!=="nueva"||!!hero.linea)?"▶︎":"＋"}</span>{hero&&(hero.id!=="nueva"||hero.linea)?<span className="sv-mj-best-text"><b>{hero.titulo}</b><small>{hero.linea}</small></span>:"Nueva partida"}</Link>
   </section>
+  {config.experiencia?.cofreEnInicio&&<PendingChest chests={data?.cofres} back="/suizamente"/>}
   {!newModes&&<MejoraModes modes={[...(improvements?.modos||initialModes(config)),...soloCards]}/>}
   <section className="sv-home-matches" aria-label="Tus partidas">
    <div className="sv-home-filters" role="tablist" aria-label="Tus partidas" onKeyDown={filterKeys}>
@@ -80,6 +83,7 @@ function HomeScene(){
   </section>
   {problems&&<div className="sv-home-failure" role="alert">{problems} <button className="sv-text-button" onClick={()=>{setFault('');reload();reloadMissions();reloadLeague();reloadDay();reloadShop()}}>Reintentar</button></div>}
   {oneTouch&&<MejoraIdeas ideas={improvements?.ideas}/>}
+  <HomeBusinessCall invitation={data?.llamadaNegocio} onDismiss={invitation=>setData(old=>({...old,llamadaNegocio:invitation}))}/>
   {inviting&&<FriendInviteSheet onClose={()=>setInviting(false)}/>}
  </section>
 }

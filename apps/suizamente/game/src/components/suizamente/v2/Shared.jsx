@@ -5,6 +5,7 @@ import {Link,useNavigate} from 'react-router-dom'
 import {useSv} from './Context'
 import {warmDestination} from './preload'
 import {useGameNavigation} from '../../../../navigation'
+import {useNavigationClearance} from './useNavigationClearance'
 export {LatidoBackdrop} from './LatidoBackdrop'
 export {MatchWheel} from './MatchWheel'
 
@@ -45,9 +46,10 @@ export function Wheel({categories,rotation=0,spinning=false,duration=2700,onSpin
   })}</svg>{onSpin?<button className="sv-wheel-logo sv-wheel-spin" onClick={onSpin} disabled={disabled} aria-label="Girar la ruleta"><Logo size={32}/><b>{spinning?'…':'GIRAR'}</b></button>:<div className="sv-wheel-logo"><Logo size={38}/></div>}</div>
 }
 export function Navigation({waiting=0,enabled=['mapa','album','inicio','tienda','amigos'],active='inicio'}){
+  const nav=useRef(null);useNavigationClearance(nav,active)
   const tabs=[['mapa','🗺️','Mapa'],['album','🃏','Álbum'],['inicio','','Inicio'],['tienda','🛒','Tienda'],['amigos','👥','Amigos']]
   const warm=id=>{if(id!==active)warmDestination('/suizamente/'+id)}
-  return <nav className="sv-nav" aria-label="Navegación principal"><div className="sv-nav-pill">{tabs.map(([id,emoji,label],i)=><span key={id} style={{gridColumn:i+1}}>{enabled.includes(id)&&<Link to={'/suizamente'+(id==='inicio'?'':'/'+id)} onPointerEnter={()=>warm(id)} onPointerDown={()=>warm(id)} onFocus={()=>warm(id)} aria-label={label} aria-current={id===active?'page':undefined}><span className={'sv-nav-icon '+(id==='inicio'?'home':'')}>{emoji?<UiIcon value={emoji}/>:<span className="sv-nav-logo"><Logo size={30}/></span>} {!!waiting&&id==='inicio'&&<b aria-label={waiting+' partidas te esperan'}>{waiting}</b>}</span><span className="sv-nav-label">{label}</span></Link>}</span>)}</div></nav>
+  return <nav ref={nav} className="sv-nav" aria-label="Navegación principal"><div className="sv-nav-pill">{tabs.map(([id,emoji,label],i)=><span key={id} style={{gridColumn:i+1}}>{enabled.includes(id)&&<Link to={'/suizamente'+(id==='inicio'?'':'/'+id)} onPointerEnter={()=>warm(id)} onPointerDown={()=>warm(id)} onFocus={()=>warm(id)} aria-label={label} aria-current={id===active?'page':undefined}><span className={'sv-nav-icon '+(id==='inicio'?'home':'')}>{emoji?<UiIcon value={emoji}/>:<span className="sv-nav-logo"><Logo size={30}/></span>} {!!waiting&&id==='inicio'&&<b aria-label={waiting+' partidas te esperan'}>{waiting}</b>}</span><span className="sv-nav-label">{label}</span></Link>}</span>)}</div></nav>
 }
 export function Sheet({title,children,onClose,contentTitle=false,centered=false,footerClose=true,hero,className=''}){
   const dialog=useRef(null),previous=useRef(document.activeElement),close=useRef(onClose)
