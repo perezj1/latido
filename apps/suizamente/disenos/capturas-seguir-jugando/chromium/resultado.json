@@ -1,0 +1,29 @@
+{
+  "engine": "chromium",
+  "exactRoundAndNextQuestion": true,
+  "unfinishedFeedbackResumesNext": true,
+  "sixModes": true,
+  "crossDevice": true,
+  "wordSameGame": true,
+  "minuteSameClock": true,
+  "completedExpiredExcluded": true,
+  "mirrorWaiting": true,
+  "roulettePreserved": true,
+  "flagsOff": true,
+  "sizes": [
+    [
+      390,
+      844
+    ],
+    [
+      375,
+      667
+    ]
+  ],
+  "themes": [
+    "clara",
+    "oscura"
+  ],
+  "errors": [],
+  "unloadWarnings": []
+}

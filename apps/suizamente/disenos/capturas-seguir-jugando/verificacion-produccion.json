@@ -1,0 +1,7 @@
+{
+  "migration": "v62",
+  "configurationUnchanged": true,
+  "previousApiPreserved": true,
+  "privateHelpersNotExposed": true,
+  "publicApiPermissionsPreserved": true
+}

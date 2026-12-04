@@ -806,3 +806,7 @@ Los dos modos nuevos usan el gesto de tarjetas de MODOS.md: movimiento continuo 
 ## Retos permanentes para compartir y jugar
 
 Misiones añade cuatro retos sin caducidad: cinco invitaciones aceptadas, Ruleta con cinco amistades distintas y respuestas de ambas personas, los cinco modos para jugar solo y tres días de actividad. Sus premios, aprobados por Latido, se cobran una sola vez por cuenta. No cambian las tres misiones diarias ni su cofre. La configuración `retosPermanentes` está activa; la migración aditiva v61 guarda los pagos y las aceptaciones verificadas. Alcance, valores, archivos y pruebas en `RETOS-PERMANENTES-IMPLEMENTACION.md`.
+
+## Seguir jugando: rondas de todos los modos
+
+Inicio añade las rondas propias abiertas de verdadero/falso, comparaciones, Wörtli, Minuto, misterio y espejo al listado «Seguir jugando» y su contador. Se recupera la misma partida y la siguiente pregunta pendiente también en otro dispositivo; no vuelven las preguntas respondidas. Las terminadas o caducadas no aparecen y un espejo con tu parte terminada pasa a «En espera». Minuto conserva su reloj original. Se mantienen las filas de Ruleta, los interruptores de modos, los premios y los plazos. Metadatos privados, migración aditiva v62 y pruebas en `SEGUIR-JUGANDO-IMPLEMENTACION.md`.
