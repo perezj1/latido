@@ -1,0 +1,691 @@
+{
+  "engine": "webkit",
+  "unchangedOtherCss": true,
+  "unchangedOtherConfiguration": true,
+  "checks": [
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "clara",
+      "tiles": [
+        {
+          "id": "misterio",
+          "background": "rgb(238, 241, 245)",
+          "shadow": "rgb(154, 166, 184) 0px 4px 0px 0px",
+          "x": 16,
+          "y": 429.109375,
+          "width": 358,
+          "height": 110.09375,
+          "contrasts": [
+            {
+              "text": "El misterio del día",
+              "ratio": 15.408799462969473
+            },
+            {
+              "text": "Uno nuevo cada día. Descúbrelo con pistas",
+              "ratio": 8.284868745190323
+            },
+            {
+              "text": "Hoy · 3 pistas",
+              "ratio": 17.457040898058413
+            }
+          ]
+        },
+        {
+          "id": "wortli",
+          "background": "rgb(223, 231, 252)",
+          "shadow": "rgb(74, 118, 239) 0px 4px 0px 0px",
+          "x": 16,
+          "y": 549.203125,
+          "width": 174,
+          "height": 176,
+          "contrasts": [
+            {
+              "text": "Wörtli",
+              "ratio": 14.109957242909097
+            },
+            {
+              "text": "Adivina una palabra en alemán o suizo alemán",
+              "ratio": 7.586518601834112
+            },
+            {
+              "text": "Letra a letra",
+              "ratio": 17.457040898058413
+            }
+          ]
+        },
+        {
+          "id": "verdadero",
+          "background": "rgb(254, 237, 209)",
+          "shadow": "rgb(249, 167, 25) 0px 4px 0px 0px",
+          "x": 200,
+          "y": 549.203125,
+          "width": 174,
+          "height": 176,
+          "contrasts": [
+            {
+              "text": "¿Verdadero o falso?",
+              "ratio": 15.169778422510118
+            },
+            {
+              "text": "10 frases curiosas sobre Suiza",
+              "ratio": 8.156353999294412
+            },
+            {
+              "text": "Nuevo",
+              "ratio": 8.786271210664786
+            }
+          ]
+        },
+        {
+          "id": "masmenos",
+          "background": "rgb(205, 238, 234)",
+          "shadow": "rgb(3, 170, 152) 0px 4px 0px 0px",
+          "x": 16,
+          "y": 735.203125,
+          "width": 174,
+          "height": 176,
+          "contrasts": [
+            {
+              "text": "¿Más o menos?",
+              "ratio": 14.143315520831125
+            },
+            {
+              "text": "10 cifras de Suiza para comparar",
+              "ratio": 7.604454389421832
+            },
+            {
+              "text": "Nuevo",
+              "ratio": 8.786271210664786
+            }
+          ]
+        },
+        {
+          "id": "minuto",
+          "background": "rgb(211, 242, 249)",
+          "shadow": "rgb(36, 191, 226) 0px 4px 0px 0px",
+          "x": 200,
+          "y": 735.203125,
+          "width": 174,
+          "height": 176,
+          "contrasts": [
+            {
+              "text": "El minuto suizo",
+              "ratio": 14.828957946997377
+            },
+            {
+              "text": "Acierta todo lo que puedas en 60 s",
+              "ratio": 7.973104622074452
+            },
+            {
+              "text": "Récord 0",
+              "ratio": 17.457040898058413
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "oscura",
+      "tiles": [
+        {
+          "id": "misterio",
+          "background": "rgb(22, 28, 38)",
+          "shadow": "rgb(154, 166, 184) 0px 4px 0px 0px",
+          "x": 16,
+          "y": 429.109375,
+          "width": 358,
+          "height": 110.09375,
+          "contrasts": [
+            {
+              "text": "El misterio del día",
+              "ratio": 15.63609803213553
+            },
+            {
+              "text": "Uno nuevo cada día. Descúbrelo con pistas",
+              "ratio": 12.3866428363008
+            },
+            {
+              "text": "Hoy · 3 pistas",
+              "ratio": 12.454386262720494
+            }
+          ]
+        },
+        {
+          "id": "wortli",
+          "background": "rgb(36, 54, 91)",
+          "shadow": "rgb(74, 118, 239) 0px 4px 0px 0px",
+          "x": 16,
+          "y": 549.203125,
+          "width": 174,
+          "height": 176,
+          "contrasts": [
+            {
+              "text": "Wörtli",
+              "ratio": 10.95045546126053
+            },
+            {
+              "text": "Adivina una palabra en alemán o suizo alemán",
+              "ratio": 8.674758908180657
+            },
+            {
+              "text": "Letra a letra",
+              "ratio": 8.601540585347092
+            }
+          ]
+        },
+        {
+          "id": "verdadero",
+          "background": "rgb(70, 55, 35)",
+          "shadow": "rgb(249, 167, 25) 0px 4px 0px 0px",
+          "x": 200,
+          "y": 549.203125,
+          "width": 174,
+          "height": 176,
+          "contrasts": [
+            {
+              "text": "¿Verdadero o falso?",
+              "ratio": 10.487498168949628
+            },
+            {
+              "text": "10 frases curiosas sobre Suiza",
+              "ratio": 8.308012254601838
+            },
+            {
+              "text": "Nuevo",
+              "ratio": 8.786271210664786
+            }
+          ]
+        },
+        {
+          "id": "masmenos",
+          "background": "rgb(18, 61, 54)",
+          "shadow": "rgb(3, 170, 152) 0px 4px 0px 0px",
+          "x": 16,
+          "y": 735.203125,
+          "width": 174,
+          "height": 176,
+          "contrasts": [
+            {
+              "text": "¿Más o menos?",
+              "ratio": 10.995982479224352
+            },
+            {
+              "text": "10 cifras de Suiza para comparar",
+              "ratio": 8.710824613944379
+            },
+            {
+              "text": "Nuevo",
+              "ratio": 8.786271210664786
+            }
+          ]
+        },
+        {
+          "id": "minuto",
+          "background": "rgb(18, 61, 77)",
+          "shadow": "rgb(36, 191, 226) 0px 4px 0px 0px",
+          "x": 200,
+          "y": 735.203125,
+          "width": 174,
+          "height": 176,
+          "contrasts": [
+            {
+              "text": "El minuto suizo",
+              "ratio": 10.666807920373513
+            },
+            {
+              "text": "Acierta todo lo que puedas en 60 s",
+              "ratio": 8.450058297251918
+            },
+            {
+              "text": "Récord 0",
+              "ratio": 8.428210145017445
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "theme": "clara",
+      "tiles": [
+        {
+          "id": "misterio",
+          "background": "rgb(238, 241, 245)",
+          "shadow": "rgb(154, 166, 184) 0px 4px 0px 0px",
+          "x": 16,
+          "y": 429.109375,
+          "width": 343,
+          "height": 110.09375,
+          "contrasts": [
+            {
+              "text": "El misterio del día",
+              "ratio": 15.408799462969473
+            },
+            {
+              "text": "Uno nuevo cada día. Descúbrelo con pistas",
+              "ratio": 8.284868745190323
+            },
+            {
+              "text": "Hoy · 3 pistas",
+              "ratio": 17.457040898058413
+            }
+          ]
+        },
+        {
+          "id": "wortli",
+          "background": "rgb(223, 231, 252)",
+          "shadow": "rgb(74, 118, 239) 0px 4px 0px 0px",
+          "x": 16,
+          "y": 549.203125,
+          "width": 166.5,
+          "height": 176,
+          "contrasts": [
+            {
+              "text": "Wörtli",
+              "ratio": 14.109957242909097
+            },
+            {
+              "text": "Adivina una palabra en alemán o suizo alemán",
+              "ratio": 7.586518601834112
+            },
+            {
+              "text": "Letra a letra",
+              "ratio": 17.457040898058413
+            }
+          ]
+        },
+        {
+          "id": "verdadero",
+          "background": "rgb(254, 237, 209)",
+          "shadow": "rgb(249, 167, 25) 0px 4px 0px 0px",
+          "x": 192.5,
+          "y": 549.203125,
+          "width": 166.5,
+          "height": 176,
+          "contrasts": [
+            {
+              "text": "¿Verdadero o falso?",
+              "ratio": 15.169778422510118
+            },
+            {
+              "text": "10 frases curiosas sobre Suiza",
+              "ratio": 8.156353999294412
+            },
+            {
+              "text": "Nuevo",
+              "ratio": 8.786271210664786
+            }
+          ]
+        },
+        {
+          "id": "masmenos",
+          "background": "rgb(205, 238, 234)",
+          "shadow": "rgb(3, 170, 152) 0px 4px 0px 0px",
+          "x": 16,
+          "y": 735.203125,
+          "width": 166.5,
+          "height": 176,
+          "contrasts": [
+            {
+              "text": "¿Más o menos?",
+              "ratio": 14.143315520831125
+            },
+            {
+              "text": "10 cifras de Suiza para comparar",
+              "ratio": 7.604454389421832
+            },
+            {
+              "text": "Nuevo",
+              "ratio": 8.786271210664786
+            }
+          ]
+        },
+        {
+          "id": "minuto",
+          "background": "rgb(211, 242, 249)",
+          "shadow": "rgb(36, 191, 226) 0px 4px 0px 0px",
+          "x": 192.5,
+          "y": 735.203125,
+          "width": 166.5,
+          "height": 176,
+          "contrasts": [
+            {
+              "text": "El minuto suizo",
+              "ratio": 14.828957946997377
+            },
+            {
+              "text": "Acierta todo lo que puedas en 60 s",
+              "ratio": 7.973104622074452
+            },
+            {
+              "text": "Récord 0",
+              "ratio": 17.457040898058413
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "theme": "oscura",
+      "tiles": [
+        {
+          "id": "misterio",
+          "background": "rgb(22, 28, 38)",
+          "shadow": "rgb(154, 166, 184) 0px 4px 0px 0px",
+          "x": 16,
+          "y": 429.109375,
+          "width": 343,
+          "height": 110.09375,
+          "contrasts": [
+            {
+              "text": "El misterio del día",
+              "ratio": 15.63609803213553
+            },
+            {
+              "text": "Uno nuevo cada día. Descúbrelo con pistas",
+              "ratio": 12.3866428363008
+            },
+            {
+              "text": "Hoy · 3 pistas",
+              "ratio": 12.454386262720494
+            }
+          ]
+        },
+        {
+          "id": "wortli",
+          "background": "rgb(36, 54, 91)",
+          "shadow": "rgb(74, 118, 239) 0px 4px 0px 0px",
+          "x": 16,
+          "y": 549.203125,
+          "width": 166.5,
+          "height": 176,
+          "contrasts": [
+            {
+              "text": "Wörtli",
+              "ratio": 10.95045546126053
+            },
+            {
+              "text": "Adivina una palabra en alemán o suizo alemán",
+              "ratio": 8.674758908180657
+            },
+            {
+              "text": "Letra a letra",
+              "ratio": 8.601540585347092
+            }
+          ]
+        },
+        {
+          "id": "verdadero",
+          "background": "rgb(70, 55, 35)",
+          "shadow": "rgb(249, 167, 25) 0px 4px 0px 0px",
+          "x": 192.5,
+          "y": 549.203125,
+          "width": 166.5,
+          "height": 176,
+          "contrasts": [
+            {
+              "text": "¿Verdadero o falso?",
+              "ratio": 10.487498168949628
+            },
+            {
+              "text": "10 frases curiosas sobre Suiza",
+              "ratio": 8.308012254601838
+            },
+            {
+              "text": "Nuevo",
+              "ratio": 8.786271210664786
+            }
+          ]
+        },
+        {
+          "id": "masmenos",
+          "background": "rgb(18, 61, 54)",
+          "shadow": "rgb(3, 170, 152) 0px 4px 0px 0px",
+          "x": 16,
+          "y": 735.203125,
+          "width": 166.5,
+          "height": 176,
+          "contrasts": [
+            {
+              "text": "¿Más o menos?",
+              "ratio": 10.995982479224352
+            },
+            {
+              "text": "10 cifras de Suiza para comparar",
+              "ratio": 8.710824613944379
+            },
+            {
+              "text": "Nuevo",
+              "ratio": 8.786271210664786
+            }
+          ]
+        },
+        {
+          "id": "minuto",
+          "background": "rgb(18, 61, 77)",
+          "shadow": "rgb(36, 191, 226) 0px 4px 0px 0px",
+          "x": 192.5,
+          "y": 735.203125,
+          "width": 166.5,
+          "height": 176,
+          "contrasts": [
+            {
+              "text": "El minuto suizo",
+              "ratio": 10.666807920373513
+            },
+            {
+              "text": "Acierta todo lo que puedas en 60 s",
+              "ratio": 8.450058297251918
+            },
+            {
+              "text": "Récord 0",
+              "ratio": 8.428210145017445
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wortliOff": true,
+      "theme": "clara",
+      "tiles": [
+        {
+          "id": "misterio",
+          "background": "rgb(238, 241, 245)",
+          "shadow": "rgb(154, 166, 184) 0px 4px 0px 0px",
+          "x": 16,
+          "y": 429.109375,
+          "width": 166.5,
+          "height": 176,
+          "contrasts": [
+            {
+              "text": "El misterio del día",
+              "ratio": 15.408799462969473
+            },
+            {
+              "text": "Uno nuevo cada día. Descúbrelo con pistas",
+              "ratio": 8.284868745190323
+            },
+            {
+              "text": "Hoy · 3 pistas",
+              "ratio": 17.457040898058413
+            }
+          ]
+        },
+        {
+          "id": "verdadero",
+          "background": "rgb(254, 237, 209)",
+          "shadow": "rgb(249, 167, 25) 0px 4px 0px 0px",
+          "x": 192.5,
+          "y": 429.109375,
+          "width": 166.5,
+          "height": 176,
+          "contrasts": [
+            {
+              "text": "¿Verdadero o falso?",
+              "ratio": 15.169778422510118
+            },
+            {
+              "text": "10 frases curiosas sobre Suiza",
+              "ratio": 8.156353999294412
+            },
+            {
+              "text": "Nuevo",
+              "ratio": 8.786271210664786
+            }
+          ]
+        },
+        {
+          "id": "masmenos",
+          "background": "rgb(205, 238, 234)",
+          "shadow": "rgb(3, 170, 152) 0px 4px 0px 0px",
+          "x": 16,
+          "y": 615.109375,
+          "width": 166.5,
+          "height": 176,
+          "contrasts": [
+            {
+              "text": "¿Más o menos?",
+              "ratio": 14.143315520831125
+            },
+            {
+              "text": "10 cifras de Suiza para comparar",
+              "ratio": 7.604454389421832
+            },
+            {
+              "text": "Nuevo",
+              "ratio": 8.786271210664786
+            }
+          ]
+        },
+        {
+          "id": "minuto",
+          "background": "rgb(211, 242, 249)",
+          "shadow": "rgb(36, 191, 226) 0px 4px 0px 0px",
+          "x": 192.5,
+          "y": 615.109375,
+          "width": 166.5,
+          "height": 176,
+          "contrasts": [
+            {
+              "text": "El minuto suizo",
+              "ratio": 14.828957946997377
+            },
+            {
+              "text": "Acierta todo lo que puedas en 60 s",
+              "ratio": 7.973104622074452
+            },
+            {
+              "text": "Récord 0",
+              "ratio": 17.457040898058413
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wortliOff": true,
+      "theme": "oscura",
+      "tiles": [
+        {
+          "id": "misterio",
+          "background": "rgb(22, 28, 38)",
+          "shadow": "rgb(154, 166, 184) 0px 4px 0px 0px",
+          "x": 16,
+          "y": 429.109375,
+          "width": 166.5,
+          "height": 176,
+          "contrasts": [
+            {
+              "text": "El misterio del día",
+              "ratio": 15.63609803213553
+            },
+            {
+              "text": "Uno nuevo cada día. Descúbrelo con pistas",
+              "ratio": 12.3866428363008
+            },
+            {
+              "text": "Hoy · 3 pistas",
+              "ratio": 12.454386262720494
+            }
+          ]
+        },
+        {
+          "id": "verdadero",
+          "background": "rgb(70, 55, 35)",
+          "shadow": "rgb(249, 167, 25) 0px 4px 0px 0px",
+          "x": 192.5,
+          "y": 429.109375,
+          "width": 166.5,
+          "height": 176,
+          "contrasts": [
+            {
+              "text": "¿Verdadero o falso?",
+              "ratio": 10.487498168949628
+            },
+            {
+              "text": "10 frases curiosas sobre Suiza",
+              "ratio": 8.308012254601838
+            },
+            {
+              "text": "Nuevo",
+              "ratio": 8.786271210664786
+            }
+          ]
+        },
+        {
+          "id": "masmenos",
+          "background": "rgb(18, 61, 54)",
+          "shadow": "rgb(3, 170, 152) 0px 4px 0px 0px",
+          "x": 16,
+          "y": 615.109375,
+          "width": 166.5,
+          "height": 176,
+          "contrasts": [
+            {
+              "text": "¿Más o menos?",
+              "ratio": 10.995982479224352
+            },
+            {
+              "text": "10 cifras de Suiza para comparar",
+              "ratio": 8.710824613944379
+            },
+            {
+              "text": "Nuevo",
+              "ratio": 8.786271210664786
+            }
+          ]
+        },
+        {
+          "id": "minuto",
+          "background": "rgb(18, 61, 77)",
+          "shadow": "rgb(36, 191, 226) 0px 4px 0px 0px",
+          "x": 192.5,
+          "y": 615.109375,
+          "width": 166.5,
+          "height": 176,
+          "contrasts": [
+            {
+              "text": "El minuto suizo",
+              "ratio": 10.666807920373513
+            },
+            {
+              "text": "Acierta todo lo que puedas en 60 s",
+              "ratio": 8.450058297251918
+            },
+            {
+              "text": "Récord 0",
+              "ratio": 8.428210145017445
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
