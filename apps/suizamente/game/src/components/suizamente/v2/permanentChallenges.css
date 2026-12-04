@@ -1,0 +1,17 @@
+.sv-permanent-challenges{display:flex;flex-direction:column;gap:12px;margin-top:26px}
+.sv-permanent-challenges>h2{font-size:20px;margin:0;line-height:1.25}
+.sv-permanent-challenges>p{margin:0;font-size:13px;line-height:1.5}
+.sv-permanent-heading{display:flex;align-items:center;gap:10px}
+.sv-permanent-icon{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:16px;background:#DFE7FC}
+.sv-permanent-heading h3{margin:0;font-size:16px;font-weight:800;line-height:1.3}
+.sv-permanent-challenge>p{margin:12px 0;font-size:13px;line-height:1.5;color:var(--sv-muted)}
+.sv-permanent-challenge .sv-mission-progress{width:100%;margin:12px 0;gap:10px}
+.sv-permanent-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sv-permanent-rewards{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:800}
+.sv-permanent-rewards>span,.sv-permanent-paid{display:flex;align-items:center;gap:5px}
+.sv-root .sv-permanent-footer .sv-button{min-height:44px;padding:8px 12px;font-size:13px;margin:0;background:#DFE7FC;color:#274DB3!important}
+.sv-permanent-paid{min-height:44px;font-size:12px;font-weight:800;color:#03776A}
+.sv-permanent-challenge.complete{box-shadow:inset 0 0 0 2px #03AA98}
+html[data-suizamente-theme=oscura] .sv-permanent-icon{background:#24365B}
+html[data-suizamente-theme=oscura] .sv-permanent-paid{color:#24E2C9}
+html[data-suizamente-theme=oscura] .sv-root .sv-permanent-footer .sv-button{background:#24365B;color:#D4DCE9!important}

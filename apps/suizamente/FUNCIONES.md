@@ -802,3 +802,7 @@ En el selector «Tus regiones», «Toda Suiza» abre la vista completa de los 26
 ## Gesto de tarjetas y misiones compatibles
 
 Los dos modos nuevos usan el gesto de tarjetas de MODOS.md: movimiento continuo sin renders por cada puntero, velo sobre la pantalla, dos tarjetas vacías detrás, salida de 300 ms y respuesta del servidor. Las misiones de aciertos y rachas incluyen las respuestas compatibles de los modos nuevos con `misiones.incluirModos: true`, aprobado por Latido, conservando metas y premios. Sellos, duelos, victorias, ligas y logros específicos mantienen sus reglas. Migración v60, alcance exacto, adaptaciones al prototipo y pruebas en `GESTO-Y-RECOMPENSAS-IMPLEMENTACION.md`.
+
+## Retos permanentes para compartir y jugar
+
+Misiones añade cuatro retos sin caducidad: cinco invitaciones aceptadas, Ruleta con cinco amistades distintas y respuestas de ambas personas, los cinco modos para jugar solo y tres días de actividad. Sus premios, aprobados por Latido, se cobran una sola vez por cuenta. No cambian las tres misiones diarias ni su cofre. La configuración `retosPermanentes` está activa; la migración aditiva v61 guarda los pagos y las aceptaciones verificadas. Alcance, valores, archivos y pruebas en `RETOS-PERMANENTES-IMPLEMENTACION.md`.

@@ -1,0 +1,7 @@
+{
+  "migration": "suizamente_v61_retos_permanentes.sql",
+  "active": true,
+  "existingRulesPreserved": true,
+  "legacyAPIUnchanged": true,
+  "privacyChecksPassed": true
+}

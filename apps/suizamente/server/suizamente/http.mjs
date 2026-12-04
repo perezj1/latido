@@ -25,7 +25,7 @@ const methods = {
   'GET ranking':'ranking','GET libreta':'libreta','PUT libreta':'guardar_dato',
   'GET propuestas':'propuestas','POST propuestas':'proponer','GET valoraciones':'valorar_siguiente','POST valoraciones':'valorar',
   'POST denuncias':'denunciar','POST reportes':'reportar',
-  'GET misiones':'misiones','POST misiones/cambiar':'cambiar_mision','GET liga':'liga','GET mapa/vuelta':'vuelta',
+  'GET misiones/retos':'retos_permanentes','GET misiones':'misiones','POST misiones/cambiar':'cambiar_mision','GET liga':'liga','GET mapa/vuelta':'vuelta',
 }
 export function createSuizamenteHandler({ fetchImpl = fetch,modosConfig=()=>getSuizamenteConfig().juego.modos,experienciaConfig=()=>getSuizamenteConfig().juego.experiencia,mejorasConfig=()=>getSuizamenteConfig().juego.mejoras,negociosConfig=()=>getSuizamenteConfig().juego.negocios,barraCanton=()=>getSuizamenteConfig().juego.mapa.barraCanton,payments=createBusinessPayments({fetchImpl}),mysteryToday=()=>undefined } = {}) {
   return async function handler(req, res) {

@@ -1,0 +1,24 @@
+{
+  "engine": "webkit",
+  "fourPermanentChallenges": true,
+  "accountProgressAcrossDevices": true,
+  "realInvitationSheet": true,
+  "realGameRoutes": true,
+  "automaticOnceOnlyReward": true,
+  "independentOfDailyMissions": true,
+  "sizes": [
+    [
+      390,
+      844
+    ],
+    [
+      375,
+      667
+    ]
+  ],
+  "themes": [
+    "clara",
+    "oscura"
+  ],
+  "errors": []
+}

@@ -15,7 +15,7 @@ import {MatchHistory} from './MatchHistory'
 import {DayResult} from './DayResult'
 export function Friends(){
   const {search}=useLocation(),history=new URLSearchParams(search).get('terminadas')==='1'
-  const {user}=useSv(),navigate=useNavigate(),{data,error,setError,reload}=useData('amigos',{refreshMs:15000,enabled:!history}),[query,setQuery]=useState(''),[found,setFound]=useState([]),[busy,setBusy]=useState(false),[inviting,setInviting]=useState(false)
+  const {user}=useSv(),navigate=useNavigate(),{data,error,setError,reload}=useData('amigos',{refreshMs:15000,enabled:!history}),[query,setQuery]=useState(''),[found,setFound]=useState([]),[busy,setBusy]=useState(false),[inviting,setInviting]=useState(()=>!!user&&new URLSearchParams(search).get('invitar')==='1')
   useEffect(()=>{if(!user||!query.trim()){setFound([]);return}let active=true;const timer=setTimeout(()=>szApi('amigos/buscar?q='+encodeURIComponent(query)).then(d=>{if(active)setFound(d.jugadores)}).catch(e=>{if(active)setError(e.message)}),300);return()=>{active=false;clearTimeout(timer)}},[query,user?.id])
   async function relation(id,operacion){setBusy(true);setError('');try{await szApi('amigos',{method:'POST',body:{jugadorId:id,operacion}});reload();if(query)setFound(old=>old.map(p=>p.id===id?{...p,relacion:'pendiente'}:p))}catch(e){setError(e.message)}finally{setBusy(false)}}
   function invite(){if(!user){navigate('/suizamente/entrar');return}setInviting(true)}

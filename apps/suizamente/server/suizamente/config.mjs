@@ -32,6 +32,7 @@ export function publicSuizamenteConfig() {
     preguntaDia:juego.preguntaDia,
     experiencia:juego.experiencia,
     modos:juego.modos,
+    retosPermanentes:juego.retosPermanentes,
     mejoras:publicImprovementFlags(juego.mejoras),negocios:juego.negocios,
     recompensasComunidad:{dia:juego.recompensas.preguntaDelDia,valorar:juego.recompensas.valoracionPropuesta},
   }

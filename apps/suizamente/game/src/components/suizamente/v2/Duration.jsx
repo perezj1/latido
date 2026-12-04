@@ -10,6 +10,7 @@ import {Confetti} from './Finish'
 const ShareImage=lazy(()=>import('./ShareImage').then(module=>({default:module.ShareImage})))
 import {mapImage} from './shareData'
 import {scenePhoto} from './mapPhotos'
+import {PermanentChallenges} from './PermanentChallenges'
 
 export function ProfileDuration(){
   const {player}=useSv(),{data}=useData('liga'),division=data?.reglas.divisiones.find(d=>d.id===data.division)
@@ -28,6 +29,7 @@ export function Missions(){
       <div className="sv-mission-side"><span className="sv-chip"><Icono nombre="moneda"/> {m.premio.monedas}{iconizar(m.premio.sobres?' · 🃏 '+m.premio.sobres:'')}</span>{m.cobrada?<b>✓ Cobrada</b>:<button className="sv-mini-button" disabled={busy||!data.cambiosRestantes} onClick={()=>change(m)}>🔄 Cambiar</button>}</div>
     </Card>)}
     {data?.cofre?<Button to={'/suizamente/cofre/'+data.cofre.id+'?volver=/suizamente/misiones'}>{data.cofre.abierto?<><Icono nombre="cofre"/> Ver cofre diario</>:<><Icono nombre="cofre"/> Abrir cofre diario</>}</Button>:<Card><h2><Icono nombre="cofre"/> Cofre diario</h2><p>Completa las {config.misiones.porDia} misiones para abrirlo.</p></Card>}
+    <PermanentChallenges/>
     {event&&<Card className="sv-weekend-event"><h2>🎉 {event.titulo}</h2><p>{event.efecto}</p><small><Icono nombre="tiempo"/> {timeLeft(event.fin)}</small></Card>}
     {!data&&!error&&<div className="sv-skeleton" role="status" aria-label="Cargando misiones"/>}
     {(error||fault)&&<Card><p className="sv-error" role="alert">{error||fault}</p><Button tone="quiet" onClick={reload}>Reintentar</Button></Card>}

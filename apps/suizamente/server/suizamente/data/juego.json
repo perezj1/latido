@@ -1152,5 +1152,72 @@
     "soloRevisadas": false,
     "archivo": "data/cifras.json"
   }
+},
+ "retosPermanentes": {
+  "activo": true,
+  "retos": [
+    {
+      "id": "invita-cinco",
+      "tipo": "invitaciones",
+      "icono": "compartir",
+      "titulo": "Invita a {n} personas",
+      "descripcion": "Comparte tu enlace. Cuenta cada persona distinta que lo acepte, una vez.",
+      "meta": 5,
+      "premio": {
+        "monedas": 120,
+        "sobres": 1
+      },
+      "accion": {
+        "texto": "Invitar",
+        "ruta": "/suizamente/amigos?invitar=1"
+      }
+    },
+    {
+      "id": "ruleta-cinco-amigos",
+      "tipo": "amigos_ruleta",
+      "icono": "ruleta",
+      "titulo": "Ruleta con {n} amigos",
+      "descripcion": "Juega con amigos distintos. Cuenta cuando tú y la otra persona respondéis al menos una pregunta.",
+      "meta": 5,
+      "premio": {
+        "monedas": 120,
+        "sobres": 1
+      },
+      "accion": {
+        "texto": "Elegir rival",
+        "ruta": "/suizamente/nueva/ruleta"
+      }
+    },
+    {
+      "id": "prueba-cinco-modos",
+      "tipo": "modos",
+      "icono": "mas-o-menos",
+      "titulo": "Prueba los {n} modos",
+      "descripcion": "Termina una ronda en El misterio del día, Wörtli, ¿Verdadero o falso?, ¿Más o menos? y El minuto suizo.",
+      "meta": 5,
+      "premio": {
+        "monedas": 60
+      },
+      "accion": {
+        "texto": "Probar modos",
+        "ruta": "/suizamente/nueva"
+      }
+    },
+    {
+      "id": "juega-tres-dias",
+      "tipo": "dias",
+      "icono": "racha",
+      "titulo": "Juega en {n} días distintos",
+      "descripcion": "No hace falta que sean seguidos. Cuenta cuando juegas o participas.",
+      "meta": 3,
+      "premio": {
+        "monedas": 40
+      },
+      "accion": {
+        "texto": "Jugar ahora",
+        "ruta": "/suizamente"
+      }
+    }
+  ]
 }
 }
