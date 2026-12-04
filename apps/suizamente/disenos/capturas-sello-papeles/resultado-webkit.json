@@ -1,0 +1,23 @@
+{
+  "engine": "webkit",
+  "unchangedOtherSymbols": true,
+  "unchangedOuterGeometryAndColors": true,
+  "coinRadius": 19.55655749392721,
+  "ringStartsAt": 22,
+  "cacheBypass": true,
+  "savedDataPreserved": true,
+  "screens": [
+    "Nueva partida",
+    "Ruleta y marcadores",
+    "Perfil"
+  ],
+  "sizes": [
+    24,
+    144
+  ],
+  "themes": [
+    "claro",
+    "oscuro"
+  ],
+  "rasterExport": true
+}

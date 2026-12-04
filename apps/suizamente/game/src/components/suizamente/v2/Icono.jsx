@@ -11,7 +11,7 @@ export function IconScope({enabled=true,children}){return <enabledContext.Provid
 export function Icono({nombre,size,className='',...props}){
  const enabled=useContext(enabledContext),seal=nombre?.startsWith('sello-'),box=seal?64:48
  if(!enabled)return legacy[nombre?.replace(/-gris$/,'')]||''
- return <svg className={'sv-icono'+(seal?' sv-icono-sello':'')+(className?' '+className:'')} width={size||(seal?'1.3em':'1.2em')} height={size||(seal?'1.3em':'1.2em')} viewBox={'0 0 '+box+' '+box} {...props} aria-hidden="true" focusable="false"><use href={'/suizamente-assets/iconos/iconos.svg#sz-'+nombre}/></svg>
+ return <svg className={'sv-icono'+(seal?' sv-icono-sello':'')+(className?' '+className:'')} width={size||(seal?'1.3em':'1.2em')} height={size||(seal?'1.3em':'1.2em')} viewBox={'0 0 '+box+' '+box} {...props} aria-hidden="true" focusable="false"><use href={'/suizamente-assets/iconos/iconos.svg?v=papeles85#sz-'+nombre}/></svg>
 }
 export function Sello({categoria,conseguido=false,...props}){const id=typeof categoria==='string'?categoria:categoria?.id;return id?<Icono nombre={'sello-'+id+(conseguido?'':'-gris')} {...props}/>:null}
 export function iconizar(value){
