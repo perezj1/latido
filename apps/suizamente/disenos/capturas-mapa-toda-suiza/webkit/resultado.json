@@ -1,0 +1,23 @@
+{
+  "engine": "webkit",
+  "wholeCountrySelectable": true,
+  "real26CantonRenderer": true,
+  "regionCameraRestored": true,
+  "cantonBackShowsWholeCountry": true,
+  "futureRegionsStillLocked": true,
+  "mapAndWalletUnchanged": true,
+  "themes": [
+    "clara",
+    "oscura"
+  ],
+  "sizes": [
+    [
+      390,
+      844
+    ],
+    [
+      375,
+      667
+    ]
+  ]
+}

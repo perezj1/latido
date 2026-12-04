@@ -794,3 +794,7 @@ Con el interruptor activo, /suizamente/nueva reúne Ruleta, los modos para jugar
 ## Retoques de Inicio y Álbum (MODOS.md 8)
 
 La fila compartida del cofre sin abrir aparece antes de los sobres en el Álbum y, con experiencia.cofreEnInicio, debajo de la acción principal de Inicio. El servidor añade el origen de cada cofre y la elegibilidad de la tarjeta de negocio. Ahora no guarda un aplazamiento por cuenta durante negocios.llamadaInicio.ocultarDias. La barra reserva un margen común de 16 px incluyendo área segura e instalación. El sello de Papeles lleva la moneda blanca. Detalles, migración v59 y pruebas en RETOQUES-INICIO-ALBUM-IMPLEMENTACION.md.
+
+## Mapa: elegir Toda Suiza
+
+En el selector «Tus regiones», «Toda Suiza» abre la vista completa de los 26 cantones. El título muestra «Toda Suiza» y se conserva la región actual y su progreso. Elegir una región vuelve a acercar su maqueta. Esta selección solo cambia la cámara: las regiones pendientes siguen bloqueadas y las reglas de construcción no cambian.
