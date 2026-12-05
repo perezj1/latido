@@ -37,7 +37,7 @@ export function FriendInvitation(){
     request.current.promise.then(()=>{if(active)navigate('/suizamente/amigos',{replace:true})}).catch(e=>{if(active)setError(e.message)})
     return()=>{active=false}
   },[codigo,navigate,attempt])
-  return <section className="sv-screen"><Header title="Invitación de un amigo" back="/suizamente/amigos"/><div className="sv-content"><Card>{error?<><p className="sv-error" role="alert">{error}</p><Button onClick={()=>{request.current=null;setError('');setAttempt(n=>n+1)}}>Reintentar</Button><Button tone="quiet" to="/suizamente/amigos">Ver amigos</Button></>:<p role="status">Añadiendo a tu amigo…</p>}</Card></div></section>
+  return <section className="sv-screen"><Header title="Invitación de un amigo" back="/suizamente/amigos"/><div className="sv-content"><Card>{error?<><p className="sv-error" role="alert">{error}</p><div className="sv-friend-invitation-actions"><Button onClick={()=>{request.current=null;setError('');setAttempt(n=>n+1)}}>Reintentar</Button><Button tone="quiet" to="/suizamente/amigos">Ver amigos</Button></div></>:<p role="status">Añadiendo a tu amigo…</p>}</Card></div></section>
 }
 export function OtherProfile(){
   const {id}=useParams(),{user,player,config}=useSv(),navigate=useNavigate(),{data,setData,error,setError,reload}=useData('perfiles/'+encodeURIComponent(id)),[busy,setBusy]=useState(false),[report,setReport]=useState(false),[reason,setReason]=useState(''),[notice,setNotice]=useState('')

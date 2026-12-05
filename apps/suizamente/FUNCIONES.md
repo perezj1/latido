@@ -812,3 +812,7 @@ Misiones añade cuatro retos sin caducidad: cinco invitaciones aceptadas, Ruleta
 Inicio añade las rondas propias abiertas de verdadero/falso, comparaciones, Wörtli, Minuto, misterio y espejo al listado «Seguir jugando» y su contador. Se recupera la misma partida y la siguiente pregunta pendiente también en otro dispositivo; no vuelven las preguntas respondidas. Las terminadas o caducadas no aparecen y un espejo con tu parte terminada pasa a «En espera». Minuto conserva su reloj original. Se mantienen las filas de Ruleta, los interruptores de modos, los premios y los plazos. Metadatos privados, migración aditiva v62 y pruebas en `SEGUIR-JUGANDO-IMPLEMENTACION.md`.
 
 «Seguir jugando» contiene solo partidas empezadas o pendientes de tu turno; no incluye filas para crear partidas o invitar. El botón principal de Inicio sigue siendo el acceso para empezar una partida.
+
+## Registro de Suizamente y legibilidad en móvil
+
+El registro desde Suizamente tiene dos pasos y no pide intereses de Latido. Cuando la cuenta ya existe, el aviso permite entrar directamente con ella, conservando el email y el enlace original. Los botones de acceso/registro usan las acciones azules o grises de tamaño completo; los controles editables móviles mantienen al menos 16 px sin limitar el zoom manual. Las instrucciones de preparación del duelo se agrupan en una superficie neutra opaca, con contraste en claro y oscuro. Detalles, archivos y pruebas en `REGISTRO-Y-LEGIBILIDAD-IMPLEMENTACION.md`. No hay migraciones ni cambios de reglas o premios.

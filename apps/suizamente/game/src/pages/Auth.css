@@ -641,6 +641,43 @@
 
 .latido-auth-register-actions { display: flex; flex: 0 0 auto; gap: 10px; margin-top: auto; padding-top: 18px; }
 
+/* These forms also run in Suizamente, without Latido's global button sheet. */
+.latido-auth-form-screen .latido-button {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--latido-color-text-inverse);
+  background: var(--latido-color-accent);
+  font: 700 16px/1.4 'Poppins', system-ui, sans-serif;
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.latido-auth-form-screen .latido-button--block { width: 100%; }
+.latido-auth-form-screen .latido-button--secondary {
+  color: var(--latido-color-text-primary);
+  background: var(--latido-color-border-subtle);
+  border-color: var(--latido-color-border);
+}
+.latido-auth-form-screen .latido-button__content { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 0; }
+.latido-auth-form-screen .latido-button__content>svg { flex-shrink: 0; }
+.latido-auth-register-actions>.latido-button--secondary { padding-inline: 12px; white-space: nowrap; }
+.latido-auth-form-screen .latido-button:disabled { opacity: .6; cursor: default; }
+.latido-auth-form-screen .latido-button:focus-visible { outline: 3px solid var(--latido-color-focus); outline-offset: 3px; }
+.latido-auth-form-screen .latido-button__loader { position: absolute; width: 20px; height: 20px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: latido-auth-button-spin .8s linear infinite; }
+.latido-auth-form-screen .latido-button[data-loading=true] .latido-button__content { visibility: hidden; }
+.latido-auth-form-screen .latido-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.latido-auth-existing-account { display: grid; gap: 12px; }
+.latido-auth-existing-account p { margin: 0; }
+@keyframes latido-auth-button-spin { to { transform: rotate(360deg); } }
+@media(prefers-reduced-motion:reduce){.latido-auth-form-screen .latido-button__loader{animation:none}}
+
 .latido-auth-interests-note {
   margin: 0 0 16px;
   color: #64748b;
@@ -703,7 +740,7 @@
 .latido-auth-flow__sheet [data-error-field] select {
   padding-top: 10px !important;
   padding-bottom: 10px !important;
-  font-size: 12.5px !important;
+  font-size: 16px !important;
 }
 
 .latido-auth-flow__sheet .latido-button--primary {

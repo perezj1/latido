@@ -4,6 +4,12 @@
 .sv-themed-screen .sv-passport,.sv-themed-screen .sv-duel-select button,.sv-themed-screen .sv-stamp-choice button{background:#FFFFFF}
 .sv-themed-screen>.sv-footer{position:static;bottom:auto;background:transparent;border:0;padding-top:16px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .sv-themed-screen>.sv-footer .sv-button.quiet{background:#FFFFFF;box-shadow:0 2px 10px rgba(15,26,43,.08)}
+.sv-duel-rules{display:grid;gap:8px;padding:14px;border:1px solid var(--sv-line);border-radius:18px;background:var(--sv-card);color:var(--sv-text);font-size:14px;line-height:1.5}
+.sv-duel-rules>p{display:flex;align-items:flex-start;gap:8px}.sv-duel-rules .sv-icono{flex:none;margin-top:1px}
+.sv-root .sv-duel-prepare>.sv-footer>.sv-button.quiet{background:var(--sv-card);color:var(--sv-text)!important}
+.sv-friend-invitation-actions{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.sv-root .sv-friend-invitation-actions>.sv-button{min-height:58px;font-size:16px}
+.sv-root .sv-friend-invitation-actions>.sv-button.quiet{border:2px solid var(--sv-line)}
 .sv-game-board .sv-header{gap:8px;padding:14px 14px 0;min-height:58px;margin:0}
 .sv-header-heading{flex:1;min-width:0;text-align:center}
 .sv-header-heading h1{font-size:17px;line-height:1.2}.sv-header-heading p{font-size:12px;font-weight:600;color:#5A6577;margin-top:3px}

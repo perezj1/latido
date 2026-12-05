@@ -50,9 +50,9 @@
 .sv-login-stamp{position:absolute;display:grid;place-items:center;z-index:2;width:54px;height:54px;border-radius:18px;background:var(--sv-bg);border:2px solid var(--sv-line);font-size:28px;box-shadow:0 6px 0 #0F1A2B12}
 .sv-login-stamp.one{left:4%;top:26%;transform:rotate(-14deg)}.sv-login-stamp.two{right:1%;top:10%;transform:rotate(14deg)}.sv-login-stamp.three{right:5%;bottom:8%;transform:rotate(12deg)}
 .sv-login-actions{display:flex;flex-direction:column;gap:12px;width:100%;max-width:360px;margin:auto auto 0;flex:none}
-.sv-root .sv-login-button.create,.sv-root .sv-login-button.existing{grid-template-columns:minmax(0,1fr);min-height:48px;font-size:14px;border-radius:16px}
+.sv-root .sv-login-button.create,.sv-root .sv-login-button.existing{grid-template-columns:minmax(0,1fr);min-height:58px;font-size:16px;border-radius:999px}
 .sv-root .sv-login-button.create{background:var(--sv-action,#315BC9);border-color:transparent;color:white;box-shadow:0 5px 12px #4A76EF26}
-.sv-root .sv-login-button.existing{background:var(--sv-soft-blue);color:var(--sv-action,#315BC9)}
+.sv-root .sv-login-button.existing{background:var(--sv-card);color:var(--sv-text)}
 .sv-login-divider{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--sv-muted);text-align:center}
 .sv-login-divider::before,.sv-login-divider::after{content:"";height:1px;flex:1;background:var(--sv-line)}
 .sv-profile-avatar{position:relative;align-self:center;width:112px;margin-inline:auto;padding:8px}
@@ -84,7 +84,7 @@
 .sv-nav-icon.home>b{right:50%;top:-10px;transform:translateX(50%);min-width:20px;height:20px;background:#E21D2A;border:2px solid white;font-size:10px}
 .sv-avatar>img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .sv-photo-button{position:absolute;right:0;bottom:0;display:grid;place-items:center;min-width:44px;min-height:44px;border:3px solid white;border-radius:50%;background:var(--sv-action,#315BC9);color:white;box-shadow:0 2px 6px #0F1A2B26}
-.sv-root .sv-login-button{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;gap:10px;width:100%;min-height:58px;padding:14px 18px;border:2px solid var(--sv-line);border-radius:18px;background:var(--sv-bg);color:var(--sv-text);font:600 clamp(13px,3.7vw,16px)/1.35 Poppins,sans-serif;text-align:center;overflow-wrap:anywhere}
+.sv-root .sv-login-button{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;gap:10px;width:100%;min-height:58px;padding:14px 18px;border:2px solid var(--sv-line);border-radius:999px;background:var(--sv-card);color:var(--sv-text);font:600 16px/1.35 Poppins,sans-serif;text-align:center;overflow-wrap:anywhere}
 .sv-login-button>b{font-weight:600;min-width:0}.sv-login-button>span{font-size:22px;font-weight:800}.sv-root .sv-login-button.latido{background:var(--sv-action,#315BC9);border-color:transparent;color:white;box-shadow:0 5px 0 #0F1A2B1A}
 .sv-root .sv-login-button.email{background:transparent}.sv-login-account-note{text-align:center;font-size:11px;line-height:1.6;color:var(--sv-muted)}
 .sv-login-legal{font-size:10px;line-height:1.6;text-align:center;color:var(--sv-muted);padding-top:12px}.sv-login-legal a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}

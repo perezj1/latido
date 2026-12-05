@@ -584,6 +584,7 @@ export default function Auth() {
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
   const nextPath = getSafeNextPath(searchParams.get('next'))
+  const isSuizamenteAccess = /^\/suizamente(?:[/?]|$)/.test(nextPath)
   const [pwa] = useState(() => isStandalonePwa())
   const isPartnerAccess = nextPath.startsWith('/servicios-suiza') || nextPath.startsWith('/colaboradores/')
   const authEntryPoint = isPartnerAccess ? 'partner' : nextPath === '/' ? 'general' : 'protected_route'
@@ -602,9 +603,15 @@ export default function Auth() {
   const [showRegisterPassword, setShowRegisterPassword] = useState(false)
   const [form, setForm] = useState({ name:'', email:'', password:'', canton:'', languages:[], interests:[] })
   const [errors, setErrors] = useState({})
+  const [existingAccount, setExistingAccount] = useState(false)
+  const existingAccountNotice = useRef(null)
   const passwordNoticeShownRef = useRef(false)
   const googleAuthVisible = GOOGLE_AUTH_ENABLED && searchParams.get('metodo') !== 'email'
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+  useEffect(() => {
+    if (existingAccount) existingAccountNotice.current?.querySelector('button')?.focus()
+  }, [existingAccount])
 
   useEffect(() => {
     const requestedMode = searchParams.get('mode')
@@ -654,13 +661,16 @@ export default function Auth() {
     setForm(f => ({ ...f, [k]:v }))
     clearFieldError(k)
     if (k === 'email' || k === 'password') setShowPasswordRecoveryHint(false)
+    if (k === 'email') setExistingAccount(false)
   }
-  const changeAuthMode = nextMode => {
+  const changeAuthMode = (nextMode, { allMethods=false } = {}) => {
     setErrors({})
+    setExistingAccount(false)
     setShowPasswordRecoveryHint(false)
     setStep(0)
     setMode(nextMode)
     const nextParams = new URLSearchParams(searchParams)
+    if (allMethods) nextParams.delete('metodo')
     if (nextMode === 'login' || nextMode === 'register') nextParams.set('mode', nextMode)
     else {
       nextParams.delete('mode')
@@ -889,6 +899,12 @@ export default function Auth() {
 
     setRegistrationIntent(intent)
     setLoading(true)
+    const registrationInterests = isSuizamenteAccess ? [] : Array.isArray(interestsOverride) ? interestsOverride : form.interests
+    const accountAlreadyExists = () => {
+      setErrors({})
+      setStep(0)
+      setExistingAccount(true)
+    }
     try {
       const { data, error } = await signUp({
         email: form.email,
@@ -896,7 +912,7 @@ export default function Auth() {
         name: form.name,
         canton: form.canton,
         languages:form.languages,
-        interests:Array.isArray(interestsOverride) ? interestsOverride : form.interests,
+        interests:registrationInterests,
       })
 
       if (error) {
@@ -907,9 +923,8 @@ export default function Auth() {
           toast.error('Demasiados intentos de registro. Espera 1-2 minutos e inténtalo de nuevo.', { duration: 7000 })
         } else if (msg.includes('database') || msg.includes('saving')) {
           toast.error('Error interno. Intenta de nuevo en unos segundos.')
-        } else if (msg.includes('already registered') || msg.includes('already exists') || msg.includes('user_already_exists')) {
-          setErrors({ email:'Este email ya está registrado. Inicia sesión.' })
-          toast.error('Este email ya está registrado. Inicia sesión.')
+        } else if (error.code === 'user_already_exists' || error.code === 'email_exists' || msg.includes('already registered') || msg.includes('already exists') || msg.includes('user_already_exists')) {
+          accountAlreadyExists()
         } else if (msg.includes('password') || msg.includes('weak')) {
           setErrors({ password:'La contraseña debe tener al menos 8 caracteres.' })
           toast.error('La contraseña debe tener al menos 8 caracteres.')
@@ -925,6 +940,12 @@ export default function Auth() {
       // El perfil se crea automáticamente con el trigger handle_new_user().
       if (!data?.user) {
         toast.error('La cuenta no se pudo crear correctamente. Inténtalo de nuevo.')
+        return
+      }
+
+      // Supabase can return an obfuscated duplicate instead of an error.
+      if (!data.session && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+        accountAlreadyExists()
         return
       }
 
@@ -944,7 +965,7 @@ export default function Auth() {
         metadata: {
           method:'email',
           entry_point:authEntryPoint,
-          interest_count:(Array.isArray(interestsOverride) ? interestsOverride : form.interests).length,
+          interest_count:registrationInterests.length,
           creator_onboarding:intent === 'creator',
         },
       })
@@ -1058,8 +1079,8 @@ export default function Auth() {
 
   const registerSteps = [
     { title:'Crea tu cuenta', body:'Gratis · Sin spam · Sin comisiones' },
-    { title:'¿Dónde estás en Suiza?', body:'Para mostrarte primero los anuncios más cercanos' },
-    { title:'¿Qué buscas en Latido?', body:'Elige hasta tres opciones para personalizar tu inicio' },
+    { title:'¿Dónde estás en Suiza?', body:isSuizamenteAccess ? 'Para tu perfil de Suizamente' : 'Para mostrarte primero los anuncios más cercanos' },
+    ...(!isSuizamenteAccess ? [{ title:'¿Qué buscas en Latido?', body:'Elige hasta tres opciones para personalizar tu inicio' }] : []),
   ]
 
   const goBackFromRegister = () => {
@@ -1073,17 +1094,26 @@ export default function Auth() {
 
   return (
     <AuthFormScreen variant="register">
-      <div className="latido-auth-register-progress" aria-label={`Paso ${step + 1} de 3`}>
-        <div className="latido-auth-register-progress__segments" aria-hidden="true">
+      <div className="latido-auth-register-progress" aria-label={`Paso ${step + 1} de ${registerSteps.length}`}>
+        <div className="latido-auth-register-progress__segments" aria-hidden="true" style={{gridTemplateColumns:`repeat(${registerSteps.length}, minmax(0, 1fr))`}}>
           {registerSteps.map((item, index) => <span className={index <= step ? 'is-active' : ''} key={item.title} />)}
         </div>
-        <span>Paso {step + 1} de 3</span>
+        <span>Paso {step + 1} de {registerSteps.length}</span>
       </div>
 
       <header className="latido-auth-sheet-heading">
         <h1>{registerSteps[step].title}</h1>
         <p>{registerSteps[step].body}</p>
       </header>
+
+      {existingAccount && (
+        <div className="latido-auth-notice latido-auth-existing-account" role="alert" ref={existingAccountNotice}>
+          <p>Esta cuenta ya existe en Latido. Puedes usarla también en Suizamente.</p>
+          <Btn onClick={() => { setForm(current => ({...current,password:''})); changeAuthMode('login', {allMethods:true}) }}>
+            Entrar con mi cuenta de Latido
+          </Btn>
+        </div>
+      )}
 
       {isPartnerAccess && step === 0 && (
         <p className="latido-auth-notice">
@@ -1119,7 +1149,7 @@ export default function Auth() {
             {CANTONS.map(canton => <option key={canton.code} value={canton.code}>{canton.code} — {canton.name}</option>)}
           </Select>
           <div className="latido-auth-location-note">
-            📣 Usamos tu cantón para mostrarte los anuncios más cercanos primero. Puedes cambiarlo en tu perfil.
+            {isSuizamenteAccess ? 'Puedes cambiar tu cantón cuando quieras desde tu perfil.' : '📣 Usamos tu cantón para mostrarte los anuncios más cercanos primero. Puedes cambiarlo en tu perfil.'}
           </div>
           <div className="latido-auth-language-block">
             <p>IDIOMAS QUE HABLAS</p>
@@ -1139,7 +1169,7 @@ export default function Auth() {
         </>
       )}
 
-      {step === 2 && (
+      {!isSuizamenteAccess && step === 2 && (
         <>
           <p className="latido-auth-selection-count">{form.interests.length}/3 SELECCIONADOS</p>
           <InterestOptionGrid

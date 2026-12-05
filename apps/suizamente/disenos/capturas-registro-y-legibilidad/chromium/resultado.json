@@ -1,0 +1,28 @@
+{
+  "engine": "chromium",
+  "twoRegistrationStepsForGame": true,
+  "latidoKeepsInterests": true,
+  "emptyGameInterests": true,
+  "duplicateErrorAndObfuscatedUser": true,
+  "directExistingLoginKeepsEmailAndInvitation": true,
+  "largeBlueGrayActions": true,
+  "mobileFieldsAtLeast16px": true,
+  "pinchZoomAllowed": true,
+  "duelOpaqueRulesAndAAContrast": true,
+  "duelStarts": true,
+  "sizes": [
+    [
+      390,
+      844
+    ],
+    [
+      375,
+      667
+    ]
+  ],
+  "themes": [
+    "clara",
+    "oscura"
+  ],
+  "errors": []
+}
