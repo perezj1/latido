@@ -3,6 +3,7 @@ import {supabase,recoverSupabaseSession,invalidateSupabaseSession} from './supab
 import {notify} from './suizamenteNotices'
 import {normalizeSzSettings} from './suizamenteSettings'
 import {withGermanPlaces} from './suizamentePlaces'
+import {holdAppUpdate} from '../../updateSafety'
 export {cantonNames} from './suizamentePlaces'
 const pendingReads=new Map()
 const handoffs=new Map()
@@ -30,6 +31,10 @@ export function szKey(){
 }
 
 export async function szApi(path, {method='GET',body,fresh=false,priority='auto',silent=false}={}) {
+  const release=method!=='GET'?holdAppUpdate():()=>{}
+  try{return await requestSzApi(path,{method,body,fresh,priority,silent})}finally{release()}
+}
+async function requestSzApi(path, {method='GET',body,fresh=false,priority='auto',silent=false}={}) {
   let guest=localStorage.getItem('suizamente:jugador')
   if(!guest&&crypto.randomUUID){guest=crypto.randomUUID();localStorage.setItem('suizamente:jugador',guest)}
   const {data:{session}}=await supabase.auth.getSession()

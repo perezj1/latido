@@ -1,5 +1,6 @@
 import React,{lazy,Suspense} from 'react'
 import './installation'
+import {startAppUpdates} from './appUpdates'
 import {LoadingScreen} from './Loading'
 import {AppRecovery} from './Recovery'
 import {szApi} from './src/lib/suizamenteV2'
@@ -56,4 +57,4 @@ function App(){return <AuthProvider><EntryProvider><BrowserRouter><GameNavigatio
  </Routes></Suspense><Toaster position="top-center" containerStyle={{top:'calc(12px + env(safe-area-inset-top, 0px))',zIndex:10000}}/></GameNavigationProvider></BrowserRouter></EntryProvider></AuthProvider>}
 initializeGameHistory()
 createRoot(document.getElementById('root')).render(<AppRecovery><App/></AppRecovery>)
-if('serviceWorker'in navigator&&import.meta.env.PROD)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').then(r=>r.update()).catch(()=>{}))
+if(import.meta.env.PROD)startAppUpdates()

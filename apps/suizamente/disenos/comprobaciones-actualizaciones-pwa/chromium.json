@@ -1,0 +1,15 @@
+{
+  "engine": "chromium",
+  "realWorkerUpgrade": true,
+  "noFirstInstallReload": true,
+  "foregroundDetection": true,
+  "noLoop": true,
+  "sessionAndOtherCachesPreserved": true,
+  "publicAssetsRefreshed": true,
+  "questionsFormsWritesAndDialogsDeferred": true,
+  "dirtyTextPreserved": true,
+  "offlineWaitAndOnlineUpdate": true,
+  "legacyInstalledClientUpgrade": true,
+  "legacyQuestionPreserved": true,
+  "noPrivateCache": true
+}

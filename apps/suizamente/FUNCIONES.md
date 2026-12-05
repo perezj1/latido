@@ -816,3 +816,7 @@ Inicio añade las rondas propias abiertas de verdadero/falso, comparaciones, Wö
 ## Registro de Suizamente y legibilidad en móvil
 
 El registro desde Suizamente tiene dos pasos y no pide intereses de Latido. Cuando la cuenta ya existe, el aviso permite entrar directamente con ella, conservando el email y el enlace original. Los botones de acceso/registro usan las acciones azules o grises de tamaño completo; los controles editables móviles mantienen al menos 16 px sin limitar el zoom manual. Las instrucciones de preparación del duelo se agrupan en una superficie neutra opaca, con contraste en claro y oscuro. Detalles, archivos y pruebas en `REGISTRO-Y-LEGIBILIDAD-IMPLEMENTACION.md`. No hay migraciones ni cambios de reglas o premios.
+
+## Actualización automática de la PWA instalada
+
+La app comprueba publicaciones al abrirse, volver al primer plano, recuperar conexión y cada minuto visible. Aplica la versión nueva automáticamente en una pantalla segura; aplaza la recarga durante preguntas, formularios, diálogos, texto sin guardar o escrituras pendientes. Conserva sesión, URL y progreso. El service worker adapta clientes anteriores y mantiene los recursos que aún usan las versiones abiertas. No requiere reinstalar ni borrar datos. Archivos, alcance y pruebas en `ACTUALIZACIONES-PWA-IMPLEMENTACION.md`; sin migraciones ni cambios de reglas o premios.
