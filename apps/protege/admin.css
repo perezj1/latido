@@ -1,0 +1,85 @@
+.protege-admin {
+  background: #fff;
+  border: 1px solid #dfe8f4;
+  border-radius: 16px;
+  padding: 28px;
+  font:
+    13px/1.8 Poppins,
+    system-ui,
+    sans-serif;
+  color: #355175;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.protege-admin * {
+  box-sizing: border-box;
+}
+.protege-admin h2 {
+  font-size: 23px;
+  line-height: 1.4;
+  color: #10213c;
+}
+.protege-admin label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 18px 0;
+}
+.protege-admin input,
+.protege-admin select,
+.protege-admin textarea {
+  border: 1px solid #d2deee;
+  padding: 12px;
+  border-radius: 8px;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: white;
+}
+.protege-admin input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+}
+.protege-admin button {
+  font: inherit;
+  padding: 12px 18px;
+  border: 1px solid #d2deee;
+  border-radius: 8px;
+  background: #eef4ff;
+  color: #2254b4;
+  cursor: pointer;
+}
+.protege-admin button:disabled {
+  opacity: 0.5;
+}
+.protege-admin .admin-notice {
+  background: #f3f7ff;
+  border: 1px solid #e2eafa;
+  padding: 16px;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+.protege-admin .admin-metrics {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.protege-admin form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 20px;
+}
+.protege-admin form button {
+  align-self: end;
+}
+.protege-admin details {
+  font-size: 11px;
+}
+@media (max-width: 700px) {
+  .protege-admin {
+    padding: 20px;
+  }
+  .protege-admin form {
+    grid-template-columns: 1fr;
+  }
+}

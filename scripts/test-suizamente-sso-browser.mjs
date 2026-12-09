@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {preview} from 'vite'
+import {preview,loadEnv} from 'vite'
 import {chromium,expect} from '@playwright/test'
 
 const server=await preview({preview:{host:'127.0.0.1',port:5189,strictPort:true}})
@@ -8,9 +8,11 @@ const id='11111111-1111-4111-8111-111111111111'
 const user={id,email:'fixture@example.test',aud:'authenticated',role:'authenticated',user_metadata:{name:'Latido',latido_onboarding_completed:false}}
 const access=Buffer.from('{"alg":"HS256"}').toString('base64url')+'.'+Buffer.from(JSON.stringify({sub:id,aud:'authenticated',role:'authenticated',exp:Math.floor(Date.now()/1000)+3600})).toString('base64url')+'.fixture-signature'
 const session={access_token:access,refresh_token:'refresh-stays-on-Latido',token_type:'bearer',expires_in:3600,expires_at:Math.floor(Date.now()/1000)+3600,user}
+const env=loadEnv('production',process.cwd(),'VITE_')
+const fixtureStorageKey=`sb-${new URL(env.VITE_SUPABASE_URL||'https://placeholder.supabase.co').hostname.split('.')[0]}-auth-token`
 try{
   const context=await browser.newContext()
-  await context.addInitScript(({session})=>{if(location.origin==='https://www.latido.ch')localStorage.setItem('sb-placeholder-auth-token',JSON.stringify(session))},{session})
+  await context.addInitScript(({session,fixtureStorageKey})=>{if(location.origin==='https://www.latido.ch')localStorage.setItem(fixtureStorageKey,JSON.stringify(session))},{session,fixtureStorageKey})
   await context.route('**/*',async route=>{
     const url=new URL(route.request().url())
     if(url.origin==='https://suizamente.latido.ch')return route.fulfill({contentType:'text/html',body:`<!doctype html><script>window.result=null;const nonce=crypto.randomUUID();window.addEventListener('message',event=>{if(event.origin!=='https://www.latido.ch'||event.source!==document.querySelector('iframe').contentWindow)return;if(event.data.type==='suizamente:sso-ready')event.source.postMessage({type:'suizamente:sso-request',nonce},event.origin);if(event.data.type==='suizamente:sso-session'&&event.data.nonce===nonce)window.result=event.data})</script><iframe src="https://www.latido.ch/suizamente/conectar?appOrigin=https%3A%2F%2Fsuizamente.latido.ch"></iframe>`})

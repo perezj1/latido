@@ -1,5 +1,7 @@
 node_modules
 dist
+dist-protege
+apps/protege/dist/
 .env.local
 .env
 .DS_Store

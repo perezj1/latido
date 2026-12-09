@@ -1,0 +1,12 @@
+{
+  "id":"/", "name":"Latido Protege", "short_name":"Protege", "lang":"es-CH",
+  "description":"Antes de pagar, protégete. Prevención colectiva del fraude en Suiza.",
+  "start_url":"/", "scope":"/", "display":"standalone",
+  "background_color":"#f0f6ff", "theme_color":"#2563eb",
+  "icons":[
+    {"src":"/protege/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"/protege/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"/protege/maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ],
+  "shortcuts":[{"name":"Latido Radar","url":"/radar"},{"name":"Antes de pagar","url":"/antes-de-pagar"}]
+}

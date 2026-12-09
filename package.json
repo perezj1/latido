@@ -8,6 +8,14 @@
   },
   "scripts": {
     "dev": "vite",
+    "dev:protege": "vite --config apps/protege/vite.config.js",
+    "build:protege": "tsc --project apps/protege/tsconfig.json && vite build --config apps/protege/vite.config.js",
+    "typecheck:protege": "tsc --project apps/protege/tsconfig.json",
+    "preview:protege": "vite preview --config apps/protege/vite.config.js",
+    "test:protege": "node --experimental-strip-types scripts/test-protege.mjs",
+    "protege:content": "node --experimental-strip-types scripts/generate-protege-content.mjs",
+    "test:protege:browser": "node scripts/test-protege-browser.mjs",
+    "test:protege:pwa": "node --experimental-strip-types scripts/test-protege-pwa.mjs",
     "build": "vite build",
     "postbuild": "node scripts/prerender-seo.mjs",
     "preview": "vite preview",
@@ -55,12 +63,14 @@
   },
   "dependencies": {
     "@fontsource/poppins": "^5.2.7",
+    "@pdf-lib/fontkit": "^1.1.1",
     "@supabase/supabase-js": "^2.39.0",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
     "html-to-image": "^1.11.13",
     "libphonenumber-js": "^1.13.15",
     "lucide-react": "^1.28.0",
+    "pdf-lib": "^1.17.1",
     "qrcode": "^1.5.4",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
@@ -71,12 +81,16 @@
   "devDependencies": {
     "@electric-sql/pglite": "^0.5.9",
     "@playwright/test": "^1.64.1",
+    "@types/node": "^22.20.7",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^5.2.0",
     "autoprefixer": "^10.4.16",
     "eslint": "^10.13.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "postcss": "^8.4.32",
     "tailwindcss": "^3.4.0",
+    "typescript": "^5.9.3",
     "vite": "^7.3.6"
   }
 }

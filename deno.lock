@@ -1475,8 +1475,12 @@
       "dependencies": [
         "npm:@electric-sql/pglite@~0.5.9",
         "npm:@fontsource/poppins@^5.2.7",
+        "npm:@pdf-lib/fontkit@^1.1.1",
         "npm:@playwright/test@^1.64.1",
         "npm:@supabase/supabase-js@^2.39.0",
+        "npm:@types/node@^22.20.7",
+        "npm:@types/react-dom@^18.3.7",
+        "npm:@types/react@^18.3.32",
         "npm:@vercel/analytics@^2.0.1",
         "npm:@vercel/speed-insights@2",
         "npm:@vitejs/plugin-react@^5.2.0",
@@ -1486,6 +1490,7 @@
         "npm:html-to-image@^1.11.13",
         "npm:libphonenumber-js@^1.13.15",
         "npm:lucide-react@^1.28.0",
+        "npm:pdf-lib@^1.17.1",
         "npm:postcss@^8.4.32",
         "npm:qrcode@^1.5.4",
         "npm:react-dom@^18.2.0",
@@ -1494,6 +1499,7 @@
         "npm:react@^18.2.0",
         "npm:run@^1.5.0",
         "npm:tailwindcss@^3.4.0",
+        "npm:typescript@^5.9.3",
         "npm:vite@^7.3.6"
       ]
     }

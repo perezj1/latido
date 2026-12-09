@@ -2,7 +2,7 @@ import reactHooks from 'eslint-plugin-react-hooks'
 
 export default [
   {
-    files: ['src/**/*.{js,jsx}'],
+    files: ['src/**/*.{js,jsx}', 'apps/protege/**/*.{js,jsx}'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',

@@ -202,7 +202,7 @@ export default defineConfig(({ mode }) => {
     },
     build: {
       rollupOptions: {
-        input: { main:path.resolve('index.html'), scanner:path.resolve('scanner/index.html') },
+        input: { main:path.resolve('index.html'), scanner:path.resolve('scanner/index.html'), protege:path.resolve('apps/protege/index.html') },
         output: {
           manualChunks: {
             react:['react', 'react-dom', 'react-router-dom'],

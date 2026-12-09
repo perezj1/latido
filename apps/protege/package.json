@@ -1,0 +1,14 @@
+{
+  "name": "latido-protege",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "scripts": {
+    "dev": "vite --config vite.config.js",
+    "build": "tsc --project tsconfig.json && vite build --config vite.config.js",
+    "preview": "vite preview --config vite.config.js"
+  }
+}

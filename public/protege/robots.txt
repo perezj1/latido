@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /ya-he-pagado
+Disallow: /mi-cuenta
+Disallow: /experiencia
+Disallow: /admin
+Disallow: /acceso
+Sitemap: https://protege.latido.ch/sitemap.xml

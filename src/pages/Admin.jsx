@@ -30,6 +30,7 @@ import PuntoHispanoPublishLinks from '../components/admin/PuntoHispanoPublishLin
 import LatidoClubMetrics from '../components/admin/LatidoClubMetrics'
 import StoreOrders from '../components/admin/StoreOrders'
 import ConversationFollowUpReport from '../components/admin/ConversationFollowUpReport'
+import ProtegeModeration from '../../apps/protege/AdminPanel'
 import '../styles/admin.css'
 
 // ── Lenguaje visual del panel ──────────────────────────────────
@@ -116,6 +117,7 @@ const ADMIN_ANALYTICS_EVENT_TYPES = [
 ]
 const PARTNER_METRICS_EXCLUDED_EMAILS = new Set(['test@g.com'])
 const ADMIN_TAB_DATA_GROUPS = {
+  protege: [],
   followups: [],
   storeOrders: [],
   latidoClub: [], // El informe agregado se carga al abrir su sección.
@@ -2061,7 +2063,7 @@ export default function Admin() {
   const loadingDataGroupsRef = useRef(new Set())
   const dataRangeDaysByGroupRef = useRef(new Map())
   const periodRowsCacheRef = useRef(new Map())
-  const [tab, setTab] = useState(() => { const section = new URLSearchParams(window.location.search).get('section'); return ['storeOrders', 'followups'].includes(section) ? section : 'overview' })
+  const [tab, setTab] = useState(() => { const section = new URLSearchParams(window.location.search).get('section'); return ['storeOrders', 'followups', 'protege'].includes(section) ? section : 'overview' })
   const [followupRevision, setFollowupRevision] = useState(0)
   const [followupStatus, setFollowupStatus] = useState({ loading: true, error: false, updatedAt: null })
   const [ordersRevision, setOrdersRevision] = useState(0)
@@ -4493,6 +4495,7 @@ export default function Admin() {
     !isTabDataReady(tabId) || isTabDataLoading(tabId) ? '...' : value
 
   const NAV_ITEMS = [
+    { id: 'protege', icon: 'moderation', label: 'Latido Protege', value: 'Experiencias y prevención', color: '#2563EB', bg: '#EFF6FF' },
     { id: 'followups', icon: 'messages', label: 'Seguimiento de consultas', short: 'Seguimiento', value: 'Respuestas y resultados', color: '#2563EB', bg: '#EFF6FF' },
     { id: 'storeOrders', icon: 'storeOrders', label: 'Tienda · Pedidos', value: 'Pagos y envíos', color: '#047857', bg: '#ECFDF5' },
     { id: 'latidoClub', icon: 'latidoClub', label: 'Latido Club', value: 'Miembros, ofertas y negocios', color: '#4F46E5', bg: '#EEF2FF' },
@@ -4513,7 +4516,7 @@ export default function Admin() {
   const NAV_GROUPS = [
     { label: 'Dirección', hint: 'Estado global y decisiones rápidas', items: ['overview', 'live'] },
     { label: 'Crecimiento', hint: 'Usuarios, creadores, Club, valoraciones y colaboraciones', items: ['users', 'creators', 'latidoClub', 'analytics', 'feedback', 'partners'] },
-    { label: 'Operación', hint: 'Seguimientos, pedidos, negocios, publicaciones y seguridad', items: ['followups', 'storeOrders', 'businessVerification', 'content', 'reports', 'moderation'] },
+    { label: 'Operación', hint: 'Seguimientos, pedidos, negocios, publicaciones y seguridad', items: ['protege', 'followups', 'storeOrders', 'businessVerification', 'content', 'reports', 'moderation'] },
   ]
   const BOTTOM_NAV_ITEMS = []
   for (const id of ['overview', 'users', 'creators', 'analytics']) {
@@ -4564,6 +4567,7 @@ export default function Admin() {
         : 'Datos completos'
 
   const SECTION_TITLES = {
+    protege: { icon: 'moderation', label: 'Latido Protege' },
     followups: { icon: 'messages', label: 'Seguimiento de consultas' },
     storeOrders: { icon: 'storeOrders', label: 'Tienda Latido · Pedidos' },
     latidoClub: { icon: 'latidoClub', label: 'Latido Club' },
@@ -4582,6 +4586,7 @@ export default function Admin() {
 
   const activeSection = SECTION_TITLES[tab]
   const SECTION_DETAILS = {
+    protege: { description: 'Gestiona preguntas, reglas, fuentes, organismos, plantillas y estadísticas protegidas de Latido Protege.', color: '#2563EB', badge: 'Contenidos · Fuentes · Estadísticas' },
     followups: { description: 'Resultados confirmados por las personas que contactaron por el chat: respuestas, motivos e historial de cada seguimiento.', color: '#2563EB', badge: 'Consultas · Respuestas · Próximas preguntas' },
     storeOrders: { description: 'Pedidos, pagos confirmados, datos de envío y preparación. Marca cada pedido en proceso, enviado y entregado.', color: '#047857', badge: 'Pagos · Preparación · Envíos' },
     latidoClub: { description: 'Miembros, negocios participantes, ofertas y actividad de Latido Club. Estado actual e historial separados.', color: '#4F46E5', badge: 'Miembros · Ofertas · Negocios · Usos' },
@@ -5367,7 +5372,7 @@ export default function Admin() {
       )}
 
       {/* Indicadores clave de la sección */}
-      {isTabDataReady(tab) && !['latidoClub', 'storeOrders', 'followups'].includes(tab) && (
+      {isTabDataReady(tab) && !['latidoClub', 'storeOrders', 'followups', 'protege'].includes(tab) && (
         <>
           <BlockTitle>Indicadores clave</BlockTitle>
           <KpiGrid count={sectionMetrics.length}>
@@ -5388,6 +5393,7 @@ export default function Admin() {
 
       {/* Evolución del periodo */}
       {tab === 'latidoClub' && <LatidoClubMetrics refreshKey={clubRevision} onStatus={setClubStatus} />}
+      {tab === 'protege' && <ProtegeModeration />}
       {tab === 'storeOrders' && <StoreOrders refreshKey={ordersRevision} onStatus={setOrdersStatus} />}
       {tab === 'followups' && <ConversationFollowUpReport initiallyOpen refreshKey={followupRevision} onStatus={setFollowupStatus} />}
       {isTabDataReady(tab) && !loading && activeChart && tab !== 'partners' && (
