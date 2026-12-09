@@ -1,5 +1,12 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { NavLink, Route, Routes, useLocation } from "react-router-dom";
+import {
+  NavLink,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -20,13 +27,30 @@ import {
   WifiOff,
   X,
 } from "lucide-react";
+import {
+  Brand,
+  ColorIcon,
+  LinkRow,
+  Skeleton,
+  PageHeader,
+  Note,
+  TabIcon,
+} from "./design.tsx";
+import { useAuth } from "./auth.ts";
+import { Access } from "./Access.tsx";
 import { useProtege } from "./state.tsx";
 import { PageTitle, PLink, Notice } from "./ui.tsx";
-import { BeforePaying, Verify, Radar } from "./Prevention.tsx";
+import { BeforePaying, Verify, Radar, Comprobar } from "./Prevention.tsx";
 import { ContributionPage, Account } from "./Contributions.tsx";
 import { routeAuthorities } from "./content.ts";
 import { SERVICES, type Service } from "./domain.ts";
 const Generator = lazy(() => import("./Generator.tsx")),
+  PaidStart = lazy(() =>
+    import("./Generator.tsx").then((module) => ({ default: module.PaidStart })),
+  ),
+  BankHelp = lazy(() =>
+    import("./Generator.tsx").then((module) => ({ default: module.BankHelp })),
+  ),
   Admin = lazy(() => import("./AdminPanel.tsx"));
 function Install() {
   const [prompt, setPrompt] = useState<Event | null>(null),
@@ -74,399 +98,228 @@ function Install() {
     </>
   );
 }
-function Header() {
-  const [open, setOpen] = useState(false),
-    location = useLocation(),
-    { demo } = useProtege();
+function Header({
+  radarResult,
+  onRadarBack,
+}: {
+  radarResult: boolean;
+  onRadarBack: () => void;
+}) {
+  const route = useLocation(),
+    { demoMember } = useProtege(),
+    { authUser } = useAuth();
   useEffect(() => {
-    setOpen(false);
     window.scrollTo({ top: 0, behavior: "instant" });
     document.getElementById("contenido")?.focus({ preventScroll: true });
-  }, [location.pathname]);
-  const links = [
-    ["/antes-de-pagar", "Antes de pagar"],
-    ["/verifica", "Verifica"],
-    ["/radar", "Radar"],
-    ["/ya-he-pagado", "Ya he pagado"],
-  ];
-  const suffix = demo
-    ? "?demo=1"
-    : location.search.includes("live=1")
-      ? "?live=1"
-      : "";
+  }, [route.pathname]);
+  const path = route.pathname,
+    sections = ["/", "/comprobar", "/radar", "/ya-he-pagado"],
+    section = sections.includes(path) && !(path === "/radar" && radarResult);
+  const pages: Record<string, [string, string]> = {
+    "/verifica": ["Verifica", "/comprobar"],
+    "/verifica/preguntas": ["Pedir información", "/comprobar"],
+    "/fuentes": ["Fuentes oficiales", "/comprobar"],
+    "/ya-he-pagado/banco": ["Tu banco", "/ya-he-pagado"],
+    "/mi-cuenta": ["Mi cuenta", "/"],
+    "/sobre-protege": ["Cómo funciona", "/"],
+    "/privacidad": ["Privacidad", "/"],
+    "/condiciones": ["Condiciones", "/"],
+    "/contacto": ["Contacto", "/"],
+    "/ya-he-pagado/fin": ["Ya he pagado", "/ya-he-pagado"],
+  };
+  const tabs = [
+    "/",
+    "/comprobar",
+    "/verifica",
+    "/fuentes",
+    "/radar",
+    "/ya-he-pagado",
+    "/ya-he-pagado/banco",
+  ].includes(path);
   return (
     <>
-      <header className="header">
-        <div className="container header-inner">
-          <PLink to="/" className="brand" aria-label="Latido Protege, inicio">
-            <span className="brand-mark">
-              <ShieldCheck size={24} />
-            </span>
-            <span>
-              <b>latido</b>
-              <span className="brand-protege">protege</span>
-              <small>Una iniciativa de Latido.ch</small>
-            </span>
-          </PLink>
-          <nav
-            className={`desktop-nav ${open ? "is-open" : ""}`}
-            aria-label="Navegación principal"
-          >
-            {links.map(([path, label]) => (
-              <NavLink key={path} to={path + suffix}>
-                {label}
-              </NavLink>
-            ))}
-          </nav>
-          <div className="header-actions">
-            <Install />
-            <PLink className="account-link" to="/mi-cuenta">
-              <LogIn size={17} />
-              <span>Mi cuenta</span>
+      <div
+        className={`site-header ${section ? "section-header" : "desktop-only"}`}
+      >
+        <div className="latido-band" />
+        <header className="header">
+          <div className="container header-inner">
+            <PLink to="/" aria-label="Latido Protege, inicio">
+              <Brand />
             </PLink>
-            <button
-              className="menu-toggle"
-              aria-label="Abrir menú"
-              aria-expanded={open}
-              onClick={() => setOpen(!open)}
+            <nav className="desktop-nav" aria-label="Secciones">
+              <PLink to="/comprobar">Comprobar</PLink>
+              <PLink to="/radar">Radar</PLink>
+              <PLink to="/ya-he-pagado">Ya pagué</PLink>
+            </nav>
+            <PLink
+              className={`account-link ${authUser || demoMember ? "round-account" : ""}`}
+              to={
+                authUser || demoMember
+                  ? "/mi-cuenta"
+                  : `/entrar?volver=${encodeURIComponent(sections.includes(path) ? path : "/")}`
+              }
+              aria-label={authUser || demoMember ? "Mi cuenta" : "Entrar"}
             >
-              {open ? <X /> : <Menu />}
-            </button>
+              {authUser || demoMember ? (
+                <Users size={22} />
+              ) : (
+                <>
+                  <LogIn size={16} />
+                  Entrar
+                </>
+              )}
+            </PLink>
           </div>
+        </header>
+      </div>
+      {!section && (pages[path] || (path === "/radar" && radarResult)) && (
+        <div className="mobile-page-header">
+          <PageHeader
+            title={path === "/radar" ? "Casos parecidos" : pages[path][0]}
+            to={pages[path]?.[1]}
+            back={path === "/radar" ? onRadarBack : undefined}
+          />
         </div>
-      </header>
-      <nav className="mobile-nav" aria-label="Herramientas">
-        {[
-          ["/", "Inicio", House],
-          ["/antes-de-pagar", "Antes de pagar", ShieldCheck],
-          ["/verifica", "Verifica", BadgeCheck],
-          ["/radar", "Radar", RadarIcon],
-          ["/ya-he-pagado", "Ya he pagado", FileText],
-        ].map(([path, label, Icon]) => {
-          const I = Icon as typeof House;
-          return (
-            <NavLink
-              key={String(path)}
-              to={String(path) + suffix}
-              end={path === "/"}
-            >
-              <I size={20} />
-              <span>{String(label)}</span>
-            </NavLink>
-          );
-        })}
-      </nav>
+      )}
+      {tabs && (
+        <nav className="mobile-nav" aria-label="Secciones">
+          {[
+            ["/", "Inicio"],
+            ["/comprobar", "Comprobar"],
+            ["/radar", "Radar"],
+            ["/ya-he-pagado", "Ya pagué"],
+          ].map(([to, label]) => {
+            const active =
+              to === "/"
+                ? path === "/"
+                : to === "/comprobar"
+                  ? ["/comprobar", "/verifica", "/fuentes"].includes(path)
+                  : path.startsWith(to);
+            return (
+              <PLink
+                key={to}
+                to={to}
+                className={active ? "active" : ""}
+                aria-current={active ? "page" : undefined}
+              >
+                <span className="tab-icon">
+                  <TabIcon name={label} />
+                </span>
+                <span>{label}</span>
+              </PLink>
+            );
+          })}
+        </nav>
+      )}
     </>
   );
 }
 function Footer() {
+  const route = useLocation();
+  if (route.pathname !== "/") return null;
   return (
     <footer className="footer">
       <div className="container">
-        <div className="footer-top">
-          <PLink className="brand" to="/">
-            <ShieldCheck size={26} />
-            <span>
-              <b>latido</b>
-              <span className="brand-protege">protege</span>
-            </span>
-          </PLink>
-          <p>Juntos, lo pequeño se vuelve grande.</p>
-          <a href="https://latido.ch" target="_blank" rel="noreferrer">
-            Latido.ch
-            <ArrowUpRight size={14} />
-          </a>
-        </div>
-        <nav className="footer-bottom" aria-label="Información del proyecto">
-          <span>Gratuito · Independiente · Sin intermediarios</span>
+        <nav aria-label="Información de Protege">
           {[
-            ["/sobre-protege", "El proyecto"],
-            ["/fuentes", "Fuentes"],
+            ["/sobre-protege", "Cómo funciona"],
             ["/privacidad", "Privacidad"],
             ["/condiciones", "Condiciones"],
             ["/contacto", "Contacto"],
-            ["/admin", "Administración"],
-          ].map(([path, label]) => (
-            <PLink key={path} to={path}>
-              {label}
+            ["/fuentes", "Fuentes oficiales"],
+          ].map(([path, text]) => (
+            <PLink to={path} key={path}>
+              {text}
             </PLink>
           ))}
+          <a href="https://latido.ch">
+            Latido.ch <ArrowUpRight size={16} />
+          </a>
+          <PLink to="/admin">Administración</PLink>
         </nav>
+        <div className="footer-install">
+          <Install />
+        </div>
+        <p>Una iniciativa de Latido.ch · © {new Date().getFullYear()}</p>
       </div>
     </footer>
   );
 }
-const tools = [
-  {
-    path: "/antes-de-pagar",
-    icon: ShieldCheck,
-    label: "Antes de pagar",
-    text: "Una pausa, unas preguntas y las señales que conviene aclarar.",
-    cta: "Evaluar mi oferta",
-    color: "blue",
-  },
-  {
-    path: "/verifica",
-    icon: BadgeCheck,
-    label: "Verifica",
-    text: "Comprueba por tu cuenta la información y prepara qué preguntar.",
-    cta: "Empezar a comprobar",
-    color: "teal",
-  },
-  {
-    path: "/radar",
-    icon: RadarIcon,
-    label: "Radar",
-    text: "Aprende de estadísticas de experiencias con características similares.",
-    cta: "Consultar estadísticas",
-    color: "purple",
-  },
-  {
-    path: "/experiencia",
-    icon: Users,
-    label: "Cuenta tu experiencia",
-    text: "Aporta datos estructurados. Sin relatos ni datos de terceros.",
-    cta: "Aportar mi experiencia",
-    color: "orange",
-  },
-  {
-    path: "/ya-he-pagado",
-    icon: FileText,
-    label: "Ya he pagado",
-    text: "Organiza lo ocurrido y prepara documentos privados en dos idiomas.",
-    cta: "Preparar mis documentos",
-    color: "blue",
-  },
-];
 function Home() {
   return (
     <>
-      <section className="hero protege-hero">
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <span className="eyebrow">
-              <span className="live-dot" />
-              ANTES DE PAGAR, COMPRUEBA.
-            </span>
-            <h1>
-              ¿Te piden dinero
-              <br />
-              para venir a <span>Suiza?</span>
-            </h1>
-            <p className="hero-lead">
-              Tu próximo paso merece una decisión informada.
-            </p>
-            <p className="hero-description">
-              Comprueba los riesgos de una oferta antes de pagar. Si ya has
-              tenido un problema, descubre cómo actuar.
-            </p>
-            <div className="button-row">
-              <PLink to="/antes-de-pagar" className="button primary">
-                Todavía no he pagado
-                <ArrowRight size={18} />
-              </PLink>
-              <PLink to="/ya-he-pagado" className="button secondary">
-                Ya he pagado
-                <FileText size={17} />
-              </PLink>
-            </div>
-            <div className="hero-trust">
-              <span>
-                <Check size={14} />
-                Gratuito
-              </span>
-              <span>
-                <Check size={14} />
-                Sin intermediarios
-              </span>
-              <span>
-                <Check size={14} />
-                Tus datos, bajo tu control
-              </span>
-            </div>
+      <section className="home-hero">
+        <div className="container home-hero-grid">
+          <div>
+            <h1>¿Te piden dinero para venir a Suiza?</h1>
+            <p>Compruébalo antes de pagar.</p>
           </div>
-          <div className="hero-art" aria-hidden="true">
-            <div className="orbit orbit-one" />
-            <div className="orbit orbit-two" />
-            <div className="orbit orbit-three" />
-            <div className="shield-disc">
-              <ShieldCheck size={132} strokeWidth={1.3} />
-            </div>
-            <div className="floating-note note-one">
-              <span className="mini-icon teal-bg">
-                <BadgeCheck size={22} />
-              </span>
-              <div>
-                <b>Comprueba antes de confiar.</b>
-                <small>Fuentes oficiales, decisiones propias.</small>
-              </div>
-            </div>
-            <div className="floating-note note-two">
-              <span className="mini-icon blue-bg">
-                <LockKeyhole size={21} />
-              </span>
-              <div>
-                <b>Tu historia sigue siendo tuya.</b>
-                <small>Documentos privados en tu dispositivo.</small>
-              </div>
-            </div>
-            <span className="art-dot art-dot-one" />
-            <div className="art-caption">
-              <Heart size={13} />
-              El efecto Latido: información que cuida.
-            </div>
+          <div className="hero-choices">
+            <PLink className="link-row hero-choice" to="/antes-de-pagar">
+              <LinkRow
+                icon="pagar"
+                title="Todavía no he pagado"
+                text="Revisa la oferta en 2 minutos"
+              />
+            </PLink>
+            <PLink
+              className="link-row hero-choice alternate"
+              to="/ya-he-pagado"
+            >
+              <LinkRow
+                icon="expediente"
+                title="Ya he pagado"
+                text="Te decimos qué hacer ahora"
+              />
+            </PLink>
           </div>
         </div>
       </section>
-      <div className="container reassurance">
-        <span>
-          <ShieldCheck size={22} />
-          No necesitas una cuenta para empezar.
-        </span>
-        <span>
-          <LockKeyhole size={20} />
-          El generador no sube tus datos ni tus archivos.
-        </span>
-      </div>
-      <section className="container section">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">COMPRUEBA. ENTIENDE. DECIDE.</span>
-            <h2>
-              Cinco herramientas.
-              <br />
-              Tú eliges por dónde empezar.
-            </h2>
+      <div className="container home-content">
+        <section className="home-tools">
+          <h2>Otras herramientas</h2>
+          <div className="tool-list">
+            {[
+              [
+                "/comprobar",
+                "verifica",
+                "Verifica una empresa",
+                "Dónde comprobar que existe",
+              ],
+              ["/radar", "radar", "Radar", "Qué les pasó a otras personas"],
+              [
+                "/experiencia",
+                "cuenta",
+                "Cuenta tu experiencia",
+                "Ayuda a otras personas",
+              ],
+            ].map(([to, icon, title, text]) => (
+              <PLink className="link-row" to={to} key={to}>
+                <LinkRow icon={icon} title={title} text={text} />
+              </PLink>
+            ))}
           </div>
-          <p>
-            Sin IA. Sin listas negras.
-            <br />
-            Con información y comunidad.
-          </p>
-        </div>
-        <div className="tools-grid five-tools">
-          {tools.map((t, i) => (
-            <PLink key={t.path} to={t.path} className="tool-card">
-              <div className="tool-top">
-                <span className={`icon-box ${t.color}-bg`}>
-                  <t.icon size={24} />
-                </span>
-                <span className="tool-number">0{i + 1}</span>
-              </div>
-              <h3>{t.label}</h3>
-              <p>{t.text}</p>
-              <span className="text-link">
-                {t.cta}
-                <ArrowRight size={15} />
-              </span>
-            </PLink>
+        </section>
+        <div className="home-values">
+          {["Gratis", "Anónimo", "Sin inteligencia artificial"].map((text) => (
+            <span key={text}>
+              <Check size={16} />
+              {text}
+            </span>
           ))}
         </div>
-      </section>
-      <section className="community-section">
-        <div className="container section home-paths">
+        <section className="home-impact">
           <div>
-            <span className="eyebrow">
-              <Heart size={15} />
-              UNA COMUNIDAD QUE SE CUIDA
-            </span>
-            <h2>
-              Lo que tú aprendes
-              <br />
-              puede ayudar a alguien más.
-            </h2>
+            <h2>Juntos, lo pequeño se vuelve grande.</h2>
+            <ColorIcon name="cuenta" size={32} />
             <p>
-              Las aportaciones se convierten en estadísticas protegidas. Sin
-              nombres, sin publicaciones individuales y sin señalar a personas o
-              empresas.
+              Aún reunimos experiencias.{" "}
+              <PLink to="/experiencia">Cuenta la tuya</PLink>
             </p>
-            <PLink to="/experiencia" className="button primary">
-              Quiero compartir mi experiencia
-              <ArrowRight size={16} />
-            </PLink>
           </div>
-          <div className="principles-card">
-            <span className="mini-icon teal-bg">
-              <Users size={24} />
-            </span>
-            <h3>Compartir sin exponer.</h3>
-            <ul>
-              <li>Solo opciones y rangos de importes.</li>
-              <li>Resultados agregados cuando hay muestra suficiente.</li>
-              <li>Control para editar o retirar tu aportación.</li>
-              <li>Sin datos de terceros ni archivos en Radar.</li>
-            </ul>
-            <PLink to="/privacidad" className="text-link">
-              Cómo protegemos los datos
-              <ArrowRight size={15} />
-            </PLink>
-          </div>
-        </div>
-      </section>
-      <section className="container section">
-        <div className="together document-callout">
-          <div>
-            <span className="eyebrow">SI YA HAS PAGADO</span>
-            <h2>
-              Una forma de ordenar
-              <br />
-              lo que ha ocurrido.
-            </h2>
-            <p>
-              Prepara una relación de hechos, una solicitud de devolución, una
-              comunicación al banco o un índice de pruebas. En español y alemán,
-              sin traducción automática y sin enviar nada.
-            </p>
-            <PLink to="/ya-he-pagado" className="button primary">
-              Abrir el asistente privado
-              <ArrowRight size={16} />
-            </PLink>
-          </div>
-          <div className="paper-illustration" aria-hidden="true">
-            <FileText size={48} />
-            <span>
-              ES <i>↔</i> DE
-            </span>
-            <div />
-            <div />
-            <div />
-            <small>
-              <LockKeyhole size={13} />
-              Solo en tu dispositivo
-            </small>
-          </div>
-        </div>
-      </section>
-      <section className="container section faq-section">
-        <span className="eyebrow">LAS COSAS CLARAS</span>
-        <h2>Para que sepas qué esperar.</h2>
-        {[
-          [
-            "¿Protege puede decirme si una oferta es segura?",
-            "No. Ayuda a detectar señales y a hacer comprobaciones, pero no certifica empresas, no atribuye culpabilidad y no calcula probabilidades de fraude.",
-          ],
-          [
-            "¿Qué datos puedo compartir en mi experiencia?",
-            "Solo respuestas estructuradas: servicio, canal, rangos, pago, resultado, devolución y señales. No hay nombres, texto libre, documentos ni muro público.",
-          ],
-          [
-            "¿Dónde se guardan los documentos que preparo?",
-            "Los datos y archivos del asistente permanecen en memoria en tu dispositivo. No se envían a Supabase ni a servicios de traducción. Al recargar se borran; los PDF que descargues los conservas tú.",
-          ],
-          [
-            "¿Se presenta una denuncia o se envía un correo automáticamente?",
-            "No. Tú revisas el documento, confirmas el canal oficial y decides qué hacer. La comunicación de un incidente digital no equivale a una denuncia penal.",
-          ],
-        ].map(([q, a]) => (
-          <details key={q}>
-            <summary>
-              {q}
-              <ChevronDown size={18} />
-            </summary>
-            <p>{a}</p>
-          </details>
-        ))}
-      </section>
+        </section>
+      </div>
     </>
   );
 }
@@ -490,159 +343,18 @@ export function Sources() {
     <div className="container page">
       <PageTitle
         eyebrow="FUENTES Y ORGANISMOS"
-        title="Acude a la fuente. Confirma el canal."
+        title="Organismos y fuentes oficiales"
       >
         Enlaces oficiales revisados para orientarte. Las alternativas no
         determinan de forma definitiva la competencia jurídica.
       </PageTitle>
-      <section className="panel report-form">
-        <h2>¿Dónde puedes empezar?</h2>
-        <div className="form-grid">
-          <label>
-            País de residencia
-            <select
-              value={country}
-              onChange={(e) => setCountry(e.target.value)}
-            >
-              <option value="CH">Suiza</option>
-              <option value="ES">España</option>
-              <option value="otro">Otro país</option>
-            </select>
-          </label>
-          <label>
-            País relacionado con los hechos
-            <select value={place} onChange={(e) => setPlace(e.target.value)}>
-              <option value="CH">Suiza</option>
-              <option value="ES">España</option>
-              <option value="otro">Otro país</option>
-            </select>
-          </label>
-          <label>
-            Servicio
-            <select
-              value={service}
-              onChange={(e) => setService(e.target.value as Service)}
-            >
-              {Object.entries(SERVICES).map(([id, label]) => (
-                <option value={id} key={id}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Tipo de situación
-            <select
-              value={incident}
-              onChange={(e) => setIncident(e.target.value)}
-            >
-              <option value="servicio">Problema contractual</option>
-              <option value="digital">Incidente digital</option>
-              <option value="intermediacion">
-                Posible actividad de intermediación
-              </option>
-            </select>
-          </label>
-          <label>
-            Cantón relacionado
-            <select value={canton} onChange={(e) => setCanton(e.target.value)}>
-              <option value="">No determinado</option>
-              {[
-                "AG",
-                "AI",
-                "AR",
-                "BE",
-                "BL",
-                "BS",
-                "FR",
-                "GE",
-                "GL",
-                "GR",
-                "JU",
-                "LU",
-                "NE",
-                "NW",
-                "OW",
-                "SG",
-                "SH",
-                "SO",
-                "SZ",
-                "TG",
-                "TI",
-                "UR",
-                "VD",
-                "VS",
-                "ZG",
-                "ZH",
-              ].map((c) => (
-                <option key={c}>{c}</option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Idioma preferido
-            <select
-              value={language}
-              onChange={(e) => setLanguage(e.target.value)}
-            >
-              <option value="es">Español</option>
-              <option value="de">Alemán</option>
-              <option value="fr">Francés</option>
-              <option value="it">Italiano</option>
-            </select>
-          </label>
-        </div>
-        <p>
-          Los directorios cantonales y consulares permiten confirmar la oficina
-          concreta. Si no hay una regla específica para tu cantón o idioma,
-          mostramos orientación general.
-        </p>
-      </section>
-      <div className="authority-grid">
-        {authorities.map((a) => (
-          <article className="panel" key={a.id}>
-            <span className="eyebrow">{a.category.replace("_", " ")}</span>
-            <h2>{a.spanish_name}</h2>
-            <p>{a.description}</p>
-            <b>{a.channel}</b>
-            <p>{a.instructions}</p>
-            <small>
-              Idiomas: {a.languages.join(", ")} · Revisado: {a.reviewed_at}
-            </small>
-            <a
-              href={a.website}
-              target="_blank"
-              rel="noreferrer"
-              className="text-link"
-            >
-              Web y canal oficial
-              <ArrowUpRight size={15} />
-            </a>
-            {a.form_url && (
-              <a href={a.form_url} target="_blank" rel="noreferrer">
-                Formulario oficial
-              </a>
-            )}
-            {a.email && (
-              <span>
-                Correo publicado: {a.email}. Confirma si admite este trámite.
-              </span>
-            )}
-          </article>
-        ))}
-      </div>
-      <Notice>
-        Una comunicación de incidente, una denuncia penal, una reclamación
-        contractual y una consulta administrativa son trámites distintos. Para
-        el banco, utiliza un canal de tu entidad que ya conozcas. No se
-        garantiza recuperar una transferencia.
-      </Notice>
       <h2 className="sources-title">Biblioteca de fuentes oficiales</h2>
       <div className="source-grid">
         {catalog.sources
           .filter((s) => s.active)
           .map((s) => (
             <article key={s.id} className="panel">
+              <ColorIcon name={s.id} size={44} />
               <h3>{s.name}</h3>
               <p>{s.description}</p>
               <small>Revisión de enlace: {s.reviewed_at}</small>
@@ -658,6 +370,155 @@ export function Sources() {
             </article>
           ))}
       </div>
+      <details className="authority-options">
+        <summary>Encuentra dónde acudir según tu situación</summary>{" "}
+        <section className="panel report-form">
+          <h2>¿Dónde puedes empezar?</h2>
+          <div className="form-grid">
+            <label>
+              País de residencia
+              <select
+                value={country}
+                onChange={(e) => setCountry(e.target.value)}
+              >
+                <option value="CH">Suiza</option>
+                <option value="ES">España</option>
+                <option value="otro">Otro país</option>
+              </select>
+            </label>
+            <label>
+              País relacionado con los hechos
+              <select value={place} onChange={(e) => setPlace(e.target.value)}>
+                <option value="CH">Suiza</option>
+                <option value="ES">España</option>
+                <option value="otro">Otro país</option>
+              </select>
+            </label>
+            <label>
+              Servicio
+              <select
+                value={service}
+                onChange={(e) => setService(e.target.value as Service)}
+              >
+                {Object.entries(SERVICES).map(([id, label]) => (
+                  <option value={id} key={id}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Tipo de situación
+              <select
+                value={incident}
+                onChange={(e) => setIncident(e.target.value)}
+              >
+                <option value="servicio">Problema contractual</option>
+                <option value="digital">Incidente digital</option>
+                <option value="intermediacion">
+                  Posible actividad de intermediación
+                </option>
+              </select>
+            </label>
+            <label>
+              Cantón relacionado
+              <select
+                value={canton}
+                onChange={(e) => setCanton(e.target.value)}
+              >
+                <option value="">No determinado</option>
+                {[
+                  "AG",
+                  "AI",
+                  "AR",
+                  "BE",
+                  "BL",
+                  "BS",
+                  "FR",
+                  "GE",
+                  "GL",
+                  "GR",
+                  "JU",
+                  "LU",
+                  "NE",
+                  "NW",
+                  "OW",
+                  "SG",
+                  "SH",
+                  "SO",
+                  "SZ",
+                  "TG",
+                  "TI",
+                  "UR",
+                  "VD",
+                  "VS",
+                  "ZG",
+                  "ZH",
+                ].map((c) => (
+                  <option key={c}>{c}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Idioma preferido
+              <select
+                value={language}
+                onChange={(e) => setLanguage(e.target.value)}
+              >
+                <option value="es">Español</option>
+                <option value="de">Alemán</option>
+                <option value="fr">Francés</option>
+                <option value="it">Italiano</option>
+              </select>
+            </label>
+          </div>
+          <p>
+            Los directorios cantonales y consulares permiten confirmar la
+            oficina concreta. Si no hay una regla específica para tu cantón o
+            idioma, mostramos orientación general.
+          </p>
+        </section>
+        <div className="authority-grid">
+          {authorities.map((a) => (
+            <article className="panel" key={a.id}>
+              <ColorIcon name={a.id} size={44} />
+              <span className="eyebrow">{a.category.replace("_", " ")}</span>
+              <h2>{a.spanish_name}</h2>
+              <p>{a.description}</p>
+              <b>{a.channel}</b>
+              <p>{a.instructions}</p>
+              <small>
+                Idiomas: {a.languages.join(", ")} · Revisado: {a.reviewed_at}
+              </small>
+              <a
+                href={a.website}
+                target="_blank"
+                rel="noreferrer"
+                className="text-link"
+              >
+                Web y canal oficial
+                <ArrowUpRight size={15} />
+              </a>
+              {a.form_url && (
+                <a href={a.form_url} target="_blank" rel="noreferrer">
+                  Formulario oficial
+                </a>
+              )}
+              {a.email && (
+                <span>
+                  Correo publicado: {a.email}. Confirma si admite este trámite.
+                </span>
+              )}
+            </article>
+          ))}
+        </div>
+        <Notice>
+          Una comunicación de incidente, una denuncia penal, una reclamación
+          contractual y una consulta administrativa son trámites distintos. Para
+          el banco, utiliza un canal de tu entidad que ya conozcas. No se
+          garantiza recuperar una transferencia.
+        </Notice>
+      </details>
     </div>
   );
 }
@@ -697,7 +558,7 @@ const legalText: Record<
       ],
       [
         "Aportaciones vinculadas a tu cuenta",
-        "Para contribuir necesitas una cuenta Latido con correo confirmado. Guardamos tu identificador de cuenta y respuestas enumeradas: servicio, canal, rango, moneda, pago, resultado, devolución y señales. No son datos completamente anónimos internamente. Otras personas solo acceden a estadísticas protegidas.",
+        "Para contribuir necesitas una cuenta con correo confirmado. Guardamos tu identificador de cuenta y respuestas enumeradas: servicio, canal, rango, moneda, pago, resultado, devolución y señales. No son datos completamente anónimos internamente. Otras personas solo acceden a estadísticas protegidas.",
       ],
       [
         "Editar y retirar",
@@ -709,7 +570,7 @@ const legalText: Record<
       ],
       [
         "Conexiones y almacenamiento técnico",
-        "Se utiliza el sistema Auth de Latido y su almacenamiento de sesión cuando accedes a tu cuenta. Las fuentes y las dependencias visuales se sirven con la aplicación; los enlaces oficiales se abren solo cuando los eliges. No hay analítica publicitaria, grabación de sesiones ni seguimiento de los formularios de Protege. El service worker solo cachea recursos estáticos y una ayuda sin conexión, nunca expedientes.",
+        "El acceso utiliza la infraestructura de autenticación compartida y almacena la sesión cuando accedes a tu cuenta. Las fuentes y las dependencias visuales se sirven con la aplicación; los enlaces oficiales se abren solo cuando los eliges. No hay analítica publicitaria, grabación de sesiones ni seguimiento de los formularios de Protege. El service worker solo cachea recursos estáticos y una ayuda sin conexión, nunca expedientes.",
       ],
       [
         "Limitación estadística y conservación",
@@ -802,7 +663,8 @@ function Information() {
 export default function App() {
   const location = useLocation(),
     { demo } = useProtege(),
-    [online, setOnline] = useState(navigator.onLine);
+    [online, setOnline] = useState(navigator.onLine),
+    [radarResult, setRadarResult] = useState(false);
   useEffect(() => {
     const update = () => setOnline(navigator.onLine);
     addEventListener("online", update);
@@ -821,7 +683,10 @@ export default function App() {
               "/antes-de-pagar": "Comprueba los riesgos de una oferta",
               "/verifica": "Cómo comprobar una oferta o empresa suiza",
               "/radar": "Estadísticas de experiencias similares",
-              "/ya-he-pagado": "Prepara tus documentos privados",
+              "/ya-he-pagado": "Qué hacer ahora",
+              "/ya-he-pagado/pasos": "Prepara tus documentos privados",
+              "/ya-he-pagado/banco": "Qué decir a tu banco",
+              "/comprobar": "Comprueba la oferta",
               "/experiencia": "Comparte una aportación estructurada",
               "/mi-cuenta": "Mi cuenta",
               "/fuentes": "Fuentes y organismos oficiales",
@@ -836,11 +701,18 @@ export default function App() {
       document.head.appendChild(robots);
     }
     robots.content = [
-      "/ya-he-pagado",
+      "/ya-he-pagado/pasos",
+      "/ya-he-pagado/fin",
       "/experiencia",
       "/mi-cuenta",
       "/admin",
       "/acceso",
+      "/entrar",
+      "/crear-cuenta",
+      "/entrar/correo",
+      "/crear-cuenta/correo",
+      "/revisa-tu-correo",
+      "/recuperar-contrasena",
     ].includes(path)
       ? "noindex, nofollow, noarchive"
       : "index, follow";
@@ -866,7 +738,10 @@ export default function App() {
           </a>
         </div>
       )}
-      <Header />
+      <Header
+        radarResult={radarResult}
+        onRadarBack={() => setRadarResult(false)}
+      />
       {!online && (
         <div className="offline-banner" role="status">
           <WifiOff size={16} />
@@ -875,26 +750,46 @@ export default function App() {
         </div>
       )}
       <main id="contenido" tabIndex={-1}>
-        <Suspense
-          fallback={
-            <div className="container page" role="status">
-              Abriendo herramienta…
-            </div>
-          }
-        >
+        <Suspense fallback={<Skeleton />}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/antes-de-pagar" element={<BeforePaying />} />
             <Route path="/verifica" element={<Verify />} />
-            <Route path="/radar" element={<Radar />} />
+            <Route
+              path="/radar"
+              element={
+                <Radar resultView={radarResult} onResultView={setRadarResult} />
+              }
+            />
+            <Route path="/comprobar" element={<Comprobar />} />
+            <Route
+              path="/verifica/preguntas"
+              element={<Verify questionsOnly />}
+            />
             <Route path="/experiencia" element={<ContributionPage />} />
             <Route
               path="/cuenta-tu-experiencia"
               element={<ContributionPage />}
             />
-            <Route path="/ya-he-pagado" element={<Generator />} />
+            <Route path="/ya-he-pagado" element={<PaidStart />} />
+            <Route path="/ya-he-pagado/banco" element={<BankHelp />} />
+            <Route path="/ya-he-pagado/pasos" element={<Generator />} />
+            <Route path="/ya-he-pagado/fin" element={<Generator finished />} />
             <Route path="/mi-cuenta" element={<Account />} />
-            <Route path="/acceso" element={<Account />} />
+            <Route
+              path="/acceso"
+              element={<Navigate replace to={"/entrar" + location.search} />}
+            />
+            {[
+              "/entrar",
+              "/crear-cuenta",
+              "/entrar/correo",
+              "/crear-cuenta/correo",
+              "/revisa-tu-correo",
+              "/recuperar-contrasena",
+            ].map((path) => (
+              <Route key={path} path={path} element={<Access />} />
+            ))}
             <Route path="/mis-experiencias" element={<Account />} />
             <Route path="/fuentes" element={<Sources />} />
             {Object.keys(legalText).map((path) => (

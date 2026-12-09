@@ -92,7 +92,7 @@ export function ProtegeProvider({ children }: { children: ReactNode }) {
     [answers, setAnswers] = useState<Record<string, Answer>>({}),
     [checks, setChecks] = useState<Record<string, string>>({});
   // Never fetch catalog or case content in response to editing the private generator.
-  const privateRoute = route.pathname === "/ya-he-pagado";
+  const privateRoute = route.pathname.startsWith("/ya-he-pagado");
   useEffect(() => {
     if (demo || privateRoute) return;
     let active = true;

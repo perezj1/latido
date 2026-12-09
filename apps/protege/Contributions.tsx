@@ -1,5 +1,15 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, LockKeyhole, Plus, Trash2 } from "lucide-react";
+import { Navigate, useLocation } from "react-router-dom";
+import { Access, GoogleIcon } from "./Access.tsx";
+import {
+  ChoiceField,
+  ColorIcon,
+  Segment,
+  StepHeader,
+  PageHeader,
+  Note,
+} from "./design.tsx";
 import { useAuth } from "./auth.ts";
 import { useProtege, rpc, saveExperience } from "./state.tsx";
 import {
@@ -93,34 +103,12 @@ export function ExperienceForm({
       setBusy(false);
     }
   }
-  if (!authUser && !demoMember)
-    return (
-      <section className="panel access-panel">
-        <LockKeyhole size={36} className="blue" />
-        <h2>Tu cuenta cuida la calidad de las aportaciones.</h2>
-        <p>
-          Necesitas una cuenta Latido con correo confirmado. La aportación no
-          mostrará tu identidad a otros usuarios, pero queda vinculada
-          internamente a tu cuenta.
-        </p>
-        <PLink to="/mi-cuenta" className="button primary">
-          Entrar con Latido
-          <ArrowRight size={16} />
-        </PLink>
-        {demo && (
-          <button
-            className="button secondary"
-            onClick={() => setDemoMember(true)}
-          >
-            Probar con una cuenta ficticia
-          </button>
-        )}
-      </section>
-    );
+  if (!authUser && !demoMember) return <Access origin="/experiencia" />;
   if (done)
     return (
       <section className="panel success-panel">
-        <h2>Gracias por aportar información útil.</h2>
+        <ColorIcon name="ok" size={64} />
+        <h1>Gracias por aportar información útil.</h1>
         <p>
           {demo
             ? "La aportación de prueba solo existe en esta sesión."
@@ -134,141 +122,103 @@ export function ExperienceForm({
     );
   return (
     <section className="panel report-form">
-      <div className="question-meta">
-        <span>Paso {step + 1} de 4</span>
-        <span>Solo respuestas estructuradas</span>
-      </div>
-      <progress value={step + 1} max={4} aria-label="Progreso de aportación" />
+      {step === 3 ? (
+        <PageHeader title="Revisar" back={() => setStep(2)} />
+      ) : (
+        <StepHeader
+          tool="Cuenta tu experiencia"
+          step={step}
+          total={3}
+          title=""
+          back={step ? () => setStep(step - 1) : undefined}
+        />
+      )}
       {step === 0 && (
         <>
-          <h2>El servicio y el contacto.</h2>
-          <label>
-            Tipo de servicio
-            <select
-              value={value.service_type}
-              onChange={(e) =>
-                update(
-                  "service_type",
-                  e.target.value as Experience["service_type"],
-                )
-              }
-            >
-              {catalog.categories
-                .filter((c) => c.active)
-                .map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.label}
-                  </option>
-                ))}
-            </select>
-          </label>
-          <label>
-            Canal de contacto
-            <select
-              value={value.contact_channel}
-              onChange={(e) =>
-                update(
-                  "contact_channel",
-                  e.target.value as Experience["contact_channel"],
-                )
-              }
-            >
-              {Object.entries(CHANNELS).map(([id, label]) => (
-                <option key={id} value={id}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </label>
+          <h1 className="step-heading" tabIndex={-1}>
+            La oferta
+          </h1>
+          <ChoiceField
+            compact
+            label="Tipo de servicio"
+            value={value.service_type}
+            options={catalog.categories
+              .filter((c) => c.active)
+              .map((c) => [c.id, c.label] as [string, string])}
+            onChange={(v) =>
+              update("service_type", v as Experience["service_type"])
+            }
+            icons
+          />
+          <ChoiceField
+            compact
+            label="Canal de contacto"
+            value={value.contact_channel}
+            options={Object.entries(CHANNELS)}
+            onChange={(v) =>
+              update("contact_channel", v as Experience["contact_channel"])
+            }
+          />
           <div className="form-grid">
-            <label>
-              Rango del importe solicitado
-              <select
-                value={value.requested_amount_range}
-                onChange={(e) =>
-                  update(
-                    "requested_amount_range",
-                    e.target.value as Experience["requested_amount_range"],
-                  )
-                }
-              >
-                {Object.entries(RANGES).map(([id, label]) => (
-                  <option key={id} value={id}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Moneda
-              <select
-                value={value.currency}
-                onChange={(e) =>
-                  update("currency", e.target.value as Experience["currency"])
-                }
-              >
-                <option>CHF</option>
-                <option>EUR</option>
-              </select>
-            </label>
+            <ChoiceField
+              compact
+              label="Rango del importe solicitado"
+              value={value.requested_amount_range}
+              options={Object.entries(RANGES)}
+              onChange={(v) =>
+                update(
+                  "requested_amount_range",
+                  v as Experience["requested_amount_range"],
+                )
+              }
+            />
+            <ChoiceField
+              compact
+              label="Moneda"
+              value={value.currency}
+              options={[
+                ["CHF", "CHF"],
+                ["EUR", "EUR"],
+              ]}
+              onChange={(v) => update("currency", v as Experience["currency"])}
+            />
           </div>
         </>
       )}
       {step === 1 && (
         <>
-          <h2>El resultado, con sus matices.</h2>
-          <label>
-            Resultado del servicio
-            <select
-              value={value.service_outcome}
-              onChange={(e) =>
-                update(
-                  "service_outcome",
-                  e.target.value as Experience["service_outcome"],
-                )
-              }
-            >
-              {Object.entries(OUTCOMES).map(([id, label]) => (
-                <option key={id} value={id}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </label>
+          <h1 className="step-heading" tabIndex={-1}>
+            Lo que pasó
+          </h1>
+          <ChoiceField
+            label="Resultado del servicio"
+            value={value.service_outcome}
+            options={Object.entries(OUTCOMES)}
+            onChange={(v) =>
+              update("service_outcome", v as Experience["service_outcome"])
+            }
+          />
           {value.service_outcome !== "no_contrato" &&
             value.requested_amount_range !== "cero" && (
-              <label>
-                ¿Llegaste a pagar?
-                <select
-                  value={value.payment_made ? "yes" : "no"}
-                  onChange={(e) =>
-                    update("payment_made", e.target.value === "yes")
-                  }
-                >
-                  <option value="no">No</option>
-                  <option value="yes">Sí</option>
-                </select>
-              </label>
+              <Segment
+                label="¿Llegaste a pagar?"
+                value={value.payment_made ? "yes" : "no"}
+                options={[
+                  ["yes", "Sí"],
+                  ["no", "No"],
+                ]}
+                onChange={(v) => update("payment_made", v === "yes")}
+              />
             )}
           {value.payment_made && (
-            <label>
-              Resultado de la devolución
-              <select
-                value={value.refund_outcome}
-                onChange={(e) =>
-                  update(
-                    "refund_outcome",
-                    e.target.value as Experience["refund_outcome"],
-                  )
-                }
-              >
-                {Object.entries(REFUNDS).map(([id, label]) => (
-                  <option key={id} value={id}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <ChoiceField
+              label="Resultado de la devolución"
+              value={value.refund_outcome}
+              options={Object.entries(REFUNDS)}
+              onChange={(v) =>
+                update("refund_outcome", v as Experience["refund_outcome"])
+              }
+            />
           )}
           <Notice>
             El servicio y la devolución son variables independientes. No se
@@ -278,7 +228,9 @@ export function ExperienceForm({
       )}
       {step === 2 && (
         <>
-          <h2>¿Qué señales experimentaste?</h2>
+          <h1 className="step-heading" tabIndex={-1}>
+            ¿Qué señales experimentaste?
+          </h1>
           <p>Puedes seleccionar varias o ninguna.</p>
           <div className="signal-grid">
             {catalog.signals
@@ -305,76 +257,103 @@ export function ExperienceForm({
       )}
       {step === 3 && (
         <>
-          <h2>Revisa antes de compartir.</h2>
-          <dl className="contribution-preview">
-            <dt>Servicio</dt>
-            <dd>{SERVICES[value.service_type]}</dd>
-            <dt>Canal</dt>
-            <dd>{CHANNELS[value.contact_channel]}</dd>
-            <dt>Importe</dt>
-            <dd>
-              {RANGES[value.requested_amount_range]} {value.currency}
-            </dd>
-            <dt>Pago realizado</dt>
-            <dd>{value.payment_made ? "Sí" : "No"}</dd>
-            <dt>Servicio</dt>
-            <dd>{OUTCOMES[value.service_outcome]}</dd>
-            <dt>Devolución</dt>
-            <dd>{REFUNDS[value.refund_outcome]}</dd>
-            <dt>Señales</dt>
-            <dd>
-              {value.signals
-                .map((s) => SIGNALS[s as keyof typeof SIGNALS])
-                .join(", ") || "Ninguna indicada"}
-            </dd>
-          </dl>
+          <h1 className="step-heading" tabIndex={-1}>
+            Revisa y envía
+          </h1>
+          <div className="contribution-preview review-rows">
+            <div>
+              <span>
+                <b>La oferta</b>
+                <p>
+                  {SERVICES[value.service_type]} ·{" "}
+                  {CHANNELS[value.contact_channel]} ·{" "}
+                  {RANGES[value.requested_amount_range]} {value.currency}
+                </p>
+              </span>
+              <button className="text-link" onClick={() => setStep(0)}>
+                Cambiar
+              </button>
+            </div>
+            <div>
+              <span>
+                <b>Qué pasó</b>
+                <p>
+                  {value.payment_made ? "Pagué" : "No pagué"} ·{" "}
+                  {OUTCOMES[value.service_outcome]} ·{" "}
+                  {REFUNDS[value.refund_outcome]}
+                </p>
+              </span>
+              <button className="text-link" onClick={() => setStep(1)}>
+                Cambiar
+              </button>
+            </div>
+            <div>
+              <span>
+                <b>Señales</b>
+                <p>
+                  {value.signals
+                    .map((id) => SIGNALS[id as keyof typeof SIGNALS])
+                    .join(", ") || "Ninguna indicada"}
+                </p>
+              </span>
+              <button className="text-link" onClick={() => setStep(2)}>
+                Cambiar
+              </button>
+            </div>
+          </div>
+          <Note privacy>
+            No se envía tu nombre, ni empresas, teléfonos o documentos.
+          </Note>
           <label className="check-option">
             <input
               type="checkbox"
               checked={value.personal_confirmed}
               onChange={(e) => update("personal_confirmed", e.target.checked)}
             />
-            Confirmo que es una experiencia personal y acepto que se use para
-            estadísticas protegidas vinculadas internamente a mi cuenta.
+            Es mi experiencia y acepto que se use en estadísticas anónimas.
           </label>
-          <label className="check-option">
-            <input
-              type="checkbox"
-              checked={!!value.distinct_case_confirmed}
-              onChange={(e) =>
-                update("distinct_case_confirmed", e.target.checked)
-              }
-            />
-            Si ya aporté otra experiencia similar hoy, confirmo que esta
-            corresponde a un caso distinto.
-          </label>
+          <details>
+            <summary>¿Ya contaste otro caso parecido hoy?</summary>{" "}
+            <label className="check-option">
+              <input
+                type="checkbox"
+                checked={!!value.distinct_case_confirmed}
+                onChange={(e) =>
+                  update("distinct_case_confirmed", e.target.checked)
+                }
+              />
+              Si ya aporté otra experiencia similar hoy, confirmo que esta
+              corresponde a un caso distinto.
+            </label>
+          </details>
           <Notice>
             No se publicarán aportaciones individuales. No incluyas datos de
             terceros: este formulario no admite texto libre ni adjuntos.
           </Notice>
         </>
       )}
-      {error && <Notice danger>{error}</Notice>}
+      {error && (
+        <Notice danger>
+          {error}
+          <button className="text-link" onClick={() => setError("")}>
+            Reintentar
+          </button>
+        </Notice>
+      )}
+
       {step < 3 ? (
         <StepActions
           back={step ? () => setStep((s) => s - 1) : undefined}
           next={() => setStep((s) => s + 1)}
         />
       ) : (
-        <div className="button-row">
-          <button className="button secondary" onClick={() => setStep(2)}>
-            Anterior
-          </button>
+        <div className="question-actions">
           <button
             disabled={busy || !value.personal_confirmed}
             className="button primary"
             onClick={save}
           >
-            {busy
-              ? "Guardando…"
-              : id
-                ? "Guardar cambios"
-                : "Confirmar aportación"}
+            {busy ? "Guardando…" : id ? "Guardar cambios" : "Enviar"}
           </button>
         </div>
       )}
@@ -382,27 +361,24 @@ export function ExperienceForm({
   );
 }
 export function ContributionPage() {
+  const { authUser } = useAuth(),
+    { demoMember } = useProtege();
   return (
-    <div className="container page form-page">
-      <PageTitle
-        eyebrow="CUENTA TU EXPERIENCIA"
-        title="Una experiencia. Un aprendizaje compartido."
-      >
-        Solo opciones y rangos. Sin nombres, teléfonos, relatos, documentos ni
-        publicaciones contra terceros.
-      </PageTitle>
+    <div
+      className={
+        authUser || demoMember ? "container page form-page step-page" : ""
+      }
+    >
       <ExperienceForm />
     </div>
   );
 }
 export function Account() {
-  const { authUser, loading, signIn, signInWithGoogle, signOut } = useAuth(),
+  const { authUser, loading, signOut } = useAuth(),
     { demo, demoMember, setDemoMember, demoRows, setDemoRows } = useProtege(),
     [rows, setRows] = useState<OwnExperience[]>([]),
     [editing, setEditing] = useState<OwnExperience | null>(null),
     [revision, setRevision] = useState(0),
-    [email, setEmail] = useState(""),
-    [password, setPassword] = useState(""),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
   useEffect(() => {
@@ -422,92 +398,25 @@ export function Account() {
   const displayed = demo
     ? demoRows.filter((r) => !r.id.startsWith("synthetic-"))
     : rows;
+  if (loading && !demo)
+    return (
+      <div className="container page skeleton" role="status">
+        Cargando tu cuenta…
+        <i />
+        <i />
+      </div>
+    );
+  if (!authUser && !demoMember)
+    return <Navigate replace to={"/entrar" + (demo ? "?demo=1" : "")} />;
   return (
     <div className="container page form-page">
-      <PageTitle
-        eyebrow="TU CUENTA LATIDO"
-        title={
-          authUser || demoMember
-            ? "Tus aportaciones, bajo tu control."
-            : "La misma cuenta. Un espacio para cuidarnos."
-        }
-      >
-        Las sesiones de cada dominio son independientes. Puedes usar tus
-        credenciales habituales de Latido.
-      </PageTitle>
+      {!editing && (
+        <PageTitle eyebrow="MI CUENTA" title="Mi cuenta">
+          {authUser?.email || "Cuenta ficticia · Datos de prueba"}
+        </PageTitle>
+      )}
       {error && <Notice danger>{error}</Notice>}
-      {!authUser && !demoMember ? (
-        <form
-          className="panel report-form"
-          onSubmit={async (e) => {
-            e.preventDefault();
-            setBusy(true);
-            setError("");
-            try {
-              const { error } = await signIn({ email, password });
-              if (error)
-                setError("No se pudo iniciar sesión. Revisa las credenciales.");
-            } catch {
-              setError("No se pudo conectar.");
-            } finally {
-              setBusy(false);
-            }
-          }}
-        >
-          <label>
-            Correo electrónico
-            <input
-              type="email"
-              autoComplete="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-          </label>
-          <label>
-            Contraseña
-            <input
-              type="password"
-              autoComplete="current-password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </label>
-          <button className="button primary" disabled={busy}>
-            Entrar con mi cuenta Latido
-          </button>
-          <button
-            type="button"
-            className="button secondary"
-            disabled={busy}
-            onClick={async () => {
-              try {
-                const { error } = await signInWithGoogle({
-                  redirectTo: `${location.origin}/mi-cuenta`,
-                });
-                if (error) setError("No se pudo abrir Google.");
-              } catch {
-                setError("No se pudo conectar con Google.");
-              }
-            }}
-          >
-            Continuar con Google
-          </button>
-          <a href="https://latido.ch/auth" rel="noreferrer" target="_blank">
-            Crear cuenta o recuperar contraseña en Latido
-          </a>
-          {demo && (
-            <button
-              type="button"
-              className="text-link"
-              onClick={() => setDemoMember(true)}
-            >
-              Probar con una cuenta ficticia
-            </button>
-          )}
-        </form>
-      ) : editing ? (
+      {editing ? (
         <>
           <ExperienceForm
             key={editing.id}
@@ -530,6 +439,7 @@ export function Account() {
         </>
       ) : (
         <>
+          <h2>Mis experiencias aportadas</h2>
           <PLink to="/experiencia" className="button primary">
             Añadir experiencia
             <Plus size={16} />
@@ -594,6 +504,118 @@ export function Account() {
             real. Al editar o retirar tu aportación, se excluirá o actualizará
             en el siguiente cálculo publicado.
           </Notice>
+          <section className="panel account-section">
+            <h2>Formas de entrar</h2>
+            <p>Tu correo nunca se muestra a otras personas.</p>
+            {["Google", "Latido", "Correo"].map((method) => {
+              const provider =
+                method === "Google"
+                  ? "google"
+                  : method === "Correo"
+                    ? "email"
+                    : "latido";
+              const connected =
+                !!authUser?.identities?.some((i) => i.provider === provider) ||
+                (demo && method === "Correo");
+              return (
+                <div className="account-method" key={method}>
+                  {method === "Google" ? (
+                    <GoogleIcon />
+                  ) : (
+                    <ColorIcon
+                      name={method === "Latido" ? "escudo" : "carta"}
+                      size={28}
+                    />
+                  )}
+                  <span>{method}</span>
+                  <small>{connected ? "Conectada" : "No conectada"}</small>
+                </div>
+              );
+            })}
+            <small className="field-help">
+              Las nuevas conexiones de acceso aún no están disponibles.
+            </small>
+          </section>
+          <section className="panel account-section">
+            <h2>Tus datos</h2>
+            <div className="option-list">
+              <button
+                className="button secondary"
+                onClick={() => {
+                  const blob = new Blob(
+                    [
+                      JSON.stringify(
+                        {
+                          email: authUser?.email || null,
+                          aportaciones: displayed,
+                        },
+                        null,
+                        2,
+                      ),
+                    ],
+                    { type: "application/json" },
+                  );
+                  const url = URL.createObjectURL(blob);
+                  const a = document.createElement("a");
+                  a.href = url;
+                  a.download = "mis-datos-protege.json";
+                  a.click();
+                  setTimeout(() => URL.revokeObjectURL(url), 1000);
+                }}
+              >
+                Descargar mis datos
+              </button>
+              <button
+                className="text-link"
+                disabled={busy || !displayed.length}
+                onClick={async () => {
+                  if (
+                    !window.confirm(
+                      "¿Eliminar todas tus aportaciones? Se excluirán de las próximas publicaciones estadísticas.",
+                    )
+                  )
+                    return;
+                  setBusy(true);
+                  try {
+                    if (demo)
+                      setDemoRows((rs) =>
+                        rs.filter((r) => r.id.startsWith("synthetic-")),
+                      );
+                    else
+                      for (const row of displayed)
+                        await rpc("protege_delete_experience", {
+                          p_id: row.id,
+                        });
+                  } catch (e) {
+                    setError((e as Error).message);
+                  } finally {
+                    setRevision((r) => r + 1);
+                    setBusy(false);
+                  }
+                }}
+              >
+                Eliminar mis aportaciones
+              </button>
+            </div>
+            <p className="field-help">
+              Los documentos y expedientes no se guardan en tu cuenta.
+            </p>
+            <PLink to="/privacidad" className="text-link">
+              Configuración y privacidad
+            </PLink>
+          </section>
+          <section className="panel account-section">
+            <h2>Ajustes</h2>
+            <label>
+              Idioma de la aplicación
+              <select value="es" onChange={() => {}}>
+                <option value="es">Español</option>
+                <option disabled>Deutsch (próximamente)</option>
+                <option disabled>Français (próximamente)</option>
+                <option disabled>Italiano (próximamente)</option>
+              </select>
+            </label>
+          </section>
           <button
             className="button secondary"
             onClick={() => (demo ? setDemoMember(false) : signOut())}

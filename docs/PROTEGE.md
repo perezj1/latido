@@ -1,9 +1,17 @@
-# Latido Protege v2
+# Latido Protege · diseño claro
 
-Implementación local del documento «IMPLEMENTACIÓN COMPLETA DE LATIDO PROTEGE».
-Rama `protege`, sin commits ni push. No se han ejecutado despliegues, cambios DNS,
-migraciones remotas o modificaciones de registros de usuarios. `main` permanece
-en `cb2022578218c5c027fc33e5c85b455535797d50`.
+Implementación en la rama `protege` del diseño de `apps/protege/DISENO.md` y
+`apps/protege/disenos/protege.html`, actualizado el 9 de diciembre de 2026.
+El usuario autorizó guardar y subir esta versión exclusivamente a `protege`.
+No se han aplicado migraciones remotas, creado usuarios de producción, cambiado
+Auth compartido, proveedores, puentes, DNS ni desplegado el dominio.
+
+**Pendiente de autorización:** las cuentas propias no pueden activarse todavía.
+El trigger actual crea un perfil de Latido para cualquier alta. Las nuevas altas,
+Google y el puente Latido permanecen bloqueados; la interfaz se puede recorrer
+con una cuenta ficticia en desarrollo. El acceso por contraseña para cuentas
+existentes se conserva. Detalle y cambios necesarios en
+[DISENO-IMPLEMENTACION.md](../apps/protege/DISENO-IMPLEMENTACION.md).
 
 ## Ejecutar y compilar
 
@@ -32,27 +40,29 @@ descargados permanecen bajo control del usuario.
 ## Arquitectura y archivos
 
 React/TypeScript estricto/Vite en `apps/protege`. Se reutilizan el cliente
-Supabase, `AuthProvider`, almacenamiento Auth, Poppins y tokens de marca de Latido.
+Supabase, `AuthProvider` y almacenamiento Auth. El sistema visual usa Inter para
+texto, Poppins para títulos y los recursos de color del diseño.
 Se revisó la referencia de Suizamente y su puente, sin cambiar sus orígenes ni
 compartir automáticamente sesiones. Las mismas credenciales funcionan en ambos
 dominios, con sesiones independientes. No se pasan tokens por URL.
 
-| Archivos | Función |
-| --- | --- |
-| `main.tsx`, `App.tsx`, `ui.tsx` | Entrada, rutas, portada, componentes, SEO y páginas informativas |
-| `domain.ts`, `content.ts` | Tipos, enumeraciones, validación, reglas, fuentes y catálogo inicial |
-| `state.tsx`, `auth.ts` | Estado temporal, RPC y frontera tipada con Auth de Latido |
-| `Prevention.tsx` | Antes de pagar, Verifica y Radar |
-| `Contributions.tsx` | Aportación estructurada, cuenta, edición y retirada |
-| `Generator.tsx`, `documents.ts` | Asistente privado, hechos ES/DE, PDF e impresión |
-| `AdminPanel.tsx`, `admin.css` | Catálogos, organismos, plantillas, umbrales y métricas |
-| `style.css`, `v2.css` | Diseño, móvil y hoja de impresión |
-| `vite.config.js`, `tsconfig.json`, `package.json`, `vercel.json` | Build/hosting independientes |
-| `assets/` | Noto Sans local y licencia OFL |
-| `public/protege/` en la raíz | Iconos, manifest, worker, ayuda offline, robots y sitemap |
-| `supabase/protege.sql`, `protege_content.sql` | Esquema, RPC, permisos y semillas |
-| `scripts/generate-protege-content.mjs` | Generación reproducible del catálogo SQL |
-| `scripts/test-protege*.mjs` | Pruebas de lógica, SQL, PDF, navegador y PWA |
+| Archivos                                                         | Función                                                                 |
+| ---------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `main.tsx`, `App.tsx`, `ui.tsx`, `design.tsx`, `design.css`      | Entrada, marco, rutas, portada, componentes, SEO y páginas informativas |
+| `Access.tsx`                                                     | Acceso, validación visual y demostración; altas reales bloqueadas       |
+| `domain.ts`, `content.ts`                                        | Tipos, enumeraciones, validación, reglas, fuentes y catálogo inicial    |
+| `state.tsx`, `auth.ts`                                           | Estado temporal, RPC y frontera tipada con Auth de Latido               |
+| `Prevention.tsx`                                                 | Antes de pagar, Verifica y Radar                                        |
+| `Contributions.tsx`                                              | Aportación estructurada, cuenta, edición y retirada                     |
+| `Generator.tsx`, `documents.ts`                                  | Asistente privado, hechos ES/DE, PDF e impresión                        |
+| `AdminPanel.tsx`, `admin.css`                                    | Catálogos, organismos, plantillas, umbrales y métricas                  |
+| `style.css`, `design.css`                                        | Base, tokens, componentes, responsive e impresión; `v2.css` se retiró   |
+| `vite.config.js`, `tsconfig.json`, `package.json`, `vercel.json` | Build/hosting independientes                                            |
+| `assets/`                                                        | Noto Sans local y licencia OFL                                          |
+| `public/protege/` en la raíz                                     | Iconos, manifest, worker, ayuda offline, robots y sitemap               |
+| `supabase/protege.sql`, `protege_content.sql`                    | Esquema, RPC, permisos y semillas                                       |
+| `scripts/generate-protege-content.mjs`                           | Generación reproducible del catálogo SQL                                |
+| `scripts/test-protege*.mjs`                                      | Pruebas de lógica, SQL, PDF, navegador y PWA                            |
 
 Latido incorpora la entrada de administración y la entrada al build general. Su
 routing Vercel se conserva: el futuro proyecto independiente usa el vercel.json
@@ -62,18 +72,20 @@ compatibles de seguridad para las vulnerabilidades detectadas por npm.
 
 ## Herramientas
 
-**Antes de pagar:** seis servicios; preguntas adaptadas, «Sí», «No», «No lo sé» y
+**Antes de pagar:** tres pasos (oferta, solicitudes y comprobaciones), seis servicios; preguntas adaptadas, «Sí», «No», «No lo sé» y
 «No procede» donde corresponde. Reglas con categorías, activación, nivel de
 atención, explicación, recomendación, fuente, fecha y estado. Separación entre
 señales y comprobaciones pendientes. Sin IA, probabilidades ni certificados. Las
 respuestas se procesan localmente; solo características no identificativas pasan
 a Verifica/Radar.
 
-**Verifica:** seis categorías y estados pendiente/comprobada por el usuario/no
-aplicable. Mensaje dinámico para los puntos pendientes. El usuario abre las
+**Verifica:** las seis categorías se eligen en `/comprobar`;
+`/verifica?tipo=<id>` abre directamente sus comprobaciones. Conserva los estados
+pendiente/comprobada por el usuario/no aplicable (este último en Otras opciones).
+`/verifica/preguntas` genera el mensaje con chips y copia fija abajo. Mensaje dinámico para los puntos pendientes. El usuario abre las
 fuentes y envía el mensaje personalmente. Progreso solo en memoria.
 
-**Experiencia:** cuatro pasos, sin texto libre ni archivos. Servicio, canal,
+**Experiencia:** tres pasos de preguntas y revisión final, sin texto libre ni archivos. Servicio, canal,
 rango, moneda, pago, resultado, devolución y señales. La devolución es
 independiente del resultado y no puede declararse dinero recuperado sin pago.
 Cuenta con email confirmado, verificación de bloqueo y confirmación personal
@@ -96,9 +108,11 @@ invalida los snapshots y mantiene el intervalo de republicación. Estas medidas
 reducen inferencias, pero no garantizan anonimización absoluta ni constituyen
 privacidad diferencial.
 
-**Ya he pagado:** once pasos para situación, datos opcionales, prestador,
-servicio, pagos, resultado, reclamaciones, pruebas, documento, vista previa y
-siguientes pasos. Todo en memoria, sin login obligatorio ni subidas. Los céntimos
+**Ya he pagado:** sección `/ya-he-pagado`, ayuda urgente
+`/ya-he-pagado/banco`, ocho pasos en `/ya-he-pagado/pasos` y final voluntario
+`/ya-he-pagado/fin`. Los pasos son qué pasó, tus datos, quién te cobró, el pago,
+después del pago, pruebas, documentos y dónde acudir. La vista previa abre desde
+la lista de documentos. ES y DE aparecen juntos en escritorio. Todo en memoria, sin login obligatorio ni subidas. Los céntimos
 se calculan como enteros; abonado, recuperado y pendiente se separan por moneda.
 
 Siete documentos ES/DE: relación de hechos, incidente digital, solicitud de
@@ -193,20 +207,20 @@ No se afirma riesgo jurídico cero ni exclusión total de responsabilidad.
 
 ## Vercel y dominio futuro
 
-| Ajuste | Valor |
-| --- | --- |
-| Proyecto | `latido-protege` |
-| Root Directory | `apps/protege` |
-| Node | `22.x` |
-| Install Command | `npm --prefix ../.. ci` |
-| Build Command | `npm run build` |
-| Output Directory | `dist` |
+| Ajuste                                    | Valor                                         |
+| ----------------------------------------- | --------------------------------------------- |
+| Proyecto                                  | `latido-protege`                              |
+| Root Directory                            | `apps/protege`                                |
+| Node                                      | `22.x`                                        |
+| Install Command                           | `npm --prefix ../.. ci`                       |
+| Build Command                             | `npm run build`                               |
+| Output Directory                          | `dist`                                        |
 | Incluir archivos fuera del Root Directory | Activado, para dependencias y src compartidos |
-| Variables públicas | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` |
+| Variables públicas                        | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` |
 
-Nunca poner claves service role en VITE_*. En local se reutiliza .env.local de la
-raíz. La allowlist Auth debe incluir `https://protege.latido.ch/mi-cuenta` y, para
-pruebas, `http://localhost:8080/mi-cuenta`.
+Nunca poner claves service role en VITE\_\*. En local se reutiliza .env.local de la
+raíz. La configuración de redirecciones se revisará únicamente tras autorizar el
+aislamiento de cuentas y el puente. No se ha ampliado ninguna allowlist.
 
 Solo tras autorización: crear el proyecto, comprobar staging, asociar
 protege.latido.ch y aplicar el DNS que indique Vercel. No tocar el dominio ni el
@@ -218,43 +232,43 @@ estáticos y ayuda offline, nunca Supabase, expedientes ni documentos. PDF y
 fuentes de documentos se cargan bajo demanda. Salida independiente:
 `apps/protege/dist/index.html`; el build compartido de Latido también compila.
 
-## Validación realizada
+## Navegación y diseño
 
-- TypeScript estricto; build independiente y build Latido/prerender: correctos.
-- `npm run test:protege`: reglas/categorías, enumeraciones y campos prohibidos,
-  monedas, 14 PDF bilingües y PDF largo, anexos pasivos/originales intactos,
-  migración repetida, RLS, correo confirmado, duplicados, edición/baja, cuotas
-  que sobreviven a borrados, supresión complementaria, snapshots y límites.
-- `npm run test:protege:browser`: cinco herramientas, condiciones, mensajes,
-  Radar, alta/edición/baja, dos descargas PDF, impresión, transferencia segura,
-  borrado y 360/390/768/1440 px. Sin errores de ejecución ni escrituras remotas.
-- Marcadores privados ausentes de URLs/cuerpos de red, localStorage y
-  sessionStorage. HTML malicioso se muestra como texto; no se ejecuta.
-- PDFs extraídos/renderizados y revisados visualmente, con acentos ES/DE.
-- `npm run test:protege:pwa`: manifest, PNG, worker/scope, instalación según
-  Chromium y ayuda offline correctos.
-- Auth y PWA Latido: pruebas correctas, incluyendo Chromium y WebKit.
-- Puente Suizamente: unidad y navegador con build real y datos sintéticos,
-  sin transferencia de refresh tokens. Su test derivó la clave de almacenamiento
-  del proyecto configurado en vez de asumir una clave placeholder fija.
-- Lint de Latido y auditoría npm correctos; sin vulnerabilidades conocidas
-  comunicadas por la auditoría tras parches compatibles.
+En móvil hay cuatro pestañas: Inicio, Comprobar, Radar y Ya pagué. Solo aparecen
+en las secciones y sus páginas permitidas. Acceso, cuenta, Preguntas y asistentes
+no las muestran. Desde 768 px las sustituye la cabecera de escritorio. El pie
+largo y la instalación están en Inicio; no hay menú de hamburguesa.
 
-Resultados sintéticos: `output/protege/`. No se ha probado Auth/PostgREST contra
-producción. Debe comprobarse staging después de instalar las migraciones. No
-existe build independiente de Suizamente en esta rama base: se ha validado su
-puente y no se han modificado sus archivos.
+Las páginas llevan Atrás; los pasos, Atrás y X arriba y un único botón fijo abajo.
+La X vuelve a la sección correspondiente y confirma la salida del expediente si
+contiene datos escritos. Salir conserva la memoria mientras la app siga abierta;
+recargar o Borrar sesión la elimina. Campos adicionales conservados, diferencias
+necesarias con la maqueta y autorización pendiente se detallan en
+[DISENO-IMPLEMENTACION.md](../apps/protege/DISENO-IMPLEMENTACION.md).
 
-La finalización técnica local no autoriza el lanzamiento público. La implementación
-se completó sin commits ni push. El usuario autorizó posteriormente guardar y
-subir el estado actual exclusivamente a la rama `protege`.
+## Validación de esta versión
 
-El nuevo `apps/protege/DISENO.md` y los recursos de `apps/protege/disenos/` se
-incluyen como referencia. Su adaptación visual y de acceso todavía no está
-implementada en esta versión.
+- `npm run typecheck:protege`.
+- `npm run test:protege`: reglas, esquema cerrado, aritmética por moneda,
+  14 PDF bilingües y uno largo, anexos, RLS, duplicados, cuotas y Radar protegido.
+- `npm run test:protege:browser`: navegación, tres resultados de riesgo,
+  comprobaciones/mensaje, Radar, aportaciones y edición/borrado, ocho pasos,
+  descarga ES/DE, impresión, XSS, transferencia permitida y ausencia del marcador
+  privado en red, URL, localStorage y sessionStorage. Registro y recuperación
+  solo simulados; verifica que las altas reales y OAuth no se ejecutan.
+- `npm run test:protege:pwa`: manifest, iconos, worker independiente, scope,
+  instalación en Chromium y ayuda offline.
+- `npm run build:protege` y `npm run build` (incluye prerender de Latido).
+- `python scripts/check-protege-pdfs.py`: 18 PDF sintéticos, 25 páginas A4,
+  texto y límites válidos, incluida la impresión desde la nueva interfaz.
+- `node scripts/capture-protege-design.mjs`: 180 comparaciones de pantallas,
+  a 390×844, 375×667, 768×844 y 1280×900; una h1 y sin desbordamientos laterales.
+  Ver `output/protege/diseno-claro/index.html`. La demo conserva su banner;
+  los textos de los PDF y las opciones adicionales no se sustituyen por ejemplos
+  del diseño. ConLatido no se simula como conexión real.
 
-El importe solicitado se pregunta como rango aparte del importe efectivamente
-pagado: no se deduce uno del otro al preparar una aportación. La administración
-incluye incidencias técnicas estructuradas por área (fuentes, interfaz, Auth,
-estadísticas y PDF), con estado abierta/resuelta y sin datos de personas.
-La orientación de organismos distingue residencia y país de los hechos.
+Los builds conservan el aviso informativo de tamaño de los paquetes PDF/fontkit.
+Los resultados y capturas son locales e ignorados por Git. No se afirma una
+certificación WCAG ni una validación de proveedores Auth en producción. Antes
+del lanzamiento siguen pendientes staging, revisión jurídica/idiomática y la
+revalidación de enlaces oficiales mencionada arriba.
