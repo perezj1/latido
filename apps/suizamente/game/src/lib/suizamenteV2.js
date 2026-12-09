@@ -1,3 +1,4 @@
+import {scheduleSzRead} from './suizamenteReadQueue'
 /* global structuredClone, AbortController, Event, CustomEvent */
 import {supabase,recoverSupabaseSession,invalidateSupabaseSession} from './supabase'
 import {notify} from './suizamenteNotices'
@@ -60,7 +61,7 @@ async function requestSzApi(path, {method='GET',body,fresh=false,priority='auto'
   // Recover discarded iOS sockets and temporary gateway failures quietly. Never
   // replay a mutation: the server might have already committed its transaction.
   const read=async token=>{for(let attempt=0;;attempt++){
-    try{const response=await send(token);if(method!=='GET'||attempt||!navigator.onLine||![500,502,503,504].includes(response.status))return response}
+    try{const response=await send(token);if(method!=='GET'||attempt||!navigator.onLine||Number(response.headers.get('Retry-After'))>0||![500,502,503,504].includes(response.status))return response}
     catch(error){if(method!=='GET'||attempt||!navigator.onLine)throw error}
     await new Promise(resolve=>setTimeout(resolve,200))
   }}
@@ -87,7 +88,8 @@ async function requestSzApi(path, {method='GET',body,fresh=false,priority='auto'
   }
   // The first anonymous response establishes the HttpOnly credential. Serialize
   // anonymous calls so parallel cards/bootstrap requests cannot replace it.
-  const request=session?execute():guestQueue.then(execute)
+  const queued=()=>method==='GET'?scheduleSzRead(()=>{if(reader!==actor){const error=new Error('La cuenta ha cambiado');error.name='AbortError';throw error}return execute()},priority):execute()
+  const request=session?queued():guestQueue.then(queued)
   if(!session)guestQueue=request.catch(()=>{})
   if(method==='GET')pendingReads.set(key,request)
   let committed

@@ -31,5 +31,7 @@ try{
  }
  let calls=0;await request(async()=>{calls++;throw Error('network outcome unknown')});assert.equal(calls,1)
  calls=0;await request(async()=>{calls++;return new Response('gateway failure',{status:502})});assert.equal(calls,1)
+ calls=0;const busy=await request(async()=>{calls++;return Response.json({code:'57014',message:'canceling statement due to statement timeout'},{status:500})});assert.equal(calls,1);assert.equal(busy.statusCode,503);assert.equal(busy.headers['Retry-After'],'2');assert.equal(busy.data.codigo,'DB_TIMEOUT');assert.match(busy.data.error,/ocupado/)
+ calls=0;const timeout=await request(async()=>{calls++;throw new DOMException('deadline','TimeoutError')});assert.equal(calls,1);assert.equal(timeout.statusCode,503);assert.equal(timeout.headers['Retry-After'],'2')
  console.log('Retry: whole transaction rollback proven before safe 40P01/40001 recovery; identical keys/body; one purchase charge; maximum three attempts; no retry on unknown/network/auth/integrity outcomes.')
 }finally{console.warn=oldWarn;console.error=oldError;if(oldUrl===undefined)delete process.env.SUPABASE_URL;else process.env.SUPABASE_URL=oldUrl;if(oldKey===undefined)delete process.env.SUPABASE_ANON_KEY;else process.env.SUPABASE_ANON_KEY=oldKey;await db.close()}

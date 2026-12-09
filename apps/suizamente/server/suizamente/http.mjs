@@ -162,6 +162,7 @@ export function createSuizamenteHandler({ fetchImpl = fetch,modosConfig=()=>getS
         const known = message.match(/SZV2:(400|401|402|403|404|409|429|503):(.+)/)
         if (known) return send(Number(known[1]), { error:known[2] })
         if (response.status === 401) return send(401, { error:'Tu sesión ha caducado. Vuelve a entrar.',sesionCaducada:true })
+        if(data.code==='57014'){console.error('suizamente_api',action,'57014');res.setHeader('Retry-After','2');return send(503,{error:'El servidor está ocupado. Vuelve a intentarlo en unos segundos.',codigo:'DB_TIMEOUT'})}
         if (data.code === '22P02' || data.code === '23514') return send(400, { error:'Revisa los datos enviados' })
         if (data.code === 'PGRST202' || data.code === '42883') return send(503, { error:'Falta instalar la migración de Suizamente' })
         console.error('suizamente_api',action,data.code || response.status)
@@ -174,6 +175,7 @@ export function createSuizamenteHandler({ fetchImpl = fetch,modosConfig=()=>getS
     } catch (error) {
       if(error.status)return send(error.status,{error:error.message})
       console.error('suizamente_api', error.name)
+      if(['TimeoutError','AbortError'].includes(error.name))res.setHeader('Retry-After','2')
       return send(503, { error:'No se pudo conectar. Inténtalo otra vez.' })
     }
   }

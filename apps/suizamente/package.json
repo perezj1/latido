@@ -66,6 +66,8 @@
     "test:home-framing": "node scripts/test-suizamente-home-framing.mjs && node scripts/test-suizamente-home-framing.mjs --webkit",
     "test:seals": "node scripts/test-suizamente-seal-browser.mjs && node scripts/test-suizamente-seal-browser.mjs --webkit",
     "test:concurrency": "node scripts/test-suizamente-retry.mjs && node scripts/test-suizamente-concurrency.mjs",
+    "test:carga:incidente": "node scripts/test-suizamente-retry.mjs && node scripts/test-carga-lecturas-browser.mjs && node scripts/test-carga-lecturas-browser.mjs --webkit",
+    "test:carga:postgres": "node scripts/test-carga-bloqueos-native.mjs",
     "test:small": "node scripts/test-suizamente-small-browser.mjs && node scripts/test-suizamente-small-browser.mjs --webkit && node scripts/test-suizamente-moments-browser.mjs --small",
     "test:four-options": "node scripts/test-suizamente-v21.mjs && node scripts/test-suizamente-four-base.mjs && node scripts/test-suizamente-four-browser.mjs && node scripts/test-suizamente-four-browser.mjs --webkit",
     "test:ux": "node scripts/test-suizamente-ux-browser.mjs && node scripts/test-suizamente-ux-browser.mjs --webkit && node scripts/test-suizamente-delivery.mjs",

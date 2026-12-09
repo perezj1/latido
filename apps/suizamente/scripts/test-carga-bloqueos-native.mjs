@@ -1,0 +1,45 @@
+// Real concurrent PostgreSQL, disposable local accounts; no remote credentials.
+// Optional local tools: npm install --prefix output/pg-incidente --no-save embedded-postgres@17.6.0-beta.15 pg
+import assert from 'node:assert/strict'
+import {readFile,mkdir,writeFile} from 'node:fs/promises'
+import {resolve} from 'node:path'
+import {pathToFileURL} from 'node:url'
+import childProcess from 'node:child_process'
+import {syncBuiltinESMExports} from 'node:module'
+import {database,A,B,C,profile} from './lib/suizamente-v2-test-db.mjs'
+const originalSpawn=childProcess.spawn;childProcess.spawn=(cmd,args,options)=>originalSpawn(cmd,args,{...options,windowsHide:true});syncBuiltinESMExports()
+const modules=resolve(process.env.SUIZAMENTE_NATIVE_MODULES||'output/pg-incidente/node_modules')
+const {default:EmbeddedPostgres}=await import(pathToFileURL(modules+'/embedded-postgres/dist/index.js'))
+const {default:pg}=await import(pathToFileURL(modules+'/pg/lib/index.js'))
+const port=15483,password=crypto.randomUUID(),logs=[],server=new EmbeddedPostgres({databaseDir:resolve('output/pg-incidente-db-'+Date.now()),port,user:'postgres',password,persistent:true,initdbFlags:['--encoding=UTF8','--locale=C'],postgresFlags:['-h','127.0.0.1'],onLog:()=>{},onError:m=>logs.push(String(m))})
+let pool,held,weekly
+try{
+ await server.initialise();await server.start();pool=new pg.Pool({host:'127.0.0.1',port,user:'postgres',password,database:'postgres',max:12})
+ const db={query:(s,v)=>pool.query(s,v),exec:s=>pool.query(s),close:async()=>{}}
+ await db.exec('CREATE EXTENSION IF NOT EXISTS pg_trgm');await database({emparejamiento:true,engine:db})
+ for(const name of ['27_mejoras_base','28_minuto','29_espejo','30_misterio','31_decorar','32_un_toque','33_mejoras_datos','34_huecos','35_negocios','36_negocios_datos','39_inicio_rapido','41_lecturas_rapidas','42_decoraciones_nivel_cero','44_negocios_gratis','47_decoraciones_22','48_decoraciones_catalogo','49_avisos_consentimiento','50_wortli','51_wortli_datos','52_wortli_puntos','53_wortli_activar_300','54_wortli_bolsa_libreta','55_modos','56_modos_datos','57_masmenos_cambio_tema','58_nueva_partida','59_retoques_inicio','60_misiones_modos','61_retos_permanentes','62_seguir_jugando'])await db.exec(await readFile('supabase/suizamente_v'+name+'.sql','utf8'))
+ await db.exec("UPDATE suizamente_private.mejoras_configuracion SET mejoras=jsonb_set(jsonb_set(mejoras,'{wortli,activo}','true'),'{decorar,activo}','true')")
+ const withActor=async(actor,work,timeout='8s')=>{const c=await pool.connect();try{await c.query('BEGIN');await c.query("SELECT set_config('statement_timeout',$1,true),set_config('test.uid',$2,true)",[timeout,actor]);await c.query('SET LOCAL ROLE authenticated');const result=await work(c);await c.query('COMMIT');return result}catch(e){await c.query('ROLLBACK');throw e}finally{c.release()}}
+ const api=(actor,action,args={})=>withActor(actor,async c=>(await c.query('SELECT public.suizamente_v2($1,$2::jsonb,NULL,NULL) result',[action,JSON.stringify(args)])).rows[0].result)
+ const improvement=(actor,action,args={},timeout)=>withActor(actor,async c=>(await c.query('SELECT public.suizamente_mejoras($1,$2::jsonb,NULL,NULL) result',[action,JSON.stringify(args)])).rows[0].result,timeout)
+ for(const [id,name]of [[A,'Alex'],[B,'Lu'],[C,'Caro']]){await api(id,'guardar_jugador',profile(name));await api(id,'bienvenida')}
+ await db.exec('DELETE FROM suizamente_private.suizamente_limites')
+ held=await pool.connect()
+ const holdWord=async()=>{await held.query('BEGIN');await held.query("SELECT set_config('test.uid',$1,true)",[A]);await held.query('SET LOCAL ROLE authenticated');await held.query("SELECT public.suizamente_mejoras('wortli/entrar',$1::jsonb,NULL,NULL)",[JSON.stringify({clave:crypto.randomUUID()})])}
+ await holdWord();await assert.rejects(improvement(B,'decorar/inicio',{},'400ms'),e=>e.code==='57014');await held.query('ROLLBACK')
+ const migration=await readFile('supabase/suizamente_v63_carga_y_bloqueos.sql','utf8');await db.exec(migration);await db.exec(migration)
+ await holdWord();const start=performance.now();const ownOther=await improvement(B,'decorar/inicio',{},'3s');const differentAccountMs=performance.now()-start;assert.ok(ownOther.tipos)
+ await assert.rejects(improvement(A,'wortli/entrar',{clave:crypto.randomUUID()},'350ms'),e=>e.code==='57014');await held.query('ROLLBACK');held.release();held=null
+ const before=(await db.query('SELECT jugador_id,articulo,cantidad,ctid::text version FROM suizamente_private.suizamente_inventario ORDER BY 1,2')).rows
+ for(let n=0;n<4;n++)await db.query('SELECT suizamente_private.v3_sincronizar($1)',[A])
+ assert.deepEqual((await db.query('SELECT jugador_id,articulo,cantidad,ctid::text version FROM suizamente_private.suizamente_inventario ORDER BY 1,2')).rows,before,'Unchanged stock is never rewritten')
+ const original=before.find(r=>r.jugador_id===A);await db.query('UPDATE suizamente_private.suizamente_inventario SET cantidad=cantidad+9 WHERE jugador_id=$1 AND articulo=$2',[A,original.articulo]);await db.query('SELECT suizamente_private.v3_sincronizar($1)',[A]);assert.equal((await db.query('SELECT cantidad FROM suizamente_private.suizamente_inventario WHERE jugador_id=$1 AND articulo=$2',[A,original.articulo])).rows[0].cantidad,original.cantidad)
+ await db.exec('DELETE FROM suizamente_private.suizamente_limites');const key=crypto.randomUUID(),coins=(await api(A,'jugador')).jugador.monedas
+ await Promise.all([api(A,'comprar',{articulo:'quita',clave:key}),api(A,'comprar',{articulo:'quita',clave:key})]);const conf=await api(A,'config');assert.equal(coins-(await api(A,'jugador')).jugador.monedas,conf.comodines.find(c=>c.id==='quita').precio)
+ assert.equal(Number((await db.query("SELECT count(*) n FROM suizamente_private.suizamente_movimientos WHERE jugador_id=$1 AND motivo='compra' AND ref=$2",[A,key])).rows[0].n),1)
+ // An unfinished weekly settlement still takes precedence over account work.
+ await db.exec("INSERT INTO suizamente_private.suizamente_liga_semanas SELECT date_trunc('week',clock_timestamp() AT TIME ZONE 'Europe/Zurich')::date-7,reglas,false FROM suizamente_private.suizamente_liga_semanas ORDER BY semana DESC LIMIT 1 ON CONFLICT(semana) DO UPDATE SET cerrada=false")
+ weekly=await pool.connect();await weekly.query('BEGIN;SELECT pg_advisory_xact_lock(7217840)');await assert.rejects(improvement(B,'wortli/entrar',{clave:crypto.randomUUID()},'350ms'),e=>e.code==='57014');await weekly.query('ROLLBACK');weekly.release();weekly=null;await improvement(B,'wortli/entrar',{clave:crypto.randomUUID()})
+ await assert.rejects(withActor(A,c=>c.query('SELECT suizamente_private.v3_sincronizar($1)',[A])),e=>e.code==='42501')
+ await mkdir('output/incidente-57014',{recursive:true});await writeFile('output/incidente-57014/postgres.json',JSON.stringify({postgres:'17.6',globalBlockReproduced:true,independentAccounts:true,differentAccountMs,sameAccountSerialized:true,weeklyLockPreserved:true,noUnchangedInventoryWrites:true,repairPreserved:true,oneCharge:true,privatePermissions:true,idempotentMigration:true},null,2));console.log('PASS PostgreSQL 17.6: original global blocking reproduced; independent account '+Math.round(differentAccountMs)+'ms; same-account/weekly locks retained; no-op stock; one charge; ACLs; repeat migration')
+}catch(e){console.error(logs.slice(-4).join('\n'));throw e}finally{for(const c of [held,weekly])if(c){await c.query('ROLLBACK').catch(()=>{});c.release()}await pool?.end();await server.stop()}
