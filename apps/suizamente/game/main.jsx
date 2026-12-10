@@ -2,7 +2,8 @@ import React,{lazy,Suspense} from 'react'
 import './installation'
 import {startAppUpdates} from './appUpdates'
 import {LoadingScreen} from './Loading'
-import {AppRecovery} from './Recovery'
+import {AppRecovery,ScreenRecovery} from './Recovery'
+import {initializeNotificationEntry} from './notificationEntry'
 import {szApi} from './src/lib/suizamenteV2'
 import {warmDestination} from './src/components/suizamente/v2/preload'
 import {createRoot} from 'react-dom/client'
@@ -47,14 +48,15 @@ function Callback(){
 function Return(){const [params]=useSearchParams();return <Navigate replace to={nextPath('?next='+encodeURIComponent(params.get('next')||'/suizamente'))}/>}
 function ExternalLegal({path}){React.useEffect(()=>location.replace('https://www.latido.ch'+path),[path]);return <Loading/>}
 function PushSync(){const {authUser}=useAuth();React.useEffect(()=>{if(authUser)import('./src/lib/pushNotifications').then(p=>p.syncExistingPushRegistration({user:authUser,settings:p.loadPushSettings(),userCanton:authUser.user_metadata?.canton})).catch(()=>{})},[authUser?.id]);return null}
-function App(){return <AuthProvider><EntryProvider><BrowserRouter><GameNavigationProvider><WarmGameData/><PushSync/><Suspense fallback={<Loading/>}><Routes>
+function App(){return <AuthProvider><EntryProvider><BrowserRouter><GameNavigationProvider><WarmGameData/><PushSync/><ScreenRecovery><Suspense fallback={<Loading/>}><Routes>
  <Route path="/suizamente/*" element={<Game/>}/>
  <Route path="/auth" element={<Account/>}/><Route path="/cuenta" element={<Account/>}/>
  <Route path="/auth/callback" element={<Callback/>}/><Route path="/auth/onboarding" element={<Return/>}/>
  <Route path="/reset-password" element={<ResetPassword/>}/><Route path="/auth/restablecer" element={<ResetPassword/>}/>
  <Route path="/terminos" element={<ExternalLegal path="/terminos"/>}/><Route path="/privacidad" element={<ExternalLegal path="/privacidad"/>}/>
  <Route path="*" element={<Navigate replace to="/suizamente"/>}/>
- </Routes></Suspense><Toaster position="top-center" containerStyle={{top:'calc(12px + env(safe-area-inset-top, 0px))',zIndex:10000}}/></GameNavigationProvider></BrowserRouter></EntryProvider></AuthProvider>}
+ </Routes></Suspense></ScreenRecovery><Toaster position="top-center" containerStyle={{top:'calc(12px + env(safe-area-inset-top, 0px))',zIndex:10000}}/></GameNavigationProvider></BrowserRouter></EntryProvider></AuthProvider>}
+initializeNotificationEntry()
 initializeGameHistory()
 createRoot(document.getElementById('root')).render(<AppRecovery><App/></AppRecovery>)
 if(import.meta.env.PROD)startAppUpdates()

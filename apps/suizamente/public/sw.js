@@ -4,6 +4,27 @@ const FILES=/*PRECACHE*/[]
 const handledClients=new Set(),refreshingClients=new Set(),announcingClients=new Set()
 const clientVersions=new Map()
 const clientLocations=new Map(),pendingWrites=new Map()
+function validAsset(path,response){
+ if(!response?.ok)return false
+ const type=response.headers.get('Content-Type')||''
+ if(/^\/assets\/.*\.js$/.test(path))return /(?:java|ecma)script/i.test(type)
+ if(/^\/assets\/.*\.css$/.test(path))return /text\/css/i.test(type)
+ if(path==='/suizamente-assets/mapa3d.json')return /application\/json/i.test(type)
+ if(path==='/suizamente-assets/mapa-cantones.svg')return /image\/svg\+xml/i.test(type)
+ return true
+}
+async function fetchAsset(request,path){
+ for(let attempt=0;;attempt++){
+  try{
+   const response=await fetch(request)
+   if(attempt||response.headers.has('Retry-After')||self.navigator?.onLine===false||validAsset(path,response)||![200,500,502,503,504].includes(response.status))return response
+   await response.body?.cancel()
+  }catch(error){if(attempt||self.navigator?.onLine===false)throw error}
+  // Recover a transient CDN/socket failure before the browser caches a rejected
+  // module import. Only static GETs; never replay game actions or auth requests.
+  await new Promise(resolve=>setTimeout(resolve,200))
+ }
+}
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())))
 function safeLegacyUrl(address){try{const url=new URL(address);return url.origin===self.location.origin&&!url.search&&!url.hash&&/^\/suizamente\/?$/.test(url.pathname)}catch{return false}}
 async function pruneCaches(){
@@ -68,8 +89,8 @@ self.addEventListener('fetch',event=>{
  if(event.request.method!=='GET'||url.origin!==self.location.origin||url.pathname==='/app-version.json'||url.pathname.startsWith('/api/')||url.pathname.startsWith('/auth')||url.pathname==='/cuenta')return
  if(event.request.mode==='navigate'){event.respondWith(fetch(new Request(event.request,{cache:'no-store'})).catch(async()=>{const cache=await caches.open(CACHE);return cache.match('/index.html')}));return}
  const staticAsset=/^\/assets\/[^/]+\.(?:js|css|woff2?)$/.test(url.pathname)||/^\/suizamente-assets\/(?:mapa3d\.json|mapa-cantones\.svg)$/.test(url.pathname)
- if(FILES.includes(url.pathname)||staticAsset)event.respondWith((async()=>{const cache=await caches.open(CACHE),saved=await cache.match(event.request);if(saved)return saved;if(url.pathname.startsWith('/assets/')){const old=await caches.match(event.request);if(old)return old}const response=await fetch(event.request);if(response.ok)event.waitUntil(cache.put(event.request,response.clone()));return response})())
+ if(FILES.includes(url.pathname)||staticAsset)event.respondWith((async()=>{const cache=await caches.open(CACHE),saved=await cache.match(event.request);if(validAsset(url.pathname,saved))return saved;if(url.pathname.startsWith('/assets/')){const old=await caches.match(event.request);if(validAsset(url.pathname,old))return old}const response=await fetchAsset(event.request,url.pathname);if(validAsset(url.pathname,response))event.waitUntil(cache.put(event.request,response.clone()));return response})())
 })
 function notificationUrl(data={}){try{const url=new URL(data.url||data.href||data.data?.href||'/suizamente',self.location.origin);if(/^\/suizamente(?:\/|$)/.test(url.pathname))return self.location.origin+url.pathname+url.search+url.hash}catch{}return self.location.origin+'/suizamente'}
 self.addEventListener('push',event=>{let data;try{data=event.data.json()}catch{return}event.waitUntil(self.registration.showNotification(data.title||'Suizamente',{body:data.body||'',icon:'/suizamente-assets/icon-192.png',badge:'/suizamente-assets/icon-192.png',tag:data.tag,data:{url:notificationUrl(data)}}))})
-self.addEventListener('notificationclick',event=>{event.notification.close();const target=notificationUrl(event.notification.data);event.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(async clients=>{for(const client of clients)if(new URL(client.url).origin===self.location.origin){try{const destination=await client.navigate(target);return (destination||client).focus()}catch{break}}return self.clients.openWindow(target)}))})
+self.addEventListener('notificationclick',event=>{event.notification.close();const url=new URL(notificationUrl(event.notification.data));url.searchParams.set('desdeAviso','1');const target=url.href;event.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(async clients=>{for(const client of clients)if(new URL(client.url).origin===self.location.origin){try{const destination=await client.navigate(target);return (destination||client).focus()}catch{break}}return self.clients.openWindow(target)}))})

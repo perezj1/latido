@@ -6,6 +6,7 @@ import {Icono} from './Icono'
 import {usePushActivation} from '../../../hooks/usePushActivation'
 import {activateAllGameNotices} from '../../../lib/suizamentePushConsent'
 import {postponePushReminder,pushReminderDue} from '../../../lib/suizamentePushReminder'
+import {openedFromNotification} from '../../../../notificationEntry'
 
 export function notificationHelp(){
  if(import.meta.env.DEV)return 'En esta vista previa puedes revisar el aviso. La activación real se hace en la app publicada.'
@@ -17,7 +18,7 @@ export function PushPrompt({enabled}){
  const {user,player,config,updateSettings}=useSv(),{active}=useMoment(),{status,ready,refresh}=usePushActivation(user?.id),[open,setOpen]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState('')
  const owner=user?.id
  useEffect(()=>{
-  if(!enabled||!ready||!owner||status.subscribed||active||open)return
+  if(!enabled||!ready||!owner||status.subscribed||active||open||openedFromNotification())return
   const offer=()=>{
    if(document.hidden||!document.querySelector('.sv-home-screen')||!pushReminderDue(owner)||document.querySelector('[role="dialog"]'))return
    postponePushReminder(owner);setOpen(true)

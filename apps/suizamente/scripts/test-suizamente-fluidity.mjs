@@ -14,7 +14,7 @@ try{
    window.requestAnimationFrame=f=>{window.framesRequested++;return raf(f)}
    for(const type of [window.WebGLRenderingContext,window.WebGL2RenderingContext])if(type){const fn=type.prototype.drawElements;type.prototype.drawElements=function(...args){window.drawCalls++;return fn.apply(this,args)}}
   },{access_token:testToken(A),refresh_token:'test',expires_at:Math.floor(Date.now()/1000)+86400,user:testUser(A,'Alex')})
-  const page=await ctx.newPage();await page.goto(preview.origin+'/suizamente/mapa');await page.locator('.sv-map-frame canvas').waitFor();await page.waitForTimeout(2000)
+  const page=await ctx.newPage();await page.goto(preview.origin+'/suizamente/mapa');await page.locator('.sv-map-frame canvas:not([data-static-frame])').waitFor();await page.waitForTimeout(2000)
   await page.evaluate(()=>{window.framesRequested=0;window.drawCalls=0});await page.waitForTimeout(2000)
   metrics[reducedMotion]=await page.evaluate(()=>({raf:window.framesRequested,drawCalls:window.drawCalls,models:document.querySelectorAll('canvas').length}))
   assert.ok(metrics[reducedMotion].models>0,'real 3D rendered')

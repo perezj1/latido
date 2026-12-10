@@ -113,13 +113,13 @@ try{
  await preview.db.exec('DELETE FROM suizamente_private.suizamente_limites')
  await preview.db.query('UPDATE suizamente_private.suizamente_partidas SET sellos_a=$2,sellos_b=$3 WHERE id=$1',[mid,config.categorias.map(c=>c.id),config.categorias.slice(0,2).map(c=>c.id)])
  await preview.db.query('SELECT suizamente_private.v2_cerrar($1,$2,$3)',[mid,A,'sellos'])
- await navigate('/suizamente');await expect(page.locator('.sv-home-screen')).toBeVisible();await navigate('/suizamente/partida/'+mid+'?continuar=1');await expect(page.locator('.sv-game-finish')).toBeVisible();await expect(page.getByRole('dialog')).toBeVisible();await dismissMoments()
+ await navigate('/suizamente');await expect(page.locator('.sv-home-screen')).toBeVisible();await navigate('/suizamente/partida/'+mid+'?continuar=1');await expect(page.getByRole('dialog')).toBeVisible();await dismissMoments();await expect(page.locator('.sv-game-finish')).toBeVisible()
  for(const width of [320,390,1440])await layout('fin-partida',width)
  const finished=await call(preview.db,A,'partida',{id:mid})
  if(finished.cofre){await navigate('/suizamente/cofre/'+finished.cofre.id);await expect(page.locator('.sv-chest')).toBeVisible();await expect(page.getByRole('dialog')).toBeVisible();await dismissMoments();await expect(page.locator('.sv-chest .sv-reward-row')).not.toHaveCount(0);await layout('cofre',390)}
  const pack=await call(preview.db,A,'abrir_sobre',{clave:crypto.randomUUID()});await navigate('/suizamente/sobre/'+pack.id);await expect(page.getByRole('dialog').getByRole('heading')).toHaveText('¡Nuevo sobre!');await page.getByRole('button',{name:'Omitir',exact:true}).click();await expect(page.getByRole('dialog')).toHaveCount(0);await expect(page.locator('.sv-pack-cards')).toBeVisible();await layout('sobre',390)
- await navigate('/suizamente/ataque/'+mid);await expect(page.getByRole('button',{name:'Atacar Lucerna, nivel 1',exact:true})).toBeVisible();for(const width of [320,390,1440])await layout('asalto-elegir-canton',width)
- await page.getByRole('button',{name:'Atacar Lucerna, nivel 1',exact:true}).click();await expect(page.locator('.sv-question-card')).toBeVisible()
+ await navigate('/suizamente/ataque/'+mid);await expect(page.getByRole('button',{name:'Atacar Luzern, nivel 1',exact:true})).toBeVisible();for(const width of [320,390,1440])await layout('asalto-elegir-canton',width)
+ await page.getByRole('button',{name:'Atacar Luzern, nivel 1',exact:true}).click();await expect(page.locator('.sv-question-card')).toBeVisible()
  const raidId=page.url().split('/').pop()
  for(let i=1;i<=5;i++){
   await preview.db.exec('DELETE FROM suizamente_private.suizamente_limites')

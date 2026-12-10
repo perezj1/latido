@@ -37,9 +37,20 @@ try{
  await db.exec('DELETE FROM suizamente_private.suizamente_limites');const key=crypto.randomUUID(),coins=(await api(A,'jugador')).jugador.monedas
  await Promise.all([api(A,'comprar',{articulo:'quita',clave:key}),api(A,'comprar',{articulo:'quita',clave:key})]);const conf=await api(A,'config');assert.equal(coins-(await api(A,'jugador')).jugador.monedas,conf.comodines.find(c=>c.id==='quita').precio)
  assert.equal(Number((await db.query("SELECT count(*) n FROM suizamente_private.suizamente_movimientos WHERE jugador_id=$1 AND motivo='compra' AND ref=$2",[A,key])).rows[0].n),1)
+ // A burst of real transactions from separate accounts, with the pool imposing
+ // the same finite connection budget a hosted database has. No serialized WASM.
+ const players=Array.from({length:32},()=>crypto.randomUUID())
+ for(const [index,actor]of players.entries()){
+  await db.query('INSERT INTO auth.users(id) VALUES($1)',[actor]);await db.query('INSERT INTO public.profiles(id) VALUES($1)',[actor]);await api(actor,'guardar_jugador',profile('Carga'+index));await api(actor,'bienvenida')
+ }
+ await db.exec('DELETE FROM suizamente_private.suizamente_limites')
+ const timings=[],burstStart=performance.now(),actions=['jugador','partidas','misiones','liga','tienda','album']
+ const burst=await Promise.all(players.flatMap(actor=>actions.map(action=>(async()=>{const start=performance.now();const result=await api(actor,action);timings.push(performance.now()-start);return result})())))
+ assert.equal(burst.length,192);assert.ok(burst.every(result=>result&&typeof result==='object'))
+ const burstMs=Math.round(performance.now()-burstStart),p95Ms=Math.round(timings.sort((a,b)=>a-b)[Math.ceil(timings.length*.95)-1])
  // An unfinished weekly settlement still takes precedence over account work.
  await db.exec("INSERT INTO suizamente_private.suizamente_liga_semanas SELECT date_trunc('week',clock_timestamp() AT TIME ZONE 'Europe/Zurich')::date-7,reglas,false FROM suizamente_private.suizamente_liga_semanas ORDER BY semana DESC LIMIT 1 ON CONFLICT(semana) DO UPDATE SET cerrada=false")
  weekly=await pool.connect();await weekly.query('BEGIN;SELECT pg_advisory_xact_lock(7217840)');await assert.rejects(improvement(B,'wortli/entrar',{clave:crypto.randomUUID()},'350ms'),e=>e.code==='57014');await weekly.query('ROLLBACK');weekly.release();weekly=null;await improvement(B,'wortli/entrar',{clave:crypto.randomUUID()})
  await assert.rejects(withActor(A,c=>c.query('SELECT suizamente_private.v3_sincronizar($1)',[A])),e=>e.code==='42501')
- await mkdir('output/incidente-57014',{recursive:true});await writeFile('output/incidente-57014/postgres.json',JSON.stringify({postgres:'17.6',globalBlockReproduced:true,independentAccounts:true,differentAccountMs,sameAccountSerialized:true,weeklyLockPreserved:true,noUnchangedInventoryWrites:true,repairPreserved:true,oneCharge:true,privatePermissions:true,idempotentMigration:true},null,2));console.log('PASS PostgreSQL 17.6: original global blocking reproduced; independent account '+Math.round(differentAccountMs)+'ms; same-account/weekly locks retained; no-op stock; one charge; ACLs; repeat migration')
+ await mkdir('output/incidente-57014',{recursive:true});await writeFile('output/incidente-57014/postgres.json',JSON.stringify({postgres:'17.6',globalBlockReproduced:true,independentAccounts:true,differentAccountMs,sameAccountSerialized:true,weeklyLockPreserved:true,noUnchangedInventoryWrites:true,repairPreserved:true,oneCharge:true,privatePermissions:true,idempotentMigration:true,players:players.length,concurrentRequests:burst.length,burstMs,p95Ms},null,2));console.log('PASS PostgreSQL 17.6: original global blocking reproduced; independent account '+Math.round(differentAccountMs)+'ms; same-account/weekly locks retained; no-op stock; one charge; ACLs; repeat migration; '+players.length+' players, '+burst.length+' concurrent requests, '+burstMs+'ms total, p95 '+p95Ms+'ms')
 }catch(e){console.error(logs.slice(-4).join('\n'));throw e}finally{for(const c of [held,weekly])if(c){await c.query('ROLLBACK').catch(()=>{});c.release()}await pool?.end();await server.stop()}

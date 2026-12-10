@@ -41,9 +41,13 @@ async function requestSzApi(path, {method='GET',body,fresh=false,priority='auto'
   const {data:{session}}=await supabase.auth.getSession()
   const actor=session?.user?.id||'invitado'
   if(reader!==actor){handoffs.clear();handoffRevision++}
-  const gameWrite=method!=='GET'&&path!=='novedades/leer'
+  // Preparing a share code cannot change balances, cards, matches or friends.
+  // Do not discard already loaded tabs when these drafts are warmed in Amigos.
+  const draftOnly=method==='POST'&&['invitaciones','amigos/invitaciones'].includes(path)
+  const stateWrite=method!=='GET'&&!draftOnly
+  const gameWrite=stateWrite&&path!=='novedades/leer'
   if(gameWrite){handoffs.clear();handoffRevision++}
-  if(reader!==actor||method!=='GET'){recentReads.clear();revision++;reader=actor}
+  if(reader!==actor||stateWrite){recentReads.clear();revision++;reader=actor}
   const key=path+'|'+actor+'|'+revision,ttl=readTtl[path]||0,startedRevision=revision,startedHandoff=handoffRevision,cached=recentReads.get(key)||handoffs.get(path+'|'+actor)
   if(method==='GET'&&!fresh&&cached&&cached.until>Date.now()){
     const data=structuredClone(cached.value)
@@ -53,24 +57,30 @@ async function requestSzApi(path, {method='GET',body,fresh=false,priority='auto'
   }
   if(method==='GET'&&pendingReads.has(key))return pendingReads.get(key)
   const execute=async()=>{
-  const send=async token=>{const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);try{return await fetch('/api/suizamente/'+path,{
+  const send=async token=>{const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);try{const response=await fetch('/api/suizamente/'+path,{
     method,credentials:'same-origin',cache:'no-store',signal:controller.signal,priority,
     headers:{'Content-Type':'application/json',...(guest?{'X-Jugador-Id':guest}:{}),...(token?{Authorization:'Bearer '+token}:{})},
     ...(body?{body:JSON.stringify(body)}:{}),
-  })}finally{clearTimeout(timeout)}}
+  });let data
+  // fetch resolves at the headers. Keep the deadline until the body is read:
+  // otherwise a discarded mobile socket can hold a read slot indefinitely.
+  try{data=await response.json()}catch(cause){if(controller.signal.aborted)throw cause;const error=new Error('No se pudo conectar con Suizamente. Inténtalo otra vez.');error.invalidResponse=true;throw error}
+  return {response,data}
+  }catch(cause){if(controller.signal.aborted){const error=new Error('La carga ha tardado demasiado');error.name='AbortError';throw error}throw cause}finally{clearTimeout(timeout)}}
   // Recover discarded iOS sockets and temporary gateway failures quietly. Never
   // replay a mutation: the server might have already committed its transaction.
   const read=async token=>{for(let attempt=0;;attempt++){
-    try{const response=await send(token);if(method!=='GET'||attempt||!navigator.onLine||Number(response.headers.get('Retry-After'))>0||![500,502,503,504].includes(response.status))return response}
-    catch(error){if(method!=='GET'||attempt||!navigator.onLine)throw error}
+    try{const result=await send(token),{response}=result;if(method!=='GET'||attempt||!navigator.onLine||response.headers.has('Retry-After')||![500,502,503,504].includes(response.status))return result}
+    catch(error){if(method!=='GET'||attempt||!navigator.onLine||error.name==='AbortError')throw error}
     await new Promise(resolve=>setTimeout(resolve,200))
   }}
-  let response
-  try{response=await read(session?.access_token)}catch{const error=new Error(method==='GET'?'No se pudo cargar. Comprueba la conexión y vuelve a intentarlo.':'No se pudo confirmar la acción. Comprueba la conexión y vuelve a intentarlo.');if(method!=='GET'&&!silent)notify(error,{error:true});throw error}
-  const sessionRejected=response.status===401&&(await response.clone().json().catch(()=>null))?.sesionCaducada
-  if(sessionRejected&&session?.access_token){const renewed=await recoverSupabaseSession(session.access_token,session.user?.id);if(renewed?.access_token){response=await read(renewed.access_token);if(response.status===401&&(await response.clone().json().catch(()=>null))?.sesionCaducada)await invalidateSupabaseSession(renewed.access_token)}}
-  let data
-  try{data=await response.json()}catch{const error=new Error('No se pudo conectar con Suizamente. Inténtalo otra vez.');if(method!=='GET'&&!silent)notify(error,{error:true});throw error}
+  let result
+  try{
+    result=await read(session?.access_token)
+    if(result.response.status===401&&result.data?.sesionCaducada&&session?.access_token){const renewed=await recoverSupabaseSession(session.access_token,session.user?.id);if(renewed?.access_token){result=await read(renewed.access_token);if(result.response.status===401&&result.data?.sesionCaducada)await invalidateSupabaseSession(renewed.access_token)}}
+  }catch(cause){const error=cause.invalidResponse?cause:new Error(method==='GET'?'No se pudo cargar. Comprueba la conexión y vuelve a intentarlo.':'No se pudo confirmar la acción. Comprueba la conexión y vuelve a intentarlo.');if(method!=='GET'&&!silent)notify(error,{error:true});throw error}
+  const {response}=result
+  let {data}=result
   if(!response.ok){const error=new Error(data.error||'Algo ha fallado. Inténtalo otra vez.');error.status=response.status;error.partida=data.partida;if(method!=='GET'&&!silent)notify(error,{error:true});throw error}
   const current=reader===actor&&(method!=='GET'||revision===startedRevision)
   if(current)window.dispatchEvent(new Event('suizamente:conexion-restablecida'))
@@ -96,7 +106,7 @@ async function requestSzApi(path, {method='GET',body,fresh=false,priority='auto'
   try{committed=await request;return committed}finally{
     // A read may finish while a write is in flight. Discard that snapshot again
     // at completion (also after an unknown network outcome), so it cannot win.
-    if(method!=='GET'&&reader===actor){
+    if(stateWrite&&reader===actor){
       recentReads.clear();revision++
       const uncontested=gameWrite&&handoffRevision===startedHandoff
       if(gameWrite){handoffs.clear();handoffRevision++}

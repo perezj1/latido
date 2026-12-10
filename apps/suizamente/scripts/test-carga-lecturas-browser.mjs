@@ -45,6 +45,21 @@ try{
  await page.evaluate(()=>start('busy'));await page.evaluate(()=>jobs.busy);assert.equal(counts.busy,1,'Known DB cancellation is not immediately retried')
  await page.evaluate(()=>start('gateway'));await expect.poll(()=>counts.gateway).toBe(2);blocked.get('gateway')();await page.evaluate(()=>jobs.gateway)
  await page.evaluate(()=>start('write-error',{method:'POST',body:{},silent:true}));await page.evaluate(()=>jobs['write-error']);assert.equal(counts['write-error'],1,'Unknown mutation outcome is never replayed')
+ // Headers can arrive while the JSON body never finishes. The deadline must
+ // cover both, or two broken mobile sockets can occupy every read slot forever.
+ const stalled=await page.evaluate(async()=>{
+  const originalFetch=window.fetch,originalTimer=window.setTimeout,streams=[];let calls=0
+  window.setTimeout=(fn,ms,...args)=>originalTimer(fn,ms===15000?80:ms,...args)
+  window.fetch=(url,options)=>String(url).includes('/__queue/truncated')?Promise.resolve(new Response(new ReadableStream({start(controller){calls++;streams.push(controller);controller.enqueue(new TextEncoder().encode('{"partial":'));options.signal.addEventListener('abort',()=>controller.error(new DOMException('Timed out','AbortError')),{once:true})}}),{headers:{'Content-Type':'application/json'}})):originalFetch(url,options)
+  try{
+   start('truncated');start('truncated-write',{method:'POST',body:{},silent:true})
+   const result=await Promise.race([Promise.all([jobs.truncated,jobs['truncated-write']]),new Promise(resolve=>originalTimer(()=>resolve(null),1500))])
+   return {result,calls}
+  }finally{window.fetch=originalFetch;window.setTimeout=originalTimer;for(const stream of streams)try{stream.error(new Error('Fixture cleanup'))}catch{}}
+ })
+ assert.ok(stalled.result,'A stalled JSON body releases the read queue and mutation hold')
+ assert.ok(stalled.result.every(r=>r.error),'Incomplete responses report recoverable errors')
+ assert.equal(stalled.calls,2,'Neither a timed-out read nor an unconfirmed mutation gets another full timeout: '+JSON.stringify(stalled))
  await page.evaluate(()=>{start('old-a');start('old-b');start('old-queued')});await expect.poll(()=>blocked.has('old-b')).toBe(true)
  await page.evaluate(async()=>{const {supabase}=await import('/game/src/lib/supabase.js');await supabase.auth.signOut({scope:'local'})})
  blocked.get('old-a')();blocked.get('old-b')();const stale=await page.evaluate(()=>jobs['old-queued']);assert.match(stale.error,/cuenta/);assert.equal(counts['old-queued'],undefined,'Queued work never runs with a replacement account')

@@ -15,7 +15,11 @@ test('all 2000 facts stay attached to their original answer or neutral question 
       for(const [i,fact]of Object.entries(opciones)){assert(fact.trim(),q.id);assert(q.dato.includes(`${q.opciones[i].e} ${q.opciones[i].t}: ${fact}`),q.id)}
     }
   }
-  const lake=separarDatos(preguntas.find(q=>q.id==='montana_lago'))
+  const question=preguntas.find(q=>q.id==='montana_lago')
+  assert.deepEqual(separarDatos(question),{opciones:{},comun:question.dato})
+  // Exercise option-specific splitting with a fixed fixture; the live catalogue
+  // now gives this question one neutral fact shared by both choices.
+  const lake=separarDatos({...question,dato:`${question.opciones[0].e} ${question.opciones[0].t}: Los Alpes. ${question.opciones[1].e} ${question.opciones[1].t}: Los lagos.`})
   assert.match(lake.opciones[0],/Alpes/);assert.match(lake.opciones[1],/lagos/)
   assert(!lake.opciones[0].includes('lagos'))
 })

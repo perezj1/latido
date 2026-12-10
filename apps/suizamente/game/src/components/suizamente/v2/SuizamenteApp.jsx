@@ -31,6 +31,7 @@ import {MomentArrival} from './MomentArrival'
 import {PushPrompt} from './PushPrompt'
 import {isAbsenceNotice} from './moments'
 import {LoadingScreen} from '../../../../Loading'
+import {ScreenRecovery} from '../../../../Recovery'
 import {backgroundMusicFor,feedback} from '../../../lib/suizamenteFeedback'
 import {loadScreen,warmNavigationCode,warmNavigationData,warmLink} from './preload'
 
@@ -266,7 +267,7 @@ export default function SuizamenteApp(){
     <Feedback music={ready&&!!config&&!authLoading&&backgroundMusicFor({pathname:location.pathname,onboarding,opening:opening&&onboarding,question:audioQuestionVisible})}/><InstallMetadata/>
     <InstallBanner hidden={wordScreen||onboarding||playing||rewardScreen||questionVisible&&/^\/suizamente\/(minuto|espejo)\//.test(location.pathname)||location.pathname==='/suizamente/perfil/nuevo'}/>
     {authLoading||resetting?<Loading/>:onboarding&&config?<Suspense fallback={<Loading/>}><Onboarding/></Suspense>:!entered?<Login/>:error?<section className="sv-screen"><div className="sv-welcome"><Logo size={90}/><h1>No se pudo abrir Suizamente</h1><p role="alert">{error}</p><Button onClick={()=>setRetry(n=>n+1)}>Reintentar</Button></div></section>:!config||!ready||!player&&!profileMetaLoaded?<Loading/>:
-    <Suspense fallback={<Loading/>}><Routes>
+    <ScreenRecovery><Suspense fallback={<Loading/>}><Routes>
       <Route path="admin/*" element={<IconScope enabled={false}><AdminPanel/></IconScope>}/>
       <Route path="negocios/*" element={config.negocios?.activo===true?gate(<Businesses/>):<Navigate to="/suizamente" replace/>}/>
       <Route path="primera-vez" element={<Onboarding/>}/>
@@ -317,7 +318,7 @@ export default function SuizamenteApp(){
       <Route path="avisos" element={improvement('unToque',<IdeaNotices/>)}/>
       <Route path="/" element={<HomeEntry>{gate(<Home/>)}</HomeEntry>}/>
       <Route path="*" element={<Navigate to="/suizamente" replace/>}/>
-    </Routes></Suspense>}
+    </Routes></Suspense></ScreenRecovery>}
     {showNavigation&&<Navigation active={activeTab} waiting={waiting}/>}
     {config?.mejoras?.decorar?.activo&&entered&&ready&&player&&!onboarding&&!questionVisible&&<Suspense fallback={null}><DecorationArrival/></Suspense>}
     {opening&&onboarding&&config&&<Opening onDone={finishOpening} reduced={reduced}/>}
