@@ -278,8 +278,8 @@ try {
       .getByRole("link", { name: label, exact: true });
     assert.equal(await link.evaluate((el) => el.tagName), "A");
     assert.equal(
-      await link.evaluate((el) => el.getBoundingClientRect().height),
-      58,
+      await link.evaluate((el) => el.getBoundingClientRect().height) >= 100,
+      true,
     );
     await link.click();
     if (offer) {

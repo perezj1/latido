@@ -39,6 +39,7 @@ import {
   serviceIcons,
 } from "./design.tsx";
 import { PageTitle, Notice, PLink, CopyButton, StepActions } from "./ui.tsx";
+import { PublicPatterns } from "./PublicKnowledge.tsx";
 export function BeforePaying() {
   const location = useLocation(),
     offered = new URLSearchParams(location.search).get("oferta");
@@ -97,6 +98,7 @@ export function BeforePaying() {
           <PageHeader
             title="Resultado"
             to="/comprobar"
+            closeTo="/comprobar"
             back={() => setDone(false)}
           />
         ) : (
@@ -113,10 +115,12 @@ export function BeforePaying() {
             <div
               className={`result-banner ${attention ? "" : caution ? "warning" : "ok"}`}
             >
-              <ColorIcon
-                name={attention ? "alto" : caution ? "medio" : "ok"}
-                size={48}
-              />
+              <div className="result-status-icon">
+                <ColorIcon
+                  name={attention ? "alto" : caution ? "medio" : "ok"}
+                  size={36}
+                />
+              </div>
               <div>
                 <h1 className="step-heading" tabIndex={-1}>
                   {attention
@@ -133,13 +137,33 @@ export function BeforePaying() {
                       : "Aun así, pide todo por escrito."}
                 </p>
               </div>
+              {(result.detected.length > 0 || result.pending.length > 0) && (
+                <div className="result-counts">
+                  {result.detected.length > 0 && (
+                    <span>
+                      {result.detected.length}{" "}
+                      {result.detected.length === 1
+                        ? "señal de riesgo"
+                        : "señales de riesgo"}
+                    </span>
+                  )}
+                  {result.pending.length > 0 && (
+                    <span>
+                      {result.pending.length}{" "}
+                      {result.pending.length === 1
+                        ? "cosa por comprobar"
+                        : "cosas por comprobar"}
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
             {!!result.detected.length && (
               <>
                 <h2>Por qué</h2>
                 {result.detected.map((rule) => (
                   <article className="result-reason" key={rule.id}>
-                    <ColorIcon name="alerta" size={24} />
+                    <ColorIcon name="alto" size={24} />
                     <div>
                       <b>{rule.explanation}</b>
                       <details>
@@ -175,7 +199,7 @@ export function BeforePaying() {
               </>
             )}
             <h2>Qué hacer ahora</h2>
-            <div className="tool-list">
+            <div className="tool-list result-actions">
               {[
                 [
                   "/verifica/preguntas",
@@ -204,6 +228,10 @@ export function BeforePaying() {
             <Note>
               Es orientativo: resume tus respuestas y no certifica la oferta.
             </Note>
+            <PublicPatterns
+              service={riskCategory}
+              signals={result.detected.map((r) => r.question_id)}
+            />
             <button
               className="text-link"
               onClick={() => {
@@ -770,15 +798,20 @@ export function Radar({
                     Datos ficticios del prototipo
                   </span>
                 )}
-                <section className="radar-sample panel">
-                  <b>{result.sample_band}</b>
-                  <span>casos parecidos</span>
+                <section className="radar-overview panel">
+                  <div className="radar-sample">
+                    <ColorIcon name="radar" size={48} />
+                    <div>
+                      <b>{result.sample_band}</b>
+                      <span>casos parecidos</span>
+                    </div>
+                  </div>
+                  <DistributionChart
+                    title="Qué les pasó"
+                    rows={result.outcomes || []}
+                    labels={OUTCOMES}
+                  />
                 </section>
-                <DistributionChart
-                  title="Qué les pasó"
-                  rows={result.outcomes || []}
-                  labels={OUTCOMES}
-                />
                 <DistributionChart
                   title="Señales más repetidas"
                   rows={result.signals || []}
@@ -806,7 +839,8 @@ export function Radar({
                 </details>
                 <div className="button-row">
                   <PLink className="button primary" to="/antes-de-pagar">
-                    Revisar mi oferta
+                    Revisar mi oferta{" "}
+                    <ArrowRight size={18} aria-hidden="true" />
                   </PLink>
                   <PLink className="text-link" to="/experiencia">
                     Cuenta tu experiencia
@@ -830,6 +864,7 @@ export function Radar({
                 <PLink className="text-link" to="/antes-de-pagar">
                   Revisar mi oferta
                 </PLink>
+                <PublicPatterns service={filter.service_type} />
               </div>
             )}
           </>

@@ -1,4 +1,4 @@
-const CACHE = 'protege-v2'
+const CACHE = 'protege-v3'
 const OFFLINE = '/protege/offline.html'
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll([OFFLINE, '/protege/icon-192.png'])))

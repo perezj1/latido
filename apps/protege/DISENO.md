@@ -24,6 +24,7 @@ Diseño de referencia: `disenos/protege.html`, exportado del lienzo «Protege» 
 
 Se tiene que entender de un vistazo qué hay que hacer. Todas las pantallas siguen estas reglas:
 
+- **Estilo «Cercano»: limpio y amable.** Tarjetas blancas con sombra suave sobre un gris muy claro, sin bordes. Azul Latido para actuar. Cada tipo de ayuda lleva un color suave de Latido detrás de su icono. Botones grandes y redondeados. El rojo, solo para lo que requiere especial atención.
 - **Una pantalla, una tarea.** El título dice qué hacer. Un solo botón principal.
 - **Textos cortos.** Títulos de 2 a 6 palabras. Subtítulo de una línea, o ninguno. Botones con verbo: «Empezar», «Siguiente», «Ver el resultado», «Copiar el mensaje».
 - **Un aviso, solo si importa.** Los avisos con caja se reservan para lo importante: llamar al banco, el resultado de Antes de pagar, enlace enviado. Lo demás (privacidad, consejos, descargos) va en una **nota**: una línea de 13,5 px con un icono de línea.
@@ -35,16 +36,16 @@ Se tiene que entender de un vistazo qué hay que hacer. Todas las pantallas sigu
 
 - **La dirección principal (`/`) depende de la sesión:**
   - **Sin sesión: la landing** (`Landing`). Es la página pública: explica Protege y lleva directo a las herramientas, que funcionan sin cuenta. Se indexa.
-  - **Con sesión: el inicio de la app** (`Inicio`, `InicioEscritorio`). Muy sencillo: arriba, la cabecera azul «¿Te han hecho una oferta?», que ya hace la primera pregunta de Antes de pagar; debajo, «Ya he pagado», Más herramientas y Tus experiencias.
+  - **Con sesión: el inicio de la app** (`Inicio`, `InicioEscritorio`). Muy sencillo: «Hola · ¿En qué te ayudamos hoy?», la tarjeta azul «¿Te han hecho una oferta?» con «Comprobar mi oferta», y debajo ¿Qué te ofrecen? (4 accesos), ¿Ya has pagado?, Más herramientas y Tus experiencias.
   - La pestaña Inicio y el logo llevan siempre a `/`.
   - Al entrar o crear la cuenta desde la landing, se vuelve a `/`, que ya enseña el inicio. Al cerrar sesión, también.
-- **La landing no lleva barra de pestañas.** Su cabecera: banda, logo, enlaces a sus secciones (Cómo funciona, Herramientas, Privacidad, Preguntas), «Entrar» y «Revisar mi oferta». Por debajo de 960 px de ancho se quitan los enlaces, y por debajo de 600 px también «Revisar mi oferta».
+- **La landing no lleva barra de pestañas.** Su cabecera: banda, logo, enlaces en pastilla, a sus secciones (Cómo funciona, Herramientas, Privacidad, Preguntas), «Entrar» y «Revisar mi oferta». Por debajo de 960 px de ancho se quitan los enlaces, y por debajo de 600 px también «Revisar mi oferta».
 - **Cuatro secciones**, en la barra de pestañas de abajo (móvil) y en la cabecera (escritorio):
   - **Inicio** (`/`: la landing sin sesión, `Inicio` con sesión)
   - **Comprobar** (`Comprobar`): Antes de pagar y Verifica
   - **Radar** (`Radar1`)
   - **Ya pagué** (`PagueInicio`)
-- **Cabecera de sección** (`cab_marca`): banda Latido de 6 colores, logo a la izquierda (lleva a Inicio) y «Entrar» a la derecha. Con sesión, «Entrar» pasa a un botón redondo con el icono de perfil que abre Mi cuenta. Siempre en el mismo sitio.
+- **Cabecera de sección** (`cab_marca`): sin banda ni borde, sobre el fondo. Logo a la izquierda (lleva a Inicio) y «Entrar» a la derecha, en una pastilla blanca con sombra. Con sesión, «Entrar» pasa a un botón redondo blanco de 44 px con el icono de perfil que abre Mi cuenta. Siempre en el mismo sitio.
 - **La barra de pestañas se ve** en las cuatro secciones y en sus páginas (Verifica, Fuentes, Radar2, RadarPocos, PagueBanco).
 - **La barra de pestañas no se ve** en:
   - la landing;
@@ -52,8 +53,8 @@ Se tiene que entender de un vistazo qué hay que hacer. Todas las pantallas sigu
   - el acceso: Entrar, EntrarCorreo, CrearCorreo, RevisaCorreo, Recuperar y ConLatido;
   - Mi cuenta;
   - las pantallas con un botón fijo abajo: Preguntas y CuentaRevisar.
-- **Asistentes**: cabecera con Atrás (izquierda), nombre de la herramienta y X para salir (derecha); debajo, barra de progreso y «Paso n de N». El botón fijo de abajo solo avanza: no hay botón «Atrás» abajo.
-- **Páginas dentro de una sección**: Atrás y el título.
+- **Asistentes**: cabecera con Atrás (izquierda), nombre de la herramienta centrado y X para salir (derecha), los dos en botones redondos blancos de 44 px con sombra; debajo, «Paso n de N» y una barra de progreso por tramos. El botón fijo de abajo solo avanza: no hay botón «Atrás» abajo.
+- **Páginas dentro de una sección**: Atrás (botón redondo) y el título centrado.
 - **Adónde lleva la X**: en Antes de pagar, a Comprobar; en Ya he pagado, a Ya pagué; en Cuenta tu experiencia, a Inicio.
 - **Sin menú de hamburguesa.** Los enlaces secundarios (Cómo funciona, Privacidad, Condiciones, Contacto, Latido.ch) van en el pie de la landing y en el pie corto del inicio en escritorio. En el móvil con sesión, Mi cuenta lleva a Privacidad. En escritorio, las mismas tres secciones van en la cabecera, más Entrar.
 
@@ -67,59 +68,65 @@ Se tiene que entender de un vistazo qué hay que hacer. Todas las pantallas sigu
 | blue-800 | #2449B8 | Botón primario al pasar el ratón |
 | blue-700 | #2F5BD6 | Destacar: botones, enlaces, selección, progreso, héroe de Inicio (texto blanco encima: AA) |
 | latido-blue | #4A76EF | Azul oficial de Latido: gráficos, barras y anillo de foco (nunca texto pequeño) |
-| blue-100 | #E8EEFD | Fondo de opción elegida, pastilla de la pestaña activa, botón «Entrar», etiquetas |
-| blue-50 | #F3F6FE | Fondo de la frase para el banco y de los archivos añadidos |
+| blue-100 | #E8EEFD | Etiquetas, cuadro de icono azul suave |
+| blue-50 | #F3F6FE | Fondo de opción elegida, frase para el banco, archivos añadidos |
 | sky-50 | #E1F4FB | Datos del usuario en documentos, etiquetas de comunicación |
 | ink | #0F1A2B | Texto principal |
 | text-2 | #4A5568 | Texto secundario, notas, pestañas inactivas |
 | text-3 | #5F6B7D | Marcadores de posición, flechas de fila |
 | border-input | #7A8699 | Bordes de campos y casillas (3:1) |
-| border-option | #CBD3DF | Opciones sin elegir, botones de acceso |
-| border | #DCE2EA | Tarjetas |
-| divider | #E3E8EF / #E8ECF2 | Separadores de cabecera y de filas |
-| bg | #F4F6F9 | Fondo de pantalla (el acceso va sobre blanco) |
+| border-option | #CBD3DF | Borde de «Secundario» en la landing |
+| progress-off | #DCE2EA | Tramos de progreso sin hacer |
+| divider | #EDF1F7 | Separadores entre filas de una tarjeta |
+| bg | #F3F6FB | Fondo de pantalla (el acceso va sobre blanco) |
+| tint-green / orange / blue / sky | #E2F7F3 / #FEF1DA / #E8EEFD / #E0F5FB | Un color suave de Latido por tipo de ayuda: fondo del cuadro del icono (Trabajo, Vivienda, Trabajo y vivienda, Otra cosa; y en las filas) |
 | disabled | #97A3B6 | Botón desactivado |
 | success-700 / 500 / 50 | #187A43 / #2E9E5B / #E5F4EA | Confirmación: texto / icono / fondo (borde #A9D8BA) |
 | warning-800 / 400 / 50 | #8A4B00 / #F9A719 / #FEF3DC | Advertencia: texto / icono / fondo (borde #F4D39A) |
 | danger-700 / 500 / 50 | #B0242A / #E0353B / #FDECEC | Especial atención: texto / icono / fondo (borde #F3BDBF) |
 
 El rojo solo se usa para especial atención: resultado con señales, llamar al banco, eliminar y errores. Nunca como color de marca o decoración.
-La banda Latido de 6 colores (4 px) abre las cuatro secciones y el escritorio; no va en los asistentes ni en el acceso.
+La banda Latido de 6 colores es un detalle, no un borde: va abajo en la tarjeta azul de Inicio, arriba en la pantalla Entrar y arriba en la cabecera de la landing. No abre las secciones.
+
+Sombras (el estilo «Cercano» no usa bordes en tarjetas):
+- `--shadow`: `0 1px 2px rgba(20,40,90,.05), 0 8px 24px rgba(20,40,90,.07)` en tarjetas, filas, opciones, chips, pastillas y botones redondos.
+- `--shadow-blue`: `0 10px 24px rgba(47,91,214,.28)` en el botón primario y la tarjeta azul de Inicio.
 
 ### Tipografía
 
 - Títulos: Poppins 600 (logo «latido» 700). Texto: Inter 400/500/600/700.
-- Escala móvil: 29 héroe · 24–26 título de pantalla · 17 sección · 16 opciones, preguntas y botones · 15–15,5 texto · 13,5 notas · 12,5 pestañas. Escritorio: 46 héroe · 30 título. Nada por debajo de 12.
+- Escala móvil: 26 título de pantalla y saludo · 24 tarjeta azul · 17 sección · 16 opciones, preguntas y botones · 15–15,5 texto · 13,5 notas · 12,5 pestañas. Escritorio: 46 héroe · 30 título. Nada por debajo de 12.
 - Interlineado 1,45–1,5 en texto y 1,2–1,3 en títulos.
 
 ### Forma y espacio
 
-- Radios: 12 botones, campos y opciones · 14 botones de acceso y celdas · 16 tarjetas · 999 chips, etiquetas, «Entrar» y pastilla de pestaña.
+- Radios: 14 campos y segmentado · 16 botones y cuadros de icono · 18 opciones · 20 tarjetas · 24 tarjeta azul y barra de pestañas · 999 chips, etiquetas, «Entrar» y pestaña activa.
 - Espaciado en múltiplos de 4. Margen de pantalla: 20 en móvil (24 en el acceso), 32 en escritorio. Ancho máximo del contenido: 1200–1280.
-- Zonas táctiles de 44 px como mínimo. Botón principal de 52, opciones de 56, puertas de Inicio de 76.
+- Zonas táctiles de 44 px como mínimo. Botón principal de 54, opciones de 58 (68 con icono), botones redondos de 44.
 - Foco: `outline: 3px solid #4A76EF; outline-offset: 2px` en `:focus-visible`.
 
 ## 5. Componentes
 
 | Componente | Notas |
 |---|---|
-| Botón | primario (blue-700, texto blanco) · secundario (blanco, borde 2 px blue-700) · texto (subrayado) · desactivado (#97A3B6, `aria-disabled`) |
-| Cabecera de comprobar (Inicio) | Bloque azul (blue-700, radio 22–24): «Antes de pagar», «¿Te han hecho una oferta?», «Compruébala gratis antes de pagar. Son 2 minutos.», «¿Qué te ofrecen?» con 4 opciones blancas de 58 px (64 en escritorio): Trabajo, Vivienda, Trabajo y vivienda, Otra cosa. Las tres primeras abren el paso 2 de Antes de pagar con el paso 1 ya contestado (`?oferta=`); «Otra cosa» abre el paso 1. Debajo, «No guardamos tus respuestas.» |
-| Puerta (Inicio) | Tarjeta blanca con borde: icono de color, título, una línea y flecha. Solo queda «Ya he pagado» |
-| Fila de opción | 56 px, borde 2 px. Elegida: borde blue-700, fondo blue-100, marca llena. Radio redondo, casilla con radio 7. Icono de color opcional |
-| Chip | 44 px, radio 999. Elegido: check de línea + borde blue-700 |
-| Segmentado | Sí / No / No lo sé (o 2 opciones). 44–48 px. Elegido: fondo blue-700, texto blanco |
-| Campo | 50 px, borde 1,5 px border-input. Etiqueta visible encima, «(opcional)» en text-2, ayuda debajo con `aria-describedby`. Error: borde 2 px danger-700 + mensaje con icono |
+| Botón | 54 px, radio 16. Primario (blue-700, texto blanco, `--shadow-blue`, flecha → cuando avanza) · secundario (blanco, texto blue-900, `--shadow`, sin borde) · claro (blanco sobre la tarjeta azul) · texto (blue-700, sin subrayado) · desactivado (#97A3B6, sin sombra, `aria-disabled`) |
+| Tarjeta azul (Inicio) | Degradado blue-700 → #2449B8, radio 24, `--shadow-blue`, el escudo de línea de fondo y la banda Latido abajo. «Antes de pagar», «¿Te han hecho una oferta?», «Compruébala gratis antes de pagar.», pastilla «2 minutos · 3 pasos · Anónimo» y el botón claro «Comprobar mi oferta» (abre el paso 1). En escritorio, a la derecha, «O empieza por lo que te ofrecen» con 4 filas blancas |
+| ¿Qué te ofrecen? (Inicio) | 4 accesos en fila: cuadro de 64 px con el color suave de cada uno y el icono de color, y el nombre debajo. Trabajo, Vivienda y Trabajo y vivienda abren el paso 2 de Antes de pagar con el paso 1 ya contestado (`?oferta=`); «Otra cosa» abre el paso 1 |
+| Tarjeta | Blanca, radio 20, `--shadow`, sin borde. Icono de color en un cuadro de 44–48 px con un color suave |
+| Fila de opción | Tarjeta blanca de 58 px (68 con icono), radio 18, `--shadow`, borde 2 px transparente. Elegida: borde blue-700, fondo blue-50, marca llena. Marca redonda (una opción) o casilla con radio 8 (varias), de 26 px. Icono opcional en un cuadro de 48 px con color suave |
+| Chip | 44 px, radio 999, blanco con `--shadow`. Elegido: check de línea + borde blue-700 |
+| Segmentado | Sí / No / No lo sé (o 2 opciones). 44–48 px, radio 14, blanco con `--shadow`. Elegido: fondo blue-700, texto blanco |
+| Campo | 50 px, radio 14, borde 1,5 px border-input. Etiqueta visible encima, «(opcional)» en text-2, ayuda debajo con `aria-describedby`. Error: borde 2 px danger-700 + mensaje con icono |
 | Nota | Una línea, 13,5 px, text-2, icono de línea de 16 px (candado para privacidad, info, alerta). Sustituye a los avisos que no son importantes |
-| Aviso | ok / atención, con icono de color. Solo para lo importante (sección 2) |
-| Cabecera de sección | Banda, logo, «Entrar» (sección 3) |
-| Cabecera de asistente | Atrás · herramienta · X; barra segmentada de 4 px + «Paso n de N» |
-| Cabecera de página | Atrás · título |
-| Pie fijo | Fondo blanco, borde arriba, un botón primario a todo el ancho |
-| Barra de pestañas | 80 px, 4 pestañas con icono de línea de 22 px y texto de 12,5. Activa: pastilla blue-100 de 56 × 30 detrás del icono, texto blue-900 en 700, `aria-current="page"`. Inactiva: text-2 en 500 |
-| Fila de enlace | Icono de color, título, una línea, flecha |
+| Aviso | ok / atención, fondo suave sin borde, radio 14, con icono de color. Solo para lo importante (sección 2) |
+| Cabecera de sección | Logo y «Entrar» o perfil, sin banda ni borde (sección 3) |
+| Cabecera de asistente | Atrás · herramienta · X en botones redondos de 44 px; «Paso n de N» + barra por tramos de 6 px (hechos blue-700, el resto progress-off) |
+| Cabecera de página | Atrás (redondo) · título centrado |
+| Pie fijo | Sin borde: degradado de transparente al color de fondo, un botón primario a todo el ancho con flecha |
+| Barra de pestañas | Flotante: pastilla blanca de 68 px, radio 24, `--shadow`, a 16 px de los lados y 20 px del borde de abajo. 4 pestañas con icono de línea de 20 px y el texto siempre visible. Activa: fondo blue-700, icono y texto blancos, radio 18, `aria-current="page"`. Inactiva: text-2. Deja 112 px libres al final de la pantalla |
+| Fila de enlace | Icono de color en un cuadro de 44 px con color suave, título, una línea, flecha. Separador divider entre filas de la misma tarjeta |
 | Desplegable | `<details>` con `summary` de 44–48 px en blue-700 y chevron que gira. Para «Más filtros» (Radar1), «Añadir correo, web o redes» (Pague3) y «Cómo hacerlo» (Pague8). Empieza cerrado |
-| Número de paso | Círculo de 28 px: blue-100 + blue-900 en listas; blue-700 + blanco en el orden de «Dónde acudir» |
+| Número de paso | Círculo de 28–36 px: blue-100 + blue-900 en listas (en «Te ayudamos en 3 partes», unidos por una línea #C9D6F7); blue-700 + blanco en el orden de «Dónde acudir» |
 | Etiqueta | Urgente (danger) · Denuncia (blue-100 + blue-900) · Comunicación / Si fue una agencia (sky-50 + blue-700) |
 | Insignia «Datos ficticios» | Borde discontinuo. Solo en cifras de ejemplo (Radar2, Inicio con datos) |
 
@@ -128,7 +135,7 @@ Iconos: los iconos de color de Latido (48 viewBox) para herramientas, organismos
 ## 6. Cuentas y acceso
 
 - Cuentas propias de Protege, independientes de Latido. Un mismo usuario puede tener conectadas varias formas de entrar.
-- **Una sola pantalla de acceso, `Entrar`:** «Entra o crea tu cuenta», con «Continuar con Google», «Continuar con Latido», «Continuar con tu correo» y la línea legal abajo. Se abre con X. No hay pantalla aparte para crear la cuenta.
+- **Una sola pantalla de acceso, `Entrar`** (prop `modo`: entrar / crear; `EntrarCrear` la enseña en modo crear): banda Latido arriba, X, el escudo en un cuadro blanco con sombra y «Protege de latido.ch». Debajo, un selector Entrar / Crear cuenta (`role="tablist"`) que cambia el título («Hola de nuevo» / «Crea tu cuenta») y los tres botones: «Entrar con Google / Latido / tu correo» o «Crear cuenta con …». Después, «o», «Seguir sin cuenta» (vuelve a la landing) con «Todas las herramientas funcionan sin cuenta.», y abajo «Solo tu correo, sin tu nombre.» y la línea legal. «Crear cuenta con tu correo» abre `CrearCorreo`.
 - **Google:** OAuth de Google. Si el correo no existe en Protege, se crea la cuenta al momento.
 - **Latido:** OAuth con Latido.ch (pantalla de permiso `ConLatido`). Protege recibe solo el correo y un identificador; no recibe perfil, publicaciones, actividad ni contraseña. Latido no ve nada de Protege.
 - **Correo:** `EntrarCorreo` (correo, contraseña, «He olvidado la contraseña», «¿No tienes cuenta? Crear cuenta»). `CrearCorreo`: correo + contraseña (8 caracteres como mínimo) y casilla obligatoria de condiciones y privacidad. Después, enlace de confirmación de 24 h (`RevisaCorreo`). `Recuperar`: enlace de 1 h y un mensaje que no revela si el correo existe.
@@ -147,10 +154,10 @@ Iconos: los iconos de color de Latido (48 viewBox) para herramientas, organismos
 | Tablero | Contenido | Notas |
 |---|---|---|
 | Landing (+ LandingTablet, LandingMovil) | Sin sesión. Una sola página fluida: cabecera · héroe con «Revisar mi oferta» y «Ya he pagado» y una pantalla del resultado · Cuatro señales para desconfiar · Cómo funciona (3 pasos) · Herramientas (4) · Si ya has pagado (banco y documentos) · Privacidad (6 compromisos) · Juntos (impacto) · Preguntas frecuentes · llamada final · pie | El impacto solo muestra datos reales; sin datos, «Aún reunimos experiencias» (prop `impacto`). La pantalla del héroe y los papeles son decorativos (`aria-hidden`) |
-| Inicio, InicioEscritorio | Con sesión. Cabecera de comprobar («¿Te han hecho una oferta?» + «¿Qué te ofrecen?», un toque y empieza) · Ya he pagado · Más herramientas (Verificar una empresa, Ver casos en Radar) · Tus experiencias (la última, o una invitación) | Prop `experiencias`. Móvil con barra de pestañas; escritorio con la cabecera y «Mi cuenta» |
+| Inicio, InicioEscritorio | Con sesión. Saludo · tarjeta azul «¿Te han hecho una oferta?» · ¿Qué te ofrecen? (4 accesos, un toque y empieza) · ¿Ya has pagado? · Más herramientas (Verificar una empresa, Casos en Radar) · Tus experiencias (la última, o una invitación) | Prop `experiencias`. Móvil con barra de pestañas; escritorio con la cabecera y «Mi cuenta» |
 | Barra | La barra de pestañas (prop `activo`) | |
 | MiCuenta | Sección 6 | |
-| Entrar, EntrarCorreo, CrearCorreo, RevisaCorreo, Recuperar, ConLatido | Acceso | Sección 6. Sin barra de pestañas |
+| Entrar, EntrarCrear, EntrarCorreo, CrearCorreo, RevisaCorreo, Recuperar, ConLatido | Acceso | Sección 6. Sin barra de pestañas |
 | Comprobar | «Antes de pagar» (3 pasos · 2 minutos, «Revisar mi oferta») · «Verifica quién te la ofrece» (6 tipos) · Más ayuda (Preguntas, Fuentes) | Sección con barra |
 | Antes1–3 | ¿Qué te ofrecen? (6) → ¿Qué te piden? (varias) → Responde lo que sepas (8 preguntas Sí / No / No lo sé) | Asistente |
 | AntesFin, AntesSinSenales | Estado (hay señales / te falta información / no vemos señales) · Por qué · Te falta comprobar · Antes de pagar (solo sin señales) · Qué hacer ahora (Preguntas, Verifica, Radar2) · nota de descargo | Prop `resultado`. Sin porcentajes |
@@ -176,7 +183,7 @@ Iconos: los iconos de color de Latido (48 viewBox) para herramientas, organismos
 ## 8. Responsive
 
 - Móvil 390: una columna, barra de pestañas abajo, un tema por paso.
-- **La landing es una sola página** que se adapta con container queries: más de 960 px (escritorio), de 600 a 960 (tablet) y menos de 600 (móvil). En móvil, las tarjetas pasan a filas compactas con el icono a la izquierda y los botones ocupan todo el ancho. Las clases `.l*` del diseño lo hacen así.
+- **La landing es una sola página** que se adapta con container queries: más de 960 px (escritorio), de 600 a 960 (tablet) y menos de 600 (móvil). En móvil, las tarjetas pasan a filas compactas con el icono a la izquierda y los botones ocupan todo el ancho. El teléfono del héroe se ve entero también en móvil, con sus dos tarjetas flotantes: es la misma composición de escritorio, reducida para que quepa en el ancho (en el diseño, `.lvis` con `zoom`). Las clases `.l*` del diseño lo hacen así.
 - Tablet (768) y escritorio de la app: la cabecera lleva el logo, Comprobar · Radar · Ya pagué y Entrar (o «Mi cuenta» con sesión); cabe desde 768 sin menú.
 - Escritorio de «Ya he pagado»: lista de pasos a la izquierda (250 px, `.solo-ancha`), documento ES y DE en dos columnas (`auto-fit, minmax(340px, 1fr)`).
 

@@ -130,6 +130,7 @@ export function StepActions({
         type="button"
         className="button primary"
         disabled={disabled}
+        aria-disabled={disabled}
         onClick={next}
       >
         {nextLabel || (last ? "Ver el resultado" : "Siguiente")}

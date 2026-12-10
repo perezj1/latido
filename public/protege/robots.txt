@@ -4,5 +4,11 @@ Disallow: /ya-he-pagado
 Disallow: /mi-cuenta
 Disallow: /experiencia
 Disallow: /admin
+Disallow: /auth/callback
+Disallow: /confirmar
+Disallow: /entrar
+Disallow: /crear-cuenta
+Disallow: /revisa-tu-correo
+Disallow: /recuperar-contrasena
 Disallow: /acceso
 Sitemap: https://protege.latido.ch/sitemap.xml

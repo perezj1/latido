@@ -306,7 +306,7 @@ try {
   await page.getByRole("button", { name: "Cerrar herramienta" }).click();
   await page
     .locator(".signed-door")
-    .filter({ hasText: "Ya he pagado" })
+    .filter({ hasText: "Qué hacer ahora" })
     .click();
   await page.getByRole("link", { name: "Empezar", exact: true }).click();
   await next();
@@ -333,41 +333,30 @@ try {
     .getByLabel("Correo", { exact: false })
     .first()
     .fill("prueba@example.invalid");
-  const password = page.getByLabel("Contraseña", { exact: true });
-  await password.fill("1234567");
-  assert.equal(
-    await page
-      .getByRole("button", { name: "Crear cuenta", exact: true })
-      .isDisabled(),
-    true,
-  );
+  await page
+    .getByLabel("Contraseña", { exact: true })
+    .fill("Synthetic-pass-72941");
+  const sendLink = page.getByRole("button", {
+    name: "Crear cuenta",
+    exact: true,
+  });
+  assert.equal(await sendLink.isDisabled(), true);
   await page.getByLabel("Acepto las", { exact: false }).check();
-  assert.equal(
-    await password.evaluate((input) => input.validity.tooShort),
-    true,
-  );
-  await password.fill("12345678");
-  await page.getByRole("button", { name: "Mostrar contraseña" }).click();
-  assert.equal(await password.getAttribute("type"), "text");
-  assert.equal(
-    await page
-      .getByRole("button", { name: "Ocultar contraseña" })
-      .getAttribute("aria-pressed"),
-    "true",
-  );
-  await page.getByRole("button", { name: "Crear cuenta", exact: true }).click();
+  await sendLink.click();
   await page.getByRole("heading", { name: "Revisa tu correo" }).waitFor();
+  await page
+    .getByText("En esta demostración no se ha enviado ningún correo.", {
+      exact: true,
+    })
+    .waitFor();
   await go("/recuperar-contrasena");
   await page
-    .getByLabel("Correo", { exact: false })
-    .first()
+    .getByLabel("Correo", { exact: true })
     .fill("no-existe@example.invalid");
-  await page.getByRole("button", { name: "Enviar el enlace" }).click();
-  await page.getByText("Enlace enviado", { exact: true }).waitFor();
-  // Real new-account calls remain blocked until isolation/bridge approval; no production identities created.
-  await page.goto(base + "/entrar?live=1");
-  await page.getByRole("button", { name: "Continuar con Google" }).click();
-  await page.getByRole("alert").waitFor();
+  await page
+    .getByRole("button", { name: "Enviar enlace de recuperación", exact: true })
+    .click();
+  await page.getByRole("heading", { name: "Revisa tu correo" }).waitFor();
   assert.equal(
     requests.some((request) =>
       /\/auth\/v1\/(signup|authorize|recover)/.test(request.url),
@@ -399,6 +388,9 @@ try {
       "/admin",
       "/entrar",
       "/crear-cuenta/correo",
+      "/entrar/correo",
+      "/entrar/latido",
+      "/recuperar-contrasena",
     ]) {
       await go(path);
       assert.equal(await page.locator("h1").count(), 1, `${path}: one h1`);

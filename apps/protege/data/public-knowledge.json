@@ -1,0 +1,634 @@
+{
+  "reviewed_at": "2026-12-10",
+  "sources": [
+    {
+      "id": "bacs-26w49",
+      "publisher": "BACS / OFCS",
+      "title": "Falsos anuncios de vivienda y empleo: robo de documentos",
+      "url": "https://www.bacs.admin.ch/en/26w49-en",
+      "published_at": "2026-12-08"
+    },
+    {
+      "id": "bacs-26w12",
+      "publisher": "BACS / OFCS",
+      "title": "Ofertas falsas que suplantan empresas suizas",
+      "url": "https://www.bacs.admin.ch/en/26w12-en",
+      "published_at": "2026-03-24"
+    },
+    {
+      "id": "bacs-25w23",
+      "publisher": "BACS / OFCS",
+      "title": "Fraudes mediante supuestos trabajos en plataformas",
+      "url": "https://www.bacs.admin.ch/en/25w23-en",
+      "published_at": "2025-06-10"
+    },
+    {
+      "id": "bacs-25w25",
+      "publisher": "BACS / OFCS",
+      "title": "Uso del registro mercantil para suplantar empresas",
+      "url": "https://www.bacs.admin.ch/en/25w25-en",
+      "published_at": "2025-06-24"
+    },
+    {
+      "id": "bacs-25w49",
+      "publisher": "BACS / OFCS",
+      "title": "Malware en procesos de selección",
+      "url": "https://www.bacs.admin.ch/en/25w49-en",
+      "published_at": "2025-12-09"
+    },
+    {
+      "id": "bacs-25w26",
+      "publisher": "BACS / OFCS",
+      "title": "Falsa recuperación de fondos con suplantación federal",
+      "url": "https://www.bacs.admin.ch/en/25w26-en",
+      "published_at": "2025-07-01"
+    },
+    {
+      "id": "bacs-mules",
+      "publisher": "BACS / OFCS",
+      "title": "Ofertas que reclutan intermediarios de fondos",
+      "url": "https://www.bacs.admin.ch/en/money-mules",
+      "published_at": null
+    },
+    {
+      "id": "police-vivienda",
+      "publisher": "Cybercrimepolice.ch",
+      "title": "Robo de datos con formularios de candidatura a vivienda",
+      "url": "https://cybercrimepolice.ch/fr/faelle/vol-de-donnees-lors-dune-candidature-a-une-location-via-un-faux-formulaire-en-ligne",
+      "published_at": "2026-04-15"
+    },
+    {
+      "id": "psc-anuncios",
+      "publisher": "Prévention Suisse de la Criminalité",
+      "title": "Fraudes en anuncios y mercados en línea",
+      "url": "https://www.skppsc.ch/fr/sujets/internet/escroqueries-sur-les-places-de-marche-en-ligne/",
+      "published_at": null
+    },
+    {
+      "id": "ofs-spc-2025",
+      "publisher": "OFS / BFS",
+      "title": "Estadística policial 2025, tabla 41, página impresa 72",
+      "url": "https://www.fr.ch/sites/default/files/2026-03/statistique-policiere-de-la-criminalite-ch-ofs-2025.pdf?v=1773903860",
+      "published_at": "2026-03-23"
+    }
+  ],
+  "patterns": [
+    {
+      "id": "vivienda-visita",
+      "title_es": "Dinero para visitar una vivienda",
+      "service_type": "vivienda",
+      "summary_es": "Una vivienda atractiva se ofrece a bajo precio; un supuesto propietario ausente exige una caución antes de permitir la visita.",
+      "matching_signals": [
+        "reserve_home",
+        "advance",
+        "no_visit"
+      ],
+      "source_ids": [
+        "psc-anuncios"
+      ],
+      "supplementary_question_es": "¿Te exigen pagar para poder visitar la vivienda?",
+      "reviewed_at": "2026-12-10",
+      "record_kind": "patron_publico",
+      "mapping_status": "Mapeo editorial propuesto; no es una conclusión automática de la fuente",
+      "radar_eligible": false
+    },
+    {
+      "id": "vivienda-dossier",
+      "title_es": "Dossier sensible antes de verificar el alojamiento",
+      "service_type": "vivienda",
+      "summary_es": "Un anuncio conduce a un formulario externo que suplanta una agencia y solicita documentos personales antes de comprobar la oferta.",
+      "matching_signals": [
+        "documents",
+        "no_visit"
+      ],
+      "source_ids": [
+        "police-vivienda",
+        "bacs-26w49"
+      ],
+      "supplementary_question_es": "¿Has comprobado por un canal independiente quién solicita tus documentos?",
+      "reviewed_at": "2026-12-10",
+      "record_kind": "patron_publico",
+      "mapping_status": "Mapeo editorial propuesto; no es una conclusión automática de la fuente",
+      "radar_eligible": false
+    },
+    {
+      "id": "empleo-permiso",
+      "title_es": "Anticipo por supuesto permiso o seguro laboral",
+      "service_type": "empleo",
+      "summary_es": "Una falsa contratación exige pagos previos para tramitar permisos o seguros.",
+      "matching_signals": [
+        "reserve_job",
+        "advance"
+      ],
+      "source_ids": [
+        "bacs-26w12"
+      ],
+      "supplementary_question_es": "¿Te piden un anticipo para un supuesto permiso o seguro antes de contratarte?",
+      "reviewed_at": "2026-12-10",
+      "record_kind": "patron_publico",
+      "mapping_status": "Mapeo editorial propuesto; no es una conclusión automática de la fuente",
+      "radar_eligible": false
+    },
+    {
+      "id": "empleo-material",
+      "title_es": "Cobros previos por material, formación o controles",
+      "service_type": "empleo",
+      "summary_es": "Tras recabar documentación del candidato, el supuesto empleador reclama gastos de formación, equipo o controles de seguridad.",
+      "matching_signals": [
+        "advance",
+        "documents"
+      ],
+      "source_ids": [
+        "bacs-26w49"
+      ],
+      "supplementary_question_es": "¿La oferta exige que pagues por material, formación o controles previos?",
+      "reviewed_at": "2026-12-10",
+      "record_kind": "patron_publico",
+      "mapping_status": "Mapeo editorial propuesto; no es una conclusión automática de la fuente",
+      "radar_eligible": false
+    },
+    {
+      "id": "empleo-tareas",
+      "title_es": "Pagar para desbloquear tareas o retirar ganancias",
+      "service_type": "empleo",
+      "summary_es": "Una plataforma muestra ganancias que no se pueden retirar y exige nuevos depósitos para continuar o cobrar.",
+      "matching_signals": [
+        "advance",
+        "pressure"
+      ],
+      "source_ids": [
+        "bacs-25w23",
+        "bacs-26w12"
+      ],
+      "supplementary_question_es": "¿Te exigen ingresar dinero para liberar comisiones o conseguir más tareas?",
+      "reviewed_at": "2026-12-10",
+      "record_kind": "patron_publico",
+      "mapping_status": "Mapeo editorial propuesto; no es una conclusión automática de la fuente",
+      "radar_eligible": false
+    },
+    {
+      "id": "empresa-suplantada",
+      "title_es": "Una empresa inscrita puede estar siendo suplantada",
+      "service_type": "empleo",
+      "summary_es": "Se copian datos registrales para construir una web o identidad falsa; que la empresa exista no autentica a quien contacta.",
+      "matching_signals": [
+        "no_employer"
+      ],
+      "source_ids": [
+        "bacs-25w25",
+        "bacs-26w12"
+      ],
+      "supplementary_question_es": "¿Has confirmado la oferta con la empresa mediante datos de contacto obtenidos por tu cuenta?",
+      "reviewed_at": "2026-12-10",
+      "record_kind": "patron_publico",
+      "mapping_status": "Mapeo editorial propuesto; no es una conclusión automática de la fuente",
+      "radar_eligible": false
+    },
+    {
+      "id": "empleo-vales",
+      "title_es": "Compra de vales de criptomoneda durante la selección",
+      "service_type": "empleo",
+      "summary_es": "En una oferta suplantada se solicita comprar vales de criptomoneda con promesa de reembolso posterior.",
+      "matching_signals": [
+        "advance"
+      ],
+      "source_ids": [
+        "bacs-26w12"
+      ],
+      "supplementary_question_es": "¿Te exigen comprar vales o criptomoneda y prometen devolverte el importe?",
+      "reviewed_at": "2026-12-10",
+      "record_kind": "patron_publico",
+      "mapping_status": "Mapeo editorial propuesto; no es una conclusión automática de la fuente",
+      "radar_eligible": false
+    },
+    {
+      "id": "empleo-comandos",
+      "title_es": "Un supuesto fallo de entrevista lleva a ejecutar comandos",
+      "service_type": "empleo",
+      "summary_es": "Durante una candidatura, un problema técnico inventado se utiliza para inducir la ejecución de comandos maliciosos.",
+      "matching_signals": [],
+      "source_ids": [
+        "bacs-25w49"
+      ],
+      "supplementary_question_es": "¿Te piden ejecutar comandos o desactivar protecciones para continuar la entrevista?",
+      "reviewed_at": "2026-12-10",
+      "record_kind": "patron_publico",
+      "mapping_status": "Mapeo editorial propuesto; no es una conclusión automática de la fuente",
+      "radar_eligible": false
+    },
+    {
+      "id": "empleo-prueba",
+      "title_es": "Archivos maliciosos en una prueba de selección",
+      "service_type": "empleo",
+      "summary_es": "Una prueba de programación incluye un proyecto descargable con código oculto destinado a robar información.",
+      "matching_signals": [],
+      "source_ids": [
+        "bacs-25w49"
+      ],
+      "supplementary_question_es": "¿Debes descargar y ejecutar un proyecto de procedencia que no has verificado?",
+      "reviewed_at": "2026-12-10",
+      "record_kind": "patron_publico",
+      "mapping_status": "Mapeo editorial propuesto; no es una conclusión automática de la fuente",
+      "radar_eligible": false
+    },
+    {
+      "id": "empleo-intermediario",
+      "title_es": "El trabajo utiliza tu cuenta para mover fondos",
+      "service_type": "empleo",
+      "summary_es": "El supuesto empleo pide recibir dinero, retener una comisión y transferir el resto a terceros; puede involucrar fondos ilícitos.",
+      "matching_signals": [],
+      "source_ids": [
+        "bacs-mules"
+      ],
+      "supplementary_question_es": "¿Te piden usar tu cuenta bancaria personal para recibir y reenviar dinero ajeno?",
+      "reviewed_at": "2026-12-10",
+      "record_kind": "patron_publico",
+      "mapping_status": "Mapeo editorial propuesto; no es una conclusión automática de la fuente",
+      "radar_eligible": false
+    },
+    {
+      "id": "recuperacion-anticipo",
+      "title_es": "Pagar de nuevo para recuperar una pérdida",
+      "service_type": "otros",
+      "summary_es": "Tras una pérdida aparecen supuestas autoridades que prometen recuperar el dinero a cambio de tasas anticipadas.",
+      "matching_signals": [
+        "advance"
+      ],
+      "source_ids": [
+        "bacs-25w26"
+      ],
+      "supplementary_question_es": "¿Alguien que te contactó promete recuperar el dinero si pagas antes?",
+      "reviewed_at": "2026-12-10",
+      "record_kind": "patron_publico",
+      "mapping_status": "Mapeo editorial propuesto; no es una conclusión automática de la fuente",
+      "radar_eligible": false
+    },
+    {
+      "id": "recuperacion-credenciales",
+      "title_es": "Una falsa compensación solicita acceso bancario",
+      "service_type": "otros",
+      "summary_es": "Una web que imita a la Administración promete compensación y conduce a formularios que capturan credenciales y códigos bancarios.",
+      "matching_signals": [],
+      "source_ids": [
+        "bacs-25w26"
+      ],
+      "supplementary_question_es": "¿Para recibir una devolución te piden credenciales bancarias o códigos de confirmación?",
+      "reviewed_at": "2026-12-10",
+      "record_kind": "patron_publico",
+      "mapping_status": "Mapeo editorial propuesto; no es una conclusión automática de la fuente",
+      "radar_eligible": false
+    }
+  ],
+  "statistics": [
+    {
+      "metric": "anuncios_inmobiliarios_fraudulentos",
+      "label_es": "Anuncios inmobiliarios fraudulentos",
+      "year": 2021,
+      "value": 518,
+      "unit": "infracciones_registradas",
+      "geography": "CH",
+      "source_id": "ofs-spc-2025",
+      "table": "T41",
+      "printed_page": 72,
+      "pdf_page": 74,
+      "record_kind": "agregado_oficial",
+      "radar_eligible": false
+    },
+    {
+      "metric": "anuncios_inmobiliarios_fraudulentos",
+      "label_es": "Anuncios inmobiliarios fraudulentos",
+      "year": 2022,
+      "value": 433,
+      "unit": "infracciones_registradas",
+      "geography": "CH",
+      "source_id": "ofs-spc-2025",
+      "table": "T41",
+      "printed_page": 72,
+      "pdf_page": 74,
+      "record_kind": "agregado_oficial",
+      "radar_eligible": false
+    },
+    {
+      "metric": "anuncios_inmobiliarios_fraudulentos",
+      "label_es": "Anuncios inmobiliarios fraudulentos",
+      "year": 2023,
+      "value": 525,
+      "unit": "infracciones_registradas",
+      "geography": "CH",
+      "source_id": "ofs-spc-2025",
+      "table": "T41",
+      "printed_page": 72,
+      "pdf_page": 74,
+      "record_kind": "agregado_oficial",
+      "radar_eligible": false
+    },
+    {
+      "metric": "anuncios_inmobiliarios_fraudulentos",
+      "label_es": "Anuncios inmobiliarios fraudulentos",
+      "year": 2024,
+      "value": 657,
+      "unit": "infracciones_registradas",
+      "geography": "CH",
+      "source_id": "ofs-spc-2025",
+      "table": "T41",
+      "printed_page": 72,
+      "pdf_page": 74,
+      "record_kind": "agregado_oficial",
+      "radar_eligible": false
+    },
+    {
+      "metric": "anuncios_inmobiliarios_fraudulentos",
+      "label_es": "Anuncios inmobiliarios fraudulentos",
+      "year": 2025,
+      "value": 632,
+      "unit": "infracciones_registradas",
+      "geography": "CH",
+      "source_id": "ofs-spc-2025",
+      "table": "T41",
+      "printed_page": 72,
+      "pdf_page": 74,
+      "record_kind": "agregado_oficial",
+      "radar_eligible": false
+    },
+    {
+      "metric": "money_package_mules",
+      "label_es": "Money/package mules",
+      "year": 2021,
+      "value": 2113,
+      "unit": "infracciones_registradas",
+      "geography": "CH",
+      "source_id": "ofs-spc-2025",
+      "table": "T41",
+      "printed_page": 72,
+      "pdf_page": 74,
+      "record_kind": "agregado_oficial",
+      "radar_eligible": false
+    },
+    {
+      "metric": "money_package_mules",
+      "label_es": "Money/package mules",
+      "year": 2022,
+      "value": 2045,
+      "unit": "infracciones_registradas",
+      "geography": "CH",
+      "source_id": "ofs-spc-2025",
+      "table": "T41",
+      "printed_page": 72,
+      "pdf_page": 74,
+      "record_kind": "agregado_oficial",
+      "radar_eligible": false
+    },
+    {
+      "metric": "money_package_mules",
+      "label_es": "Money/package mules",
+      "year": 2023,
+      "value": 3002,
+      "unit": "infracciones_registradas",
+      "geography": "CH",
+      "source_id": "ofs-spc-2025",
+      "table": "T41",
+      "printed_page": 72,
+      "pdf_page": 74,
+      "record_kind": "agregado_oficial",
+      "radar_eligible": false
+    },
+    {
+      "metric": "money_package_mules",
+      "label_es": "Money/package mules",
+      "year": 2024,
+      "value": 3757,
+      "unit": "infracciones_registradas",
+      "geography": "CH",
+      "source_id": "ofs-spc-2025",
+      "table": "T41",
+      "printed_page": 72,
+      "pdf_page": 74,
+      "record_kind": "agregado_oficial",
+      "radar_eligible": false
+    },
+    {
+      "metric": "money_package_mules",
+      "label_es": "Money/package mules",
+      "year": 2025,
+      "value": 3875,
+      "unit": "infracciones_registradas",
+      "geography": "CH",
+      "source_id": "ofs-spc-2025",
+      "table": "T41",
+      "printed_page": 72,
+      "pdf_page": 74,
+      "record_kind": "agregado_oficial",
+      "radar_eligible": false
+    },
+    {
+      "metric": "criminalidad_digital_total",
+      "label_es": "Criminalidad digital total",
+      "year": 2021,
+      "value": 30351,
+      "unit": "infracciones_registradas",
+      "geography": "CH",
+      "source_id": "ofs-spc-2025",
+      "table": "T41",
+      "printed_page": 72,
+      "pdf_page": 74,
+      "record_kind": "agregado_oficial",
+      "radar_eligible": false
+    },
+    {
+      "metric": "criminalidad_digital_total",
+      "label_es": "Criminalidad digital total",
+      "year": 2022,
+      "value": 33345,
+      "unit": "infracciones_registradas",
+      "geography": "CH",
+      "source_id": "ofs-spc-2025",
+      "table": "T41",
+      "printed_page": 72,
+      "pdf_page": 74,
+      "record_kind": "agregado_oficial",
+      "radar_eligible": false
+    },
+    {
+      "metric": "criminalidad_digital_total",
+      "label_es": "Criminalidad digital total",
+      "year": 2023,
+      "value": 43839,
+      "unit": "infracciones_registradas",
+      "geography": "CH",
+      "source_id": "ofs-spc-2025",
+      "table": "T41",
+      "printed_page": 72,
+      "pdf_page": 74,
+      "record_kind": "agregado_oficial",
+      "radar_eligible": false
+    },
+    {
+      "metric": "criminalidad_digital_total",
+      "label_es": "Criminalidad digital total",
+      "year": 2024,
+      "value": 59034,
+      "unit": "infracciones_registradas",
+      "geography": "CH",
+      "source_id": "ofs-spc-2025",
+      "table": "T41",
+      "printed_page": 72,
+      "pdf_page": 74,
+      "record_kind": "agregado_oficial",
+      "radar_eligible": false
+    },
+    {
+      "metric": "criminalidad_digital_total",
+      "label_es": "Criminalidad digital total",
+      "year": 2025,
+      "value": 57761,
+      "unit": "infracciones_registradas",
+      "geography": "CH",
+      "source_id": "ofs-spc-2025",
+      "table": "T41",
+      "printed_page": 72,
+      "pdf_page": 74,
+      "record_kind": "agregado_oficial",
+      "radar_eligible": false
+    },
+    {
+      "metric": "ciberestafas",
+      "label_es": "Ciberestafas",
+      "year": 2021,
+      "value": 20691,
+      "unit": "infracciones_registradas",
+      "geography": "CH",
+      "source_id": "ofs-spc-2025",
+      "table": "T41",
+      "printed_page": 72,
+      "pdf_page": 74,
+      "record_kind": "agregado_oficial",
+      "radar_eligible": false
+    },
+    {
+      "metric": "ciberestafas",
+      "label_es": "Ciberestafas",
+      "year": 2022,
+      "value": 22207,
+      "unit": "infracciones_registradas",
+      "geography": "CH",
+      "source_id": "ofs-spc-2025",
+      "table": "T41",
+      "printed_page": 72,
+      "pdf_page": 74,
+      "record_kind": "agregado_oficial",
+      "radar_eligible": false
+    },
+    {
+      "metric": "ciberestafas",
+      "label_es": "Ciberestafas",
+      "year": 2023,
+      "value": 30331,
+      "unit": "infracciones_registradas",
+      "geography": "CH",
+      "source_id": "ofs-spc-2025",
+      "table": "T41",
+      "printed_page": 72,
+      "pdf_page": 74,
+      "record_kind": "agregado_oficial",
+      "radar_eligible": false
+    },
+    {
+      "metric": "ciberestafas",
+      "label_es": "Ciberestafas",
+      "year": 2024,
+      "value": 42505,
+      "unit": "infracciones_registradas",
+      "geography": "CH",
+      "source_id": "ofs-spc-2025",
+      "table": "T41",
+      "printed_page": 72,
+      "pdf_page": 74,
+      "record_kind": "agregado_oficial",
+      "radar_eligible": false
+    },
+    {
+      "metric": "ciberestafas",
+      "label_es": "Ciberestafas",
+      "year": 2025,
+      "value": 39754,
+      "unit": "infracciones_registradas",
+      "geography": "CH",
+      "source_id": "ofs-spc-2025",
+      "table": "T41",
+      "printed_page": 72,
+      "pdf_page": 74,
+      "record_kind": "agregado_oficial",
+      "radar_eligible": false
+    },
+    {
+      "metric": "phishing",
+      "label_es": "Phishing",
+      "year": 2021,
+      "value": 1210,
+      "unit": "infracciones_registradas",
+      "geography": "CH",
+      "source_id": "ofs-spc-2025",
+      "table": "T41",
+      "printed_page": 72,
+      "pdf_page": 74,
+      "record_kind": "agregado_oficial",
+      "radar_eligible": false
+    },
+    {
+      "metric": "phishing",
+      "label_es": "Phishing",
+      "year": 2022,
+      "value": 2236,
+      "unit": "infracciones_registradas",
+      "geography": "CH",
+      "source_id": "ofs-spc-2025",
+      "table": "T41",
+      "printed_page": 72,
+      "pdf_page": 74,
+      "record_kind": "agregado_oficial",
+      "radar_eligible": false
+    },
+    {
+      "metric": "phishing",
+      "label_es": "Phishing",
+      "year": 2023,
+      "value": 3796,
+      "unit": "infracciones_registradas",
+      "geography": "CH",
+      "source_id": "ofs-spc-2025",
+      "table": "T41",
+      "printed_page": 72,
+      "pdf_page": 74,
+      "record_kind": "agregado_oficial",
+      "radar_eligible": false
+    },
+    {
+      "metric": "phishing",
+      "label_es": "Phishing",
+      "year": 2024,
+      "value": 5930,
+      "unit": "infracciones_registradas",
+      "geography": "CH",
+      "source_id": "ofs-spc-2025",
+      "table": "T41",
+      "printed_page": 72,
+      "pdf_page": 74,
+      "record_kind": "agregado_oficial",
+      "radar_eligible": false
+    },
+    {
+      "metric": "phishing",
+      "label_es": "Phishing",
+      "year": 2025,
+      "value": 7409,
+      "unit": "infracciones_registradas",
+      "geography": "CH",
+      "source_id": "ofs-spc-2025",
+      "table": "T41",
+      "printed_page": 72,
+      "pdf_page": 74,
+      "record_kind": "agregado_oficial",
+      "radar_eligible": false
+    }
+  ]
+}

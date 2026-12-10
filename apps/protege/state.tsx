@@ -32,13 +32,13 @@ export async function rpc<T>(
         "Has alcanzado el límite temporal. Espera antes de volver a intentarlo.",
       PT409:
         "Ya existe una aportación similar reciente. Edítala o confirma que se trata de un caso diferente.",
-      PT403: "Necesitas una cuenta con correo confirmado y permisos adecuados.",
+      PT403: "Confirma tu acceso en Protege y vuelve a intentarlo.",
       PT400:
         "Las opciones no son válidas. No envíes datos personales ni campos adicionales.",
     };
     throw new Error(
       known[error.code] ||
-        "No se pudo completar la operación. El backend de Protege debe estar activado en un entorno de pruebas.",
+        "No se pudo completar la operación. Inténtalo de nuevo en unos minutos.",
     );
   }
   return data as T;
@@ -106,7 +106,7 @@ export function ProtegeProvider({ children }: { children: ReactNode }) {
       .catch(() => {
         if (active)
           setError(
-            "Las herramientas locales están disponibles. Las estadísticas y las aportaciones necesitan activar el backend de pruebas.",
+            "Las herramientas locales están disponibles. No se pudo conectar con las estadísticas y las aportaciones. Inténtalo de nuevo.",
           );
       });
     return () => {

@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import {
   Download,
+  ArrowRight,
+  Smartphone,
   FileText,
   LockKeyhole,
   Plus,
@@ -72,7 +74,7 @@ export function PaidStart() {
           <h2>¿Pagaste hace menos de 7 días?</h2>
           <p>Llama ya a tu banco: a veces pueden frenar el pago.</p>
           <PLink className="text-link" to="/ya-he-pagado/banco">
-            Qué decir al banco <FileText size={16} />
+            <Smartphone size={16} /> Qué decir al banco
           </PLink>
         </div>
       </section>
@@ -91,10 +93,16 @@ export function PaidStart() {
           ))}
         </ol>
         <PLink to="/ya-he-pagado/pasos" className="button primary">
-          Empezar
+          Empezar <ArrowRight size={20} />
         </PLink>
       </section>
-      <Note privacy>Sin cuenta. Todo se queda en este móvil.</Note>
+      <section className="panel paid-private">
+        <ColorIcon name="candado" size={44} />
+        <div>
+          <b>Sin cuenta.</b>
+          <p>Todo se queda en este móvil.</p>
+        </div>
+      </section>
     </div>
   );
 }
@@ -120,7 +128,7 @@ export function BankHelp() {
         </li>
       </ol>
       <PLink className="button primary" to="/ya-he-pagado/pasos">
-        Preparar la carta al banco
+        Preparar la carta al banco <ArrowRight size={20} />
       </PLink>
     </div>
   );
@@ -464,7 +472,13 @@ export default function Generator({
                 ]}
                 onChange={(v) => update("incident", v as CaseDraft["incident"])}
               />
-              <Note privacy>Sin cuenta. Todo se queda en este móvil.</Note>
+              <section className="panel paid-private">
+                <ColorIcon name="candado" size={44} />
+                <div>
+                  <b>Sin cuenta.</b>
+                  <p>Todo se queda en este móvil.</p>
+                </div>
+              </section>
             </div>
           )}
           {step === 0 && (

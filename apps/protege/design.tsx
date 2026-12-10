@@ -68,6 +68,7 @@ export function ColorIcon({
   return (
     <img
       className="color-icon"
+      data-icon={name}
       src={
         icons[`./disenos/iconos/${name}.svg`] ||
         icons["./disenos/iconos/escudo.svg"]
@@ -262,6 +263,11 @@ export function StepHeader({
           <X />
         </button>
       </div>
+      <div className="step-meta">
+        <span>
+          Paso {step + 1} de {total}
+        </span>
+      </div>
       <div
         className="step-progress"
         aria-label={`Paso ${step + 1} de ${total}`}
@@ -270,11 +276,6 @@ export function StepHeader({
           <span key={i} className={i <= step ? "filled" : ""} />
         ))}
       </div>
-      <div className="step-meta">
-        <span>
-          Paso {step + 1} de {total}
-        </span>
-      </div>
     </div>
   );
 }
@@ -282,10 +283,12 @@ export function PageHeader({
   title,
   to = "/",
   back,
+  closeTo,
 }: {
   title: string;
   to?: string;
   back?: () => void;
+  closeTo?: string;
 }) {
   const navigate = useNavigate(),
     route = useLocation();
@@ -300,6 +303,17 @@ export function PageHeader({
           <ArrowLeft />
         </button>
         <b>{title}</b>
+        {closeTo ? (
+          <button
+            className="icon-button"
+            aria-label="Cerrar herramienta"
+            onClick={() => navigate(closeTo + route.search)}
+          >
+            <X />
+          </button>
+        ) : (
+          <span aria-hidden="true" />
+        )}
       </div>
     </div>
   );

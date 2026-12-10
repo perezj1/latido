@@ -1,3 +1,56 @@
+# Entrega de la rama protege · 10 de diciembre de 2026
+
+A petición del usuario, se reúnen en un commit y push de `protege` los cambios pendientes de producción, acceso, fuentes públicas, estilo Cercano y favicon. El diseño está publicado en https://protege.latido.ch; el despliegue del proyecto independiente se realiza mediante CLI desde esta rama. No se integra ni modifica `main`, que pertenece al sitio principal de Latido. Los apartados siguientes conservan el historial de cada entrega.
+
+---
+
+# Estilo Cercano · 10 de diciembre de 2026
+
+Aplicado encima de los cambios pendientes en la rama `protege`, sin nuevo commit ni push. Esta revisión visual y el favicon se desplegaron posteriormente el 10 de diciembre en https://protege.latido.ch, tras la solicitud de ver el diseño en producción. Despliegue Vercel: `dpl_5MmEmULD8Zdp3tKUwBWhTqYNNj5g`. Se verificaron el selector, el fondo, la navegación flotante, los dos favicons originales, el recorrido de acceso con backend simulado y la PWA en el dominio definitivo. Vista local: http://localhost:8080.
+
+Se revisaron las secciones 2–6 de `DISENO.md` y las pantallas del HTML mediante `?solo=Nombre`. El sistema compartido usa fondo #F3F6FB, separadores #EDF1F7, sombras `--shadow` y `--shadow-blue`, cuatro tintas suaves y los radios nuevos. Tarjetas, opciones, segmentados, chips, filas, controles de acceso, documentos en pantalla, pantalla sin conexión y asistentes comparten el estilo; se conservan los bordes funcionales de los campos, las marcas de selección, el foco y los documentos impresos.
+
+Las cabeceras de sección ya no llevan banda ni borde. La navegación móvil flota a 16 px de los lados y 20 px del borde inferior, con altura 68, texto permanente y pestaña activa azul. Los asistentes tienen botones redondos de 44, título centrado, progreso por tramos de 6 y pie con degradado. El contenido deja espacio para la navegación fija. Los radios de selección conservan su funcionamiento con ratón, teclado y pantalla táctil.
+
+Cambios de estructura:
+- Inicio: saludo, tarjeta azul con botón al paso 1 y banda abajo, los cuatro accesos originales al paso 2 (Otra cosa al paso 1), ayuda tras pagar, herramientas y experiencias. En escritorio los accesos están a la derecha de la tarjeta y las tres secciones debajo, como en la referencia.
+- Entrar: selector accesible Entrar / Crear cuenta con flechas, Home y End; tres métodos de acceso en ambos modos y Seguir sin cuenta. `/crear-cuenta` elige el modo; `/crear-cuenta/correo` conserva el formulario de registro. Se mantienen retorno al recorrido, consentimiento, confirmación, recuperación y Google.
+- Resultado: bloque de estado con círculo blanco, recuentos derivados de las respuestas, señales en tarjetas y tres acciones en fila. Se mantienen explicaciones, fuentes y comprobaciones desplegables.
+- Ya pagué: aviso del banco, lista de tres pasos unidos y tarjeta Sin cuenta.
+- Landing: el teléfono completo y las dos tarjetas flotantes se escalan juntos con `zoom`; no se recorta ni se ocultan en móvil. Comprobado sin desbordamiento de 320 a 1280 px.
+
+Capturas pedidas y comparaciones: `output/protege/cercano/index.html`, generadas por `scripts/capture-protege-cercano.mjs`. Incluyen Inicio, Entrar, EntrarCrear, Antes2, AntesFin, AntesSinSenales, Radar2, PagueInicio y LandingMovil a 390; Entrar y sus dos modos e InicioEscritorio a 1280. Se ocultan solo el aviso y el botón de demostración en estas capturas para comparar espacios, sin cuentas ni envíos reales. La galería completa de asistentes y estados está en `output/protege/cercano-completo/index.html`.
+
+Diferencias de contenido que se conservan deliberadamente:
+- Radar presenta grupos amplios, intervalos y recuentos aproximados/protegidos; no se sustituyen por las cifras exactas ilustrativas del prototipo. Su primer bloque mantiene «Qué les pasó» y las barras existentes.
+- Antes de pagar conserva las explicaciones/fuentes del catálogo y el bloque de patrones documentados añadido en la preparación de producción; por eso la pantalla es más larga que el tablero estático.
+- Inicio enseña la invitación si no hay experiencias y datos reales si las hay; no inventa el estado «Ya cuenta en Radar» de la referencia.
+- El acceso con Latido sigue utilizando sus credenciales existentes. El puente SSO del sitio principal no se ha modificado; esta revisión es visual.
+
+Validación: build de Protege, pruebas de lógica/SQL/PDF, aislamiento Auth, recorridos de navegador, landing/sesión, acceso y PWA local. Los tests se actualizaron para el selector, sus textos, los nuevos accesos de Inicio y la caché v3 de la pantalla sin conexión. Sin cambios de esquema, reglas, datos, proveedor OAuth ni plantillas PDF en esta revisión.
+
+---
+
+# Preparación de producción · 10 de diciembre de 2026
+
+Protege está publicado en https://protege.latido.ch. DNS y certificado HTTPS comprobados. El proyecto Vercel independiente usa `apps/protege`; el backend y SMTP pertenecen a la infraestructura existente de Latido. El detalle operativo y los comandos actuales están en [docs/PROTEGE.md](../../docs/PROTEGE.md).
+
+Se conectaron los patrones públicos a `/patrones`, al resultado de Antes de pagar y al estado sin muestra suficiente de Radar. Las fuentes públicas y las cifras nacionales permanecen separadas de las experiencias propias.
+
+La pantalla de acceso ofrece correo/contraseña, Google, cuenta existente de Latido y registro; mantiene el enlace por correo como alternativa y añade recuperación. Google reutiliza el proveedor y callback de Suizamente, sin cambios en Google Cloud. La opción Latido solicita sus credenciales existentes; el puente SSO del sitio principal no se ha ampliado.
+
+El aislamiento usa metadatos inmutables de servidor y una guarda contra perfiles públicos y rellenos posteriores. Para nuevas altas Google, un trigger diferido reconoce el flujo PKCE exacto y retira el perfil automático dentro de la misma transacción antes del COMMIT. Las altas ordinarias y las cuentas ya existentes mantienen sus perfiles. Las pruebas incluyen registro, contraseña, recuperación, acceso Latido y aceptación por Google del callback ya registrado.
+
+Se aplicaron esquema, catálogo, guardas y publicación automática con intervalo mínimo de 24 horas. La primera comprobación SQL instaló el esquema por un COMMIT interno; se detectó, verificó y completó la instalación antes de abrir el acceso. No había datos previos de Protege.
+
+Builds y pruebas locales correctas, además de pruebas reales de aislamiento, SMTP, acceso, aportación y retirada en el dominio definitivo. No se enviaron correos de prueba a terceros; las identidades y aportaciones temporales se eliminaron. La preparación permanece sin nuevo commit ni push en el worktree `latido-protege`.
+
+---
+
+## Historial de implementación anterior al lanzamiento
+
+Los apartados siguientes describen las entregas anteriores y sus bloqueos en aquel momento. Para el estado actual, consultar el documento operativo enlazado arriba.
+
 ﻿# Protege: landing pública e inicio con sesión
 
 Fecha: 9 de diciembre de 2026. Rama: `protege`.

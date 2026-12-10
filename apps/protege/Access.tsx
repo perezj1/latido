@@ -1,13 +1,20 @@
-import { useEffect, useState } from "react";
-import { ArrowLeft, X, Eye, EyeOff, Mail } from "lucide-react";
+import { authReturn } from "./authReturn.ts";
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowLeft,
+  X,
+  Eye,
+  EyeOff,
+  LockKeyhole,
+  ChevronRight,
+} from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "./auth.ts";
 import { useProtege } from "./state.tsx";
 import { Notice, PLink } from "./ui.tsx";
-import { ColorIcon } from "./design.tsx";
 import latidoLogo from "../../public/favicon.svg?url";
-import protegeLogo from "./disenos/logo-protege.svg?url";
-
+import { Brand, ColorIcon } from "./design.tsx";
+import { supabase } from "../../src/lib/supabase.js";
 export function GoogleIcon() {
   return (
     <svg viewBox="0 0 48 48" width="24" height="24" aria-hidden="true">
@@ -30,293 +37,610 @@ export function GoogleIcon() {
     </svg>
   );
 }
-export function AuthMethods({
-  creating = false,
-  returnTo = "/",
-  onUnavailable,
-}: {
-  creating?: boolean;
-  returnTo?: string;
-  onUnavailable: () => void;
-}) {
-  return (
-    <div className="auth-methods">
-      <button className="button" onClick={onUnavailable}>
-        <GoogleIcon />
-        Continuar con Google
-      </button>
-      <button className="button" onClick={onUnavailable}>
-        <img src={latidoLogo} alt="" />
-        Continuar con Latido
-      </button>
-      <PLink
-        className="button"
-        to={`${creating ? "/crear-cuenta/correo" : "/entrar/correo"}?volver=${encodeURIComponent(returnTo)}`}
-      >
-        <Mail size={24} />
-        Continuar con tu correo
-      </PLink>
-    </div>
-  );
+const returnPaths = [
+  "/",
+  "/experiencia",
+  "/cuenta-tu-experiencia",
+  "/radar",
+  "/mi-cuenta",
+];
+const pendingType = ["signup", "magiclink", "recovery"].includes(
+  authReturn.type,
+)
+  ? authReturn.type
+  : "magiclink";
+let pendingToken = authReturn.token;
+let pendingCode = authReturn.code;
+const pendingReturn = authReturn.returnTo;
+async function access(body: Record<string, string>) {
+  const { data, error } = await supabase.functions.invoke("protege-auth", {
+    body,
+  });
+  if (error) {
+    let message = "No se pudo conectar. Inténtalo de nuevo.";
+    try {
+      message = (await error.context.json()).error || message;
+    } catch {}
+    throw new Error(message);
+  }
+  return data;
 }
+const base64 = (bytes: Uint8Array) =>
+  btoa(String.fromCharCode(...bytes))
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/, "");
 export function Access({ origin }: { origin?: string }) {
   const route = useLocation(),
     navigate = useNavigate(),
-    { authUser, signIn } = useAuth(),
-    { demo, demoMember, setDemoMember } = useProtege(),
-    [email, setEmail] = useState(""),
+    { authUser } = useAuth();
+  const { demo, demoMember, setDemoMember } = useProtege();
+  const [email, setEmail] = useState(""),
     [password, setPassword] = useState(""),
-    [visible, setVisible] = useState(false),
-    [consent, setConsent] = useState(false),
+    [repeat, setRepeat] = useState("");
+  const [visible, setVisible] = useState(false),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
-    [sent, setSent] = useState(false);
+    [sent, setSent] = useState(false),
+    [consent, setConsent] = useState(false),
+    [resetting, setResetting] = useState(false);
+  const callback = route.pathname === "/auth/callback",
+    confirming = route.pathname === "/confirmar";
+  const creating = route.pathname.startsWith("/crear-cuenta"),
+    recovery = route.pathname === "/recuperar-contrasena";
+  const latido = route.pathname === "/entrar/latido",
+    emailForm =
+      route.pathname === "/entrar/correo" ||
+      route.pathname === "/crear-cuenta/correo" ||
+      latido ||
+      recovery;
+  const entry =
+    !emailForm &&
+    !confirming &&
+    !callback &&
+    !sent &&
+    route.pathname !== "/revisa-tu-correo";
   const requested =
-    origin || new URLSearchParams(route.search).get("volver") || "/";
-  const returnTo = [
-    "/experiencia",
-    "/cuenta-tu-experiencia",
-    "/verifica",
-    "/radar",
-    "/antes-de-pagar",
-    "/ya-he-pagado",
-    "/",
-  ].includes(requested)
-    ? requested
-    : "/";
-  const embedded = !!origin;
-  const path = route.pathname,
-    creating = path === "/crear-cuenta/correo",
-    emailForm = path.endsWith("/correo"),
-    recovering = path === "/recuperar-contrasena",
-    review = path === "/revisa-tu-correo";
-  const url = (path: string) =>
-    `${path}?volver=${encodeURIComponent(returnTo)}`;
-  const leave = () =>
-    navigate(
-      returnTo +
-        route.search.replace(/([?&])volver=[^&]*/g, "").replace(/^&/, "?"),
-    );
+    origin ||
+    new URLSearchParams(route.search).get("volver") ||
+    (confirming ? pendingReturn : "/");
+  const returnTo = returnPaths.includes(requested) ? requested : "/";
+  const review = sent || route.pathname === "/revisa-tu-correo";
+  const query =
+    (demo ? "demo=1&" : "") + "volver=" + encodeURIComponent(returnTo);
+  const path = (value: string) => value + "?" + query;
+  const running = useRef(false);
   useEffect(() => {
-    setError("");
+    setError(
+      new URLSearchParams(route.search).get("error") === "google"
+        ? "No se pudo completar el acceso con Google. Inténtalo de nuevo o entra con tu correo."
+        : "",
+    );
     setSent(false);
     setPassword("");
+    setRepeat("");
     setConsent(false);
-  }, [path]);
+    setVisible(false);
+  }, [route.pathname, route.search]);
   useEffect(() => {
-    if (authUser || demoMember)
+    if (!confirming && !callback && (authUser || demoMember))
       navigate(returnTo + (demo ? "?demo=1" : ""), { replace: true });
-  }, [authUser, demoMember, returnTo]);
-  const unavailable = () =>
-    setError(
-      "Las nuevas cuentas y las conexiones con Google y Latido aún no están disponibles. Puedes seguir usando las herramientas sin cuenta.",
-    );
+  }, [authUser, demoMember, returnTo, confirming, callback, demo, navigate]);
+  async function acceptSession(session: {
+    access_token: string;
+    refresh_token: string;
+  }) {
+    const result = await supabase.auth.setSession(session);
+    if (result.error)
+      throw new Error("No se pudo guardar la sesión. Inténtalo de nuevo.");
+  }
+  useEffect(() => {
+    if (!callback || running.current) return;
+    running.current = true;
+    (async () => {
+      setBusy(true);
+      try {
+        const verifier =
+          sessionStorage.getItem("protege.google.verifier") || "";
+        if (authReturn.error || !pendingCode || !verifier)
+          throw new Error(
+            "Vuelve a iniciar el acceso con Google desde este dispositivo.",
+          );
+        const data = await access({
+          action: "google_finish",
+          code: pendingCode,
+          verifier,
+        });
+        await acceptSession(data.session);
+        pendingCode = "";
+        sessionStorage.removeItem("protege.google.verifier");
+        navigate(
+          (returnPaths.includes(data.return_to) ? data.return_to : "/") +
+            (["localhost", "127.0.0.1"].includes(location.hostname)
+              ? "?live=1"
+              : ""),
+          { replace: true },
+        );
+      } catch (e) {
+        setError((e as Error).message);
+      } finally {
+        setBusy(false);
+      }
+    })();
+  }, [callback, navigate]);
+  async function act(fn: () => Promise<void>) {
+    setBusy(true);
+    setError("");
+    try {
+      await fn();
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function google() {
+    await act(async () => {
+      if (demo) {
+        setError(
+          "En la demostración no se conecta ninguna cuenta de Google. Puedes probar con una cuenta ficticia.",
+        );
+        return;
+      }
+      const verifier = base64(crypto.getRandomValues(new Uint8Array(32)));
+      const challenge = base64(
+        new Uint8Array(
+          await crypto.subtle.digest(
+            "SHA-256",
+            new TextEncoder().encode(verifier),
+          ),
+        ),
+      );
+      sessionStorage.setItem("protege.google.verifier", verifier);
+      const data = await access({
+        action: "google_start",
+        challenge,
+        return_to: returnTo,
+      });
+      const target = new URL(data.url);
+      if (
+        target.origin !== new URL(import.meta.env.VITE_SUPABASE_URL).origin ||
+        target.pathname !== "/auth/v1/authorize"
+      )
+        throw new Error("No se pudo abrir Google.");
+      window.location.assign(target.href);
+    });
+  }
+  async function submit(action: string) {
+    await act(async () => {
+      if (demo) {
+        if (action === "login") setDemoMember(true);
+        else setSent(true);
+        return;
+      }
+      const data = await access({
+        action,
+        email,
+        password,
+        method: latido ? "latido" : "email",
+        return_to: returnTo,
+      });
+      if (data.session) {
+        await acceptSession(data.session);
+        navigate(returnTo, { replace: true });
+      } else setSent(true);
+    });
+  }
+  async function confirm() {
+    await act(async () => {
+      const data = await access({
+        action: "verify",
+        token_hash: pendingToken,
+        token_type: pendingType,
+      });
+      await acceptSession(data.session);
+      pendingToken = "";
+      if (pendingType === "recovery") setResetting(true);
+      else navigate(returnTo, { replace: true });
+    });
+  }
+  const title = callback
+    ? "Completando el acceso"
+    : resetting
+      ? "Elige una contraseña nueva"
+      : confirming
+        ? pendingType === "recovery"
+          ? "Recupera tu contraseña"
+          : "Confirma tu acceso"
+        : review
+          ? "Revisa tu correo"
+          : creating
+            ? "Crea tu cuenta"
+            : recovery
+              ? "Recupera tu contraseña"
+              : latido
+                ? "Entra con tu cuenta de Latido"
+                : emailForm
+                  ? "Entra con tu correo"
+                  : origin
+                    ? "Tu experiencia protege a otras personas"
+                    : "Hola de nuevo";
+  const passwordField = (label = "Contraseña", newPassword = false) => (
+    <label>
+      {label}
+      <span className="password-input">
+        <input
+          type={visible ? "text" : "password"}
+          required
+          minLength={newPassword ? 8 : undefined}
+          maxLength={256}
+          autoComplete={newPassword ? "new-password" : "current-password"}
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
+        <button
+          type="button"
+          className="icon-button"
+          aria-label={visible ? "Ocultar contraseña" : "Mostrar contraseña"}
+          aria-pressed={visible}
+          onClick={() => setVisible(!visible)}
+        >
+          {visible ? <EyeOff size={20} /> : <Eye size={20} />}
+        </button>
+      </span>
+    </label>
+  );
   return (
-    <div className="container page auth-page">
+    <div
+      className={`container page auth-page ${entry ? "auth-choice" : "auth-form-page"}`}
+    >
+      {entry && <div className="latido-band auth-band" aria-hidden="true" />}
       <button
         className="icon-button auth-back"
-        aria-label={emailForm || recovering ? "Atrás" : "Cerrar acceso"}
-        onClick={leave}
+        aria-label="Cerrar acceso"
+        onClick={() => navigate(returnTo + (demo ? "?demo=1" : ""))}
       >
-        {emailForm || recovering ? <ArrowLeft /> : <X />}
+        <X />
       </button>
       <section className="panel">
-        <h1>
-          {embedded
-            ? "Tu experiencia protege a otras personas"
-            : review
-              ? "Revisa tu correo"
-              : recovering
-                ? "Recupera tu contraseña"
-                : emailForm
-                  ? creating
-                    ? "Crea tu cuenta"
-                    : "Entra con tu correo"
-                  : "Entra o crea tu cuenta"}
-        </h1>
-        {embedded ? (
-          <>
-            <ul className="plain-list">
-              <li>1 minuto: solo eliges respuestas.</li>
-              <li>Anónimo: sin nombres ni empresas.</li>
-              <li>Se suma a las estadísticas de Radar.</li>
-            </ul>
-            <h2>Entra para empezar</h2>
-          </>
-        ) : (
-          (!emailForm || creating) && (
-            <p>
-              {review
-                ? "Abre el enlace para confirmar tu correo."
-                : recovering
-                  ? "Recibe un enlace para cambiarla."
-                  : creating
-                    ? "Solo correo y contraseña. Sin tu nombre."
-                    : "Solo la necesitas para contar tu experiencia."}
-            </p>
-          )
-        )}
-        {error && (
-          <Notice danger>
-            {error}
-            <button className="text-link" onClick={() => setError("")}>
-              Reintentar
-            </button>
-          </Notice>
-        )}
-        {review ? (
-          <Notice>En esta demostración no se ha enviado ningún correo.</Notice>
-        ) : emailForm || recovering ? (
-          <form
-            className="report-form"
-            onSubmit={async (e) => {
-              e.preventDefault();
-              setError("");
-              if (creating || recovering) {
-                if (demo) {
-                  if (recovering) setSent(true);
-                  else navigate(url("/revisa-tu-correo") + "&demo=1");
-                } else unavailable();
+        <PLink className="auth-brand" to="/" aria-label="Protege, inicio">
+          <Brand />
+        </PLink>
+        {entry && (
+          <div
+            className="auth-mode"
+            role="tablist"
+            aria-label="Acceso a Protege"
+            onKeyDown={(event) => {
+              if (
+                !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)
+              )
                 return;
-              }
-              setBusy(true);
-              try {
-                if (demo) {
-                  setDemoMember(true);
-                  return;
-                }
-                const { error } = await signIn({ email, password });
-                if (error)
-                  setError(
-                    "No se pudo iniciar sesión. Revisa el correo y la contraseña e inténtalo de nuevo.",
-                  );
-                else leave();
-              } catch {
-                setError("No se pudo conectar. Inténtalo de nuevo.");
-              } finally {
-                setBusy(false);
-              }
+              event.preventDefault();
+              const create =
+                event.key === "End" || (event.key !== "Home" && !creating);
+              navigate(path(create ? "/crear-cuenta" : "/entrar"));
+              requestAnimationFrame(() =>
+                document
+                  .getElementById(create ? "auth-tab-create" : "auth-tab-enter")
+                  ?.focus(),
+              );
             }}
           >
-            <label>
-              Correo
-              <input
-                type="email"
-                required
-                autoComplete="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </label>
-            {!recovering && (
-              <label>
-                Contraseña
-                <div className="password-input">
+            <button
+              id="auth-tab-enter"
+              role="tab"
+              type="button"
+              aria-selected={!creating}
+              tabIndex={creating ? -1 : 0}
+              aria-controls="auth-method-panel"
+              onClick={() => navigate(path("/entrar"))}
+            >
+              Entrar
+            </button>
+            <button
+              id="auth-tab-create"
+              role="tab"
+              type="button"
+              aria-selected={creating}
+              tabIndex={creating ? 0 : -1}
+              aria-controls="auth-method-panel"
+              onClick={() => navigate(path("/crear-cuenta"))}
+            >
+              Crear cuenta
+            </button>
+          </div>
+        )}
+        <div
+          id="auth-method-panel"
+          role={entry ? "tabpanel" : undefined}
+          aria-labelledby={
+            entry
+              ? creating
+                ? "auth-tab-create"
+                : "auth-tab-enter"
+              : undefined
+          }
+        >
+          <h1>{title}</h1>
+          {error && <Notice danger>{error}</Notice>}
+          {callback ? (
+            <>
+              <p role="status">
+                {busy
+                  ? "Estamos confirmando tu cuenta de Google…"
+                  : "Puedes volver a elegir cómo entrar."}
+              </p>
+              {!busy && (
+                <PLink className="button primary" to={path("/entrar")}>
+                  Volver al acceso
+                </PLink>
+              )}
+            </>
+          ) : resetting ? (
+            <>
+              <p>
+                Usa al menos 8 caracteres. Si esta cuenta también es de Latido,
+                la contraseña cambia para ambos.
+              </p>
+              <form
+                className="report-form"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  void act(async () => {
+                    if (password !== repeat)
+                      throw new Error("Las contraseñas no coinciden.");
+                    const r = await supabase.auth.updateUser({ password });
+                    if (r.error)
+                      throw new Error(
+                        "No se pudo cambiar la contraseña. Prueba con otra de al menos 8 caracteres.",
+                      );
+                    navigate(returnTo, { replace: true });
+                  });
+                }}
+              >
+                {passwordField("Nueva contraseña", true)}
+                <label>
+                  Repite la contraseña
                   <input
-                    aria-label="Contraseña"
-                    type={visible ? "text" : "password"}
+                    type="password"
                     required
-                    minLength={creating ? 8 : undefined}
-                    autoComplete={
-                      creating ? "new-password" : "current-password"
-                    }
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    aria-describedby={creating ? "password-help" : undefined}
+                    minLength={8}
+                    maxLength={256}
+                    autoComplete="new-password"
+                    value={repeat}
+                    onChange={(e) => setRepeat(e.target.value)}
                   />
-                  <button
-                    type="button"
-                    className="icon-button"
-                    aria-label={
-                      visible ? "Ocultar contraseña" : "Mostrar contraseña"
-                    }
-                    aria-pressed={visible}
-                    onClick={() => setVisible(!visible)}
+                </label>
+                <button className="button primary" disabled={busy}>
+                  {busy ? "Guardando…" : "Guardar contraseña"}
+                </button>
+              </form>
+            </>
+          ) : confirming ? (
+            <>
+              <p>
+                Confirma que has solicitado este acceso a Protege de latido.ch
+                desde este dispositivo.
+              </p>
+              {pendingToken ? (
+                <button
+                  className="button primary"
+                  disabled={busy}
+                  onClick={confirm}
+                >
+                  {busy
+                    ? "Confirmando…"
+                    : pendingType === "recovery"
+                      ? "Recuperar contraseña"
+                      : "Confirmar acceso"}
+                </button>
+              ) : (
+                <Notice>
+                  El enlace no está disponible o ya se ha usado. Solicita uno
+                  nuevo.
+                </Notice>
+              )}
+              <PLink className="text-link" to={path("/entrar")}>
+                Volver al acceso
+              </PLink>
+            </>
+          ) : review ? (
+            <>
+              <Notice>
+                {demo
+                  ? "En esta demostración no se ha enviado ningún correo."
+                  : recovery
+                    ? "Si existe una cuenta con ese correo, recibirás un enlace para cambiar la contraseña. Revisa también la carpeta de spam."
+                    : creating
+                      ? "Si el correo es nuevo, recibirás un enlace para confirmar tu cuenta. Si ya tenías cuenta, entra con ella o recupera la contraseña."
+                      : "Te hemos enviado un enlace de un solo uso. Ábrelo y pulsa «Confirmar acceso». Revisa también la carpeta de spam."}
+              </Notice>
+              <PLink className="button soft" to={path("/entrar")}>
+                Volver al acceso
+              </PLink>
+              <button className="text-link" onClick={() => setSent(false)}>
+                Usar otro correo o pedir un enlace nuevo
+              </button>
+            </>
+          ) : !emailForm ? (
+            <>
+              <p className="auth-intro">
+                {creating
+                  ? "Solo la necesitas para contar tu experiencia."
+                  : "Entra como lo hiciste la primera vez."}
+              </p>
+              <div className="auth-methods">
+                <button className="button" disabled={busy} onClick={google}>
+                  <span className="auth-method-icon">
+                    <GoogleIcon />
+                  </span>
+                  <span>
+                    {busy
+                      ? "Abriendo Google…"
+                      : `${creating ? "Crear cuenta" : "Entrar"} con Google`}
+                  </span>
+                  <ChevronRight className="auth-method-arrow" />
+                </button>
+                <PLink className="button" to={path("/entrar/latido")}>
+                  <span className="auth-method-icon">
+                    <img src={latidoLogo} alt="" aria-hidden="true" />
+                  </span>
+                  <span>
+                    {creating ? "Crear cuenta con Latido" : "Entrar con Latido"}
+                  </span>
+                  <ChevronRight className="auth-method-arrow" />
+                </PLink>
+                <PLink
+                  className="button"
+                  to={path(
+                    creating ? "/crear-cuenta/correo" : "/entrar/correo",
+                  )}
+                >
+                  <span className="auth-method-icon">
+                    <ColorIcon name="carta" size={26} />
+                  </span>
+                  <span>
+                    {creating
+                      ? "Crear cuenta con tu correo"
+                      : "Entrar con tu correo"}
+                  </span>
+                  <ChevronRight className="auth-method-arrow" />
+                </PLink>
+              </div>
+              <div className="auth-divider">
+                <span>o</span>
+              </div>
+              <PLink className="text-link auth-guest" to="/">
+                Seguir sin cuenta
+              </PLink>
+              <p className="auth-guest-help">
+                Todas las herramientas funcionan sin cuenta.
+              </p>
+            </>
+          ) : (
+            <>
+              <PLink className="text-link auth-other" to={path("/entrar")}>
+                <ArrowLeft size={17} /> Otras formas de entrar
+              </PLink>
+              <p>
+                {creating
+                  ? "Crea una cuenta privada para guardar y gestionar tus aportaciones."
+                  : recovery
+                    ? "Te enviaremos un enlace para elegir una contraseña nueva."
+                    : latido
+                      ? "Usa el mismo correo y contraseña que en latido.ch. No necesitas crear otra cuenta."
+                      : "Usa tu correo y contraseña. También puedes entrar con un enlace."}
+              </p>
+              <form
+                className="report-form"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  void submit(
+                    recovery ? "recovery" : creating ? "signup" : "login",
+                  );
+                }}
+              >
+                <label>
+                  Correo
+                  <input
+                    type="email"
+                    required
+                    autoComplete="email"
+                    maxLength={254}
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
+                </label>
+                {!recovery && passwordField("Contraseña", creating)}
+                {creating && (
+                  <>
+                    <small className="auth-password-help">
+                      Al menos 8 caracteres.
+                    </small>
+                    <label className="check-option">
+                      <input
+                        type="checkbox"
+                        required
+                        checked={consent}
+                        onChange={(e) => setConsent(e.target.checked)}
+                      />
+                      <span>
+                        Acepto las <PLink to="/condiciones">Condiciones</PLink>{" "}
+                        y la <PLink to="/privacidad">Privacidad</PLink>.
+                      </span>
+                    </label>
+                  </>
+                )}
+                <button
+                  className="button primary"
+                  disabled={busy || (creating && !consent)}
+                >
+                  {busy
+                    ? "Un momento…"
+                    : recovery
+                      ? "Enviar enlace de recuperación"
+                      : creating
+                        ? "Crear cuenta"
+                        : "Iniciar sesión"}
+                </button>
+              </form>
+              {!recovery && !creating && (
+                <div className="auth-alternatives">
+                  <PLink
+                    className="text-link"
+                    to={path("/recuperar-contrasena")}
                   >
-                    {visible ? <EyeOff size={20} /> : <Eye size={20} />}
+                    He olvidado mi contraseña
+                  </PLink>
+                  <button
+                    className="text-link"
+                    disabled={busy}
+                    onClick={() => {
+                      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                        setError("Escribe tu correo para recibir el enlace.");
+                        return;
+                      }
+                      void submit("request");
+                    }}
+                  >
+                    Enviar enlace para entrar
                   </button>
                 </div>
-                {creating && (
-                  <span id="password-help" className="field-help">
-                    Mínimo 8 caracteres.
-                  </span>
-                )}
-              </label>
-            )}
-            {creating && (
-              <label className="check-option">
-                <input
-                  type="checkbox"
-                  required
-                  checked={consent}
-                  onChange={(e) => setConsent(e.target.checked)}
-                />
-                <span>
-                  Acepto las <PLink to="/condiciones">Condiciones</PLink> y la{" "}
-                  <PLink to="/privacidad">Privacidad</PLink>.
-                </span>
-              </label>
-            )}
-            {sent ? (
-              <div className="notice notice-success" role="status">
-                <ColorIcon name="ok" size={28} />
-                <div>
-                  <b>Enlace enviado</b>
-                  <p>
-                    Si existe una cuenta con ese correo, recibirás un enlace. En
-                    la demostración no se envían correos.
-                  </p>
-                </div>
-              </div>
-            ) : (
-              <button
-                className="button primary"
-                disabled={busy || (creating && !consent)}
-              >
-                {busy
-                  ? "Entrando…"
-                  : recovering
-                    ? "Enviar el enlace"
-                    : creating
-                      ? "Crear cuenta"
-                      : "Entrar"}
-              </button>
-            )}
-
-            {!creating && !recovering && (
-              <PLink className="text-link" to={url("/recuperar-contrasena")}>
-                He olvidado la contraseña
-              </PLink>
-            )}
-          </form>
-        ) : (
-          <>
-            <AuthMethods
-              creating={creating}
-              returnTo={returnTo}
-              onUnavailable={unavailable}
-            />
-            <p className="auth-terms">
-              Al continuar aceptas las{" "}
-              <PLink to="/condiciones">Condiciones</PLink> y la{" "}
-              <PLink to="/privacidad">Privacidad</PLink>.
-            </p>
-          </>
+              )}
+              <p className="auth-switch">
+                {creating ? "¿Ya tienes cuenta? " : "¿Aún no tienes cuenta? "}
+                <PLink
+                  to={path(
+                    creating ? "/entrar/correo" : "/crear-cuenta/correo",
+                  )}
+                >
+                  {creating ? "Iniciar sesión" : "Crear cuenta"}
+                </PLink>
+              </p>
+            </>
+          )}
+        </div>
+        <p className="auth-privacy">
+          <LockKeyhole size={15} />
+          {entry
+            ? "Solo tu correo, sin tu nombre."
+            : "Tu correo no se publica en Radar."}
+        </p>
+        {!confirming && !callback && !review && (
+          <p className="auth-terms">
+            Al continuar aceptas las{" "}
+            <PLink to="/condiciones">Condiciones</PLink> y la{" "}
+            <PLink to="/privacidad">Privacidad</PLink>.
+          </p>
         )}
-        {demo && !review && (
-          <button className="button soft" onClick={() => setDemoMember(true)}>
+        {demo && !review && !confirming && !callback && (
+          <button
+            className="button soft auth-demo"
+            onClick={() => setDemoMember(true)}
+          >
             Probar con una cuenta ficticia
           </button>
-        )}
-        {emailForm && (
-          <p className="auth-switch">
-            {creating ? "¿Ya tienes cuenta?" : "¿No tienes cuenta?"}{" "}
-            <PLink
-              to={url(creating ? "/entrar/correo" : "/crear-cuenta/correo")}
-            >
-              {creating ? "Entrar" : "Crear cuenta"}
-            </PLink>
-          </p>
         )}
       </section>
     </div>

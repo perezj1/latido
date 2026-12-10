@@ -903,48 +903,6 @@
     padding-block: 0;
     margin-top: 2px;
   }
-  .landing-phone {
-    width: 230px;
-    height: 400px;
-    border-width: 8px;
-    border-radius: 38px;
-  }
-  .landing-phone-body {
-    padding: 10px;
-  }
-  .landing-phone-header {
-    height: 38px;
-    font-size: 12px;
-  }
-  .landing-example-alert {
-    padding: 10px 8px 10px 31px;
-  }
-  .landing-example-alert::before {
-    left: 10px;
-    top: 14px;
-    width: 16px;
-    height: 16px;
-    line-height: 16px;
-  }
-  .landing-example-alert b {
-    font-size: 13px;
-  }
-  .landing-example-alert small {
-    font-size: 12px;
-  }
-  .landing-example-list > div {
-    padding: 7px;
-  }
-  .landing-example-list small,
-  .landing-example-list b {
-    font-size: 12px;
-  }
-  .landing-example-links > div {
-    padding: 7px;
-  }
-  .landing-float {
-    display: none;
-  }
   .landing-tool {
     flex-direction: row;
     gap: 14px;
@@ -1113,4 +1071,98 @@
 .landing-header .protege-brand,
 .landing-footer .protege-brand {
   --brand-shield-size: 34px;
+}
+
+/* Cercano. Keep the desktop illustration intact, scaling the whole composition. */
+.landing-composition {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 590px;
+}
+.landing-steps > li,
+.landing-tool,
+.landing-impact,
+.landing-faq details,
+.landing-float,
+.landing-warning {
+  background: white;
+  border: 0;
+  box-shadow: var(--shadow);
+  border-radius: 20px;
+}
+.landing-audience {
+  border: 0;
+  box-shadow: var(--shadow);
+}
+.landing-header nav {
+  flex: none;
+  margin-inline: auto;
+  background: white;
+  box-shadow: var(--shadow);
+  border-radius: 999px;
+  padding: 3px 8px;
+}
+.landing-header nav a {
+  border-radius: 999px;
+}
+.landing-tool > .color-icon {
+  width: 56px;
+  height: 56px;
+  padding: 10px;
+  border-radius: 16px;
+  background: var(--icon-tint, var(--tint-blue));
+}
+.protege-landing .button.secondary {
+  border-color: var(--border-option);
+}
+@container (max-width:960px) {
+  .landing-header nav {
+    display: none;
+  }
+}
+@container (max-width:600px) {
+  .landing-illustration {
+    margin-top: 2px;
+    padding: 0;
+  }
+  .landing-composition {
+    width: 440px;
+    flex: none;
+    min-height: 654px;
+    padding: 48px 0 16px;
+    zoom: 0.795;
+  }
+  .landing-float {
+    display: flex;
+  }
+  .landing-float-top {
+    top: 20px;
+    left: 0;
+  }
+  .landing-float-bottom {
+    bottom: 32px;
+    right: 0;
+  }
+  .landing-tool > .color-icon {
+    width: 48px;
+    height: 48px;
+    padding: 8px;
+  }
+}
+@supports (zoom: calc(100cqw / 440px)) {
+  @container (max-width:600px) {
+    .landing-composition {
+      zoom: min(1, calc((100cqw - 40px) / 440px));
+    }
+  }
+}
+@supports not (zoom: calc(100cqw / 440px)) {
+  @container (max-width:374px) {
+    .landing-composition {
+      zoom: 0.635;
+    }
+  }
 }

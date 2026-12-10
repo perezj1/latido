@@ -30,3 +30,6 @@ verify_jwt = false
 
 [functions.latido_card_business_invitation_email]
 verify_jwt = false
+[functions.protege-auth]
+# The function verifies one-time tokens itself; request links without a session.
+verify_jwt = false

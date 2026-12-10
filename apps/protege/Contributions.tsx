@@ -559,33 +559,15 @@ export function Account() {
           <section className="panel account-section">
             <h2>Formas de entrar</h2>
             <p>Tu correo nunca se muestra a otras personas.</p>
-            {["Google", "Latido", "Correo"].map((method) => {
-              const provider =
-                method === "Google"
-                  ? "google"
-                  : method === "Correo"
-                    ? "email"
-                    : "latido";
-              const connected =
-                !!authUser?.identities?.some((i) => i.provider === provider) ||
-                (demo && method === "Correo");
-              return (
-                <div className="account-method" key={method}>
-                  {method === "Google" ? (
-                    <GoogleIcon />
-                  ) : (
-                    <ColorIcon
-                      name={method === "Latido" ? "escudo" : "carta"}
-                      size={28}
-                    />
-                  )}
-                  <span>{method}</span>
-                  <small>{connected ? "Conectada" : "No conectada"}</small>
-                </div>
-              );
-            })}
+            <div className="account-method">
+              <ColorIcon name="carta" size={28} />
+              <span>Correo y enlace de acceso</span>
+              <small>Disponible</small>
+            </div>
             <small className="field-help">
-              Las nuevas conexiones de acceso aún no están disponibles.
+              Puedes entrar con correo y contraseña, pedir un enlace o usar
+              Google. Si ya tienes cuenta de Latido, conserva su correo y
+              contraseña.
             </small>
           </section>
           <section className="panel account-section">

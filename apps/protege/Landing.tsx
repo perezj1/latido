@@ -105,7 +105,7 @@ function OfferButtons({ light = false }: { light?: boolean }) {
   return (
     <div className={`landing-ctas ${light ? "on-blue" : ""}`}>
       <PLink to="/antes-de-pagar" className="button primary">
-        Revisar mi oferta
+        Revisar mi oferta <ArrowRight size={18} aria-hidden="true" />
       </PLink>
       <PLink to="/ya-he-pagado" className="button secondary">
         Ya he pagado
@@ -116,63 +116,68 @@ function OfferButtons({ light = false }: { light?: boolean }) {
 function ResultIllustration() {
   return (
     <div className="landing-illustration" aria-hidden="true">
-      <div className="landing-phone">
-        <div className="landing-phone-header">Resultado</div>
-        <div className="landing-phone-body">
-          <div className="landing-example-alert">
-            <b>Hay señales de riesgo</b>
-            <small>No pagues todavía.</small>
-          </div>
-          <b className="landing-phone-label">Por qué</b>
-          <div className="landing-example-list">
-            {[
-              [
-                "No tienes contrato escrito",
-                "Sin contrato no puedes reclamar.",
-              ],
-              ["Te meten prisa para pagar", "Una oferta seria puede esperar."],
-              [
-                "No sabes quién recibe el dinero",
-                "Recuperarlo sería muy difícil.",
-              ],
-            ].map(([title, text]) => (
-              <div key={title}>
-                <span>!</span>
-                <p>
-                  <b>{title}</b>
-                  <small>{text}</small>
-                </p>
-              </div>
-            ))}
-          </div>
-          <b className="landing-phone-label">Qué hacer ahora</b>
-          <div className="landing-example-links">
-            {[
-              ["chat", "Pide los datos por escrito"],
-              ["verifica", "Verifica la empresa"],
-              ["radar", "Mira casos parecidos"],
-            ].map(([icon, text]) => (
-              <div key={icon}>
-                <ColorIcon name={icon} size={22} />
-                <b>{text}</b>
-                <ArrowRight size={14} />
-              </div>
-            ))}
+      <div className="landing-composition">
+        <div className="landing-phone">
+          <div className="landing-phone-header">Resultado</div>
+          <div className="landing-phone-body">
+            <div className="landing-example-alert">
+              <b>Hay señales de riesgo</b>
+              <small>No pagues todavía.</small>
+            </div>
+            <b className="landing-phone-label">Por qué</b>
+            <div className="landing-example-list">
+              {[
+                [
+                  "No tienes contrato escrito",
+                  "Sin contrato no puedes reclamar.",
+                ],
+                [
+                  "Te meten prisa para pagar",
+                  "Una oferta seria puede esperar.",
+                ],
+                [
+                  "No sabes quién recibe el dinero",
+                  "Recuperarlo sería muy difícil.",
+                ],
+              ].map(([title, text]) => (
+                <div key={title}>
+                  <span>!</span>
+                  <p>
+                    <b>{title}</b>
+                    <small>{text}</small>
+                  </p>
+                </div>
+              ))}
+            </div>
+            <b className="landing-phone-label">Qué hacer ahora</b>
+            <div className="landing-example-links">
+              {[
+                ["chat", "Pide los datos por escrito"],
+                ["verifica", "Verifica la empresa"],
+                ["radar", "Mira casos parecidos"],
+              ].map(([icon, text]) => (
+                <div key={icon}>
+                  <ColorIcon name={icon} size={22} />
+                  <b>{text}</b>
+                  <ArrowRight size={14} />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
-      <div className="landing-float landing-float-top">
-        <ColorIcon name="documento" size={32} />
-        <div>
-          <b>Existe en el registro</b>
-          <small>Lo comprobaste en Zefix</small>
+        <div className="landing-float landing-float-top">
+          <ColorIcon name="documento" size={32} />
+          <div>
+            <b>Existe en el registro</b>
+            <small>Lo comprobaste en Zefix</small>
+          </div>
         </div>
-      </div>
-      <div className="landing-float landing-float-bottom">
-        <ColorIcon name="documento" size={32} />
-        <div>
-          <b>Carta al banco</b>
-          <small>PDF en español y alemán</small>
+        <div className="landing-float landing-float-bottom">
+          <ColorIcon name="documento" size={32} />
+          <div>
+            <b>Carta al banco</b>
+            <small>PDF en español y alemán</small>
+          </div>
         </div>
       </div>
     </div>
@@ -284,7 +289,7 @@ export default function Landing() {
               to="/antes-de-pagar"
               className="button primary landing-header-offer"
             >
-              Revisar mi oferta
+              Revisar mi oferta <ArrowRight size={18} aria-hidden="true" />
             </PLink>
           </div>
         </div>
@@ -361,7 +366,7 @@ export default function Landing() {
             ))}
           </ol>
           <PLink to="/antes-de-pagar" className="button primary">
-            Revisar mi oferta
+            Revisar mi oferta <ArrowRight size={18} aria-hidden="true" />
           </PLink>
         </div>
       </section>

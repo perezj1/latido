@@ -2,7 +2,7 @@
 import { mkdir, writeFile, readFile } from "node:fs/promises";
 import { chromium } from "@playwright/test";
 const base = process.env.PROTEGE_TEST_URL || "http://localhost:8080";
-const dir = "output/protege/diseno-claro";
+const dir = "output/protege/cercano-completo";
 await mkdir(dir, { recursive: true });
 const browser = await chromium.launch(),
   reference = await browser.newPage(),
@@ -36,6 +36,7 @@ try {
         .getByRole("button", { name: "Siguiente", exact: true })
         .click();
     const shot = async (name, ref = name) => {
+      await page.mouse.move(0,0);
       await page.evaluate(() => document.fonts.ready);
       assert.equal(
         await page.locator("h1").count(),
@@ -176,6 +177,7 @@ try {
     await page
       .getByRole("link", { name: "Mis aportaciones", exact: true })
       .click();
+    await page.getByRole("heading", {name:"Mi cuenta",exact:true}).waitFor();
     await shot("MiCuenta");
     await page.getByRole("button", { name: "Eliminar", exact: true }).click();
     await shot("MiCuenta-ninguna");
@@ -224,7 +226,7 @@ try {
   }
   await writeFile(
     dir + "/index.html",
-    `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Protege · Comparaciones del diseño claro</title><style>body{font:15px/1.5 system-ui;max-width:1200px;margin:32px auto;padding:0 20px;background:#f4f6f9;color:#0f1a2b}a{color:#2449b8}li{margin:8px 0}h2{margin-top:32px}</style><h1>Protege: diseño claro</h1><p>App a la izquierda y referencia a la derecha. La demo añade su banner. Sin cuentas ni envíos reales.</p><p>ConLatido está pendiente de autorización: no se ha modificado el puente. El impacto con cifras espera una fuente real; no se inventan datos.</p>${[
+    `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Protege · Comparaciones del estilo Cercano</title><style>body{font:15px/1.5 system-ui;max-width:1200px;margin:32px auto;padding:0 20px;background:#f4f6f9;color:#0f1a2b}a{color:#2449b8}li{margin:8px 0}h2{margin-top:32px}</style><h1>Protege: estilo Cercano</h1><p>App a la izquierda y referencia a la derecha. La demo añade su banner. Sin cuentas ni envíos reales.</p><p>ConLatido está pendiente de autorización: no se ha modificado el puente. El impacto con cifras espera una fuente real; no se inventan datos.</p>${[
       390, 375, 768, 1280,
     ]
       .map(

@@ -86,7 +86,7 @@
       ]
     },
     {
-      "source": "/(entrar|crear-cuenta|entrar/correo|crear-cuenta/correo|revisa-tu-correo|recuperar-contrasena|acceso|mis-experiencias)",
+      "source": "/(entrar|crear-cuenta|entrar/correo|entrar/latido|auth/callback|crear-cuenta/correo|revisa-tu-correo|recuperar-contrasena|confirmar|acceso|mis-experiencias)",
       "headers": [
         {
           "key": "Cache-Control",

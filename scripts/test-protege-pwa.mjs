@@ -56,7 +56,7 @@ try {
     .getByRole("heading", { name: "Protegerte también empieza con una pausa." })
     .waitFor();
   const keys = await page.evaluate(() => caches.keys());
-  assert.ok(keys.includes("protege-v2"));
+  assert.ok(keys.includes("protege-v3"));
   await context.setOffline(false);
   console.log(
     "Protege PWA: manifest, PNG sizes, independent worker, root scope, Chromium installability and offline fallback passed.",

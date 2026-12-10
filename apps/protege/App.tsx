@@ -13,6 +13,9 @@ import {
   BadgeCheck,
   Check,
   ChevronDown,
+  Clock3,
+  ListChecks,
+  Smartphone,
   Download,
   FileText,
   Heart,
@@ -43,6 +46,7 @@ import { useProtege } from "./state.tsx";
 import { PageTitle, PLink, Notice } from "./ui.tsx";
 import { BeforePaying, Verify, Radar, Comprobar } from "./Prevention.tsx";
 import Landing from "./Landing.tsx";
+import { PublicKnowledge } from "./PublicKnowledge.tsx";
 import {
   ContributionPage,
   Account,
@@ -72,7 +76,24 @@ function Header({
     window.scrollTo({ top: 0, behavior: "instant" });
     document.getElementById("contenido")?.focus({ preventScroll: true });
   }, [route.pathname]);
-  if (route.pathname === "/" && !authUser && !demoMember) return null;
+  if (
+    (route.pathname === "/" && !authUser && !demoMember) ||
+    [
+      "/entrar",
+      "/crear-cuenta",
+      "/entrar/correo",
+      "/entrar/latido",
+      "/crear-cuenta/correo",
+      "/revisa-tu-correo",
+      "/recuperar-contrasena",
+      "/confirmar",
+      "/auth/callback",
+    ].includes(route.pathname) ||
+    (["/experiencia", "/cuenta-tu-experiencia"].includes(route.pathname) &&
+      !authUser &&
+      !demoMember)
+  )
+    return null;
   const path = route.pathname,
     sections = ["/", "/comprobar", "/radar", "/ya-he-pagado"],
     section = sections.includes(path) && !(path === "/radar" && radarResult);
@@ -102,16 +123,24 @@ function Header({
       <div
         className={`site-header ${section ? "section-header" : "desktop-only"}`}
       >
-        <div className="latido-band" />
         <header className="header">
           <div className="container header-inner">
             <PLink to="/" aria-label="Protege, inicio">
               <Brand />
             </PLink>
             <nav className="desktop-nav" aria-label="Secciones">
-              <PLink to="/comprobar">Comprobar</PLink>
-              <PLink to="/radar">Radar</PLink>
-              <PLink to="/ya-he-pagado">Ya pagué</PLink>
+              <PLink to="/comprobar">
+                <TabIcon name="Comprobar" />
+                Comprobar
+              </PLink>
+              <PLink to="/radar">
+                <TabIcon name="Radar" />
+                Radar
+              </PLink>
+              <PLink to="/ya-he-pagado">
+                <TabIcon name="Ya pagué" />
+                Ya pagué
+              </PLink>
             </nav>
             <PLink
               className={`account-link ${authUser || demoMember ? "round-account" : ""}`}
@@ -214,20 +243,48 @@ function Home() {
     )[0];
   return (
     <div className="container page signed-home">
+      <header className="signed-greeting">
+        <p>Hola</p>
+        <h1>¿En qué te ayudamos hoy?</h1>
+      </header>
       <section className="signed-offer" aria-labelledby="signed-offer-title">
-        <div className="signed-offer-copy">
-          <span className="signed-offer-tag">Antes de pagar</span>
-          <h1 id="signed-offer-title">¿Te han hecho una oferta?</h1>
-          <p>Compruébala gratis antes de pagar. Son 2 minutos.</p>
+        <div className="signed-offer-main">
+          <ShieldCheck className="signed-offer-watermark" aria-hidden="true" />
+          <ColorIcon name="pagar" size={44} />
+          <div className="signed-offer-copy">
+            <span className="signed-offer-tag">Antes de pagar</span>
+            <h2 id="signed-offer-title">¿Te han hecho una oferta?</h2>
+            <p>Compruébala gratis antes de pagar.</p>
+            <div className="signed-offer-facts">
+              <span>
+                <Clock3 size={14} />2 minutos
+              </span>
+              <span>
+                <ListChecks size={14} />3 pasos
+              </span>
+              <span>
+                <LockKeyhole size={14} />
+                Anónimo
+              </span>
+            </div>
+            <PLink className="button signed-offer-cta" to="/antes-de-pagar">
+              Comprobar mi oferta <ArrowRight size={20} />
+            </PLink>
+          </div>
         </div>
         <div className="signed-offer-options">
-          <h2>¿Qué te ofrecen?</h2>
+          <h2>
+            <span className="signed-offer-mobile-label">¿Qué te ofrecen?</span>
+            <span className="signed-offer-desktop-label">
+              O empieza por lo que te ofrecen
+            </span>
+          </h2>
           <div className="signed-offer-links">
             {[
               ["empleo", "Trabajo", "maletin"],
               ["vivienda", "Vivienda", "casa"],
-              ["combinado", "Trabajo y vivienda", "edificio"],
-              ["", "Otra cosa", "documento"],
+              ["combinado", "Trabajo y vivienda", "paquete"],
+              ["", "Otra cosa", "estrella"],
             ].map(([value, label, icon]) => (
               <PLink
                 key={label}
@@ -235,37 +292,47 @@ function Home() {
                   value ? `/antes-de-pagar?oferta=${value}` : "/antes-de-pagar"
                 }
               >
-                <ColorIcon name={icon} size={30} />
+                <ColorIcon name={icon} size={32} />
                 <span>{label}</span>
                 <ArrowRight size={16} />
               </PLink>
             ))}
           </div>
         </div>
-        <div className="signed-offer-note">
-          <LockKeyhole size={16} />
-          <span>No guardamos tus respuestas.</span>
-        </div>
       </section>
       <div className="signed-home-columns">
-        <section className="signed-home-tools" aria-label="Herramientas">
-          <h2 className="signed-paid-heading">¿Ya has pagado?</h2>
-          <div className="signed-doors">
+        <section className="signed-paid">
+          <h2>¿Ya has pagado?</h2>
+          <div className="panel signed-paid-card">
             <PLink to="/ya-he-pagado" className="link-row signed-door">
               <LinkRow
                 icon="expediente"
-                title="Ya he pagado"
-                text="Qué hacer ahora y tus documentos"
+                title="Qué hacer ahora"
+                text="Paso a paso, con tus documentos"
               />
             </PLink>
+            <p className="signed-bank-note">
+              <Smartphone size={16} />
+              ¿Hace menos de 7 días? Llama ya a tu banco.
+            </p>
           </div>
+        </section>
+        <section className="signed-home-tools" aria-label="Más herramientas">
           <h2>Más herramientas</h2>
           <div className="tool-list signed-more">
             <PLink className="link-row" to="/comprobar">
-              <LinkRow icon="verifica" title="Verificar una empresa" />
+              <LinkRow
+                icon="verifica"
+                title="Verificar una empresa"
+                text="Dónde comprobar que existe"
+              />
             </PLink>
             <PLink className="link-row" to="/radar">
-              <LinkRow icon="radar" title="Ver casos en Radar" />
+              <LinkRow
+                icon="radar"
+                title="Casos en Radar"
+                text="Qué les pasó a otras personas"
+              />
             </PLink>
           </div>
         </section>
@@ -304,7 +371,8 @@ function Home() {
                 <p>Cuéntalo en 1 minuto y ayuda a otras personas.</p>
               </div>
               <PLink to="/experiencia" className="button primary">
-                Contar mi experiencia
+                Contar mi experiencia{" "}
+                <ArrowRight size={18} aria-hidden="true" />
               </PLink>
             </div>
           )}
@@ -578,11 +646,11 @@ const legalText: Record<
       ],
       [
         "Limitación estadística y conservación",
-        "Radar limita la granularidad, aplica umbrales, supresión complementaria y redondeo, y utiliza publicaciones espaciadas. Estas medidas reducen el riesgo de inferencia, pero no garantizan anonimización absoluta. Los límites técnicos temporales no guardan IPs ni contenido de documentos. Las aportaciones se conservan mientras no se retiren o se aplique la política validada antes del lanzamiento.",
+        "Radar limita la granularidad, aplica umbrales, supresión complementaria y redondeo, y utiliza publicaciones espaciadas. Estas medidas reducen el riesgo de inferencia, pero no garantizan anonimización absoluta. Las aportaciones se conservan hasta que las retires. Los límites temporales de acceso usan identificadores de correo resumidos mediante hash y se eliminan al cabo de un día; no guardan IPs ni documentos.",
       ],
       [
-        "Antes de abrir al público",
-        "Deben validarse jurídicamente la base del tratamiento, el responsable y contacto específicos, la conservación, el ejercicio de derechos y las medidas contra inferencias. Esta es una versión de desarrollo; no se presenta este texto como validación jurídica.",
+        "Responsable, proveedores y derechos",
+        "Protege es una herramienta del operador de Latido.ch. Contacto: info@latido.ch. Puedes solicitar información sobre tus datos, su rectificación, su retirada o la supresión de tu cuenta escribiendo a ese correo. Supabase presta autenticación y almacenamiento; Vercel sirve la aplicación y el proveedor de correo de Latido entrega los enlaces de acceso. La infraestructura puede tratar datos técnicos de conexión para operar y prevenir abusos. Las cuentas creadas desde Protege no generan un perfil público de Latido. No se modifican los perfiles que ya existían en Latido.",
       ],
     ],
   },
@@ -651,11 +719,11 @@ function Information() {
           {location.pathname === "/contacto" && (
             <a
               className="button primary"
-              href="https://latido.ch/legal"
+              href="mailto:info@latido.ch"
               rel="noreferrer"
               target="_blank"
             >
-              Contacto legal de Latido
+              Escribir a info@latido.ch
               <ArrowUpRight size={15} />
             </a>
           )}
@@ -687,6 +755,7 @@ export default function App() {
               "/antes-de-pagar": "Comprueba los riesgos de una oferta",
               "/verifica": "Cómo comprobar una oferta o empresa suiza",
               "/radar": "Estadísticas de experiencias similares",
+              "/patrones": "Patrones documentados y fuentes públicas",
               "/ya-he-pagado": "Qué hacer ahora",
               "/ya-he-pagado/pasos": "Prepara tus documentos privados",
               "/ya-he-pagado/banco": "Qué decir a tu banco",
@@ -695,6 +764,15 @@ export default function App() {
               "/mi-cuenta": "Mi cuenta",
               "/fuentes": "Fuentes y organismos oficiales",
               "/admin": "Administración",
+              "/confirmar": "Confirma tu acceso",
+              "/entrar": "Entra en Protege",
+              "/entrar/correo": "Entra con tu correo",
+              "/entrar/latido": "Entra con tu cuenta de Latido",
+              "/auth/callback": "Completando el acceso",
+              "/crear-cuenta": "Crea tu cuenta",
+              "/crear-cuenta/correo": "Crea tu cuenta",
+              "/revisa-tu-correo": "Revisa tu correo",
+              "/recuperar-contrasena": "Recupera tu contraseña",
             }[path] ||
             legalText[path]?.title ||
             "Página no disponible";
@@ -718,9 +796,12 @@ export default function App() {
       "/entrar",
       "/crear-cuenta",
       "/entrar/correo",
+      "/entrar/latido",
+      "/auth/callback",
       "/crear-cuenta/correo",
       "/revisa-tu-correo",
       "/recuperar-contrasena",
+      "/confirmar",
     ].includes(path)
       ? "noindex, nofollow, noarchive"
       : "index, follow";
@@ -762,6 +843,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<RootHome />} />
             <Route path="/antes-de-pagar" element={<BeforePaying />} />
+            <Route path="/patrones" element={<PublicKnowledge />} />
             <Route path="/verifica" element={<Verify />} />
             <Route
               path="/radar"
@@ -792,9 +874,12 @@ export default function App() {
               "/entrar",
               "/crear-cuenta",
               "/entrar/correo",
+              "/entrar/latido",
+              "/auth/callback",
               "/crear-cuenta/correo",
               "/revisa-tu-correo",
               "/recuperar-contrasena",
+              "/confirmar",
             ].map((path) => (
               <Route key={path} path={path} element={<Access />} />
             ))}
