@@ -1,5 +1,6 @@
 """Validate and render synthetic PDF fixtures after the Protege test suites."""
 from pathlib import Path
+import re
 import pymupdf
 from PIL import Image, ImageDraw
 
@@ -13,6 +14,12 @@ for path in paths:
     assert len(doc) > 0
     text = ''.join(page.get_text() for page in doc)
     assert 'Müller' in text or 'MUELLER' in text, path
+    assert 'latido protege' not in text.lower(), path
+    if path.name != 'browser-print.pdf':
+        expected = ('Preparado por la persona declarante con Protege de latido.ch. No es un formulario oficial.' if '-es.pdf' in path.name else 'Von der erklärenden Person mit Protege von latido.ch erstellt. Kein amtliches Formular.')
+        assert expected in ' '.join(text.split()), path
+        assert doc.metadata['producer'] == 'Protege (latido.ch), generación local', path
+        assert len(re.findall(r'Protege \| \d+ / \d+ \| v\d+', text)) == len(doc), path
     for index, page in enumerate(doc):
         assert abs(page.rect.width - 595.28) < 2 and abs(page.rect.height - 841.89) < 2
         assert page.get_text().strip(), (path, index)

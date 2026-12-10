@@ -4495,7 +4495,7 @@ export default function Admin() {
     !isTabDataReady(tabId) || isTabDataLoading(tabId) ? '...' : value
 
   const NAV_ITEMS = [
-    { id: 'protege', icon: 'moderation', label: 'Latido Protege', value: 'Experiencias y prevención', color: '#2563EB', bg: '#EFF6FF' },
+    { id: 'protege', icon: 'moderation', label: 'Protege de latido.ch', value: 'Experiencias y prevención', color: '#2563EB', bg: '#EFF6FF' },
     { id: 'followups', icon: 'messages', label: 'Seguimiento de consultas', short: 'Seguimiento', value: 'Respuestas y resultados', color: '#2563EB', bg: '#EFF6FF' },
     { id: 'storeOrders', icon: 'storeOrders', label: 'Tienda · Pedidos', value: 'Pagos y envíos', color: '#047857', bg: '#ECFDF5' },
     { id: 'latidoClub', icon: 'latidoClub', label: 'Latido Club', value: 'Miembros, ofertas y negocios', color: '#4F46E5', bg: '#EEF2FF' },
@@ -4567,7 +4567,7 @@ export default function Admin() {
         : 'Datos completos'
 
   const SECTION_TITLES = {
-    protege: { icon: 'moderation', label: 'Latido Protege' },
+    protege: { icon: 'moderation', label: 'Protege de latido.ch' },
     followups: { icon: 'messages', label: 'Seguimiento de consultas' },
     storeOrders: { icon: 'storeOrders', label: 'Tienda Latido · Pedidos' },
     latidoClub: { icon: 'latidoClub', label: 'Latido Club' },
@@ -4586,7 +4586,7 @@ export default function Admin() {
 
   const activeSection = SECTION_TITLES[tab]
   const SECTION_DETAILS = {
-    protege: { description: 'Gestiona preguntas, reglas, fuentes, organismos, plantillas y estadísticas protegidas de Latido Protege.', color: '#2563EB', badge: 'Contenidos · Fuentes · Estadísticas' },
+    protege: { description: 'Gestiona preguntas, reglas, fuentes, organismos, plantillas y estadísticas protegidas de Protege de latido.ch.', color: '#2563EB', badge: 'Contenidos · Fuentes · Estadísticas' },
     followups: { description: 'Resultados confirmados por las personas que contactaron por el chat: respuestas, motivos e historial de cada seguimiento.', color: '#2563EB', badge: 'Consultas · Respuestas · Próximas preguntas' },
     storeOrders: { description: 'Pedidos, pagos confirmados, datos de envío y preparación. Marca cada pedido en proceso, enviado y entregado.', color: '#047857', badge: 'Pagos · Preparación · Envíos' },
     latidoClub: { description: 'Miembros, negocios participantes, ofertas y actividad de Latido Club. Estado actual e historial separados.', color: '#4F46E5', badge: 'Miembros · Ofertas · Negocios · Usos' },

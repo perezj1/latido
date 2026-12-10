@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, LockKeyhole, Plus, Trash2 } from "lucide-react";
-import { Navigate, useLocation } from "react-router-dom";
+import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { Access, GoogleIcon } from "./Access.tsx";
 import {
   ChoiceField,
@@ -9,6 +9,7 @@ import {
   StepHeader,
   PageHeader,
   Note,
+  InstallApp,
 } from "./design.tsx";
 import { useAuth } from "./auth.ts";
 import { useProtege, rpc, saveExperience } from "./state.tsx";
@@ -26,6 +27,52 @@ import {
   type OwnExperience,
 } from "./domain.ts";
 import { Notice, PageTitle, PLink, StepActions } from "./ui.tsx";
+export function useOwnExperiences(revision = 0) {
+  const { authUser } = useAuth(),
+    { demo, demoMember, demoRows } = useProtege(),
+    [retry, setRetry] = useState(0);
+  const [result, setResult] = useState<{
+    owner: string;
+    rows: OwnExperience[];
+    error: string;
+    busy: boolean;
+  }>({ owner: "", rows: [], error: "", busy: false });
+  useEffect(() => {
+    if (demo || !authUser) return;
+    let active = true;
+    setResult({ owner: authUser.id, rows: [], error: "", busy: true });
+    rpc<OwnExperience[]>("protege_my_experiences")
+      .then((rows) => {
+        if (active)
+          setResult({ owner: authUser.id, rows, error: "", busy: false });
+      })
+      .catch((error) => {
+        if (active)
+          setResult({
+            owner: authUser.id,
+            rows: [],
+            error: error.message,
+            busy: false,
+          });
+      });
+    return () => {
+      active = false;
+    };
+  }, [demo, authUser?.id, revision, retry]);
+  const own = result.owner === authUser?.id;
+  return {
+    rows: demo
+      ? demoMember
+        ? demoRows.filter((row) => !row.id.startsWith("synthetic-"))
+        : []
+      : own
+        ? result.rows
+        : [],
+    error: !demo && own ? result.error : "",
+    loading: !demo && !!authUser && (!own || result.busy),
+    retry: () => setRetry((value) => value + 1),
+  };
+}
 export function ExperienceForm({
   initial,
   onSaved,
@@ -374,36 +421,28 @@ export function ContributionPage() {
   );
 }
 export function Account() {
-  const { authUser, loading, signOut } = useAuth(),
+  const navigate = useNavigate();
+  const { authUser, loading, signOut, isAdmin } = useAuth(),
     { demo, demoMember, setDemoMember, demoRows, setDemoRows } = useProtege(),
-    [rows, setRows] = useState<OwnExperience[]>([]),
     [editing, setEditing] = useState<OwnExperience | null>(null),
     [revision, setRevision] = useState(0),
     [error, setError] = useState(""),
-    [busy, setBusy] = useState(false);
-  useEffect(() => {
-    if (demo || !authUser) return;
-    let active = true;
-    rpc<OwnExperience[]>("protege_my_experiences")
-      .then((data) => {
-        if (active) setRows(data);
-      })
-      .catch((e) => {
-        if (active) setError(e.message);
-      });
-    return () => {
-      active = false;
-    };
-  }, [demo, authUser?.id, revision]);
-  const displayed = demo
-    ? demoRows.filter((r) => !r.id.startsWith("synthetic-"))
-    : rows;
+    [busy, setBusy] = useState(false),
+    [signingOut, setSigningOut] = useState(false);
+  const own = useOwnExperiences(revision),
+    displayed = own.rows;
   if (loading && !demo)
     return (
       <div className="container page skeleton" role="status">
         Cargando tu cuenta…
         <i />
         <i />
+      </div>
+    );
+  if (signingOut)
+    return (
+      <div className="container page" role="status">
+        Cerrando sesión…
       </div>
     );
   if (!authUser && !demoMember)
@@ -415,7 +454,14 @@ export function Account() {
           {authUser?.email || "Cuenta ficticia · Datos de prueba"}
         </PageTitle>
       )}
-      {error && <Notice danger>{error}</Notice>}
+      {(error || own.error) && (
+        <Notice danger>
+          {error || own.error}
+          <button className="text-link" onClick={own.retry}>
+            Reintentar
+          </button>
+        </Notice>
+      )}
       {editing ? (
         <>
           <ExperienceForm
@@ -445,7 +491,13 @@ export function Account() {
             <Plus size={16} />
           </PLink>
           <div className="own-list">
-            {!displayed.length && (
+            {own.loading && (
+              <div className="skeleton" role="status">
+                Cargando tus experiencias…
+                <i />
+              </div>
+            )}
+            {!own.loading && !displayed.length && (
               <Notice>
                 Todavía no has compartido experiencias. Tu cuenta no da acceso a
                 las aportaciones de otras personas.
@@ -606,6 +658,16 @@ export function Account() {
           </section>
           <section className="panel account-section">
             <h2>Ajustes</h2>
+            <nav
+              className="account-settings-links"
+              aria-label="Enlaces y aplicación"
+            >
+              <PLink to="/privacidad">Privacidad</PLink>
+              <PLink to="/condiciones">Condiciones</PLink>
+              <PLink to="/contacto">Contacto</PLink>
+              <InstallApp />
+              {isAdmin && <PLink to="/admin">Administración</PLink>}
+            </nav>
             <label>
               Idioma de la aplicación
               <select value="es" onChange={() => {}}>
@@ -618,7 +680,17 @@ export function Account() {
           </section>
           <button
             className="button secondary"
-            onClick={() => (demo ? setDemoMember(false) : signOut())}
+            onClick={async () => {
+              setSigningOut(true);
+              try {
+                if (demo) setDemoMember(false);
+                else await signOut();
+                navigate("/" + (demo ? "?demo=1" : ""), { replace: true });
+              } catch {
+                setError("No se pudo cerrar la sesión. Inténtalo de nuevo.");
+                setSigningOut(false);
+              }
+            }}
           >
             Cerrar sesión
           </button>

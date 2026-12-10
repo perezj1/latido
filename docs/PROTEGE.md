@@ -1,8 +1,9 @@
-# Latido Protege · diseño claro
+# Protege de latido.ch · landing e inicio con sesión
 
 Implementación en la rama `protege` del diseño de `apps/protege/DISENO.md` y
-`apps/protege/disenos/protege.html`, actualizado el 9 de diciembre de 2026.
-El usuario autorizó guardar y subir esta versión exclusivamente a `protege`.
+`apps/protege/disenos/protege.html`, actualizado el 10 de diciembre de 2026.
+La actualización de landing/inicio parte de `7eb0b42`; el usuario autorizó el
+commit y push de los cambios pendientes el 10 de diciembre.
 No se han aplicado migraciones remotas, creado usuarios de producción, cambiado
 Auth compartido, proveedores, puentes, DNS ni desplegado el dominio.
 
@@ -12,6 +13,57 @@ Google y el puente Latido permanecen bloqueados; la interfaz se puede recorrer
 con una cuenta ficticia en desarrollo. El acceso por contraseña para cuentas
 existentes se conserva. Detalle y cambios necesarios en
 [DISENO-IMPLEMENTACION.md](../apps/protege/DISENO-IMPLEMENTACION.md).
+
+## Marca y cabecera de Inicio
+
+Nombre público: **Protege de latido.ch**; nombre corto: **Protege**. El logo combina el escudo con dos líneas proporcionales a su tamaño. Los títulos siguen `Protege · Comprueba una oferta antes de pagar` y `[pantalla] · Protege`. Metadatos, manifest, nombres accesibles y administración usan la marca actual, sin renombrar rutas, paquetes o identificadores.
+
+El inicio con sesión ofrece Trabajo, Vivienda, Trabajo y vivienda y Otra cosa dentro de la cabecera azul. Las tres primeras enlazan al paso 2 de Antes de pagar mediante `?oferta=empleo|vivienda|combinado`; Atrás muestra el paso 1 con la respuesta marcada. Otra cosa abre el primer paso completo. Los enlaces se probaron también tras recarga. Las reglas y el catálogo no cambian. La landing conserva su estructura y sus botones.
+
+Los PDF descargables llevan los pies ES/DE solicitados, paginado con el nombre corto y productor `Protege (latido.ch), generación local`. Se verificó texto y metadatos de las 18 salidas sintéticas, además de sus 25 páginas A4. Se conservan hechos, cantidades y anexos.
+
+La búsqueda del nombre anterior no devuelve coincidencias en el código de la app, excluyendo build y referencias de diseño. Los textos locales de acceso están revisados; las plantillas remotas de Supabase no se han modificado. La cuenta propia sigue con el bloqueo anterior de aislamiento.
+
+Con `light`, `Brand` usa `logo-protege-oscuro.svg` tal como se suministró, con borde y centro blancos. Solo se aplica al pie oscuro de la landing. Sobre fondos claros se conserva `logo-protege.svg`; la imagen para redes tiene fondo blanco y la página sin conexión no muestra escudo.
+
+## Landing pública e inicio
+
+`/` resuelve la sesión: sin sesión muestra la landing; con sesión muestra Inicio.
+Durante la comprobación solo aparece el esqueleto. Entrar desde la landing y
+cerrar sesión vuelven a `/`. El acceso y su bloqueo de altas/OAuth no cambian.
+
+`Landing.tsx` y `landing.css` implementan una sola página fluida, sin pestañas de
+app, con cabecera propia sticky, secciones, ilustraciones en HTML/CSS, FAQ nativa
+y pie. Se comprobó a 1280, 768, 390 y 320 px. Los botones llevan directamente a
+las herramientas sin exigir cuenta. El catálogo se carga en paralelo; el texto
+del umbral se actualiza desde `catalog.settings.min_samples`.
+
+Inicio reutiliza `protege_my_experiences` a través de `useOwnExperiences`: muestra
+la última fila propia y su fecha, o la invitación. No afirma que ya forme parte
+de un snapshot de Radar. En móvil, los enlaces secundarios y la instalación
+están en Mi cuenta → Ajustes; Administración solo para administradores.
+
+El impacto sigue sin cifras mientras no exista una fuente pública real. La
+landing aclara que el anonimato corresponde a las estadísticas publicadas;
+las aportaciones siguen vinculadas internamente a su titular.
+
+SEO: título «Protege · Comprueba una oferta antes de pagar», descripción,
+Open Graph y Twitter Card en el HTML y una imagen del logo independiente de los
+iconos PWA. No se añadió prerender ni SSR. Vite sirve robots y sitemap también
+en preview, respetando el routing de producción existente.
+
+Lighthouse móvil sobre producción local: **Rendimiento 95 · Accesibilidad 100 ·
+Buenas prácticas 96 · SEO 92**. Informes en
+`output/protege/landing/lighthouse-mobile.report.html` y `.json`. El 404 del
+catálogo no activado produce un aviso de consola; el botón «Empezar» del diseño
+se considera texto genérico para SEO. No se ocultaron con mocks en la auditoría.
+
+Pruebas nuevas: `npm run test:protege:landing`; capturas:
+`node scripts/capture-protege-landing.mjs`. Ver los ocho pares en
+`output/protege/landing/comparaciones.html`. Incluye inicio con y sin experiencia
+a 390/1280. Se prueban sesión pendiente, recarga sin mostrar la landing, entrada,
+salida, catálogo retenido, umbral configurado, teclado, anclas y movimiento reducido.
+La sesión y los datos de estas pruebas son ficticios e interceptados localmente.
 
 ## Ejecutar y compilar
 
@@ -46,23 +98,23 @@ Se revisó la referencia de Suizamente y su puente, sin cambiar sus orígenes ni
 compartir automáticamente sesiones. Las mismas credenciales funcionan en ambos
 dominios, con sesiones independientes. No se pasan tokens por URL.
 
-| Archivos                                                         | Función                                                                 |
-| ---------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| `main.tsx`, `App.tsx`, `ui.tsx`, `design.tsx`, `design.css`      | Entrada, marco, rutas, portada, componentes, SEO y páginas informativas |
-| `Access.tsx`                                                     | Acceso, validación visual y demostración; altas reales bloqueadas       |
-| `domain.ts`, `content.ts`                                        | Tipos, enumeraciones, validación, reglas, fuentes y catálogo inicial    |
-| `state.tsx`, `auth.ts`                                           | Estado temporal, RPC y frontera tipada con Auth de Latido               |
-| `Prevention.tsx`                                                 | Antes de pagar, Verifica y Radar                                        |
-| `Contributions.tsx`                                              | Aportación estructurada, cuenta, edición y retirada                     |
-| `Generator.tsx`, `documents.ts`                                  | Asistente privado, hechos ES/DE, PDF e impresión                        |
-| `AdminPanel.tsx`, `admin.css`                                    | Catálogos, organismos, plantillas, umbrales y métricas                  |
-| `style.css`, `design.css`                                        | Base, tokens, componentes, responsive e impresión; `v2.css` se retiró   |
-| `vite.config.js`, `tsconfig.json`, `package.json`, `vercel.json` | Build/hosting independientes                                            |
-| `assets/`                                                        | Noto Sans local y licencia OFL                                          |
-| `public/protege/` en la raíz                                     | Iconos, manifest, worker, ayuda offline, robots y sitemap               |
-| `supabase/protege.sql`, `protege_content.sql`                    | Esquema, RPC, permisos y semillas                                       |
-| `scripts/generate-protege-content.mjs`                           | Generación reproducible del catálogo SQL                                |
-| `scripts/test-protege*.mjs`                                      | Pruebas de lógica, SQL, PDF, navegador y PWA                            |
+| Archivos                                                                                  | Función                                                                 |
+| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `main.tsx`, `App.tsx`, `Landing.tsx`, `landing.css`, `ui.tsx`, `design.tsx`, `design.css` | Entrada, marco, rutas, portada, componentes, SEO y páginas informativas |
+| `Access.tsx`                                                                              | Acceso, validación visual y demostración; altas reales bloqueadas       |
+| `domain.ts`, `content.ts`                                                                 | Tipos, enumeraciones, validación, reglas, fuentes y catálogo inicial    |
+| `state.tsx`, `auth.ts`                                                                    | Estado temporal, RPC y frontera tipada con Auth de Latido               |
+| `Prevention.tsx`                                                                          | Antes de pagar, Verifica y Radar                                        |
+| `Contributions.tsx`                                                                       | Aportación estructurada, cuenta, edición y retirada                     |
+| `Generator.tsx`, `documents.ts`                                                           | Asistente privado, hechos ES/DE, PDF e impresión                        |
+| `AdminPanel.tsx`, `admin.css`                                                             | Catálogos, organismos, plantillas, umbrales y métricas                  |
+| `style.css`, `design.css`                                                                 | Base, tokens, componentes, responsive e impresión; `v2.css` se retiró   |
+| `vite.config.js`, `tsconfig.json`, `package.json`, `vercel.json`                          | Build/hosting independientes                                            |
+| `assets/`                                                                                 | Noto Sans local y licencia OFL                                          |
+| `public/protege/` en la raíz                                                              | Iconos, manifest, worker, ayuda offline, robots y sitemap               |
+| `supabase/protege.sql`, `protege_content.sql`                                             | Esquema, RPC, permisos y semillas                                       |
+| `scripts/generate-protege-content.mjs`                                                    | Generación reproducible del catálogo SQL                                |
+| `scripts/test-protege*.mjs`                                                               | Pruebas de lógica, SQL, PDF, navegador y PWA                            |
 
 Latido incorpora la entrada de administración y la entrada al build general. Su
 routing Vercel se conserva: el futuro proyecto independiente usa el vercel.json
@@ -236,8 +288,9 @@ fuentes de documentos se cargan bajo demanda. Salida independiente:
 
 En móvil hay cuatro pestañas: Inicio, Comprobar, Radar y Ya pagué. Solo aparecen
 en las secciones y sus páginas permitidas. Acceso, cuenta, Preguntas y asistentes
-no las muestran. Desde 768 px las sustituye la cabecera de escritorio. El pie
-largo y la instalación están en Inicio; no hay menú de hamburguesa.
+no las muestran. Desde 768 px las sustituye la cabecera de escritorio. La landing
+tiene su propio pie largo. En móvil con sesión, la instalación y los enlaces
+legales están en Mi cuenta; en escritorio, el pie corto. No hay menú de hamburguesa.
 
 Las páginas llevan Atrás; los pasos, Atrás y X arriba y un único botón fijo abajo.
 La X vuelve a la sección correspondiente y confirma la salida del expediente si
@@ -261,7 +314,7 @@ necesarias con la maqueta y autorización pendiente se detallan en
 - `npm run build:protege` y `npm run build` (incluye prerender de Latido).
 - `python scripts/check-protege-pdfs.py`: 18 PDF sintéticos, 25 páginas A4,
   texto y límites válidos, incluida la impresión desde la nueva interfaz.
-- `node scripts/capture-protege-design.mjs`: 180 comparaciones de pantallas,
+- El diseño claro de herramientas de `7eb0b42` dejó 180 comparaciones de pantallas,
   a 390×844, 375×667, 768×844 y 1280×900; una h1 y sin desbordamientos laterales.
   Ver `output/protege/diseno-claro/index.html`. La demo conserva su banner;
   los textos de los PDF y las opciones adicionales no se sustituyen por ejemplos

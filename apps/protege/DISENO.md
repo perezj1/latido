@@ -1,6 +1,8 @@
-# Latido Protege · especificación para Codex
+# Protege · especificación para Codex
 
-Diseño de referencia: `disenos/protege.html`, exportado del lienzo «Latido Protege» (páginas «Identidad y sistema», «Inicio y cuenta», «Comprobar», «Radar y Cuenta tu experiencia», «Ya he pagado»).
+El producto se llama **Protege de latido.ch** (en corto, «Protege»). Nunca «Latido Protege».
+
+Diseño de referencia: `disenos/protege.html`, exportado del lienzo «Protege» (páginas «Identidad y sistema», «Landing», «Inicio y cuenta», «Comprobar», «Radar y Cuenta tu experiencia», «Ya he pagado»).
 - Cada pantalla es un `<figure id="p-Nombre">` con el nombre de su tablero (`#p-Entrar`, `#p-Pague7`…). Sus enlaces y botones llevan a la pantalla siguiente.
 - `disenos/protege.html?solo=Nombre` enseña una sola pantalla a tamaño real y sin visor, para comparar capturas.
 - Es una foto del estado inicial de cada pantalla. Lo que cambia al tocar está en la sección 11.
@@ -31,14 +33,21 @@ Se tiene que entender de un vistazo qué hay que hacer. Todas las pantallas sigu
 
 ## 3. Navegación
 
+- **La dirección principal (`/`) depende de la sesión:**
+  - **Sin sesión: la landing** (`Landing`). Es la página pública: explica Protege y lleva directo a las herramientas, que funcionan sin cuenta. Se indexa.
+  - **Con sesión: el inicio de la app** (`Inicio`, `InicioEscritorio`). Muy sencillo: arriba, la cabecera azul «¿Te han hecho una oferta?», que ya hace la primera pregunta de Antes de pagar; debajo, «Ya he pagado», Más herramientas y Tus experiencias.
+  - La pestaña Inicio y el logo llevan siempre a `/`.
+  - Al entrar o crear la cuenta desde la landing, se vuelve a `/`, que ya enseña el inicio. Al cerrar sesión, también.
+- **La landing no lleva barra de pestañas.** Su cabecera: banda, logo, enlaces a sus secciones (Cómo funciona, Herramientas, Privacidad, Preguntas), «Entrar» y «Revisar mi oferta». Por debajo de 960 px de ancho se quitan los enlaces, y por debajo de 600 px también «Revisar mi oferta».
 - **Cuatro secciones**, en la barra de pestañas de abajo (móvil) y en la cabecera (escritorio):
-  - **Inicio** (`Inicio`)
+  - **Inicio** (`/`: la landing sin sesión, `Inicio` con sesión)
   - **Comprobar** (`Comprobar`): Antes de pagar y Verifica
   - **Radar** (`Radar1`)
   - **Ya pagué** (`PagueInicio`)
 - **Cabecera de sección** (`cab_marca`): banda Latido de 6 colores, logo a la izquierda (lleva a Inicio) y «Entrar» a la derecha. Con sesión, «Entrar» pasa a un botón redondo con el icono de perfil que abre Mi cuenta. Siempre en el mismo sitio.
 - **La barra de pestañas se ve** en las cuatro secciones y en sus páginas (Verifica, Fuentes, Radar2, RadarPocos, PagueBanco).
 - **La barra de pestañas no se ve** en:
+  - la landing;
   - los asistentes por pasos: Antes de pagar, Cuenta tu experiencia y Ya he pagado;
   - el acceso: Entrar, EntrarCorreo, CrearCorreo, RevisaCorreo, Recuperar y ConLatido;
   - Mi cuenta;
@@ -46,7 +55,7 @@ Se tiene que entender de un vistazo qué hay que hacer. Todas las pantallas sigu
 - **Asistentes**: cabecera con Atrás (izquierda), nombre de la herramienta y X para salir (derecha); debajo, barra de progreso y «Paso n de N». El botón fijo de abajo solo avanza: no hay botón «Atrás» abajo.
 - **Páginas dentro de una sección**: Atrás y el título.
 - **Adónde lleva la X**: en Antes de pagar, a Comprobar; en Ya he pagado, a Ya pagué; en Cuenta tu experiencia, a Inicio.
-- **Sin menú de hamburguesa.** Los enlaces secundarios (Cómo funciona, Privacidad, Condiciones, Contacto, Latido.ch) van en el pie de Inicio. En escritorio, las mismas tres secciones van en la cabecera, más Entrar.
+- **Sin menú de hamburguesa.** Los enlaces secundarios (Cómo funciona, Privacidad, Condiciones, Contacto, Latido.ch) van en el pie de la landing y en el pie corto del inicio en escritorio. En el móvil con sesión, Mi cuenta lleva a Privacidad. En escritorio, las mismas tres secciones van en la cabecera, más Entrar.
 
 ## 4. Tokens
 
@@ -95,7 +104,8 @@ La banda Latido de 6 colores (4 px) abre las cuatro secciones y el escritorio; n
 | Componente | Notas |
 |---|---|
 | Botón | primario (blue-700, texto blanco) · secundario (blanco, borde 2 px blue-700) · texto (subrayado) · desactivado (#97A3B6, `aria-disabled`) |
-| Puerta (Inicio) | Tarjeta de 76 px sobre el héroe azul: icono de color, título, una línea y flecha. «Todavía no he pagado» en blanco; «Ya he pagado» con borde blanco |
+| Cabecera de comprobar (Inicio) | Bloque azul (blue-700, radio 22–24): «Antes de pagar», «¿Te han hecho una oferta?», «Compruébala gratis antes de pagar. Son 2 minutos.», «¿Qué te ofrecen?» con 4 opciones blancas de 58 px (64 en escritorio): Trabajo, Vivienda, Trabajo y vivienda, Otra cosa. Las tres primeras abren el paso 2 de Antes de pagar con el paso 1 ya contestado (`?oferta=`); «Otra cosa» abre el paso 1. Debajo, «No guardamos tus respuestas.» |
+| Puerta (Inicio) | Tarjeta blanca con borde: icono de color, título, una línea y flecha. Solo queda «Ya he pagado» |
 | Fila de opción | 56 px, borde 2 px. Elegida: borde blue-700, fondo blue-100, marca llena. Radio redondo, casilla con radio 7. Icono de color opcional |
 | Chip | 44 px, radio 999. Elegido: check de línea + borde blue-700 |
 | Segmentado | Sí / No / No lo sé (o 2 opciones). 44–48 px. Elegido: fondo blue-700, texto blanco |
@@ -136,8 +146,8 @@ Iconos: los iconos de color de Latido (48 viewBox) para herramientas, organismos
 
 | Tablero | Contenido | Notas |
 |---|---|---|
-| Inicio | Cabecera · héroe «¿Te piden dinero para venir a Suiza?» con dos puertas (Todavía no he pagado → Antes1 · Ya he pagado → PagueInicio) · Otras herramientas (Verifica, Radar, Cuenta tu experiencia) · Gratis / Anónimo / Sin inteligencia artificial · Juntos (impacto) · pie | El impacto solo muestra datos reales; sin datos, una invitación (prop `impacto`) |
-| InicioEscritorio, InicioTablet | La misma página en escritorio y a 768 | Cabecera con las secciones |
+| Landing (+ LandingTablet, LandingMovil) | Sin sesión. Una sola página fluida: cabecera · héroe con «Revisar mi oferta» y «Ya he pagado» y una pantalla del resultado · Cuatro señales para desconfiar · Cómo funciona (3 pasos) · Herramientas (4) · Si ya has pagado (banco y documentos) · Privacidad (6 compromisos) · Juntos (impacto) · Preguntas frecuentes · llamada final · pie | El impacto solo muestra datos reales; sin datos, «Aún reunimos experiencias» (prop `impacto`). La pantalla del héroe y los papeles son decorativos (`aria-hidden`) |
+| Inicio, InicioEscritorio | Con sesión. Cabecera de comprobar («¿Te han hecho una oferta?» + «¿Qué te ofrecen?», un toque y empieza) · Ya he pagado · Más herramientas (Verificar una empresa, Ver casos en Radar) · Tus experiencias (la última, o una invitación) | Prop `experiencias`. Móvil con barra de pestañas; escritorio con la cabecera y «Mi cuenta» |
 | Barra | La barra de pestañas (prop `activo`) | |
 | MiCuenta | Sección 6 | |
 | Entrar, EntrarCorreo, CrearCorreo, RevisaCorreo, Recuperar, ConLatido | Acceso | Sección 6. Sin barra de pestañas |
@@ -159,14 +169,15 @@ Iconos: los iconos de color de Latido (48 viewBox) para herramientas, organismos
 
 - Carta al banco, relación de hechos (para la policía), petición de devolución, índice de pruebas, aviso de fraude en internet (BACS), aviso a la autoridad laboral y todo en un PDF.
 - Se generan con plantillas en el navegador, solo con hechos declarados, en lenguaje neutral («sospecha de fraude» / «Verdacht auf Betrug»).
-- Pie obligatorio: «Documento preparado por la persona declarante con Latido Protege. No es un formulario oficial.» / «Kein amtliches Formular.»
+- Pie obligatorio: «Documento preparado por la persona declarante con Protege de latido.ch. No es un formulario oficial.» / «Kein amtliches Formular.»
 - Acciones: «Descargar PDF en español» o «en alemán» (según la pestaña), imprimir, copiar y correo (`mailto:` sin destinatario, que la persona rellena).
 - Formato suizo en alemán: 1'500, fechas dd.mm.aaaa, «ss» en vez de «ß».
 
 ## 8. Responsive
 
 - Móvil 390: una columna, barra de pestañas abajo, un tema por paso.
-- Tablet (768) y escritorio: Inicio se reorganiza con container queries. La cabecera lleva el logo, Comprobar · Radar · Ya pagué y Entrar; cabe desde 768 sin menú.
+- **La landing es una sola página** que se adapta con container queries: más de 960 px (escritorio), de 600 a 960 (tablet) y menos de 600 (móvil). En móvil, las tarjetas pasan a filas compactas con el icono a la izquierda y los botones ocupan todo el ancho. Las clases `.l*` del diseño lo hacen así.
+- Tablet (768) y escritorio de la app: la cabecera lleva el logo, Comprobar · Radar · Ya pagué y Entrar (o «Mi cuenta» con sesión); cabe desde 768 sin menú.
 - Escritorio de «Ya he pagado»: lista de pasos a la izquierda (250 px, `.solo-ancha`), documento ES y DE en dos columnas (`auto-fit, minmax(340px, 1fr)`).
 
 ## 9. Estados
@@ -193,18 +204,21 @@ Iconos: los iconos de color de Latido (48 viewBox) para herramientas, organismos
   - `Pague8` «Cómo hacerlo»: las instrucciones y los enlaces oficiales de cada sitio.
 - `Cuenta3`: «¿Recuperaste el dinero?» solo sale si «¿Llegaste a pagar?» es «Sí».
 - `AntesFin`: tres resultados, en `#p-AntesFin` (hay señales), `#p-AntesFin-comprobar` y `#p-AntesSinSenales`.
-- `Inicio`: el impacto sin datos (`#p-Inicio`) y con datos (`#p-Inicio-con-datos`). `MiCuenta`: con una experiencia y sin ninguna (`#p-MiCuenta-ninguna`).
+- `Landing`: el impacto sin datos (`#p-Landing`) y con datos (`#p-Landing-con-datos`). Preguntas frecuentes: la primera abierta, las demás cerradas.
+- `Inicio`: con una experiencia (`#p-Inicio`) y sin ninguna (`#p-Inicio-ninguna`). «Contar otra experiencia» y «Contar mi experiencia» van directos a `Cuenta2`: ya hay sesión.
+- `MiCuenta`: con una experiencia y sin ninguna (`#p-MiCuenta-ninguna`).
 - `Verifica`: el título y la lista cambian con el tipo elegido en Comprobar (prop `tipo`: Agencia, Empresa, Oferta de empleo, Vivienda, Permiso, Asesoramiento). Marcar un punto lo da por comprobado por la persona; nunca por Protege.
 - `Preguntas`: «Copiar el mensaje» pasa a «Copiado» con la línea «Pégalo en WhatsApp o en un correo.».
 - `PagueVista`: pestañas Español y Deutsch; la alemana lleva `lang="de"` y el botón dice «Descargar PDF en alemán».
 - `EntrarCorreo`, `CrearCorreo`: el ojo muestra u oculta la contraseña (`aria-pressed`).
 - `CrearCorreo`, `CuentaRevisar`: el botón final está desactivado hasta marcar la casilla.
 - `Recuperar`: tras «Enviar el enlace», el botón deja paso al aviso verde «Enlace enviado».
-- Con sesión iniciada, «Entrar» de la cabecera pasa a un botón redondo de 40 px con el icono de perfil (`aria-label="Mi cuenta"`).
+- Con sesión iniciada, «Entrar» de la cabecera pasa a un botón redondo de 40 px con el icono de perfil (`aria-label="Mi cuenta"`), como en `#p-Inicio`. En escritorio, una pastilla «Mi cuenta» con el icono (`#p-InicioEscritorio`).
 
 ## 12. Recursos
 
-- `disenos/logo-protege.svg`: el escudo. Al lado va el texto: «latido» en Poppins 700 color ink y «protege» en blue-700, como en `#p-Identidad`.
+- `disenos/logo-protege.svg`: el escudo, para fondos claros. Al lado va el nombre en dos líneas: «Protege» en Poppins 700 color tinta y debajo «de latido.ch» en Inter 600 azul Latido, como en `#p-Identidad`.
+- `disenos/logo-protege-oscuro.svg`: el mismo escudo para fondos oscuros o de color (el pie de la landing, el bloque azul de `#p-Identidad`): lleva un borde fino blanco por fuera y el centro blanco. Al lado, «Protege» en blanco y «de latido.ch» en #C7D5FF.
 - `disenos/iconos/*.svg`: los iconos de color de herramientas, organismos y opciones (48 × 48). Úsalos tal cual.
 - Iconos de línea: 24 px, `currentColor`, trazo 2,2, puntas redondas. Los de las pestañas (inicio, comprobar = escudo con check, radar, salvavidas para Ya pagué) están dentro de `#p-Barra`: copia sus trazados.
 - Google: la «G» de cuatro colores sin cambiarla, según las normas de marca de Google.

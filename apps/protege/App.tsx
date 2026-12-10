@@ -24,6 +24,7 @@ import {
   Radar as RadarIcon,
   ShieldCheck,
   Users,
+  UserRound,
   WifiOff,
   X,
 } from "lucide-react";
@@ -41,9 +42,14 @@ import { Access } from "./Access.tsx";
 import { useProtege } from "./state.tsx";
 import { PageTitle, PLink, Notice } from "./ui.tsx";
 import { BeforePaying, Verify, Radar, Comprobar } from "./Prevention.tsx";
-import { ContributionPage, Account } from "./Contributions.tsx";
+import Landing from "./Landing.tsx";
+import {
+  ContributionPage,
+  Account,
+  useOwnExperiences,
+} from "./Contributions.tsx";
 import { routeAuthorities } from "./content.ts";
-import { SERVICES, type Service } from "./domain.ts";
+import { SERVICES, CHANNELS, type Service } from "./domain.ts";
 const Generator = lazy(() => import("./Generator.tsx")),
   PaidStart = lazy(() =>
     import("./Generator.tsx").then((module) => ({ default: module.PaidStart })),
@@ -52,52 +58,6 @@ const Generator = lazy(() => import("./Generator.tsx")),
     import("./Generator.tsx").then((module) => ({ default: module.BankHelp })),
   ),
   Admin = lazy(() => import("./AdminPanel.tsx"));
-function Install() {
-  const [prompt, setPrompt] = useState<Event | null>(null),
-    [help, setHelp] = useState(false);
-  useEffect(() => {
-    const capture = (event: Event) => {
-      event.preventDefault();
-      setPrompt(event);
-    };
-    window.addEventListener("beforeinstallprompt", capture);
-    return () => window.removeEventListener("beforeinstallprompt", capture);
-  }, []);
-  if (matchMedia("(display-mode: standalone)").matches) return null;
-  return (
-    <>
-      <button
-        className="install-button"
-        onClick={async () => {
-          if (prompt) {
-            await (prompt as Event & { prompt: () => Promise<void> }).prompt();
-            setPrompt(null);
-          } else setHelp(!help);
-        }}
-      >
-        <Download size={16} />
-        <span>Instalar app</span>
-      </button>
-      {help && (
-        <div className="install-popover" role="status">
-          <button
-            aria-label="Cerrar instrucciones"
-            className="icon-button"
-            onClick={() => setHelp(false)}
-          >
-            <X size={15} />
-          </button>
-          En iPhone: Safari → Compartir → Añadir a pantalla de inicio. En
-          Android o escritorio: menú del navegador → Instalar aplicación.
-          <small>
-            La instalación se valida en el build de producción; el desarrollo
-            local permite probar la interfaz.
-          </small>
-        </div>
-      )}
-    </>
-  );
-}
 function Header({
   radarResult,
   onRadarBack,
@@ -112,6 +72,7 @@ function Header({
     window.scrollTo({ top: 0, behavior: "instant" });
     document.getElementById("contenido")?.focus({ preventScroll: true });
   }, [route.pathname]);
+  if (route.pathname === "/" && !authUser && !demoMember) return null;
   const path = route.pathname,
     sections = ["/", "/comprobar", "/radar", "/ya-he-pagado"],
     section = sections.includes(path) && !(path === "/radar" && radarResult);
@@ -144,7 +105,7 @@ function Header({
         <div className="latido-band" />
         <header className="header">
           <div className="container header-inner">
-            <PLink to="/" aria-label="Latido Protege, inicio">
+            <PLink to="/" aria-label="Protege, inicio">
               <Brand />
             </PLink>
             <nav className="desktop-nav" aria-label="Secciones">
@@ -162,7 +123,10 @@ function Header({
               aria-label={authUser || demoMember ? "Mi cuenta" : "Entrar"}
             >
               {authUser || demoMember ? (
-                <Users size={22} />
+                <>
+                  <UserRound size={22} />
+                  <span className="account-label">Mi cuenta</span>
+                </>
               ) : (
                 <>
                   <LogIn size={16} />
@@ -216,10 +180,12 @@ function Header({
   );
 }
 function Footer() {
-  const route = useLocation();
-  if (route.pathname !== "/") return null;
+  const route = useLocation(),
+    { authUser } = useAuth(),
+    { demoMember } = useProtege();
+  if (route.pathname !== "/" || (!authUser && !demoMember)) return null;
   return (
-    <footer className="footer">
+    <footer className="footer signed-footer">
       <div className="container">
         <nav aria-label="Información de Protege">
           {[
@@ -227,101 +193,139 @@ function Footer() {
             ["/privacidad", "Privacidad"],
             ["/condiciones", "Condiciones"],
             ["/contacto", "Contacto"],
-            ["/fuentes", "Fuentes oficiales"],
-          ].map(([path, text]) => (
-            <PLink to={path} key={path}>
+          ].map(([to, text]) => (
+            <PLink to={to} key={to}>
               {text}
             </PLink>
           ))}
-          <a href="https://latido.ch">
-            Latido.ch <ArrowUpRight size={16} />
-          </a>
-          <PLink to="/admin">Administración</PLink>
         </nav>
-        <div className="footer-install">
-          <Install />
-        </div>
-        <p>Una iniciativa de Latido.ch · © {new Date().getFullYear()}</p>
+        <p>
+          Protege de <a href="https://latido.ch">latido.ch</a> · ©{" "}
+          {new Date().getFullYear()}
+        </p>
       </div>
     </footer>
   );
 }
 function Home() {
+  const own = useOwnExperiences(),
+    latest = [...own.rows].sort((a, b) =>
+      b.created_at.localeCompare(a.created_at),
+    )[0];
   return (
-    <>
-      <section className="home-hero">
-        <div className="container home-hero-grid">
-          <div>
-            <h1>¿Te piden dinero para venir a Suiza?</h1>
-            <p>Compruébalo antes de pagar.</p>
-          </div>
-          <div className="hero-choices">
-            <PLink className="link-row hero-choice" to="/antes-de-pagar">
-              <LinkRow
-                icon="pagar"
-                title="Todavía no he pagado"
-                text="Revisa la oferta en 2 minutos"
-              />
-            </PLink>
-            <PLink
-              className="link-row hero-choice alternate"
-              to="/ya-he-pagado"
-            >
-              <LinkRow
-                icon="expediente"
-                title="Ya he pagado"
-                text="Te decimos qué hacer ahora"
-              />
-            </PLink>
-          </div>
+    <div className="container page signed-home">
+      <section className="signed-offer" aria-labelledby="signed-offer-title">
+        <div className="signed-offer-copy">
+          <span className="signed-offer-tag">Antes de pagar</span>
+          <h1 id="signed-offer-title">¿Te han hecho una oferta?</h1>
+          <p>Compruébala gratis antes de pagar. Son 2 minutos.</p>
         </div>
-      </section>
-      <div className="container home-content">
-        <section className="home-tools">
-          <h2>Otras herramientas</h2>
-          <div className="tool-list">
+        <div className="signed-offer-options">
+          <h2>¿Qué te ofrecen?</h2>
+          <div className="signed-offer-links">
             {[
-              [
-                "/comprobar",
-                "verifica",
-                "Verifica una empresa",
-                "Dónde comprobar que existe",
-              ],
-              ["/radar", "radar", "Radar", "Qué les pasó a otras personas"],
-              [
-                "/experiencia",
-                "cuenta",
-                "Cuenta tu experiencia",
-                "Ayuda a otras personas",
-              ],
-            ].map(([to, icon, title, text]) => (
-              <PLink className="link-row" to={to} key={to}>
-                <LinkRow icon={icon} title={title} text={text} />
+              ["empleo", "Trabajo", "maletin"],
+              ["vivienda", "Vivienda", "casa"],
+              ["combinado", "Trabajo y vivienda", "edificio"],
+              ["", "Otra cosa", "documento"],
+            ].map(([value, label, icon]) => (
+              <PLink
+                key={label}
+                to={
+                  value ? `/antes-de-pagar?oferta=${value}` : "/antes-de-pagar"
+                }
+              >
+                <ColorIcon name={icon} size={30} />
+                <span>{label}</span>
+                <ArrowRight size={16} />
               </PLink>
             ))}
           </div>
-        </section>
-        <div className="home-values">
-          {["Gratis", "Anónimo", "Sin inteligencia artificial"].map((text) => (
-            <span key={text}>
-              <Check size={16} />
-              {text}
-            </span>
-          ))}
         </div>
-        <section className="home-impact">
-          <div>
-            <h2>Juntos, lo pequeño se vuelve grande.</h2>
-            <ColorIcon name="cuenta" size={32} />
-            <p>
-              Aún reunimos experiencias.{" "}
-              <PLink to="/experiencia">Cuenta la tuya</PLink>
-            </p>
+        <div className="signed-offer-note">
+          <LockKeyhole size={16} />
+          <span>No guardamos tus respuestas.</span>
+        </div>
+      </section>
+      <div className="signed-home-columns">
+        <section className="signed-home-tools" aria-label="Herramientas">
+          <h2 className="signed-paid-heading">¿Ya has pagado?</h2>
+          <div className="signed-doors">
+            <PLink to="/ya-he-pagado" className="link-row signed-door">
+              <LinkRow
+                icon="expediente"
+                title="Ya he pagado"
+                text="Qué hacer ahora y tus documentos"
+              />
+            </PLink>
+          </div>
+          <h2>Más herramientas</h2>
+          <div className="tool-list signed-more">
+            <PLink className="link-row" to="/comprobar">
+              <LinkRow icon="verifica" title="Verificar una empresa" />
+            </PLink>
+            <PLink className="link-row" to="/radar">
+              <LinkRow icon="radar" title="Ver casos en Radar" />
+            </PLink>
           </div>
         </section>
+        <section className="signed-experiences">
+          <h2>Tus experiencias</h2>
+          {own.loading ? (
+            <div className="skeleton" role="status">
+              Cargando tus experiencias…
+              <i />
+            </div>
+          ) : latest ? (
+            <>
+              <PLink to="/mi-cuenta" className="panel signed-latest">
+                <ColorIcon name="cuenta" size={36} />
+                <span>
+                  <b>
+                    {SERVICES[latest.service_type]} ·{" "}
+                    {CHANNELS[latest.contact_channel]}
+                  </b>
+                  <small>
+                    Enviada el{" "}
+                    {new Date(latest.created_at).toLocaleDateString("es-CH")}
+                  </small>
+                </span>
+                <ArrowRight size={18} />
+              </PLink>
+              <PLink to="/experiencia" className="button secondary">
+                Contar otra experiencia
+              </PLink>
+            </>
+          ) : (
+            <div className="panel signed-empty">
+              <ColorIcon name="cuenta" size={40} />
+              <div>
+                <h3>¿Te ha pasado algo?</h3>
+                <p>Cuéntalo en 1 minuto y ayuda a otras personas.</p>
+              </div>
+              <PLink to="/experiencia" className="button primary">
+                Contar mi experiencia
+              </PLink>
+            </div>
+          )}
+          {own.error && (
+            <Note>
+              No hemos podido leer tus experiencias.{" "}
+              <button className="text-link" onClick={own.retry}>
+                Reintentar
+              </button>
+            </Note>
+          )}
+        </section>
       </div>
-    </>
+    </div>
   );
+}
+function RootHome() {
+  const { authUser, loading } = useAuth(),
+    { demoMember } = useProtege();
+  if (loading && !authUser && !demoMember) return <Skeleton />;
+  return authUser || demoMember ? <Home /> : <Landing />;
 }
 export function Sources() {
   const { catalog } = useProtege(),
@@ -690,10 +694,14 @@ export default function App() {
               "/experiencia": "Comparte una aportación estructurada",
               "/mi-cuenta": "Mi cuenta",
               "/fuentes": "Fuentes y organismos oficiales",
+              "/admin": "Administración",
             }[path] ||
             legalText[path]?.title ||
-            "Latido Protege";
-    document.title = `${title} · Latido Protege`;
+            "Página no disponible";
+    document.title =
+      path === "/"
+        ? "Protege · Comprueba una oferta antes de pagar"
+        : `${title} · Protege`;
     let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
     if (!robots) {
       robots = document.createElement("meta");
@@ -752,7 +760,7 @@ export default function App() {
       <main id="contenido" tabIndex={-1}>
         <Suspense fallback={<Skeleton />}>
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={<RootHome />} />
             <Route path="/antes-de-pagar" element={<BeforePaying />} />
             <Route path="/verifica" element={<Verify />} />
             <Route

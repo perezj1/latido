@@ -40,6 +40,8 @@ import {
 } from "./design.tsx";
 import { PageTitle, Notice, PLink, CopyButton, StepActions } from "./ui.tsx";
 export function BeforePaying() {
+  const location = useLocation(),
+    offered = new URLSearchParams(location.search).get("oferta");
   const {
       catalog,
       riskCategory,
@@ -48,9 +50,23 @@ export function BeforePaying() {
       setAnswers,
       setTransfer,
     } = useProtege(),
-    [step, setStep] = useState(0),
+    [step, setStep] = useState(() =>
+      ["empleo", "vivienda", "combinado"].includes(offered || "") ? 1 : 0,
+    ),
     [done, setDone] = useState(false),
     [requests, setRequests] = useState<string[]>([]);
+  const directOffer =
+    ["empleo", "vivienda", "combinado"].includes(offered || "") &&
+    catalog.categories.some(
+      (category) => category.id === offered && category.active,
+    );
+  useEffect(() => {
+    if (directOffer) {
+      setRiskCategory(offered as Service);
+      setStep(1);
+      setDone(false);
+    } else setStep(0);
+  }, [offered, directOffer]);
   const questions = catalog.questions.filter(
     (q) => q.active && q.categories.includes(riskCategory),
   );

@@ -140,7 +140,7 @@ function DocumentPreview({
       lang={language}
       data-testid="document-preview"
     >
-      <span>LATIDO PROTEGE · {language.toUpperCase()}</span>
+      <span>Protege de latido.ch · {language.toUpperCase()}</span>
       <h2>{model.title}</h2>
       {model.sections.map((s, i) => (
         <section key={i}>

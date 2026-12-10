@@ -1,12 +1,63 @@
-import { useEffect, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, X } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
+import { ArrowLeft, ArrowRight, Download, X } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import logo from "./disenos/logo-protege.svg?url";
+import darkLogo from "./disenos/logo-protege-oscuro.svg?url";
 const icons = import.meta.glob("./disenos/iconos/*.svg", {
   eager: true,
   query: "?url",
   import: "default",
 }) as Record<string, string>;
+export function InstallApp({
+  availableOnly = false,
+}: {
+  availableOnly?: boolean;
+}) {
+  const [prompt, setPrompt] = useState<Event | null>(null),
+    [help, setHelp] = useState(false);
+  useEffect(() => {
+    const capture = (event: Event) => {
+      event.preventDefault();
+      setPrompt(event);
+    };
+    window.addEventListener("beforeinstallprompt", capture);
+    return () => window.removeEventListener("beforeinstallprompt", capture);
+  }, []);
+  if (
+    matchMedia("(display-mode: standalone)").matches ||
+    (availableOnly && !prompt)
+  )
+    return null;
+  return (
+    <>
+      <button
+        className="install-button"
+        onClick={async () => {
+          if (prompt) {
+            await (prompt as Event & { prompt: () => Promise<void> }).prompt();
+            setPrompt(null);
+          } else setHelp(!help);
+        }}
+      >
+        <Download size={16} />
+        <span>Instalar la app</span>
+      </button>
+      {help && (
+        <div className="install-popover" role="status">
+          <button
+            className="icon-button"
+            aria-label="Cerrar instrucciones"
+            onClick={() => setHelp(false)}
+          >
+            <X size={15} />
+          </button>
+          En iPhone: Safari → Compartir → Añadir a pantalla de inicio. En
+          Android o escritorio: menú del navegador → Instalar aplicación.
+        </div>
+      )}
+    </>
+  );
+}
 export function ColorIcon({
   name,
   size = 40,
@@ -31,13 +82,10 @@ export function ColorIcon({
 export function Brand({ light = false }: { light?: boolean }) {
   return (
     <span className={`protege-brand ${light ? "light" : ""}`}>
-      <img src={logo} width="38" height="44" alt="" />
-      <span>
-        <span>
-          <b>latido</b>
-          <strong>protege</strong>
-        </span>
-        {!light && <small>Una iniciativa de Latido.ch</small>}
+      <img src={light ? darkLogo : logo} width="38" height="44" alt="" />
+      <span className="protege-brand-copy">
+        <b>Protege</b>
+        <small aria-hidden="true">de latido.ch</small>
       </span>
     </span>
   );

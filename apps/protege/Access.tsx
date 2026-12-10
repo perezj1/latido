@@ -105,10 +105,7 @@ export function Access({ origin }: { origin?: string }) {
   }, [path]);
   useEffect(() => {
     if (authUser || demoMember)
-      navigate(
-        (returnTo === "/" ? "/mi-cuenta" : returnTo) + (demo ? "?demo=1" : ""),
-        { replace: true },
-      );
+      navigate(returnTo + (demo ? "?demo=1" : ""), { replace: true });
   }, [authUser, demoMember, returnTo]);
   const unavailable = () =>
     setError(

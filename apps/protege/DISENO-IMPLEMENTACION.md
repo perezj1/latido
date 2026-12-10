@@ -1,14 +1,93 @@
-﻿# Implementación del diseño claro de Protege
+﻿# Protege: landing pública e inicio con sesión
 
 Fecha: 9 de diciembre de 2026. Rama: `protege`.
 Referencia: `DISENO.md` y `disenos/protege.html`, versión clara suministrada por el usuario.
-La instrucción posterior del chat autoriza commit y push a esta rama; no autoriza cambios de producción.
+La actualización parte de `7eb0b42`. El 10 de diciembre se autorizó reunir los cambios pendientes en un commit y subirlos a `protege`. No se han aplicado migraciones remotas ni cambios de Auth.
+
+## Actualización: escudo sobre fondos oscuros
+
+`Brand` usa el recurso suministrado `disenos/logo-protege-oscuro.svg` cuando recibe `light`, conservando `logo-protege.svg` sobre fondos claros. El SVG se incorpora tal cual: borde exterior y centro blancos, sin redibujar ni cambiar textos o tamaños. Actualmente solo el pie de la landing usa esta variante. La imagen para redes tiene fondo blanco; la página sin conexión no muestra escudo, por lo que ambas se conservan.
+
+## Actualización: nombre y acceso directo desde Inicio
+
+El producto se presenta como **Protege de latido.ch**, con **Protege** como nombre corto. El componente `Brand` conserva el escudo y usa dos líneas: Poppins 700 tinta a 0,6 × el escudo e Inter 600 azul a 0,33 ×, con mínimo 10,5 px y sin salto. En el pie oscuro usa blanco y #C7D5FF. Se comprobaron las proporciones en móvil (34 / 20,4 / 11,22 px) y escritorio (40 / 24 / 13,2 px).
+
+Se actualizaron los textos visibles, títulos de pestaña, metadatos de compartir, etiquetas accesibles, nombre del manifest y etiquetas de administración en Latido. El dominio, las rutas, los identificadores, paquetes, tablas, RPC, escudo y colores permanecen iguales. La landing conserva su contenido y recorrido; solo cambia la marca.
+
+Inicio con sesión tiene el bloque azul de «¿Te han hecho una oferta?». Los enlaces nativos de Trabajo, Vivienda y Trabajo y vivienda llevan a `/antes-de-pagar?oferta=empleo`, `vivienda` y `combinado`: inician el paso 2 y seleccionan la respuesta equivalente. Atrás lleva al paso 1 con esa respuesta marcada. Se validan los valores y la categoría activa del catálogo; un valor desconocido no salta el primer paso. Otra cosa abre el paso 1 completo. La URL permite abrir en otra pestaña y recargar el acceso directo.
+
+Las opciones tienen 58 px de alto en móvil y 64 px desde tablet/escritorio; se comprobó el contenido a 320, 390, 768 y 1280 px. El bloque usa radios de 22/24 px, una h1, foco visible y nota de privacidad. Debajo quedan Ya he pagado, Más herramientas y Tus experiencias. En escritorio se reparten en las dos columnas del diseño y el pie dice «Protege de latido.ch · © 2026», con el dominio enlazado.
+
+En los documentos, la vista previa y el PDF descargable usan los pies exactos solicitados en español y alemán; el paginado lleva `Protege | 1 / N | vX` y el productor `Protege (latido.ch), generación local`. Las plantillas de hechos, reglas, importes, anexos y cuotas no se cambian. Se verificaron 18 PDF / 25 páginas: texto, paginado, productor y límites A4, con renderizado para revisión.
+
+Pruebas: TypeScript, lógica/SQL/PDF, navegador de herramientas, prueba de landing/sesión ampliada con las cuatro entradas y Atrás, instalación/offline de PWA y ambos builds. `scripts/check-protege-pdfs.py` comprueba también el nombre y los pies en los PDF generados. Las comparaciones de landing/inicio se regeneraron en `output/protege/landing/`; los detalles de la nueva cabecera están en `output/protege/nombre-inicio/`.
+
+Los textos locales de acceso y avisos están revisados. No hay plantillas de correo de acceso con el nombre anterior en el repositorio. No se ha consultado ni modificado la configuración remota de correos de Supabase; su comprobación sigue pendiente junto al aislamiento de cuentas ya documentado. No se aplican migraciones ni se cambia el Auth compartido.
+
+Esta actualización y la landing anterior se reúnen sobre `7eb0b42`, según la autorización del 10 de diciembre.
+
+## Actualización: landing e inicio
+
+- Sin sesión, `/` muestra `Landing.tsx` y `landing.css`: página fluida con cabecera sticky, héroe, señales, pasos, herramientas, ayuda tras el pago, privacidad, impacto, FAQ y pie. Sin cabecera de app ni pestañas.
+- Con sesión, `/` muestra la cabecera «¿Te han hecho una oferta?», Ya he pagado, dos herramientas y la última experiencia propia o la invitación. El móvil conserva las pestañas; el escritorio, cabecera y pie corto.
+- Mientras Auth comprueba la sesión se muestra solo el esqueleto. No se cambia `src/hooks/useAuth.jsx`. La prueba usa una renovación de sesión retrasada y comprueba que la landing nunca aparece, tampoco al recargar con sesión.
+- `useOwnExperiences` comparte la lectura de `protege_my_experiences` entre Mi cuenta e Inicio. No se crea una RPC. Solo usa filas propias y descarta las estadísticas sintéticas de la demo. La más reciente se ordena por `created_at`.
+- Entrar desde la landing vuelve a `/`; cerrar sesión también. Se evita que la redirección de Mi cuenta envíe al acceso durante la salida. Las herramientas mantienen sus rutas y funcionan sin registro.
+- Ajustes de Mi cuenta reúne Privacidad, Condiciones, Contacto e instalación; Administración solo aparece para administración. La landing ofrece instalar cuando recibe `beforeinstallprompt`.
+- Las ilustraciones del móvil y los papeles son HTML/CSS y están ocultas a lectores de pantalla. No usan capturas ni imágenes pesadas. Los SVG son los recursos del diseño.
+- Título, descripción, Open Graph y Twitter están en `index.html`. `og-protege.png` exporta el logo multicolor; no se han cambiado los iconos, manifest o worker de la PWA. Vite sirve robots/sitemap en desarrollo y preview igual que el rewrite existente de Vercel.
+- No se ha añadido SSR ni prerender. El comando de build de Latido mantiene su postbuild preexistente.
+
+### Privacidad y textos que necesitan un matiz
+
+Los seis compromisos se contrastaron con el código. Radar solo es anónimo en su publicación: la aportación está vinculada internamente a la cuenta. La landing lo aclara junto a los compromisos y enlaza la política. El expediente no se envía al servidor; los tests conservan la comprobación del marcador privado en red y almacenamiento.
+
+No se utiliza «Ya cuenta en Radar» en la última experiencia: los snapshots no cambian al enviar una aportación. Se muestra solo su fecha de envío real. No se afirma que una verificación decorativa sea una consulta efectuada por Protege. El móvil ilustrado no contiene empresas, ofertas ni resultados de personas reales.
+
+El impacto muestra «Aún reunimos experiencias». No hay una fuente pública existente para cifras de impacto, y no se usa una RPC administrativa ni se inventan cifras. El umbral en privacidad y FAQ procede de `catalog.settings.min_samples`, comprobado con un catálogo de prueba distinto del valor inicial.
+
+El acceso real sigue con el bloqueo anterior de altas y OAuth; esta tarea no lo modifica ni crea cuentas de producción. Sigue pendiente autorizar el aislamiento descrito más abajo. El texto de «Sin tu nombre» describe los campos de Protege; no afirma que las cuentas existentes de Latido hayan dejado de tener perfil.
+
+### Pruebas de esta actualización
+
+- TypeScript, `test:protege`, navegador de todas las herramientas, `test:protege:landing`, PWA y builds independiente/Latido.
+- La landing se muestra con el catálogo retenido por la prueba: no espera a su respuesta.
+- Landings a 1280, 768, 390 y 320 px, sin scroll horizontal. Inicio con y sin experiencias a 390 y 1280 px. Ocho pares en `output/protege/landing/comparaciones.html` y `*-comparacion.png`.
+- Sesión/catálogo/filas propias simulados con todas las llamadas interceptadas: no se usaron credenciales ni usuarios reales. Se comprueba renovación pendiente, recarga sin parpadeo, última experiencia y cierre de sesión.
+- FAQ nativa con la primera abierta, teclado, anclas bajo la cabecera y scroll sin animación con movimiento reducido.
+- `?demo=1` conserva el modo existente: Entrar → Probar con una cuenta ficticia abre el inicio con sesión; al cerrar sesión vuelve a la landing. No se persiste la cuenta ficticia ni el expediente.
+
+Lighthouse móvil 12.8.2 sobre el build de producción servido localmente, sin mocks del catálogo:
+
+| Categoría        | Puntuación |
+| ---------------- | ---------: |
+| Rendimiento      |         95 |
+| Accesibilidad    |        100 |
+| Buenas prácticas |         96 |
+| SEO              |         92 |
+
+Informes: `output/protege/landing/lighthouse-mobile.report.html` y `.json`. Son mediciones locales simuladas, no una garantía de producción ni certificación WCAG. El entorno actual devuelve 404 al catálogo aún no activado (aviso en consola, Buenas prácticas); SEO considera genérico el «Empezar» que exige el diseño. Ambas categorías superan 90. No se ha tocado el backend para ocultar estos avisos.
+
+Para repetir:
+
+```powershell
+npm run dev:protege
+npm run test:protege:landing
+node scripts/capture-protege-landing.mjs
+npm run build:protege
+node node_modules/vite/bin/vite.js preview --config apps/protege/vite.config.js --port 18081
+# En otra terminal:
+$env:CHROME_PATH = (& node --input-type=module -e "import{chromium}from'@playwright/test';process.stdout.write(chromium.executablePath())")
+npx --yes lighthouse@12.8.2 http://localhost:18081/ --chrome-flags="--headless --no-sandbox" --only-categories="performance,accessibility,best-practices,seo" --output=json --output=html --output-path=output/protege/landing/lighthouse-mobile
+```
+
+El resto del documento conserva el detalle del diseño claro de herramientas entregado en `7eb0b42`.
 
 ## Qué cambió
 
 - Sistema propio en `design.tsx` y `design.css`: tokens, Inter/Poppins, logo, iconos de color, opciones nativas, chips, segmentados, notas, cabeceras, foco y estados.
-- Cuatro pestañas móviles, cabecera desde 768 px, páginas con Atrás y asistentes con X. Sin hamburguesa. El pie de Inicio reúne enlaces secundarios, administración e instalación.
-- Inicio con las dos puertas del diseño, otras tres herramientas e invitación a aportar. No se muestran cifras de impacto inventadas.
+- Cuatro pestañas móviles, cabecera desde 768 px, páginas con Atrás y asistentes con X. Sin hamburguesa. La landing reúne los enlaces secundarios; con sesión, pasan al pie corto o a Ajustes de Mi cuenta.
+- Landing pública e inicio con sesión, con las dos puertas del diseño. El impacto público conserva la invitación y no muestra cifras inventadas.
 - `/comprobar` reúne Antes de pagar y las seis categorías de Verifica. `/verifica` sin tipo redirige a Comprobar. El mensaje tiene su propia ruta `/verifica/preguntas`, con chips y copia fija.
 - Antes de pagar tiene tres pasos y tres resultados. El motor, las activaciones y «No procede» se conservan; solo se acortó la redacción del catálogo local.
 - Radar presenta tres grupos de filtros y Más filtros cerrado. Resultados separados de los filtros, con muestra protegida, distribuciones y estado sin muestra suficiente.
@@ -17,7 +96,7 @@ La instrucción posterior del chat autoriza commit y push a esta rama; no autori
 - Vite reconoce las rutas nuevas en recargas directas. El hosting independiente conserva su rewrite general y añade no-store/noindex a las rutas privadas nuevas.
 - Se retiró `v2.css`, sustituyendo estilos antiguos por el sistema actual. La limpieza también retiró salidas regenerables; los dos archivos ajenos encontrados se respaldaron fuera del repositorio antes de retirarlos.
 
-No se modificaron `documents.ts`, el motor de `domain.ts`, SQL/RLS/RPC/cuotas, el panel de administración, el manifest, el worker ni los puentes de Latido/Suizamente. El cambio de `state.tsx` solo amplía la exclusión de peticiones del catálogo a todas las rutas del expediente.
+En el diseño claro anterior se conservaron los documentos y el backend. Esta actualización solo cambia la marca en `documents.ts`, el nombre del manifest y etiquetas administrativas; siguen intactos el motor de `domain.ts`, SQL/RLS/RPC/cuotas, el worker y los puentes de Latido/Suizamente. El cambio de `state.tsx` solo amplía la exclusión de peticiones del catálogo a todas las rutas del expediente.
 
 ## Cómo probar
 

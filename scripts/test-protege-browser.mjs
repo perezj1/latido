@@ -35,13 +35,31 @@ const radio = (group, name) =>
 const sentinel = "LOCAL-PRIVATE-MUELLER-72941";
 try {
   await go("/");
-  assert.equal(await page.locator(".tool-list>.link-row").count(), 3);
+  assert.equal(await page.locator(".landing-tool").count(), 4);
+  assert.equal(await page.locator(".mobile-nav").count(), 0);
   await page.setViewportSize({ width: 390, height: 844 });
+  await page
+    .locator(".landing-header")
+    .getByRole("link", { name: "Entrar", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Probar con una cuenta ficticia" })
+    .click();
+  await page
+    .getByRole("heading", { name: "¿Te han hecho una oferta?" })
+    .waitFor();
+  assert.equal(new URL(page.url()).pathname, "/");
   assert.equal(await page.locator(".mobile-nav>a").count(), 4);
   assert.equal(
     await page.locator(".mobile-nav [aria-current=page]").innerText(),
     "Inicio",
   );
+  await page.getByRole("link", { name: "Mi cuenta", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Cerrar sesión", exact: true })
+    .click();
+  await page.locator(".protege-landing").waitFor();
+  assert.equal(new URL(page.url()).pathname, "/");
   await go("/comprobar");
   await page.getByRole("link", { name: "Una agencia", exact: true }).click();
   await page.getByRole("heading", { name: "Comprueba la agencia" }).waitFor();
@@ -201,13 +219,11 @@ try {
         ' <img src=x onerror="window.__unsafe=1">',
     );
   await next();
-  await page
-    .locator("input[type=file]")
-    .setInputFiles({
-      name: "prueba-local-" + sentinel + ".txt",
-      mimeType: "text/plain",
-      buffer: Buffer.from("Documento sintético " + sentinel),
-    });
+  await page.locator("input[type=file]").setInputFiles({
+    name: "prueba-local-" + sentinel + ".txt",
+    mimeType: "text/plain",
+    buffer: Buffer.from("Documento sintético " + sentinel),
+  });
   await next();
   assert.equal(await page.locator(".document-choices>button").count(), 7);
   await page
@@ -289,7 +305,7 @@ try {
     .click();
   await page.getByRole("button", { name: "Cerrar herramienta" }).click();
   await page
-    .locator(".hero-choice")
+    .locator(".signed-door")
     .filter({ hasText: "Ya he pagado" })
     .click();
   await page.getByRole("link", { name: "Empezar", exact: true }).click();
@@ -396,7 +412,6 @@ try {
       const tabsExpected =
         width < 768 &&
         [
-          "/",
           "/comprobar",
           "/verifica?tipo=agencia",
           "/fuentes",

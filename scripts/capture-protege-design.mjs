@@ -85,7 +85,7 @@ try {
       count++;
     };
     for (const [path, name] of [
-      ["/", "Inicio"],
+      ["/", "Landing"],
       ["/comprobar", "Comprobar"],
       ["/fuentes", "Fuentes"],
       ["/ya-he-pagado", "PagueInicio"],
@@ -99,12 +99,12 @@ try {
       await go(path);
       await shot(
         name,
-        name === "Inicio"
+        name === "Landing"
           ? width === 768
-            ? "InicioTablet"
+            ? "LandingTablet"
             : width >= 1280
-              ? "InicioEscritorio"
-              : "Inicio"
+              ? "Landing"
+              : "LandingMovil"
           : name,
       );
     }

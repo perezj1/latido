@@ -19,6 +19,9 @@ export default defineConfig({
       name: "protege-local-entry",
       configureServer(server) {
         server.middlewares.use((req, _res, next) => {
+          const publicPath = (req.url || "").split("?")[0];
+          if (publicPath === "/robots.txt" || publicPath === "/sitemap.xml")
+            req.url = "/protege" + publicPath;
           if ((req.url || "").startsWith("/protege/"))
             req.url = "/public" + req.url;
           if (routes.test((req.url || "").split("?")[0]))
@@ -39,6 +42,9 @@ export default defineConfig({
       },
       configurePreviewServer(server) {
         server.middlewares.use((req, _res, next) => {
+          const publicPath = (req.url || "").split("?")[0];
+          if (publicPath === "/robots.txt" || publicPath === "/sitemap.xml")
+            req.url = "/protege" + publicPath;
           if (routes.test((req.url || "").split("?")[0]))
             req.url = "/apps/protege/index.html";
           next();

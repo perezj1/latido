@@ -248,8 +248,8 @@ export function documentModel(
         date: payment.date,
         text:
           text(
-            `${payment.date ? `El ${date(payment.date, language)}` : 'En una fecha no indicada'} realicé un pago de ${fmt(parseCents(payment.amount), payment.currency)} mediante ${methods.es[payment.method].toLowerCase()}.`,
-            `${payment.date ? `Am ${date(payment.date, language)}` : 'An einem nicht angegebenen Datum'} habe ich einen Betrag von ${fmt(parseCents(payment.amount), payment.currency)} per ${methods.de[payment.method]} bezahlt.`,
+            `${payment.date ? `El ${date(payment.date, language)}` : "En una fecha no indicada"} realicé un pago de ${fmt(parseCents(payment.amount), payment.currency)} mediante ${methods.es[payment.method].toLowerCase()}.`,
+            `${payment.date ? `Am ${date(payment.date, language)}` : "An einem nicht angegebenen Datum"} habe ich einen Betrag von ${fmt(parseCents(payment.amount), payment.currency)} per ${methods.de[payment.method]} bezahlt.`,
           ) +
           (payment.reference
             ? text(
@@ -348,8 +348,8 @@ export function documentModel(
     sections,
     signature: true,
     footer: text(
-      "Preparado por el usuario con Latido Protege. Herramienta independiente; no es un formulario oficial.",
-      "Von der nutzenden Person mit Latido Protege erstellt. Unabhängiges Hilfsmittel; kein amtliches Formular.",
+      "Preparado por la persona declarante con Protege de latido.ch. No es un formulario oficial.",
+      "Von der erklärenden Person mit Protege von latido.ch erstellt. Kein amtliches Formular.",
     ),
   };
 }
@@ -426,18 +426,27 @@ export async function createPdf(
     }
     return lines;
   };
-  const wrap = (text: string, size: number) => breakLines(text, size).forEach(value => line(value, size));
-  const sectionHeight = (section: DocumentModel['sections'][number]) =>
-    9 + breakLines(section.heading, 12).length * 12 * 1.4 +
-    section.paragraphs.reduce((height, paragraph) => height + breakLines(paragraph, 10).length * 14 + 4, 0);
-  line("LATIDO PROTEGE", 10, true);
+  const wrap = (text: string, size: number) =>
+    breakLines(text, size).forEach((value) => line(value, size));
+  const sectionHeight = (section: DocumentModel["sections"][number]) =>
+    9 +
+    breakLines(section.heading, 12).length * 12 * 1.4 +
+    section.paragraphs.reduce(
+      (height, paragraph) => height + breakLines(paragraph, 10).length * 14 + 4,
+      0,
+    );
+  line("Protege de latido.ch", 10, true);
   y -= 14;
   wrap(model.title, 21);
   y -= 12;
-  for (const [index,section] of model.sections.entries()) {
+  for (const [index, section] of model.sections.entries()) {
     // Keep the closing request and complete signature block together. Never
     // leave a date or signature line alone on the following page.
-    if (index === model.sections.length-2 && y < 80 + sectionHeight(section) + sectionHeight(model.sections[index+1])) newPage();
+    if (
+      index === model.sections.length - 2 &&
+      y < 80 + sectionHeight(section) + sectionHeight(model.sections[index + 1])
+    )
+      newPage();
     if (y < 105) newPage();
     y -= 6;
     wrap(section.heading, 12);
@@ -456,16 +465,20 @@ export async function createPdf(
       color: rgb(0.86, 0.9, 0.95),
       thickness: 0.5,
     });
-    p.drawText(
-      `Latido Protege | ${i + 1} / ${textPageCount} | v${model.version}`,
-      { x: margin, y: 39, size: 8, font, color: rgb(0.4, 0.46, 0.56) },
-    );
-    p.drawText(
-      model.language === "es"
-        ? "Documento preparado por el usuario. No se ha presentado ante una autoridad."
-        : "Von der nutzenden Person erstellt. Keine Einreichung bei einer Behörde.",
-      { x: margin, y: 26, size: 7, font, color: rgb(0.4, 0.46, 0.56) },
-    );
+    p.drawText(`Protege | ${i + 1} / ${textPageCount} | v${model.version}`, {
+      x: margin,
+      y: 39,
+      size: 8,
+      font,
+      color: rgb(0.4, 0.46, 0.56),
+    });
+    p.drawText(model.footer, {
+      x: margin,
+      y: 26,
+      size: 7,
+      font,
+      color: rgb(0.4, 0.46, 0.56),
+    });
   }
   for (const item of attachments) {
     const bytes = new Uint8Array(await item.file.arrayBuffer());
@@ -520,7 +533,7 @@ export async function createPdf(
   }
   pdf.setTitle(model.title);
   pdf.setAuthor("");
-  pdf.setProducer("Latido Protege - generación local");
+  pdf.setProducer("Protege (latido.ch), generación local");
   pdf.setSubject("Documento privado preparado por el usuario");
   return pdf.save();
 }
