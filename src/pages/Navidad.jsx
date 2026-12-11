@@ -96,7 +96,7 @@ export default function Navidad() {
             <h1 id="christmas-title">Estas fiestas,<br /><span>nadie solo.</span><Heart className="christmas-title-heart" aria-hidden="true" /></h1>
             <p className="christmas-hero-lead">Lejos de casa.<br />Cerca de alguien.</p>
             <p className="christmas-hero-copy">Si estas Navidades te quedas en Suiza, hay más personas como tú. Encuentra gente que hable tu idioma, comparte un plan y empieza una nueva tradición.</p>
-            <a className="christmas-button christmas-button--cream" href="#cantones">Quiero encontrar compañía <ArrowDown size={18} /></a>
+            <a className="christmas-button christmas-button--cream" href="#cantones">Unirme <ArrowDown size={18} /></a>
             <p className="christmas-hero-note"><Check size={15} /> Gratis y sin registro en Latido. Solo ganas de compartir.</p>
           </div>
           <div className="christmas-photo-note"><Heart size={18} /><span>Lo mejor de las fiestas<br /><strong>es con quién las compartes.</strong></span></div>
