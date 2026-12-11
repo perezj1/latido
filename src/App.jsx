@@ -81,6 +81,7 @@ const DestacarNegocio = lazy(() => import('./pages/DestacarNegocio'))
 const AlertasClientesPotenciales = lazy(() => import('./pages/AlertasClientesPotenciales'))
 const Virtus360Services = lazy(() => import('./pages/Virtus360Services'))
 const SantiagoCruz = lazy(() => import('./pages/SantiagoCruz'))
+const Navidad = lazy(() => import('./pages/Navidad'))
 const BusinessPartnerLanding = lazy(() => import('./pages/BusinessPartnerLanding'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
@@ -521,6 +522,7 @@ function AppShell() {
   const isPartnerServices = pathname === '/servicios-suiza'
   const isVirtus360Services = pathname === '/servicios-virtus360'
   const isSantiagoCruzLanding = pathname === '/santiago-cruz' || pathname === '/santiago-cruz/'
+  const isNavidad = pathname === '/navidad' || pathname === '/navidad/'
   const isBusinessPartnerLanding = pathname.startsWith('/latido-x/')
   const isPuntoHispanoPublisher = pathname.startsWith('/publicar/punto-hispano/')
   const showLanding = isRoot && !isPWA && !isLoggedIn
@@ -601,6 +603,15 @@ function AppShell() {
 
   if (pathname === '/seguimiento') {
     return <Suspense fallback={<AppLoading />}><ConversationFollowUpAnswer /></Suspense>
+  }
+
+  if (isNavidad) {
+    return (
+      <>
+        <CookieConsent />
+        <Suspense fallback={<AppLoading />}><Navidad /></Suspense>
+      </>
+    )
   }
 
   const isSuizamenteConnection=pathname==='/suizamente/conectar'||(pathname==='/auth'&&/^\/suizamente\/conectar(?:\?|$)/.test(getSafeNextPath(location.search)))
@@ -873,7 +884,7 @@ function AppShell() {
 function AppCommunityExtras() {
   const { pathname } = useLocation()
   // Keep the Card flow focused; directory/share reminders belong to the community app.
-  if (pathname === '/card' || pathname.startsWith('/card/') || pathname.startsWith('/c/')) return null
+  if (pathname === '/navidad' || pathname === '/navidad/' || pathname === '/card' || pathname.startsWith('/card/') || pathname.startsWith('/c/')) return null
   return (
     <>
       <CreatorDirectorySync />
@@ -887,7 +898,7 @@ function AppNotificationScope({ children }) {
   return (
     <AppNotificationsProvider>
       <LatidoCardOfferProvider>
-      {!pathname.startsWith('/card/validacion/') && <InAppNotificationAlert />}
+      {!pathname.startsWith('/card/validacion/') && !/^\/navidad\/?$/.test(pathname) && <InAppNotificationAlert />}
       {children}
       </LatidoCardOfferProvider>
     </AppNotificationsProvider>

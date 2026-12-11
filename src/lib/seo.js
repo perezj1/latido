@@ -100,6 +100,14 @@ const ROUTE_SEO = [
     image:'/events/santiago-cruz/santiago-cruz-zurich.jpg',
   },
   {
+    path:'/navidad',
+    robots:'noindex, nofollow',
+    title:'Estas fiestas, nadie solo | Latido × Road to Swiss',
+    description:'¿Pasas Navidad en Suiza? Encuentra compañía hispanohablante en tu cantón y comparte planes por WhatsApp. Una iniciativa de Road to Swiss con Latido, sin registro.',
+    socialDescription:'Lejos de casa. Cerca de alguien. Encuentra tu cantón y comparte estas fiestas en Suiza. Gratis y sin registro en Latido. Latido × Road to Swiss.',
+    image:'/navidad/mesa-compartida.png',
+  },
+  {
     path:'/servicios-suiza',
     title:'Servicios para vivir en Suiza en español | Latido.ch',
     description:'Gestoría, asesoría, seguros y formación en idiomas en Suiza, con atención en español de Punto Hispano.',
@@ -963,6 +971,16 @@ export function getEnhancedStructuredData(seo = DEFAULT_SEO) {
 }
 
 export function getSeoSnapshot(seo = DEFAULT_SEO) {
+  if (seo.path === '/navidad') {
+    return {
+      eyebrow:'Latido × Road to Swiss · Navidad y Año Nuevo 2026–2027',
+      title:'Estas fiestas, nadie solo.',
+      description:seo.description,
+      body:'Gracias a Road to Swiss por la idea de este proyecto y por contar con nosotros para llevarlo a cabo.',
+      facts:['Acceso público y gratuito, sin registro en Latido.', 'Busca entre los 26 cantones de Suiza.', 'Los grupos de WhatsApp se activan cuando estén disponibles sus enlaces.'],
+      links:[{ label:'Encontrar mi cantón', href:'/navidad#cantones' }],
+    }
+  }
   if (seo.ad) {
     const cat = getAdDisplayCat(seo.ad)?.label || 'Anuncio'
     return {
@@ -1092,6 +1110,7 @@ export function getPublicSeoPages() {
     '/tienda',
     '/club',
     '/santiago-cruz',
+    '/navidad',
     '/servicios-suiza',
     '/servicios-virtus360',
     '/impressum',

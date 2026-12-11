@@ -83,6 +83,8 @@
     { "source": "/tarjeta-latido", "destination": "/club", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/navidad", "destination": "/navidad/index.html" },
+    { "source": "/navidad/", "destination": "/navidad/index.html" },
     { "source": "/card/negocio/:provider", "destination": "/api/card-share?provider=:provider" },
     { "source": "/card", "destination": "/api/card-share" },
     { "source": "/scanner", "destination": "/scanner/index.html" },

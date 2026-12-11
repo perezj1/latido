@@ -12,6 +12,8 @@
     "postbuild": "node scripts/prerender-seo.mjs",
     "preview": "vite preview",
     "lint": "eslint src --ext js,jsx",
+    "test:navidad": "node scripts/test-navidad.mjs",
+    "test:navidad:browser": "node scripts/test-navidad-browser.mjs",
     "test:store": "node --experimental-strip-types scripts/test-store-orders.mjs",
     "test:store:webhook": "node scripts/test-store-webhook.mjs",
     "test:store:shipping": "node scripts/test-store-shipping.mjs",

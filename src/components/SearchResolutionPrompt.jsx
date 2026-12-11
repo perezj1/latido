@@ -48,6 +48,7 @@ function targetPath(href) {
 function isRelevantLocation(context, location) {
   if (
     !context
+    || /^\/navidad\/?$/.test(location.pathname)
     || location.pathname.startsWith('/admin-latido')
     || location.pathname.startsWith('/auth')
     || location.pathname.startsWith('/publicar/punto-hispano/')
