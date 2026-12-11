@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { ArrowDown, ArrowRight, Check, ChevronDown, Coffee, Copy, Heart, MapPin, MessageCircle, Search, Share2, Sparkles, Users, X } from 'lucide-react'
+import { ArrowDown, ArrowRight, Check, ChevronDown, Coffee, Copy, HandHeart, Heart, Mail, MapPin, Megaphone, MessageCircle, Search, Share2, Sparkles, Store, Users, X } from 'lucide-react'
 import { CHRISTMAS_CANTONS, getChristmasWhatsappUrl, searchChristmasCantons } from '../lib/navidad'
 import { openCookieSettings } from '../lib/cookieConsent'
 import './Navidad.css'
@@ -20,6 +20,15 @@ const FAQ = [
   ['¿Por qué mi cantón aparece en preparación?', 'Estamos preparando los grupos con Road to Swiss. Cuando el enlace de tu cantón esté disponible, aquí aparecerá el botón para entrar en WhatsApp. Puedes guardar esta página y volver a consultarla.'],
   ['¿Y si vivo cerca de otro cantón?', 'Elige el cantón en el que te resulte más fácil encontrarte con otras personas. No tiene que ser necesariamente el de tu domicilio.'],
 ]
+
+const PARTNER_WAYS = [
+  [Store, 'Ofrece tu local o tus servicios', 'Una mesa para el grupo, un menú de fiestas, un café de bienvenida o un espacio para una quedada. Lo que encaje con tu negocio.'],
+  [Megaphone, 'Ayuda a darlo a conocer', 'Comparte la página en tus redes, cuélgala en tu local o cuéntasela a tus clientes. Cuanta más gente se entere, mejor.'],
+  [HandHeart, 'Apoya a tu manera', 'Un detalle para un encuentro, una mano para organizar en tu ciudad o una idea que quieras proponer. Cuéntanosla.'],
+]
+
+const PARTNER_EMAIL = 'info@latido.ch'
+const PARTNER_MAIL_URL = `mailto:${PARTNER_EMAIL}?subject=${encodeURIComponent('Navidad · Quiero colaborar')}&body=${encodeURIComponent('Hola, me gustaría colaborar con «Estas fiestas, nadie solo».\n\nNombre o negocio:\nCantón y localidad:\nCómo me gustaría colaborar:\nTeléfono o email de contacto:\n')}`
 
 export default function Navidad() {
   const [params, setParams] = useSearchParams()
@@ -71,6 +80,7 @@ export default function Navidad() {
         <Brands />
         <nav aria-label="Navegación de Navidad">
           <a href="#como-funciona" className="christmas-header-how">Cómo funciona</a>
+          <a href="#colaborar" className="christmas-header-how">Colaborar</a>
           <a href="#cantones" className="christmas-button christmas-button--small"><span className="christmas-nav-wide">Encuentra tu cantón</span><span className="christmas-nav-short">Tu cantón</span><ArrowRight size={16} /></a>
         </nav>
       </div>
@@ -78,7 +88,7 @@ export default function Navidad() {
 
     <main>
       <section className="christmas-hero" aria-labelledby="christmas-title">
-        <img className="christmas-hero-photo" src="/navidad/mesa-compartida.png" alt="Personas compartiendo una cena y una conversación en Navidad" fetchPriority="high" width="1760" height="700" />
+        <img className="christmas-hero-photo" src="/navidad/mesa-compartida.webp" alt="Personas compartiendo una cena y una conversación en Navidad" fetchPriority="high" width="1760" height="700" />
         <div className="christmas-hero-shade" />
         <div className="christmas-container christmas-hero-inner">
           <div className="christmas-hero-content">
@@ -137,7 +147,22 @@ export default function Navidad() {
         </div>
       </section>
 
-      <section className="christmas-welcome christmas-container" aria-labelledby="christmas-welcome-title"><div className="christmas-welcome-heading"><Users size={30} /><h2 id="christmas-welcome-title">Aquí cabe tu forma<br /> de vivir las fiestas.</h2></div><div><p>Quizá este año no puedes volver a tu país. Quizá acabas de llegar, tu familia está lejos o simplemente te apetece abrir tu mesa a alguien más.</p><p><strong>Sea cual sea tu historia, eres bienvenido.</strong> Empieza con un saludo, escucha con respeto y propón ese plan que te gustaría compartir.</p><span className="christmas-welcome-note">Cada encuentro nace de las personas del grupo. Quedad primero en un lugar público y respetad los límites de cada persona.</span></div></section>
+      <section className="christmas-welcome christmas-container" aria-labelledby="christmas-welcome-title"><div className="christmas-welcome-heading"><Users size={30} /><h2 id="christmas-welcome-title">Aquí cabe tu forma<br /> de vivir las fiestas.</h2></div><div><p>Quizá este año no puedes volver a tu país. Quizá acabas de llegar, tu familia está lejos o simplemente te apetece conocer gente nueva estas fiestas.</p><p><strong>Sea cual sea tu historia, eres bienvenido.</strong> Empieza con un saludo, escucha con respeto y propón ese plan que te gustaría compartir.</p><span className="christmas-welcome-note">Cada encuentro nace de las personas del grupo. Quedad primero en un lugar público y respetad los límites de cada persona.</span></div></section>
+
+      <section className="christmas-partners christmas-container" id="colaborar" aria-labelledby="christmas-partners-title">
+        <div className="christmas-partners-intro">
+          <span className="christmas-eyebrow">NEGOCIOS Y COLABORADORES</span>
+          <h2 id="christmas-partners-title">¿Tienes un bar, un restaurante<br /> o quieres echar una mano?</h2>
+          <p>Los grupos van a buscar sitios donde quedar estas fiestas. Si tienes un local y quieres recibirlos, o simplemente quieres ayudar a que la iniciativa llegue a más gente, <strong>también eres bienvenido.</strong></p>
+          <div className="christmas-partners-actions">
+            <a className="christmas-button" href={PARTNER_MAIL_URL}><Mail size={18} /> Quiero colaborar</a>
+            <span>o escríbenos a <a href={`mailto:${PARTNER_EMAIL}`}>{PARTNER_EMAIL}</a></span>
+          </div>
+        </div>
+        <ul className="christmas-partners-list">
+          {PARTNER_WAYS.map(([Icon, title, text]) => <li key={title}><span><Icon size={22} /></span><div><h3>{title}</h3><p>{text}</p></div></li>)}
+        </ul>
+      </section>
 
       <section className="christmas-faq christmas-container" aria-labelledby="christmas-faq-title"><div><span className="christmas-eyebrow">POR SI TE LO PREGUNTAS</span><h2 id="christmas-faq-title">Unas respuestas<br /> antes del primer hola.</h2></div><div className="christmas-faq-list">{FAQ.map(([question, answer]) => <details key={question}><summary>{question}<ChevronDown size={18} aria-hidden="true" /></summary><p>{answer}</p></details>)}</div></section>
 

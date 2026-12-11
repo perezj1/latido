@@ -22,14 +22,14 @@
 .christmas-button:hover { background:#173d99; transform:translateY(-2px); }
 .christmas-button--small { font-size:12px; min-height:42px; padding:11px 17px; }
 .christmas-hero { position:relative; isolation:isolate; background:#153d8b; color:#fff; overflow:hidden; }
-.christmas-hero-photo { position:absolute; inset:0; z-index:-3; width:100%; height:100%; object-fit:cover; object-position:70% center; }
-.christmas-hero-shade { position:absolute; inset:0; z-index:-2; background:linear-gradient(90deg,#173e8e 0%,rgba(23,62,142,.97) 25%,rgba(23,62,142,.79) 46%,rgba(15,34,58,.05) 75%); }
+.christmas-hero-photo { position:absolute; inset:0; z-index:-3; width:100%; height:100%; object-fit:cover; object-position:76% center; }
+.christmas-hero-shade { position:absolute; inset:0; z-index:-2; background:linear-gradient(90deg,rgba(21,56,128,.95) 0%,rgba(21,56,128,.88) 28%,rgba(21,56,128,.5) 50%,rgba(21,56,128,.08) 68%,rgba(21,56,128,0) 80%); }
 .christmas-hero-inner { min-height:588px; position:relative; display:flex; align-items:center; padding-top:48px; padding-bottom:70px; }
 .christmas-hero-content { width:57%; max-width:590px; }
 .christmas-eyebrow { display:inline-flex; align-items:center; gap:8px; color:var(--xmas-blue); font-size:10px; font-weight:700; letter-spacing:1.7px; line-height:1.6; }
 .christmas-eyebrow--light { color:#f9de9f; font-size:10px; letter-spacing:1.4px; }
 .christmas-spark { font-size:21px; line-height:1; }
-.christmas-hero h1 { position:relative; font-size:clamp(46px,5.5vw,72px); line-height:1.09; letter-spacing:-3px; font-weight:700; margin:25px 0 23px; }
+.christmas-hero h1 { position:relative; text-shadow:0 2px 28px rgba(10,28,70,.35); font-size:clamp(46px,5.5vw,72px); line-height:1.09; letter-spacing:-3px; font-weight:700; margin:25px 0 23px; }
 .christmas-hero h1 > span { color:#ffe2a0; }
 .christmas-title-heart { display:inline-block; width:43px; height:43px; color:#ffe2a0; transform:rotate(-15deg); margin-left:18px; stroke-width:1.4; }
 .christmas-hero-lead { font-weight:500; font-size:21px; line-height:1.45; }
@@ -117,6 +117,19 @@
 .christmas-welcome p { font-size:13px; line-height:1.9; color:var(--xmas-muted); margin-bottom:15px; }
 .christmas-welcome p strong { color:var(--xmas-ink); font-weight:600; }
 .christmas-welcome-note { display:block; border-left:2px solid #d9bd85; padding-left:15px; color:#75725f; font-size:10px; line-height:1.8; }
+.christmas-partners { margin-top:60px; padding:48px; display:grid; grid-template-columns:1fr 1.15fr; gap:56px; align-items:center; background:#faf5e9; border:1px solid #ebdfc8; border-radius:20px; scroll-margin-top:20px; }
+.christmas-partners .christmas-eyebrow { color:#94704a; font-size:9px; }
+.christmas-partners h2 { font-size:30px; margin-top:14px; }
+.christmas-partners-intro > p { font-size:13px; line-height:1.9; color:var(--xmas-muted); margin-top:16px !important; }
+.christmas-partners-intro > p strong { color:var(--xmas-ink); font-weight:600; }
+.christmas-partners-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; margin-top:26px; }
+.christmas-partners-actions > span { font-size:11px; color:#6d716f; }
+.christmas-partners-actions > span a { color:var(--xmas-blue); font-weight:600; }
+.christmas-partners-list { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+.christmas-partners-list li { display:flex; gap:16px; align-items:flex-start; background:#fffefa; border:1px solid #ebe2d0; border-radius:14px; padding:20px 22px; }
+.christmas-partners-list li > span { width:44px; height:44px; flex-shrink:0; display:grid; place-items:center; border-radius:12px; background:#f6ead2; color:#ad644b; }
+.christmas-partners-list h3 { font-size:14px; font-weight:600; line-height:1.4; }
+.christmas-partners-list p { font-size:12px; color:var(--xmas-muted); margin-top:4px !important; line-height:1.75; }
 .christmas-faq { display:grid; grid-template-columns:1fr 1.5fr; gap:60px; padding-top:75px; padding-bottom:75px; }
 .christmas-faq h2 { font-size:30px; margin-top:14px; }
 .christmas-faq-list details { border-bottom:1px solid #e3e6e9; }
@@ -145,7 +158,16 @@
 .christmas-footer-bottom a { color:#c7d3e8; }
 .christmas-footer-bottom button { border:0; background:none; color:#c7d3e8; font-size:inherit; padding:0; cursor:pointer; }
 @media(min-width:1600px) { .christmas-hero-photo { object-position:center 45%; } }
-@media(max-width:1000px) { .christmas-cantons { grid-template-columns:repeat(3,minmax(0,1fr)); } .christmas-group { flex-wrap:wrap; } .christmas-group-action { margin-left:75px; text-align:left; } .christmas-hero-content { width:63%; } .christmas-photo-note { right:-5px; bottom:45px; font-size:10px; padding:13px 16px; } .christmas-welcome { gap:40px; } .christmas-faq { gap:35px; } }
+@media(max-width:1000px) { .christmas-cantons { grid-template-columns:repeat(3,minmax(0,1fr)); } .christmas-group { flex-wrap:wrap; } .christmas-group-action { margin-left:75px; text-align:left; } .christmas-hero-content { width:63%; } .christmas-photo-note { right:-5px; bottom:45px; font-size:10px; padding:13px 16px; } .christmas-welcome { gap:40px; } .christmas-faq { gap:35px; } .christmas-partners { gap:32px; padding:40px 36px; } }
+@media(max-width:1000px) {
+  .christmas-hero { display:flex; flex-direction:column; }
+  .christmas-hero-photo,.christmas-hero-shade { position:relative; inset:auto; width:100%; height:auto; aspect-ratio:2/1; }
+  .christmas-hero-photo { z-index:0; object-position:60% 35%; }
+  .christmas-hero-shade { position:absolute; top:0; left:0; z-index:1; pointer-events:none; background:linear-gradient(180deg,rgba(21,61,139,0) 58%,rgba(21,61,139,.75) 85%,#153d8b 100%); }
+  .christmas-hero-inner { min-height:0; margin-top:-36px; padding-top:0; padding-bottom:48px; z-index:2; }
+  .christmas-hero-content { width:100%; max-width:600px; }
+  .christmas-photo-note { right:0; top:-64px; bottom:auto; z-index:3; }
+}
 @media(max-width:720px) {
   .christmas-container { width:calc(100% - 36px); }
   .christmas-header-inner { min-height:76px; gap:10px; }
@@ -161,17 +183,17 @@
   .christmas-nav-short { display:inline; }
   .christmas-header .christmas-button { font-size:10px; padding:10px; gap:5px; }
   .christmas-header .christmas-button svg { width:13px; }
-  .christmas-hero-inner { min-height:650px; padding-top:35px; padding-bottom:180px; align-items:flex-start; }
+  .christmas-hero-inner { margin-top:-24px; padding-bottom:36px; }
   .christmas-hero-content { width:100%; max-width:490px; }
-  .christmas-hero-photo { object-position:68% center; }
-  .christmas-hero-shade { background:linear-gradient(180deg,rgba(22,59,133,.99) 0%,rgba(22,59,133,.96) 43%,rgba(22,59,133,.78) 64%,rgba(19,38,61,.05) 100%); }
+  .christmas-hero-photo,.christmas-hero-shade { aspect-ratio:3/2; }
+  .christmas-hero-photo { object-position:64% 30%; }
   .christmas-hero .christmas-eyebrow { font-size:8px; letter-spacing:1px; }
   .christmas-hero h1 { font-size:57px; letter-spacing:-2.7px; margin:20px 0; }
   .christmas-title-heart { width:33px; height:33px; margin-left:12px; }
   .christmas-hero-lead { font-size:19px; }
   .christmas-hero-copy { max-width:390px; font-size:12px; margin:13px 0 20px !important; }
   .christmas-hero-note { font-size:8px; gap:5px; }
-  .christmas-photo-note { right:5px; bottom:30px; padding:12px 16px; font-size:10px; }
+  .christmas-photo-note { right:0; top:-54px; padding:10px 14px; font-size:10px; }
   .christmas-hero-bottom { font-size:7px; letter-spacing:.8px; padding:12px 15px; }
   .christmas-hero-bottom > span { padding:0 8px; }
   .christmas-origin { padding:22px 18px; margin-top:24px; gap:13px; align-items:flex-start; }
@@ -226,6 +248,18 @@
   .christmas-welcome-heading > svg { margin-bottom:13px; }
   .christmas-welcome p { font-size:12px; }
   .christmas-faq { gap:22px; }
+  .christmas-partners { grid-template-columns:1fr; gap:26px; padding:30px 18px; margin-top:42px; border-radius:15px; }
+  .christmas-partners h2 { font-size:25px; }
+  .christmas-partners h2 br { display:none; }
+  .christmas-partners .christmas-eyebrow { font-size:7px; letter-spacing:1px; }
+  .christmas-partners-intro > p { font-size:12px; }
+  .christmas-partners-actions .christmas-button { width:100%; }
+  .christmas-partners-actions > span { width:100%; text-align:center; font-size:10px; }
+  .christmas-partners-list li { padding:16px; gap:12px; }
+  .christmas-partners-list li > span { width:38px; height:38px; }
+  .christmas-partners-list li > span svg { width:19px; }
+  .christmas-partners-list h3 { font-size:13px; }
+  .christmas-partners-list p { font-size:11px; }
   .christmas-faq-list summary { font-size:11px; padding-block:19px; }
   .christmas-faq-list details p { font-size:11px; }
   .christmas-share { padding:32px 18px 20px; border-radius:15px; margin-bottom:42px; }
@@ -239,5 +273,5 @@
   .christmas-footer-top > a { width:100%; font-size:11px; }
   .christmas-footer-bottom { flex-direction:column; font-size:8px; gap:13px; }
 }
-@media(max-width:360px) { .christmas-header .christmas-button { font-size:9px; padding:9px 7px; } .christmas-brands { gap:7px; } .christmas-hero h1 { font-size:51px; } .christmas-hero-inner { padding-bottom:155px; } }
+@media(max-width:360px) { .christmas-header .christmas-button { font-size:9px; padding:9px 7px; } .christmas-brands { gap:7px; } .christmas-hero h1 { font-size:51px; } .christmas-hero-inner { padding-bottom:32px; } }
 @media(prefers-reduced-motion:reduce) { .christmas-page *, .christmas-page *::before,.christmas-page *::after { transition:none !important; scroll-behavior:auto !important; } }

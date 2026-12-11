@@ -2,9 +2,13 @@
 
 Página pública: `/navidad` (también admite `/navidad/`). No requiere cuenta,
 instalación ni completar el perfil de Latido. La campaña es Navidad y Año Nuevo
-2026–2027. La foto y el logo de Road to Swiss proceden de la vista previa facilitada.
+2026–2027. El diseño y las imágenes siguen la referencia HTML facilitada.
+La cabecera usa WebP; la imagen al compartir se sirve como JPG.
 Se accede mediante la URL: no figura en la navegación, la landing, el buscador,
 el sitemap ni el índice para asistentes. Los metadatos indican `noindex, nofollow`.
+
+La sección de negocios y colaboradores abre un correo a `info@latido.ch` con
+asunto y campos orientativos ya preparados. No envía mensajes automáticamente.
 
 ## Activar los grupos
 
