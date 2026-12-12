@@ -1,5 +1,5 @@
 import { CHRISTMAS_CANTONS, searchChristmasCantons, getChristmasWhatsappUrl } from '../../lib/navidad.js'
-import { buildChristmasMap } from './mapa-navideno.js'
+import { buildChristmasMap, ChristmasMapLights } from './mapa-navideno.js'
 import { openCookieSettings } from '../../lib/cookieConsent.js'
 import { createScenes } from './escenas.js'
 
@@ -154,6 +154,7 @@ root.querySelectorAll('[data-reveal]').forEach(el => io.observe(el))
 const mapEl = $('#map'), panel = $('#panel'), empty = $('#empty'), q = $('#q'), qClear = $('#q-clear'), sel = $('#sel'), status = $('#search-status')
 let selected = null, lastOptions = ''
 mapEl.innerHTML = buildChristmasMap()
+const mapLights = new ChristmasMapLights($('#map-fx'), mapEl, { requestAnimationFrame, IntersectionObserver, setTimeout, reduce })
 const regions = [...mapEl.querySelectorAll('.xmas-map-region')]
 
 function renderPanel(animate) {
@@ -186,6 +187,7 @@ function render() {
     region.classList.toggle('is-selected', region.dataset.code === selected?.code)
     region.classList.toggle('is-muted', Boolean(selected && region.dataset.code !== selected.code))
   })
+  mapLights.focus(selected?.code)
 }
 function selectCanton(code, { scroll = false } = {}) {
   const c = CHRISTMAS_CANTONS.find(x => x.code === (code || '').toUpperCase()) || null
@@ -241,7 +243,7 @@ listen(shareBtn, 'click', async () => {
 
 /* ================= Arranque ================= */
 const snows = reduce ? [] : [new Snow($('#snow-hero'), .5), new Snow($('#snow-share'), .45)]
-let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { snows.forEach(s => s.resize()); dirty = true }, 120) })
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { snows.forEach(s => s.resize()); mapLights.resize(); dirty = true }, 120) })
 selected = CHRISTMAS_CANTONS.find(x => x.code === (new URLSearchParams(location.search).get('canton') || '').toUpperCase()) || null
 renderPanel(false); render()
 requestAnimationFrame(frame)

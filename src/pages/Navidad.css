@@ -314,38 +314,45 @@ html:has(.xmas-page), body:has(.xmas-page), #root:has(.xmas-page), .xmas-page { 
   outline:none !important;
   box-shadow:none !important;
 }
+/* Mapa navideño low poly: noche, relieve con nieve, luces de los pueblos y el cantón elegido iluminado */
 .xmas-page .map-card {
   display:grid;
   place-items:center;
-  padding:clamp(18px,2.5vw,28px);
-  background:linear-gradient(145deg,#faf6ed,#edf0e5);
+  overflow:hidden;
+  isolation:isolate;
+  padding:clamp(20px,3vw,40px) clamp(14px,2.4vw,30px) clamp(26px,3.4vw,44px);
+  background:radial-gradient(120% 95% at 50% 30%,#1f4d40 0%,#123a30 42%,#0a241c 100%);
+  box-shadow:inset 0 0 0 1px rgba(244,241,234,.08);
 }
-.xmas-page .map { pointer-events:none; }
-.xmas-page .xmas-map-region {
-  opacity:1;
-  transition:opacity .45s ease,filter .45s ease;
+.xmas-page .map { position:relative; z-index:1; pointer-events:none; }
+.xmas-page .map-fx { position:absolute; inset:0; z-index:2; width:100%; height:100%; pointer-events:none; }
+.xmas-page .xmas-map-base { opacity:0; transition:opacity 1s var(--out) .1s; }
+.xmas-page .map.is-on .xmas-map-base { opacity:1; }
+/* Entrada: los cantones caen y encajan de oeste a este */
+.xmas-page .xmas-map-region { opacity:0; transform:translateY(-14px); }
+.xmas-page .map.is-on .xmas-map-region { animation:xmas-map-drop .9s var(--out) var(--dl,0s) both; }
+.xmas-page .map.is-ready .xmas-map-region { animation:none; opacity:1; transform:none; }
+@keyframes xmas-map-drop { from { opacity:0; transform:translateY(-14px); } to { opacity:1; transform:none; } }
+.xmas-page .xmas-map-lift { transition:transform .7s var(--out), filter .7s var(--out); }
+.xmas-page .xmas-map-warm { opacity:.18; mix-blend-mode:screen; transition:opacity .7s var(--out); }
+.xmas-page .map.has-selection .xmas-map-warm { opacity:0; }
+.xmas-page .xmas-map-veil { fill:#061711; opacity:0; transition:opacity .7s var(--out); }
+.xmas-page .xmas-map-edge { fill:none; stroke:rgba(255,250,236,.38); stroke-width:.5; stroke-linejoin:round; transition:stroke .5s, stroke-width .5s; }
+.xmas-page .xmas-map-shore { fill:none; stroke:rgba(214,236,240,.55); stroke-width:.45; stroke-linejoin:round; }
+/* Cantón elegido: sube, se ilumina y los demás se quedan en penumbra */
+.xmas-page .xmas-map-region.is-selected .xmas-map-lift {
+  transform:translateY(-3px) scale(1.06);
+  filter:drop-shadow(0 4px 4px rgba(0,0,0,.5));
+  animation:xmas-map-lift .7s var(--out);
 }
-.xmas-page .xmas-map-region.is-muted {
-  opacity:.2;
-  filter:saturate(.25) brightness(.75);
+@keyframes xmas-map-lift { from { transform:none; filter:none; } }
+.xmas-page .xmas-map-region.is-selected .xmas-map-warm { opacity:.5; }
+.xmas-page .xmas-map-region.is-selected .xmas-map-edge { stroke:#f6d78f; stroke-width:1.1; }
+.xmas-page .xmas-map-region.is-muted .xmas-map-veil { opacity:.58; }
+.xmas-page .xmas-map-region.is-muted .xmas-map-edge { stroke:rgba(255,250,236,.16); }
+@media (prefers-reduced-motion:reduce) {
+  .xmas-page .xmas-map-region,.xmas-page .xmas-map-base { opacity:1 !important; transform:none !important; }
 }
-.xmas-page .xmas-map-region.is-selected {
-  filter:drop-shadow(0 0 3px rgba(214,177,105,.75));
-}
-.xmas-page .xmas-map-border {
-  fill:none;
-  stroke:#e3e8d3;
-  stroke-width:.65;
-  stroke-linejoin:round;
-}
-.xmas-page .is-selected .xmas-map-border {
-  stroke:var(--gold);
-  stroke-width:1.6;
-}
-.xmas-page .xmas-map-light { fill:#f7d293; stroke:#777545; stroke-width:.35; }
-.xmas-page .is-selected .xmas-map-light { fill:#fff2c9; stroke:var(--gold); stroke-width:2; }
-.xmas-page .xmas-map-lakes { fill:#b8ceca; stroke:#edf1df; stroke-width:.25; transition:opacity .45s; }
-.xmas-page .map.has-selection .xmas-map-lakes { opacity:.35; }
 /* Keep both brands and the complete navigation button inside a 320px screen. */
 @media (max-width:370px) {
   .xmas-page .nav-in { gap:8px; }
