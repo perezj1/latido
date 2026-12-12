@@ -155,17 +155,6 @@ html:has(.xmas-page){-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-
 .xmas-page .f-grid{margin-top:16px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:stretch}
 .xmas-page .map-card{position:relative;padding:clamp(16px,3vw,36px) clamp(16px,3vw,36px) 62px;border-radius:16px;background:var(--card);color:var(--ink)}
 .xmas-page .map-card svg.map{width:100%;height:auto;overflow:visible}
-.xmas-page .map .c{fill:#e2e9e4;stroke:#fffdf9;stroke-width:.7;stroke-linejoin:round;cursor:pointer;transition:fill .35s,opacity .35s}
-.xmas-page .map .c:hover{fill:#c8d8cf}
-.xmas-page .map .c.match{fill:#b9cfc3}
-.xmas-page .map .c.dim{opacity:.32}
-.xmas-page .map .c.sel{fill:var(--red)}
-.xmas-page .map .lake{fill:#d4e2e4;pointer-events:none}
-.xmas-page .map .dot{fill:var(--pine);pointer-events:none;transition:opacity .35s}
-.xmas-page .map .dim-l{opacity:.2}
-.xmas-page .map-tip{position:absolute;z-index:2;pointer-events:none;transform:translate(-50%,calc(-100% - 12px));padding:6px 12px;border-radius:8px;background:var(--pine);color:var(--on);font-size:12px;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .2s}
-.xmas-page .map-tip.show{opacity:1}
-.xmas-page .map-hint{position:absolute;left:clamp(16px,3vw,36px);bottom:22px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
 .xmas-page .panel{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(24px,3vw,38px);border-radius:16px;background:var(--card);color:var(--ink);outline:none}
 .xmas-page .panel .st{position:absolute;right:22px;top:22px;width:62px;rotate:4deg}
 .xmas-page .panel h3{padding-right:76px;font:400 clamp(32px,3vw,42px)/1.04 var(--display);letter-spacing:-.01em}
@@ -180,17 +169,6 @@ html:has(.xmas-page){-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-
 .xmas-page .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(192,38,45,.08);color:var(--red)}
 .xmas-page .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .xmas-page .pill.ready{background:rgba(31,157,85,.1);color:#1b7d45}
-.xmas-page .list-head{margin-top:52px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
-.xmas-page .chips{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:10px}
-.xmas-page .chip{display:flex;align-items:center;gap:12px;min-width:0;min-height:60px;padding:10px 12px;border-radius:12px;text-align:left;background:none;border:1px solid var(--faint);color:var(--on);transition:background .3s,border-color .3s,color .3s}
-.xmas-page .chip:hover{background:rgba(244,241,234,.06);border-color:rgba(244,241,234,.34)}
-.xmas-page .chip b{flex-shrink:0;width:36px;height:36px;display:grid;place-items:center;border-radius:6px;border:1px dashed rgba(244,241,234,.4);font-size:11px;letter-spacing:.04em}
-.xmas-page .chip span{display:flex;flex-direction:column;min-width:0;font-size:14px;font-weight:600;line-height:1.3}
-.xmas-page .chip small{font-size:12px;font-weight:400;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.xmas-page .chip.sel{background:var(--card);border-color:var(--card);color:var(--ink)}
-.xmas-page .chip.sel small{color:var(--muted)}
-.xmas-page .chip.sel b{background:var(--red);border:0;color:#fff}
-.xmas-page .chip[hidden]{display:none}
 .xmas-page .empty{margin-top:16px;padding:40px 20px;text-align:center;border-radius:16px;border:1px dashed rgba(244,241,234,.3);color:var(--soft)}
 .xmas-page .empty[hidden]{display:none}
 .xmas-page .empty h3{font:400 28px var(--display);color:#fff}
@@ -308,10 +286,6 @@ html:has(.xmas-page){-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-
   .xmas-page .step-ic{position:absolute;left:0;top:0}
   .xmas-page .step h3{margin-top:4px}
   .xmas-page .panel .st{width:52px;right:18px;top:18px}
-  .xmas-page .chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .xmas-page .chip{gap:9px;padding:9px}
-  .xmas-page .chip b{width:32px;height:32px;font-size:10px}
-  .xmas-page .chip span{font-size:13px}
   .xmas-page .rotor{min-height:2.1em}
   .xmas-page .opt{padding-left:66px}
   .xmas-page .opt .ic{width:46px;height:46px}
@@ -319,7 +293,7 @@ html:has(.xmas-page){-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-
   .xmas-page .float-cta{display:flex}
   .xmas-page .float-cta .btn{width:100%}
 }
-@media (max-width:370px){.xmas-page .chips{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:370px){}
 @media (prefers-reduced-motion:reduce){
   html:has(.xmas-page){scroll-behavior:auto}
   .xmas-page *,.xmas-page *::before,.xmas-page *::after{animation:none!important;transition:none!important}
@@ -333,6 +307,45 @@ html:has(.xmas-page){-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-
 /* Keep the page styles and scrolling isolated from the surrounding app. */
 html:has(.xmas-page), body:has(.xmas-page), #root:has(.xmas-page), .xmas-page { overflow-x:clip; overflow-y:visible; }
 .xmas-page [hidden] { display:none !important; }
+.xmas-page .field input:focus,
+.xmas-page .field input:focus-visible,
+.xmas-page .field select:focus,
+.xmas-page .field select:focus-visible {
+  outline:none !important;
+  box-shadow:none !important;
+}
+.xmas-page .map-card {
+  display:grid;
+  place-items:center;
+  padding:clamp(18px,2.5vw,28px);
+  background:linear-gradient(145deg,#faf6ed,#edf0e5);
+}
+.xmas-page .map { pointer-events:none; }
+.xmas-page .xmas-map-region {
+  opacity:1;
+  transition:opacity .45s ease,filter .45s ease;
+}
+.xmas-page .xmas-map-region.is-muted {
+  opacity:.2;
+  filter:saturate(.25) brightness(.75);
+}
+.xmas-page .xmas-map-region.is-selected {
+  filter:drop-shadow(0 0 3px rgba(214,177,105,.75));
+}
+.xmas-page .xmas-map-border {
+  fill:none;
+  stroke:#e3e8d3;
+  stroke-width:.65;
+  stroke-linejoin:round;
+}
+.xmas-page .is-selected .xmas-map-border {
+  stroke:var(--gold);
+  stroke-width:1.6;
+}
+.xmas-page .xmas-map-light { fill:#f7d293; stroke:#777545; stroke-width:.35; }
+.xmas-page .is-selected .xmas-map-light { fill:#fff2c9; stroke:var(--gold); stroke-width:2; }
+.xmas-page .xmas-map-lakes { fill:#b8ceca; stroke:#edf1df; stroke-width:.25; transition:opacity .45s; }
+.xmas-page .map.has-selection .xmas-map-lakes { opacity:.35; }
 /* Keep both brands and the complete navigation button inside a 320px screen. */
 @media (max-width:370px) {
   .xmas-page .nav-in { gap:8px; }

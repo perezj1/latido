@@ -1,5 +1,5 @@
 import { CHRISTMAS_CANTONS, searchChristmasCantons, getChristmasWhatsappUrl } from '../../lib/navidad.js'
-import { RUTAS, LAGOS, CENTROS } from '../../lib/navidad-mapa.js'
+import { buildChristmasMap } from './mapa-navideno.js'
 import { openCookieSettings } from '../../lib/cookieConsent.js'
 import { createScenes } from './escenas.js'
 
@@ -35,7 +35,7 @@ const { esc, postScene, stampSvg, postmarkSvg } = createScenes()
     observers.add(observer); return observer
   }
 const FAQ = [
-  ['¿Tengo que tener una cuenta en Latido?', 'No. Esta iniciativa está abierta a todas las personas hispanohablantes que pasen las fiestas en Suiza. No necesitas registrarte en Latido, ser miembro de una comunidad ni seguir ninguna cuenta en redes sociales.'],
+  ['¿Necesito registrarme?', 'No. Esta iniciativa está abierta a todas las personas hispanohablantes que pasen las fiestas en Suiza. No necesitas registrarte, ser miembro de una comunidad ni seguir ninguna cuenta en redes sociales.'],
   ['¿Puedo participar aunque no esté completamente solo o sola?', 'Claro. Puedes venir si estás lejos de tu familia, si te apetece conocer gente o si quieres compartir tus fiestas con alguien. También son bienvenidas las parejas y familias que quieran sumar compañía.'],
   ['¿Qué vamos a hacer en los grupos?', 'La idea es conocernos y proponer planes cerca: un café, un paseo, una cena compartida o una quedada en Navidad o Año Nuevo. Los planes y sus posibles gastos se acuerdan entre las personas del grupo; no hay un encuentro confirmado por el hecho de unirte.'],
   ['¿Por qué mi cantón aparece en preparación?', 'Estamos preparando los grupos con Road to Swiss. Cuando el enlace de tu cantón esté disponible, aquí aparecerá el botón para entrar en WhatsApp. Puedes guardar esta página y volver a consultarla.'],
@@ -151,37 +151,41 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 root.querySelectorAll('[data-reveal]').forEach(el => io.observe(el))
 
 /* ================= Buscador con mapa ================= */
-const mapEl = $('#map'), tip = $('#map-tip'), mapCard = $('#map-card'), panel = $('#panel'), chips = $('#chips'), count = $('#count'), empty = $('#empty'), q = $('#q'), qClear = $('#q-clear'), sel = $('#sel')
-let selected = null
-const ICON_MSG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>'
-const ICON_ARROW = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>'
-sel.insertAdjacentHTML('beforeend', CHRISTMAS_CANTONS.map(c => `<option value="${c.code}">${esc(c.name)} · ${c.code}</option>`).join(''))
-mapEl.innerHTML = `<g>${CHRISTMAS_CANTONS.map(c => `<path class="c" data-code="${c.code}" d="${RUTAS[c.code]}"><title>${esc(c.name)}</title></path>`).join('')}</g>`
-  + `<path class="lake" d="${LAGOS}"/><g id="m-sel"></g>`
-  + `<g>${CHRISTMAS_CANTONS.map(c => { const [x, y] = CENTROS[c.code]; return `<circle class="dot" data-l="${c.code}" cx="${x}" cy="${y}" r="1.6"/>` }).join('')}</g>`
-chips.innerHTML = CHRISTMAS_CANTONS.map(c => `<button type="button" class="chip christmas-canton" data-code="${c.code}" aria-pressed="false" aria-label="Ver grupo de ${esc(c.name)}"><b>${c.code}</b><span>${esc(c.name)}<small>${esc(c.local)}</small></span></button>`).join('')
-const paths = [...mapEl.querySelectorAll('.c')], lightsMap = [...mapEl.querySelectorAll('[data-l]')], chipEls = [...chips.children]
+const mapEl = $('#map'), panel = $('#panel'), empty = $('#empty'), q = $('#q'), qClear = $('#q-clear'), sel = $('#sel'), status = $('#search-status')
+let selected = null, lastOptions = ''
+mapEl.innerHTML = buildChristmasMap()
+const regions = [...mapEl.querySelectorAll('.xmas-map-region')]
 
 function renderPanel(animate) {
   if (!selected) {
-    panel.innerHTML = `<span class="env"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><h3>Elige tu cantón <em>y te enseñamos su grupo.</em></h3><p>En cada cantón hay un grupo de personas que también pasan las fiestas en Suiza. Toca el tuyo en el mapa o en la lista para ver cómo unirte.</p>`
+    panel.innerHTML = `<span class="env"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><h3>Elige tu cantón <em>y te enseñamos su grupo.</em></h3><p>En cada cantón hay un grupo de personas que también pasan las fiestas en Suiza. Elige tu cantón en el selector para ver cómo unirte.</p>`
   } else {
     const url = getChristmasWhatsappUrl(selected.code)
     panel.innerHTML = `<span class="st">${stampSvg(selected.code)}</span><span class="pill${url ? ' ready' : ''}">${url ? 'Grupo disponible' : 'En preparación'}</span><h3>Estas fiestas en <em>${esc(selected.name)}</em></h3><p>${url ? 'Tu próximo «hola» está a un clic. Entra, preséntate y empieza a compartir planes.' : `Estamos preparando el grupo de ${esc(selected.name)} con Road to Swiss. Vuelve a esta página para consultar cuándo esté disponible.`}</p><small>Al unirte a un grupo de WhatsApp, tu número será visible para sus participantes.</small>`
-      + (url ? `<a class="btn btn-wa" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${ICON_MSG} Entrar en WhatsApp ${ICON_ARROW}</a>` : `<button type="button" class="btn btn-off" disabled>Grupo en preparación</button><span class="soon">El enlace estará disponible aquí.</span>`)
+      + (url ? `<a class="btn btn-wa" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Entrar en WhatsApp</a>` : `<button type="button" class="btn btn-off" disabled>Grupo en preparación</button><span class="soon">El enlace estará disponible aquí.</span>`)
   }
   if (animate && !reduce) { panel.classList.remove('panel-in'); void panel.offsetWidth; panel.classList.add('panel-in') }
 }
 function render() {
-  const found = new Set(searchChristmasCantons(q.value).map(c => c.code)), all = found.size === 26
-  chipEls.forEach(b => { const c = b.dataset.code; b.hidden = !found.has(c); b.classList.toggle('sel', selected?.code === c); b.setAttribute('aria-pressed', selected?.code === c ? 'true' : 'false') })
-  paths.forEach(p => { const c = p.dataset.code; p.classList.toggle('dim', !all && !found.has(c)); p.classList.toggle('match', !all && found.has(c)); p.classList.toggle('sel', selected?.code === c) })
-  lightsMap.forEach(g => g.classList.toggle('dim-l', !all && !found.has(g.dataset.l)))
-  $('#m-sel').innerHTML = selected ? `<path d="${RUTAS[selected.code]}" fill="#c0262d" stroke="#fffdf9" stroke-width=".9" pointer-events="none"/>` : ''
-  count.textContent = all ? 'Todos los cantones' : `${found.size} ${found.size === 1 ? 'cantón encontrado' : 'cantones encontrados'}`
-  empty.hidden = found.size !== 0
+  const matches = searchChristmasCantons(q.value)
+  const signature = matches.map(c => c.code).join('|')
+  if (signature !== lastOptions) {
+    sel.innerHTML = '<option value="">Elige tu cantón</option>' + matches.map(c => `<option value="${c.code}">${esc(c.name)} · ${c.code}</option>`).join('')
+    lastOptions = signature
+  }
+  sel.disabled = matches.length === 0
+  sel.value = matches.some(c => c.code === selected?.code) ? selected.code : ''
+  empty.hidden = matches.length !== 0
   qClear.hidden = !q.value
-  sel.value = selected?.code || ''
+  status.textContent = q.value.trim()
+    ? `${matches.length} ${matches.length === 1 ? 'cantón encontrado' : 'cantones encontrados'}`
+    : '26 cantones disponibles en el selector.'
+  mapEl.classList.toggle('has-selection', Boolean(selected))
+  mapEl.setAttribute('aria-label', selected ? `Mapa navideño de Suiza. Cantón destacado: ${selected.name}.` : 'Mapa navideño de Suiza')
+  regions.forEach(region => {
+    region.classList.toggle('is-selected', region.dataset.code === selected?.code)
+    region.classList.toggle('is-muted', Boolean(selected && region.dataset.code !== selected.code))
+  })
 }
 function selectCanton(code, { scroll = false } = {}) {
   const c = CHRISTMAS_CANTONS.find(x => x.code === (code || '').toUpperCase()) || null
@@ -201,14 +205,6 @@ listen(q, 'input', render)
 listen(qClear, 'click', () => { q.value = ''; render(); q.focus() })
 listen($('#empty-reset'), 'click', () => { q.value = ''; render(); q.focus() })
 listen(sel, 'change', () => selectCanton(sel.value))
-listen(chips, 'click', e => { const b = e.target.closest('.chip'); if (b) selectCanton(b.dataset.code, { scroll: true }) })
-listen(mapEl, 'click', e => { const p = e.target.closest('.c'); if (p) selectCanton(p.dataset.code, { scroll: innerWidth < 1000 }) })
-listen(mapEl, 'pointermove', e => {
-  const p = e.target.closest('.c'); if (!p) { tip.classList.remove('show'); return }
-  const c = CHRISTMAS_CANTONS.find(x => x.code === p.dataset.code), b = mapCard.getBoundingClientRect()
-  tip.textContent = c.name; tip.style.left = (e.clientX - b.left) + 'px'; tip.style.top = (e.clientY - b.top) + 'px'; tip.classList.add('show')
-})
-listen(mapEl, 'pointerleave', () => tip.classList.remove('show'))
 new IntersectionObserver(([e]) => { finderVisible = e.isIntersecting; dirty = true }, { threshold: .05 }).observe($('#cantones'))
 new IntersectionObserver(([e]) => { footVisible = e.isIntersecting; dirty = true }).observe($('.footer'))
 

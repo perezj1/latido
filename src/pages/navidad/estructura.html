@@ -27,10 +27,10 @@
         <h1 id="t-hero" class="rise" style="--d:.25s">Estas fiestas,<br> <em>nadie solo.</em></h1>
         <p class="hero-lead rise" style="--d:.4s">Si estas Navidades te quedas en Suiza, hay más personas como tú. Encuentra gente que hable tu idioma, comparte un plan y empieza una nueva tradición.</p>
         <div class="hero-actions rise" style="--d:.55s">
-          <a class="btn btn-red" href="#cantones">Unirme <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></a>
-          <a class="link" href="#como-funciona">Cómo funciona <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a class="btn btn-red" href="#cantones">Unirme</a>
+          <a class="link" href="#como-funciona">Cómo funciona</a>
         </div>
-        <p class="hero-note rise" style="--d:.7s"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Gratis y sin registro en Latido. Solo ganas de compartir.</p>
+        <p class="hero-note rise" style="--d:.7s"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Gratis y sin registro. Solo ganas de compartir.</p>
       </div>
       <div class="post-wrap" id="post-wrap">
         <div class="post" id="post" role="img" aria-label="Postal de Navidad: un chalet con la ventana encendida entre montañas nevadas, con sello y matasellos de Suiza. Dice: «Para ti, que estas fiestas te quedas en Suiza: aquí hay sitio para ti». La firman Latido y Road to Swiss.">
@@ -81,23 +81,21 @@
       <div class="head" data-reveal>
         <span class="eyebrow">26 cantones, un grupo en cada uno</span>
         <h2 class="h2" id="t-finder">Tu gente puede estar <em>más cerca de lo que crees.</em></h2>
-        <p class="lead">Busca tu cantón o tócalo en el mapa y entra en su grupo de WhatsApp.</p>
+        <p class="lead">Busca o elige tu cantón para encontrar su grupo de WhatsApp.</p>
       </div>
       <div class="tools" data-reveal style="--d:.1s">
         <label class="field"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="sr-only">Buscar cantón o ciudad</span><input id="q" type="search" aria-label="Buscar cantón o ciudad" placeholder="Cantón o ciudad… (Lausana, Zug, GE)" autocomplete="off"><button class="clear" id="q-clear" type="button" aria-label="Borrar búsqueda" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></label>
         <label class="field"><span class="sr-only">Elige tu cantón</span><select id="sel" aria-label="Elige tu cantón"><option value="">Elige tu cantón</option></select><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
       </div>
+      <p id="search-status" class="sr-only" role="status" aria-live="polite"></p>
+      <div class="empty" id="empty" hidden><h3>No encontramos ese cantón o ciudad.</h3><p>Prueba con otro nombre, sus dos letras o elige tu cantón en el selector.</p><button type="button" id="empty-reset">Limpiar búsqueda</button></div>
       <div class="f-grid" data-reveal style="--d:.18s">
         <div class="map-card" id="map-card">
-          <svg class="map" id="map" viewBox="-4 -6 360 238" role="img" aria-label="Mapa de los cantones de Suiza"></svg>
-          <span class="map-tip" id="map-tip" aria-hidden="true"></span>
-          <span class="map-hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74M18 11.24V9.5a2 2 0 1 1 4 0V15a7 7 0 0 1-7 7h-1.5a7 7 0 0 1-5.6-2.8L3.7 14.5a2 2 0 0 1 3.2-2.4L9 15"/></svg>Toca un cantón para ver su grupo</span>
+          <svg class="map" id="map" viewBox="-4 -6 360 238" role="img" aria-label="Mapa navideño de Suiza"></svg>
         </div>
         <div class="panel" id="panel" tabindex="-1" aria-live="polite"></div>
       </div>
-      <div class="list-head"><span id="count" role="status" aria-live="polite">Todos los cantones</span><span>Elige dónde te gustaría compartir</span></div>
-      <div class="chips" id="chips"></div>
-      <div class="empty" id="empty" hidden><h3>No encontramos ese cantón o ciudad.</h3><p>Prueba con otro nombre, sus dos letras o elige un cantón en la lista.</p><button type="button" id="empty-reset">Ver los 26 cantones <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+
       <p class="f-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21Z"/></svg>No tienes que explicar por qué estás aquí. Con querer compartir, basta.</p>
     </div>
   </section>
@@ -122,7 +120,7 @@
           <span class="eyebrow">Negocios y colaboradores</span>
           <h2 class="h2" id="t-partners">¿Tienes un bar, un restaurante <em>o quieres echar una mano?</em></h2>
           <p class="lead">Los grupos van a buscar sitios donde quedar estas fiestas. Si tienes un local y quieres recibirlos, o simplemente quieres ayudar a que la iniciativa llegue a más gente, <strong>también eres bienvenido.</strong></p>
-          <div class="p-actions"><a class="btn btn-red" id="mail-cta" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Quiero colaborar</a><span>o escríbenos a <a href="mailto:info@latido.ch">info@latido.ch</a></span></div>
+          <div class="p-actions"><a class="btn btn-red" id="mail-cta" href="#">Quiero colaborar</a><span>o escríbenos a <a href="mailto:info@latido.ch">info@latido.ch</a></span></div>
         </div>
         <ul class="opts">
           <li class="opt"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4M2 7h20M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg></span><h3>Ofrece tu local o tus servicios</h3><p>Una mesa para el grupo, un menú de fiestas, un café de bienvenida o un espacio para una quedada. Lo que encaje con tu negocio.</p></li>
@@ -161,7 +159,7 @@
       <span class="eyebrow" data-reveal style="margin-top:34px">Un enlace también puede acompañar</span>
       <h2 class="h2" id="t-share" data-reveal style="--d:.08s">Quizá alguien que conoces <em>necesita encontrar esta página.</em></h2>
       <p class="lead" data-reveal style="--d:.16s">Compártela. A veces, un mensaje es el principio de unas fiestas diferentes.</p>
-      <button class="btn btn-red" id="share-btn" type="button" data-reveal style="--d:.24s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>Compartir esta iniciativa</button>
+      <button class="btn btn-red" id="share-btn" type="button" data-reveal style="--d:.24s">Compartir esta iniciativa</button>
       <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
     </div>
   </section>
@@ -176,7 +174,7 @@
         <span class="b-rts"><img src="/navidad/road-to-swiss.webp" width="30" height="30" alt="Road to Swiss"><span>ROAD TO<br>SWISS</span></span>
       </div>
       <p>Una iniciativa de Road to Swiss.<br>Hecha con cariño por Latido.ch</p>
-      <a href="#cantones">Encontrar mi cantón <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="#cantones">Encontrar mi cantón</a>
     </div>
     <div class="f-bot">
       <span>Navidad y Año Nuevo 2026–2027 · Comunidad hispanohablante en Suiza</span>
@@ -185,4 +183,4 @@
   </div>
 </footer>
 
-<div class="float-cta" id="float-cta"><a class="btn btn-red" href="#cantones">Encuentra tu grupo <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></a></div>
+<div class="float-cta" id="float-cta"><a class="btn btn-red" href="#cantones">Encuentra tu grupo</a></div>

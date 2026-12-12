@@ -20,7 +20,12 @@ El CSS se limita a `.xmas-page` para no cambiar el resto de Latido. Se respeta
 movimiento reducido: postal quieta, mensaje completo, sin nieve ni rotor.
 El botón flotante se oculta en el buscador y el pie para dejar los enlaces accesibles.
 El mapa importa `src/lib/navidad-mapa.js` y comparte los datos de los 26 cantones
-con el buscador; no duplica los enlaces de WhatsApp. Se han retirado las copias
+con el buscador; no duplica los enlaces de WhatsApp. Es una ilustración navideña
+low poly, con nieve, pinos y pequeños chalets. El selector elige el cantón y
+atenúa los demás en el mapa. La búsqueda filtra las opciones del selector;
+el mapa no recibe clics y no hay una segunda lista de tarjetas de cantón.
+Los botones de acción muestran solo texto y los campos usan un único foco dorado.
+Se han retirado las copias
 públicas de la plantilla y del mapa del diseño anterior, que no utilizaba la página.
 
 ## Activar los grupos
