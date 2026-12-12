@@ -105,7 +105,7 @@ const ROUTE_SEO = [
     title:'Estas fiestas, nadie solo | Latido × Road to Swiss',
     description:'¿Pasas Navidad en Suiza? Encuentra compañía hispanohablante en tu cantón y comparte planes por WhatsApp. Una iniciativa de Road to Swiss con Latido, sin registro.',
     socialDescription:'Lejos de casa. Cerca de alguien. Encuentra tu cantón y comparte estas fiestas en Suiza. Gratis y sin registro en Latido. Latido × Road to Swiss.',
-    image:'/navidad/og-navidad.jpg',
+    image:'/navidad/og-navidad-postal.jpg',
   },
   {
     path:'/servicios-suiza',

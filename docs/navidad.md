@@ -2,10 +2,10 @@
 
 Página pública: `/navidad` (también admite `/navidad/`). No requiere cuenta,
 instalación ni completar el perfil de Latido. La campaña es Navidad y Año Nuevo
-2026–2027. El diseño aplica la plantilla «Una noche en los Alpes»: ilustraciones
-low poly generadas por código, portada de los Alpes, entrada por la ventana del
-chalet y salón con amigos, pizza y nachos. No hay foto en la cabecera.
-La imagen al compartir es `public/navidad/og-navidad.jpg` (1200 × 630).
+2026–2027. El diseño aplica la plantilla «Postal de Navidad»: verde pino, papel
+y rojo, títulos en Instrument Serif y texto en Poppins. La postal incluye una
+ilustración del chalet generada por código, sello, matasellos y mensaje manuscrito.
+La imagen al compartir es `public/navidad/og-navidad-postal.jpg` (1200 × 630).
 Las imágenes anteriores se conservan para los enlaces ya compartidos.
 Se accede mediante la URL: no figura en la navegación, la landing, el buscador,
 el sitemap ni el índice para asistentes. Los metadatos indican `noindex, nofollow`.
@@ -17,10 +17,11 @@ El marcado de la referencia está en `src/pages/navidad/estructura.html`, las
 ilustraciones en `escenas.js` y el comportamiento en `experiencia.js`. React monta
 la experiencia y cancela sus animaciones, observadores y listeners al salir.
 El CSS se limita a `.xmas-page` para no cambiar el resto de Latido. Se respeta
-movimiento reducido: sin parallax ni animaciones, con el salón ya abierto.
+movimiento reducido: postal quieta, mensaje completo, sin nieve ni rotor.
+El botón flotante se oculta en el buscador y el pie para dejar los enlaces accesibles.
 El mapa importa `src/lib/navidad-mapa.js` y comparte los datos de los 26 cantones
-con el buscador; no duplica los enlaces de WhatsApp. La fuente original facilitada
-se conserva en `public/navidad/plantilla.html` y el mapa en `public/navidad/`.
+con el buscador; no duplica los enlaces de WhatsApp. Se han retirado las copias
+públicas de la plantilla y del mapa del diseño anterior, que no utilizaba la página.
 
 ## Activar los grupos
 

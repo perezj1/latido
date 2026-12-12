@@ -3,11 +3,9 @@ import { RUTAS, LAGOS, CENTROS } from '../../lib/navidad-mapa.js'
 import { openCookieSettings } from '../../lib/cookieConsent.js'
 import { createScenes } from './escenas.js'
 
-// Monta el comportamiento original de la referencia y libera todos sus recursos al salir.
+// La experiencia original de la postal, con recursos ligados al montaje de React.
 export function mountChristmas(root, onNavigate) {
-const $ = (s, r = root) => r.querySelector(s)
-const { paintSky, clamp, lerp, range, easeInOut, esc, rng, f1, LP, lpGrid, tone, ramp, buildScene, moonSvg, buildRoom, chaletDetails } = createScenes($)
-
+const { esc, postScene, stampSvg, postmarkSvg } = createScenes()
   let disposed = false
   const events = new AbortController()
   const frames = new Set(), observers = new Set(), timeouts = new Set(), intervals = new Set()
@@ -48,20 +46,15 @@ const PARTNER_MAIL_URL = `mailto:${PARTNER_EMAIL}?subject=${encodeURIComponent('
 const SHARE_URL = window.location.origin + '/navidad'
 
 /* ================= Utilidades ================= */
+const $ = (s, r = root) => r.querySelector(s)
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
+const range = (v, a, b) => clamp((v - a) / (b - a))
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
 const fine = matchMedia('(pointer: fine)').matches
-const NS = 'http://www.w3.org/2000/svg'
-/* ================= Estrellas ================= */
-function stars(el, n, seed) {
-  if (!el) return
-  const r = rng(seed); let s = ''
-  for (let i = 0; i < n; i++) {
-    const z = r(), sz = (z < .85 ? .8 + r() * 1.2 : 1.8 + r() * 1.2).toFixed(1)
-    s += `<i class="star" style="left:${(r() * 100).toFixed(2)}%;top:${(Math.pow(r(), 1.3) * 100).toFixed(2)}%;width:${sz}px;height:${sz}px;--t:${(2.5 + r() * 5).toFixed(1)}s;--d:${(-r() * 6).toFixed(1)}s"></i>`
-  }
-  el.innerHTML = s
-}
+$('#post-scene').innerHTML = postScene()
+$('#stamp').innerHTML = stampSvg()
+$('#pmark').innerHTML = postmarkSvg()
 
 /* ================= Nieve (canvas) ================= */
 class Snow {
@@ -69,7 +62,7 @@ class Snow {
     this.c = canvas; this.ctx = canvas.getContext('2d'); this.density = density; this.t = 0; this.on = false; this.running = false; this.flakes = []
     const sp = document.createElement('canvas'); sp.width = sp.height = 32
     const g = sp.getContext('2d'), gr = g.createRadialGradient(16, 16, 0, 16, 16, 16)
-    gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.35, 'rgba(255,255,255,.85)'); gr.addColorStop(1, 'rgba(255,255,255,0)')
+    gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.35, 'rgba(255,255,255,.8)'); gr.addColorStop(1, 'rgba(255,255,255,0)')
     g.fillStyle = gr; g.fillRect(0, 0, 32, 32); this.sprite = sp
     this.resize()
     new IntersectionObserver(([e]) => { this.on = e.isIntersecting; if (this.on && !reduce) this.loop() }).observe(canvas)
@@ -78,13 +71,13 @@ class Snow {
     const b = this.c.getBoundingClientRect(); this.dpr = Math.min(2, devicePixelRatio || 1)
     this.w = Math.max(1, b.width); this.h = Math.max(1, b.height)
     this.c.width = this.w * this.dpr; this.c.height = this.h * this.dpr
-    const n = Math.round(Math.min(240, this.w * this.h / 6500 * this.density))
+    const n = Math.round(Math.min(110, this.w * this.h / 9000 * this.density))
     this.flakes = Array.from({ length: n }, () => this.make(true))
     if (reduce) this.draw()
   }
   make(init) {
-    const z = Math.pow(Math.random(), 1.7)
-    return { x: Math.random() * this.w, y: init ? Math.random() * this.h : -12, z, r: .7 + z * 3.2, vy: .22 + z * 1.05, ph: Math.random() * 6.28, a: .35 + z * .55 }
+    const z = Math.pow(Math.random(), 1.8)
+    return { x: Math.random() * this.w, y: init ? Math.random() * this.h : -12, z, r: .6 + z * 2.4, vy: .18 + z * .8, ph: Math.random() * 6.28, a: .25 + z * .45 }
   }
   draw() {
     const { ctx } = this; ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); ctx.clearRect(0, 0, this.w, this.h)
@@ -98,10 +91,10 @@ class Snow {
     const step = now => {
       if (!this.on) { this.running = false; return }
       const dt = Math.min(50, now - last); last = now; this.t += dt
-      const wind = Math.sin(this.t * .00035) * .5 + .15
+      const wind = Math.sin(this.t * .0003) * .35 + .1
       for (const f of this.flakes) {
         f.y += f.vy * dt * .06
-        f.x += (wind * (.3 + f.z) + Math.sin(this.t * .0011 + f.ph) * .28 * (.4 + f.z)) * dt * .06
+        f.x += (wind * (.3 + f.z) + Math.sin(this.t * .001 + f.ph) * .22 * (.4 + f.z)) * dt * .06
         if (f.y > this.h + 12) Object.assign(f, this.make(false))
         if (f.x > this.w + 12) f.x = -12; else if (f.x < -12) f.x = this.w + 12
       }
@@ -109,73 +102,6 @@ class Snow {
     }
     requestAnimationFrame(step)
   }
-}
-
-/* ================= Portada ================= */
-const scene = $('#scene'), layers = []
-const SCENE = buildScene()
-paintSky()
-root.querySelectorAll('.moon').forEach(m => { m.innerHTML = moonSvg() })
-const DEPTH = [['far', .1, .05], ['peak', .16, .1], ['mid', .26, .15], ['glow', .3, .2], ['via', .36, .25], ['town', .42, .3], ['forest', .6, .38], ['front', .86, .46]]
-for (const [id, depth, delay] of DEPTH) {
-  const div = document.createElement('div')
-  div.className = 'layer' + (id === 'glow' ? ' layer-glow' : '')
-  div.innerHTML = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" style="--d:${delay}s">${SCENE[id]}</svg>`
-  scene.append(div); layers.push({ el: div, svg: div.firstChild, depth })
-}
-function fitScene() {
-  const w = layers[0].el.clientWidth, h = layers[0].el.clientHeight
-  const visW = 900 * w / h, focus = innerWidth < 760 ? 1110 : 1000
-  const x0 = visW >= 1600 ? 0 : clamp(focus - visW * .55, 0, 1600 - visW)
-  const vb = `${f1(x0)} 0 ${f1(Math.min(1600, visW))} 900`
-  for (const l of layers) l.svg.setAttribute('viewBox', vb)
-}
-stars($('#stars-hero'), 130, 2); stars($('#stars-portal'), 90, 4); stars($('#stars-finder'), 70, 6); stars($('#stars-partners'), 40, 8); stars($('#stars-share'), 90, 10)
-
-/* ================= La ventana: el chalet ================= */
-chaletDetails($)
-
-/* ================= El salón (lo que se ve al entrar por la ventana): amigos de picoteo, en low poly ================= */
-const portalSnow = $('#snow-portal'), stage = $('#stage'), chalet = $('#chalet'), photo = $('#p-photo'), photoImg = photo.querySelector('.room')
-photoImg.innerHTML = buildRoom()
-const casL = $('#cas-l'), casR = $('#cas-r'), pTitle = $('#p-title'), pCopy = $('#p-copy'), pWords = [...$('#p-words').children], pSky = $('#p-sky')
-const WIN = { x: 410, y: 330, w: 180, h: 200 }, CH = { w: 1000, h: 820 }
-let P = {}
-function fitPortal() {
-  const W = stage.clientWidth, H = stage.clientHeight
-  const mobile = W < 760
-  const cw = mobile ? W * 1.45 : Math.min(W * .86, H * .9)
-  const k = cw / CH.w, ch = CH.h * k
-  const left = (W - cw) / 2
-  // en móvil la ventana empieza ya a media pantalla, para que el zoom vaya recto hacia ella
-  const top = mobile ? H * .57 - (WIN.y + WIN.h / 2) * k : H - ch + ch * .02
-  chalet.style.width = cw + 'px'; chalet.style.height = ch + 'px'
-  const ox = (WIN.x + WIN.w / 2) * k, oy = (WIN.y + WIN.h / 2) * k
-  const w0 = WIN.w * k, h0 = WIN.h * k
-  P = { W, H, k, ox, oy, cx0: left + ox, cy0: top + oy, w0, h0, Sf: Math.max(W / w0, H / h0) * 1.04 }
-}
-function updatePortal(p) {
-  const { W, H, ox, oy, cx0, cy0, w0, h0, Sf } = P
-  const open = easeInOut(range(p, .03, .2))
-  casL.style.transform = `scaleX(${f1((1 - open) * 1000) / 1000})`
-  casR.style.transform = `scaleX(${f1((1 - open) * 1000) / 1000})`
-  const e = easeInOut(range(p, .12, .6)), s = Math.pow(Sf, e)
-  const cx = lerp(cx0, W / 2, e), cy = lerp(cy0, H / 2, e)
-  chalet.style.transform = `translate3d(${(cx - ox * s).toFixed(2)}px,${(cy - oy * s).toFixed(2)}px,0) scale(${s.toFixed(4)})`
-  chalet.style.visibility = e > .995 ? 'hidden' : 'visible'
-  chalet.style.opacity = (1 - range(e, .28, .72)).toFixed(3)
-  const hw = w0 * s / 2, hh = h0 * s / 2
-  photo.style.clipPath = `inset(${Math.max(0, cy - hh).toFixed(1)}px ${Math.max(0, W - cx - hw).toFixed(1)}px ${Math.max(0, H - cy - hh).toFixed(1)}px ${Math.max(0, cx - hw).toFixed(1)}px)`
-  photoImg.style.transform = `scale(${(1.4 - .4 * e).toFixed(4)})`
-  photo.style.setProperty('--glow', (1 - e * .95).toFixed(3))
-  portalSnow.style.opacity = (1 - range(e, .35, .8)).toFixed(3)
-  photo.style.setProperty('--scrim', range(p, .56, .7).toFixed(3))
-  pSky.style.transform = `scale(${(1 + e * .5).toFixed(4)})`
-  const t = range(p, .06, .2)
-  pTitle.style.opacity = (1 - t).toFixed(3); pTitle.style.transform = `translateY(${(-60 * t).toFixed(1)}px)`
-  const c = range(p, .6, .72)
-  pCopy.style.opacity = c.toFixed(3); pCopy.style.transform = `translateY(${((1 - c) * 40).toFixed(1)}px)`
-  pWords.forEach((w, i) => w.classList.toggle('on', p > .74 + i * .07))
 }
 
 /* ================= Gracias: frase que se ilumina ================= */
@@ -191,37 +117,26 @@ const quote = $('#quote')
 const qWords = [...quote.querySelectorAll('.w')], duo = $('#duo'), steps = $('#steps')
 
 /* ================= Bucle de scroll ================= */
-const rays = $('#rays'), nav = $('#nav'), bar = $('#progress'), heroCopy = $('#hero-copy'), hero = $('#inicio'), sky = $('#sky'), moon = $('#moon'), floatCta = $('#float-cta'), portal = $('#portal')
-let ptr = { x: 0, y: 0, tx: 0, ty: 0 }, lastY = -1, dirty = true, finderVisible = false
-if (fine && !reduce) addEventListener('pointermove', e => { ptr.tx = e.clientX / innerWidth - .5; ptr.ty = e.clientY / innerHeight - .5 }, { passive: true })
+const nav = $('#nav'), bar = $('#progress'), hero = $('#inicio'), post = $('#post'), postWrap = $('#post-wrap'), floatCta = $('#float-cta')
+let ptr = { x: 0, y: 0, tx: 0, ty: 0 }, lastY = -1, dirty = true, finderVisible = false, footVisible = false
+if (fine && !reduce) listen(hero, 'pointermove', e => { const b = post.getBoundingClientRect(); ptr.tx = clamp((e.clientX - b.left) / b.width - .5, -1, 1); ptr.ty = clamp((e.clientY - b.top) / b.height - .5, -1, 1) }, { passive: true })
+if (fine && !reduce) listen(hero, 'pointerleave', () => { ptr.tx = 0; ptr.ty = 0 })
 function frame() {
   const y = scrollY, vh = innerHeight
-  ptr.x += (ptr.tx - ptr.x) * .06; ptr.y += (ptr.ty - ptr.y) * .06
-  const moving = Math.abs(ptr.tx - ptr.x) > .0005 || Math.abs(ptr.ty - ptr.y) > .0005
+  ptr.x += (ptr.tx - ptr.x) * .08; ptr.y += (ptr.ty - ptr.y) * .08
+  const moving = Math.abs(ptr.tx - ptr.x) > .001 || Math.abs(ptr.ty - ptr.y) > .001
   if (y !== lastY || moving || dirty) {
     lastY = y; dirty = false
     bar.style.transform = `scaleX(${(y / Math.max(1, document.documentElement.scrollHeight - vh)).toFixed(4)})`
     nav.classList.toggle('is-solid', y > 40)
-    floatCta.classList.toggle('show', y > vh * .9 && !finderVisible)
-    // portada
-    const hh = hero.offsetHeight
-    if (y < hh + 50 && !reduce) {
-      for (const l of layers) {
-        const ty = y * (.62 - l.depth * .62), sc = 1 + (y / vh) * .14 * l.depth
-        l.el.style.transform = `translate3d(${(ptr.x * -46 * l.depth).toFixed(2)}px,${(ty + ptr.y * -16 * l.depth).toFixed(2)}px,0) scale(${sc.toFixed(4)})`
-      }
-      sky.style.transform = `translate3d(0,${(y * .6).toFixed(1)}px,0)`
-      moon.style.transform = `translate3d(${(ptr.x * -8).toFixed(2)}px,${(y * .55 + ptr.y * -6).toFixed(1)}px,0)`
-      rays.style.translate = `${(ptr.x * -8).toFixed(2)}px ${(y * .55 + ptr.y * -6).toFixed(1)}px`
-      heroCopy.style.transform = `translate3d(0,${(y * .38).toFixed(1)}px,0)`
-      heroCopy.style.opacity = clamp(1 - y / (vh * .62)).toFixed(3)
+    floatCta.classList.toggle('show', y > vh * .9 && !finderVisible && !footVisible)
+    if (!reduce && y < hero.offsetHeight + 40) {
+      post.style.setProperty('--rx', `${(ptr.y * -5).toFixed(2)}deg`)
+      post.style.setProperty('--ry', `${(ptr.x * 7).toFixed(2)}deg`)
+      postWrap.style.transform = `translate3d(0,${(y * -.08).toFixed(1)}px,0)`
     }
-    // ventana
-    const pr = portal.getBoundingClientRect()
-    if (pr.top < vh && pr.bottom > 0) updatePortal(reduce ? 1 : clamp(-pr.top / Math.max(1, pr.height - vh)))
-    // gracias
     const dr = duo.getBoundingClientRect()
-    duo.style.setProperty('--p', range(vh * .92 - dr.top, 0, vh * .38).toFixed(3))
+    duo.style.setProperty('--p', range(vh * .92 - dr.top, 0, vh * .36).toFixed(3))
     const qr = quote.getBoundingClientRect(), qp = reduce ? 1 : range(vh * .88 - qr.top, 0, vh * .5 + qr.height * .4)
     const on = Math.round(qp * qWords.length)
     qWords.forEach((w, i) => w.classList.toggle('on', i < on))
@@ -239,21 +154,20 @@ root.querySelectorAll('[data-reveal]').forEach(el => io.observe(el))
 const mapEl = $('#map'), tip = $('#map-tip'), mapCard = $('#map-card'), panel = $('#panel'), chips = $('#chips'), count = $('#count'), empty = $('#empty'), q = $('#q'), qClear = $('#q-clear'), sel = $('#sel')
 let selected = null
 const ICON_MSG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>'
-const ICON_ARROW = '<svg class="go-r" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>'
+const ICON_ARROW = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>'
 sel.insertAdjacentHTML('beforeend', CHRISTMAS_CANTONS.map(c => `<option value="${c.code}">${esc(c.name)} · ${c.code}</option>`).join(''))
-mapEl.innerHTML = `<defs><linearGradient id="m-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3a6"/><stop offset="1" stop-color="#f0a24f"/></linearGradient><filter id="m-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`
-  + `<g>${CHRISTMAS_CANTONS.map(c => `<path class="c" data-code="${c.code}" role="button" tabindex="0" aria-label="Ver grupo en el mapa de ${esc(c.name)}" d="${RUTAS[c.code]}"><title>${esc(c.name)}</title></path>`).join('')}</g>`
-  + `<path class="lake" d="${LAGOS}"/><g id="m-sel" filter="url(#m-glow)"></g>`
-  + `<g>${CHRISTMAS_CANTONS.map((c, i) => { const [x, y] = CENTROS[c.code]; return `<g data-l="${c.code}"><circle class="halo" style="--d:${(-(i * .37) % 3).toFixed(2)}s" cx="${x}" cy="${y}" r="6"/><circle class="dot" cx="${x}" cy="${y}" r="1.9"/></g>` }).join('')}</g>`
+mapEl.innerHTML = `<g>${CHRISTMAS_CANTONS.map(c => `<path class="c" data-code="${c.code}" d="${RUTAS[c.code]}"><title>${esc(c.name)}</title></path>`).join('')}</g>`
+  + `<path class="lake" d="${LAGOS}"/><g id="m-sel"></g>`
+  + `<g>${CHRISTMAS_CANTONS.map(c => { const [x, y] = CENTROS[c.code]; return `<circle class="dot" data-l="${c.code}" cx="${x}" cy="${y}" r="1.6"/>` }).join('')}</g>`
 chips.innerHTML = CHRISTMAS_CANTONS.map(c => `<button type="button" class="chip christmas-canton" data-code="${c.code}" aria-pressed="false" aria-label="Ver grupo de ${esc(c.name)}"><b>${c.code}</b><span>${esc(c.name)}<small>${esc(c.local)}</small></span></button>`).join('')
 const paths = [...mapEl.querySelectorAll('.c')], lightsMap = [...mapEl.querySelectorAll('[data-l]')], chipEls = [...chips.children]
 
 function renderPanel(animate) {
   if (!selected) {
-    panel.innerHTML = `<span class="win"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><h3>Elige tu cantón <em>y enciende tu luz.</em></h3><p>Cada punto del mapa es un grupo de personas que también pasan las fiestas en Suiza. Toca el tuyo para ver cómo unirte.</p>`
+    panel.innerHTML = `<span class="env"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><h3>Elige tu cantón <em>y te enseñamos su grupo.</em></h3><p>En cada cantón hay un grupo de personas que también pasan las fiestas en Suiza. Toca el tuyo en el mapa o en la lista para ver cómo unirte.</p>`
   } else {
     const url = getChristmasWhatsappUrl(selected.code)
-    panel.innerHTML = `<span class="pill${url ? ' ready' : ''}">${url ? 'Grupo disponible' : 'En preparación'}</span><h3>Estas fiestas en <em>${esc(selected.name)}</em></h3><p>${url ? 'Tu próximo «hola» está a un clic. Entra, preséntate y empieza a compartir planes.' : `Estamos preparando el grupo de ${esc(selected.name)} con Road to Swiss. Vuelve a esta página para consultar cuándo esté disponible.`}</p><small>Al unirte a un grupo de WhatsApp, tu número será visible para sus participantes.</small>`
+    panel.innerHTML = `<span class="st">${stampSvg(selected.code)}</span><span class="pill${url ? ' ready' : ''}">${url ? 'Grupo disponible' : 'En preparación'}</span><h3>Estas fiestas en <em>${esc(selected.name)}</em></h3><p>${url ? 'Tu próximo «hola» está a un clic. Entra, preséntate y empieza a compartir planes.' : `Estamos preparando el grupo de ${esc(selected.name)} con Road to Swiss. Vuelve a esta página para consultar cuándo esté disponible.`}</p><small>Al unirte a un grupo de WhatsApp, tu número será visible para sus participantes.</small>`
       + (url ? `<a class="btn btn-wa" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${ICON_MSG} Entrar en WhatsApp ${ICON_ARROW}</a>` : `<button type="button" class="btn btn-off" disabled>Grupo en preparación</button><span class="soon">El enlace estará disponible aquí.</span>`)
   }
   if (animate && !reduce) { panel.classList.remove('panel-in'); void panel.offsetWidth; panel.classList.add('panel-in') }
@@ -263,7 +177,7 @@ function render() {
   chipEls.forEach(b => { const c = b.dataset.code; b.hidden = !found.has(c); b.classList.toggle('sel', selected?.code === c); b.setAttribute('aria-pressed', selected?.code === c ? 'true' : 'false') })
   paths.forEach(p => { const c = p.dataset.code; p.classList.toggle('dim', !all && !found.has(c)); p.classList.toggle('match', !all && found.has(c)); p.classList.toggle('sel', selected?.code === c) })
   lightsMap.forEach(g => g.classList.toggle('dim-l', !all && !found.has(g.dataset.l)))
-  $('#m-sel').innerHTML = selected ? `<path d="${RUTAS[selected.code]}" fill="url(#m-gold)" stroke="#fff3d6" stroke-width=".8" pointer-events="none"/>` : ''
+  $('#m-sel').innerHTML = selected ? `<path d="${RUTAS[selected.code]}" fill="#c0262d" stroke="#fffdf9" stroke-width=".9" pointer-events="none"/>` : ''
   count.textContent = all ? 'Todos los cantones' : `${found.size} ${found.size === 1 ? 'cantón encontrado' : 'cantones encontrados'}`
   empty.hidden = found.size !== 0
   qClear.hidden = !q.value
@@ -296,22 +210,22 @@ listen(mapEl, 'pointermove', e => {
 })
 listen(mapEl, 'pointerleave', () => tip.classList.remove('show'))
 new IntersectionObserver(([e]) => { finderVisible = e.isIntersecting; dirty = true }, { threshold: .05 }).observe($('#cantones'))
+new IntersectionObserver(([e]) => { footVisible = e.isIntersecting; dirty = true }).observe($('.footer'))
 
 /* ================= Frases que rotan ================= */
 ;(function rotor() {
   const items = [...$('#rotor').children]; let i = 0, timer = null
   if (reduce) return
   const next = () => { const a = items[i]; i = (i + 1) % items.length; const b = items[i]; a.classList.remove('on'); a.classList.add('out'); b.classList.remove('out'); b.classList.add('on'); setTimeout(() => a.classList.remove('out'), 1000) }
-  new IntersectionObserver(([e]) => { clearInterval(timer); if (e.isIntersecting) timer = setInterval(next, 2600) }).observe($('#rotor'))
+  new IntersectionObserver(([e]) => { clearInterval(timer); if (e.isIntersecting) timer = setInterval(next, 2800) }).observe($('#rotor'))
 })()
 
 /* ================= Preguntas ================= */
 $('#faq').innerHTML = FAQ.map(([qq, a], i) => `<div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="qa-${i}" id="qb-${i}">${esc(qq)}<span class="pm" aria-hidden="true"></span></button></h3><div class="a" id="qa-${i}" role="region" aria-labelledby="qb-${i}"><div><p>${esc(a)}</p></div></div></div>`).join('')
 listen($('#faq'), 'click', e => { const b = e.target.closest('button'); if (!b) return; const qa = b.closest('.qa'), open = !qa.classList.contains('open'); qa.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)) })
 
-/* ================= Colaborar ================= */
+/* ================= Colaborar y cookies ================= */
 $('#mail-cta').href = PARTNER_MAIL_URL
-root.querySelectorAll('.opt').forEach(o => listen(o, 'pointermove', e => { const b = o.getBoundingClientRect(); o.style.setProperty('--x', (e.clientX - b.left) + 'px'); o.style.setProperty('--y', (e.clientY - b.top) + 'px') }))
 listen($('#cookies'), 'click', () => openCookieSettings())
 
 /* ================= Compartir ================= */
@@ -330,17 +244,14 @@ listen(shareBtn, 'click', async () => {
 })
 
 /* ================= Arranque ================= */
-const snows = [new Snow($('#snow-hero'), 1), new Snow($('#snow-portal'), .8), new Snow($('#snow-share'), .9)]
-function resize() { paintSky(); fitScene(); fitPortal(); snows.forEach(s => s.resize()); dirty = true }
-let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 120) })
-fitScene(); fitPortal(); if (reduce) updatePortal(1)
+const snows = reduce ? [] : [new Snow($('#snow-hero'), .5), new Snow($('#snow-share'), .45)]
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { snows.forEach(s => s.resize()); dirty = true }, 120) })
 selected = CHRISTMAS_CANTONS.find(x => x.code === (new URLSearchParams(location.search).get('canton') || '').toUpperCase()) || null
 renderPanel(false); render()
 requestAnimationFrame(frame)
 const go = () => root.classList.add('is-loaded')
 Promise.race([document.fonts?.ready || Promise.resolve(), new Promise(r => setTimeout(r, 900))]).then(() => requestAnimationFrame(() => requestAnimationFrame(go)))
 
-listen(mapEl, 'keydown', e => { const p = e.target.closest('.c'); if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); selectCanton(p.dataset.code, {scroll:innerWidth < 1000}) } })
 
   return {
     syncLocation() {
@@ -349,6 +260,7 @@ listen(mapEl, 'keydown', e => { const p = e.target.closest('.c'); if (p && (e.ke
     },
     destroy() {
       disposed = true
+      root.classList.remove('is-loaded')
       events.abort()
       frames.forEach(id => window.cancelAnimationFrame(id))
       observers.forEach(observer => observer.disconnect())
