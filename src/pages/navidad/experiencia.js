@@ -158,14 +158,16 @@ const mapLights = new ChristmasMapLights($('#map-fx'), mapEl, { requestAnimation
 const regions = [...mapEl.querySelectorAll('.xmas-map-region')]
 
 function renderPanel(animate) {
+  panel.hidden = !selected
   if (!selected) {
-    panel.innerHTML = `<span class="env"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><h3>Elige tu cantón <em>y te enseñamos su grupo.</em></h3><p>En cada cantón hay un grupo de personas que también pasan las fiestas en Suiza. Elige tu cantón en el selector para ver cómo unirte.</p>`
+    panel.replaceChildren()
   } else {
     const url = getChristmasWhatsappUrl(selected.code)
     panel.innerHTML = `<span class="st">${stampSvg(selected.code)}</span><span class="pill${url ? ' ready' : ''}">${url ? 'Grupo disponible' : 'En preparación'}</span><h3>Estas fiestas en <em>${esc(selected.name)}</em></h3><p>${url ? 'Tu próximo «hola» está a un clic. Entra, preséntate y empieza a compartir planes.' : `Estamos preparando el grupo de ${esc(selected.name)} con Road to Swiss. Vuelve a esta página para consultar cuándo esté disponible.`}</p><small>Al unirte a un grupo de WhatsApp, tu número será visible para sus participantes.</small>`
       + (url ? `<a class="btn btn-wa" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Entrar en WhatsApp</a>` : `<button type="button" class="btn btn-off" disabled>Grupo en preparación</button><span class="soon">El enlace estará disponible aquí.</span>`)
   }
-  if (animate && !reduce) { panel.classList.remove('panel-in'); void panel.offsetWidth; panel.classList.add('panel-in') }
+  mapLights.resize()
+  if (selected && animate && !reduce) { panel.classList.remove('panel-in'); void panel.offsetWidth; panel.classList.add('panel-in') }
 }
 function render() {
   const matches = searchChristmasCantons(q.value)

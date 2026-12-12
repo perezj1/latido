@@ -49,6 +49,8 @@ html:has(.xmas-page){-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-
 .xmas-page .btn:hover{transform:translateY(-2px)}
 .xmas-page .btn-red{background:var(--red);color:#fff;box-shadow:0 16px 30px -16px rgba(192,38,45,.9)}
 .xmas-page .btn-red:hover{background:var(--red-d)}
+.xmas-page .btn-outline{border:1px solid #fff;background:var(--pine);color:#fff}
+.xmas-page .btn-outline:hover{background:var(--pine-l)}
 .xmas-page .btn-wa{background:#1f9d55;color:#fff}
 .xmas-page .btn-wa:hover{background:#178246}
 .xmas-page .btn-off{background:#ecebe5;color:#7c8682;cursor:not-allowed;box-shadow:none}
@@ -153,9 +155,11 @@ html:has(.xmas-page){-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-
 .xmas-page .field .clear{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:50%;background:#efede7;color:var(--ink)}
 .xmas-page .field .clear[hidden]{display:none}
 .xmas-page .f-grid{margin-top:16px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.xmas-page .f-grid:has(.panel[hidden]) .map-card{grid-column:1 / -1;justify-self:center;width:100%;max-width:780px}
 .xmas-page .map-card{position:relative;padding:clamp(16px,3vw,36px) clamp(16px,3vw,36px) 62px;border-radius:16px;background:var(--card);color:var(--ink)}
 .xmas-page .map-card svg.map{width:100%;height:auto;overflow:visible}
 .xmas-page .panel{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(24px,3vw,38px);border-radius:16px;background:var(--card);color:var(--ink);outline:none}
+.xmas-page .panel[hidden]{display:none}
 .xmas-page .panel .st{position:absolute;right:22px;top:22px;width:62px;rotate:4deg}
 .xmas-page .panel h3{padding-right:76px;font:400 clamp(32px,3vw,42px)/1.04 var(--display);letter-spacing:-.01em}
 .xmas-page .panel h3 em{font-style:italic}
@@ -163,7 +167,6 @@ html:has(.xmas-page){-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-
 .xmas-page .panel small{font-size:13px;color:var(--muted)}
 .xmas-page .panel .btn{margin-top:auto}
 .xmas-page .panel .soon{font-size:13px;color:var(--muted)}
-.xmas-page .panel .env{width:58px;height:58px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--red)}
 .xmas-page .panel-in{animation:xmas-panelIn .7s var(--out)}
 @keyframes xmas-panelIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .xmas-page .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(192,38,45,.08);color:var(--red)}
