@@ -82,6 +82,7 @@ let creatorMembershipIds = new Set()
 let creatorDirectoryState = { loaded:false, loading:false, error:null, userId:'' }
 let creatorRefreshPromise = null
 let creatorCacheHydrated = false
+let creatorWriteRevision = 0
 
 function safeParse(raw, fallback) {
   try {
@@ -555,6 +556,18 @@ export function getCreatorDirectoryState() {
   return { ...creatorDirectoryState }
 }
 
+function commitCreatorWrite(userId, creator) {
+  creatorWriteRevision += 1
+  const next = normalizeCreatorRecord(creator)
+  writeLocalCreators([...creatorCache.filter(item => item.id !== next.id), next])
+  // A confirmed write is already the authoritative result. A directory read
+  // that started before it must finish before the background revalidation.
+  Promise.resolve(creatorRefreshPromise).catch(() => null)
+    .then(() => refreshCreatorDirectory(userId, { force:true }))
+    .catch(() => {})
+  return next
+}
+
 export async function refreshCreatorDirectory(userId = '', { force = false } = {}) {
   const normalizedUserId = String(userId || '')
   if (!force && creatorDirectoryState.loaded && creatorDirectoryState.userId === normalizedUserId) {
@@ -578,6 +591,7 @@ export async function refreshCreatorDirectory(userId = '', { force = false } = {
   }
 
   creatorDirectoryState = { ...creatorDirectoryState, loading:true, error:null, userId:normalizedUserId }
+  const startedWriteRevision = creatorWriteRevision
   creatorRefreshPromise = (async () => {
     const profileRequest = supabase.from('creator_profiles').select('*').order('updated_at', { ascending:false })
     const contentRequest = supabase.from('creator_contents').select('*').order('published_at', { ascending:false })
@@ -606,6 +620,11 @@ export async function refreshCreatorDirectory(userId = '', { force = false } = {
     ])
     const error = profiles.error || contents.error || interactions.error || metrics.error || privateData.error
     if (error) throw error
+    // A read begun before a confirmed publication must not erase that result.
+    if (startedWriteRevision !== creatorWriteRevision) {
+      creatorDirectoryState = { ...creatorDirectoryState, loading:false }
+      return getAllCreators({ includeUnpublished:true })
+    }
 
     creatorCache = mapCreatorRows(profiles.data, contents.data, privateData.data, recentHelpful.data)
     creatorInteractionsCache = interactions.data || []
@@ -763,8 +782,7 @@ export async function saveCreatorProfile(userId, input = {}) {
   }, { onConflict:'creator_id' })
   if (privateError) throw privateError
 
-  await refreshCreatorDirectory(userId, { force:true })
-  return getCreatorForUser(userId) || data
+  return commitCreatorWrite(userId, { ...existing, ...data, socials:normalizedSocials, contents:existing?.contents || [] })
 }
 
 export async function saveCreatorContent(userId, input = {}) {
@@ -826,13 +844,18 @@ export async function saveCreatorContent(userId, input = {}) {
     .from('creator_profiles')
     .update({ featured_content_ids:nextFeaturedIds, selection_updated_at:now, updated_at:now })
     .eq('id', creator.id)
+    .then(result => result, error => ({ error }))
   // El contenido ya está guardado. Un fallo secundario al actualizar la
   // selección no debe provocar que el usuario repita la publicación y cree un
   // duplicado; podrá destacarlo manualmente después.
   if (profileError && import.meta.env?.DEV) console.warn('Creator featured selection could not be updated:', profileError.message)
 
-  await refreshCreatorDirectory(userId, { force:true })
-  return getCreatorForUser(userId)?.contents.find(item => item.id === data.id) || data
+  commitCreatorWrite(userId, {
+    ...creator,
+    ...(profileError ? {} : { featured_content_ids:nextFeaturedIds, selection_updated_at:now }),
+    contents:[...contents.filter(item => item.id !== data.id), data],
+  })
+  return data
 }
 
 export async function moveCreatorContent(userId, contentId, direction) {
@@ -859,8 +882,7 @@ export async function moveCreatorContent(userId, contentId, direction) {
     .update({ selection_updated_at:now, updated_at:now })
     .eq('id', creator.id)
   if (error) throw error
-  await refreshCreatorDirectory(userId, { force:true })
-  return getCreatorForUser(userId)
+  return commitCreatorWrite(userId, { ...creator, contents:ordered, selection_updated_at:now })
 }
 
 export async function setCreatorContentStatus(userId, contentId, status) {
@@ -880,11 +902,15 @@ export async function setCreatorContentStatus(userId, contentId, status) {
   const { error:profileError } = await supabase.from('creator_profiles')
     .update({ featured_content_ids:nextFeaturedIds, selection_updated_at:now, updated_at:now })
     .eq('id', creator.id)
+    .then(result => result, error => ({ error }))
   // El estado principal ya se confirmó; no hacemos que el usuario repita la
   // acción si únicamente falla la selección secundaria de destacados.
   if (profileError && import.meta.env?.DEV) console.warn('Creator featured selection could not be updated:', profileError.message)
-  await refreshCreatorDirectory(userId, { force:true })
-  return getCreatorForUser(userId)
+  return commitCreatorWrite(userId, {
+    ...creator,
+    ...(profileError ? {} : { featured_content_ids:nextFeaturedIds, selection_updated_at:now }),
+    contents:creator.contents.map(item => item.id === contentId ? { ...item, status:nextStatus, updated_at:now } : item),
+  })
 }
 
 export async function setCreatorContentFeatured(userId, contentId, featured) {
@@ -910,8 +936,7 @@ export async function setCreatorContentFeatured(userId, contentId, featured) {
     })
     .eq('id', creator.id)
   if (error) throw error
-  await refreshCreatorDirectory(userId, { force:true })
-  return getCreatorForUser(userId)
+  return commitCreatorWrite(userId, { ...creator, featured_content_ids:featured ? [contentId, ...withoutCurrent] : withoutCurrent, selection_updated_at:now })
 }
 
 export async function removeCreatorContent(userId, contentId) {
@@ -930,11 +955,15 @@ export async function removeCreatorContent(userId, contentId) {
       updated_at:now,
     })
     .eq('id', creator.id)
+    .then(result => result, error => ({ error }))
   // La eliminación principal ya se confirmó; una selección obsoleta se filtra
   // al leer y se corregirá en la siguiente actualización del perfil.
   if (profileError && import.meta.env?.DEV) console.warn('Creator featured selection could not be cleaned:', profileError.message)
-  await refreshCreatorDirectory(userId, { force:true })
-  return getCreatorForUser(userId)
+  return commitCreatorWrite(userId, {
+    ...creator,
+    featured_content_ids:getCreatorFeaturedContentIds(creator).filter(id => id !== contentId),
+    contents:creator.contents.filter(item => item.id !== contentId),
+  })
 }
 
 function readMetrics() {

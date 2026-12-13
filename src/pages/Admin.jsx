@@ -3705,7 +3705,7 @@ export default function Admin() {
         .select('id,verified,active,status,review_status,updated_at')
         .maybeSingle()
 
-      if (error) { toast.error(error.message || 'No se pudo actualizar el creador'); return }
+      if (error) throw error
       if (!data) { toast.error('El creador no se actualizó. Revisa los permisos RLS del administrador.'); return }
 
       setCreatorProfiles(previous => previous.map(item => item.id === creator.id ? { ...item, ...data } : item))
@@ -3717,6 +3717,10 @@ export default function Admin() {
         notes: creator.name || creator.handle || '',
       })
       toast.success(successMessage)
+    } catch (error) {
+      toast.error(error?.code === '57014'
+        ? 'El servidor está ocupado. Espera unos segundos y vuelve a intentarlo.'
+        : error?.message || 'No se pudo actualizar el creador')
     } finally {
       setCreatorActionLoading(previous => {
         const next = new Set(previous)
