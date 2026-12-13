@@ -51,6 +51,22 @@ try{
  // An unfinished weekly settlement still takes precedence over account work.
  await db.exec("INSERT INTO suizamente_private.suizamente_liga_semanas SELECT date_trunc('week',clock_timestamp() AT TIME ZONE 'Europe/Zurich')::date-7,reglas,false FROM suizamente_private.suizamente_liga_semanas ORDER BY semana DESC LIMIT 1 ON CONFLICT(semana) DO UPDATE SET cerrada=false")
  weekly=await pool.connect();await weekly.query('BEGIN;SELECT pg_advisory_xact_lock(7217840)');await assert.rejects(improvement(B,'wortli/entrar',{clave:crypto.randomUUID()},'350ms'),e=>e.code==='57014');await weekly.query('ROLLBACK');weekly.release();weekly=null;await improvement(B,'wortli/entrar',{clave:crypto.randomUUID()})
+ // A minute's background mission preparation must never queue behind a player.
+ await db.query('DELETE FROM suizamente_private.suizamente_misiones_dias WHERE jugador_id=$1',[A])
+ held=await pool.connect();await held.query('BEGIN');await held.query("SELECT pg_advisory_xact_lock(hashtextextended('suizamente:api:'||$1,0))",[A]);await held.query('SELECT 1 FROM suizamente_private.suizamente_jugadores WHERE jugador_id=$1 FOR UPDATE',[A])
+ await assert.rejects(withActor(C,c=>c.query('RESET ROLE; SELECT suizamente_private.v12_tick()'),'350ms'),e=>e.code==='57014')
+ const maintenance=await readFile('supabase/suizamente_v64_mantenimiento_sin_esperas.sql','utf8');await db.exec(maintenance);await db.exec(maintenance)
+ const tick=await withActor(C,async c=>{await c.query('RESET ROLE');return (await c.query('SELECT suizamente_private.v12_tick() result')).rows[0].result},'3s')
+ assert.equal(tick.perfilesPreparados,0,'Busy account is deferred, not waited on')
+ await held.query('ROLLBACK');held.release();held=null
+ assert.equal((await db.query('SELECT suizamente_private.v12_tick() result')).rows[0].result.perfilesPreparados,1,'Next tick prepares the deferred account')
+ weekly=await pool.connect();await weekly.query('BEGIN;SELECT pg_advisory_xact_lock(7217840)')
+ const deferred=await withActor(C,async c=>{await c.query('RESET ROLE');return(await c.query('SELECT suizamente_private.v12_tick() result')).rows[0].result},'350ms');assert.equal(deferred.perfilesPreparados,0)
+ await weekly.query('ROLLBACK');weekly.release();weekly=null
+ await db.query('DELETE FROM suizamente_private.suizamente_misiones_dias WHERE jugador_id=ANY($1::text[])',[players])
+ assert.equal((await db.query('SELECT suizamente_private.v12_tick() result')).rows[0].result.perfilesPreparados,25)
+ assert.equal((await db.query('SELECT suizamente_private.v12_tick() result')).rows[0].result.perfilesPreparados,7)
+ await assert.rejects(withActor(A,c=>c.query('SELECT suizamente_private.v12_tick()')),e=>e.code==='42501')
  await assert.rejects(withActor(A,c=>c.query('SELECT suizamente_private.v3_sincronizar($1)',[A])),e=>e.code==='42501')
  await mkdir('output/incidente-57014',{recursive:true});await writeFile('output/incidente-57014/postgres.json',JSON.stringify({postgres:'17.6',globalBlockReproduced:true,independentAccounts:true,differentAccountMs,sameAccountSerialized:true,weeklyLockPreserved:true,noUnchangedInventoryWrites:true,repairPreserved:true,oneCharge:true,privatePermissions:true,idempotentMigration:true,players:players.length,concurrentRequests:burst.length,burstMs,p95Ms},null,2));console.log('PASS PostgreSQL 17.6: original global blocking reproduced; independent account '+Math.round(differentAccountMs)+'ms; same-account/weekly locks retained; no-op stock; one charge; ACLs; repeat migration; '+players.length+' players, '+burst.length+' concurrent requests, '+burstMs+'ms total, p95 '+p95Ms+'ms')
 }catch(e){console.error(logs.slice(-4).join('\n'));throw e}finally{for(const c of [held,weekly])if(c){await c.query('ROLLBACK').catch(()=>{});c.release()}await pool?.end();await server.stop()}

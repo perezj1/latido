@@ -28,6 +28,13 @@ const methods = {
   'GET misiones/retos':'retos_permanentes','GET misiones':'misiones','POST misiones/cambiar':'cambiar_mision','GET liga':'liga','GET mapa/vuelta':'vuelta',
 }
 export function createSuizamenteHandler({ fetchImpl = fetch,modosConfig=()=>getSuizamenteConfig().juego.modos,experienciaConfig=()=>getSuizamenteConfig().juego.experiencia,mejorasConfig=()=>getSuizamenteConfig().juego.mejoras,negociosConfig=()=>getSuizamenteConfig().juego.negocios,barraCanton=()=>getSuizamenteConfig().juego.mapa.barraCanton,payments=createBusinessPayments({fetchImpl}),mysteryToday=()=>undefined } = {}) {
+  // Configuration is always fetched as anon and contains no account data.
+  // Share it briefly across cold app entries, including simultaneous visitors.
+  let configSnapshot=null,configUntil=0,configRequest=null
+  const localConfig=()=>{
+    const config=publicSuizamenteConfig(),business=negociosConfig()||{}
+    return {...config,modos:modosConfig(),experiencia:experienciaConfig(),mejoras:publicImprovementFlags(mejorasConfig(),mysteryToday()),mapa:{...config.mapa,barraCanton:barraCanton()},negocios:{...business,cobroAutomatico:!!business.cobroAutomatico&&!business.gratis}}
+  }
   return async function handler(req, res) {
     const send = (status, data) => {
       res.statusCode = status
@@ -127,7 +134,7 @@ export function createSuizamenteHandler({ fetchImpl = fetch,modosConfig=()=>getS
       if (!endpoint || !anon) return action==='config'?send(200,{...publicSuizamenteConfig(),modos:modosConfig()}):send(503, { error:'Falta configurar la conexión de Supabase' })
       const auth = req.headers.authorization
       if (auth && !/^Bearer [A-Za-z0-9._-]+$/.test(auth)) return send(401, { error:'Sesión de Latido no válida' })
-      const deadline=Date.now()+15000
+      const deadline=Date.now()+(action==='config'?2500:15000)
       const focusedRead=req.method==='GET'&&['tienda','album','amigos','nueva'].includes(action)
       const rpc=async(operation,parameters)=>{
         const rpcBody=JSON.stringify({p_action:soloMode?.action||business?.action||improvement?.action||operation,p_args:parameters,p_guest_id:session.id,p_guest_token:session.token})
@@ -145,7 +152,21 @@ export function createSuizamenteHandler({ fetchImpl = fetch,modosConfig=()=>getS
           await new Promise(resolve=>setTimeout(resolve,40*(attempt+1)+Math.floor(Math.random()*40)))
         }
       }
-      let {response,data}=await rpc(action==='girar_carta'&&body?.todas?'sobre':action,args)
+      let result
+      if(action==='config'){
+        if(configSnapshot&&configUntil>Date.now())result=configSnapshot
+        else{
+          if(!configRequest){
+            const request=rpc(action,args).then(value=>{
+              if(value.response.ok){configSnapshot=value;configUntil=Date.now()+15000}
+              return value
+            }).finally(()=>{if(configRequest===request)configRequest=null})
+            configRequest=request
+          }
+          try{result=await configRequest}catch{return send(200,localConfig())}
+        }
+      }else result=await rpc(action==='girar_carta'&&body?.todas?'sobre':action,args)
+      let {response,data}=result
       // Cards were awarded when opening. Only reveal their persisted positions,
       // in server order, over the server's short DB connection instead of making
       // the phone wait for a separate network round trip for every card.
@@ -157,7 +178,7 @@ export function createSuizamenteHandler({ fetchImpl = fetch,modosConfig=()=>getS
         }
       }
       if (!response.ok) {
-        if(action==='config')return send(200,{...publicSuizamenteConfig(),modos:modosConfig()})
+        if(action==='config')return send(200,localConfig())
         const message = String(data.message || '')
         const known = message.match(/SZV2:(400|401|402|403|404|409|429|503):(.+)/)
         if (known) return send(Number(known[1]), { error:known[2] })

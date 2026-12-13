@@ -100,6 +100,7 @@ export default function SuizamenteApp(){
   const playing=/^\/suizamente\/(partida|asalto|ataque|pregunta|pregunta-del-dia)(\/|$)/.test(location.pathname)
   const rewardScreen=/^\/suizamente\/(sobre|cofre)(\/|$)/.test(location.pathname)
   const [config,setConfig]=useState(null),[player,setPlayer]=useState(null),[ready,setReady]=useState(false),[error,setError]=useState('')
+  const [configError,setConfigError]=useState('')
   const [settings,setSettings]=useState(szSettings),[retry,setRetry]=useState(0)
   const latestSettings=useRef(settings)
   latestSettings.current=settings
@@ -128,14 +129,14 @@ export default function SuizamenteApp(){
   },[entered,ready,player?.jugador_id,playing])
   useEffect(()=>{if(entered&&ready&&player?.ajustes?.onboarding)return warmNavigationCode()},[entered,ready,player?.jugador_id,player?.ajustes?.onboarding])
   useEffect(()=>{
-    if(!entered||!ready||!player?.ajustes?.onboarding)return
+    if(!entered||!ready||!config||!player?.ajustes?.onboarding)return
     let cancelled=false,dispose
     // Prepared invitations are writes. Finish them before warming reads so their
     // normal cache invalidation cannot discard the just-loaded shop and album.
     const prepared=user&&/^\/suizamente\/?(?:$|nueva$|amigos$)/.test(window.location.pathname)?warmInvitations(user.id,config.partida.invitacionDias):Promise.resolve()
     prepared.then(()=>{if(!cancelled)dispose=warmNavigationData(player.jugador_id,window.location.pathname)})
     return()=>{cancelled=true;dispose?.()}
-  },[entered,ready,player?.jugador_id,player?.ajustes?.onboarding])
+  },[entered,ready,player?.jugador_id,player?.ajustes?.onboarding,config?.partida?.invitacionDias])
   useEffect(()=>{
     if(!entered||!ready||!user||!config||!player?.ajustes?.onboarding||!/^\/suizamente\/?(?:$|nueva$|amigos$)/.test(location.pathname))return
     const warm=()=>{if(!document.hidden)warmInvitations(user.id,config.partida.invitacionDias)}
@@ -190,10 +191,17 @@ export default function SuizamenteApp(){
   },[notices[0]?.id])
   useEffect(()=>{
     let active=true
-    szApi('config').then(data=>{if(active){configRevision.current=data.version??0;setConfig(data)}}).catch(e=>{if(active)setError(e.message)})
+    setConfigError('')
+    szApi('config').then(data=>{if(active){configRevision.current=data.version??0;setConfig(data)}}).catch(e=>{if(active)setConfigError(e.message)})
     return()=>{active=false}
   },[retry])
-  useEffect(()=>{let active=true;setCapabilities(null);if(!entered)return;szApi('capacidades').then(d=>{if(active)setCapabilities(d)}).catch(()=>{if(active)setCapabilities({admin:false})});return()=>{active=false}},[user?.id,entered,retry])
+  useEffect(()=>{
+    if(!error&&!configError)return
+    const recover=()=>setRetry(n=>n+1)
+    window.addEventListener('online',recover)
+    return()=>window.removeEventListener('online',recover)
+  },[error,configError])
+  useEffect(()=>{let active=true;setCapabilities(null);if(!entered||!ready)return;szApi('capacidades',{priority:'low'}).then(d=>{if(active)setCapabilities(d)}).catch(()=>{if(active)setCapabilities({admin:false})});return()=>{active=false}},[user?.id,entered,ready,retry])
   useEffect(()=>{
     if(authLoading)return
     let active=true
@@ -266,7 +274,7 @@ export default function SuizamenteApp(){
   return <SuizamenteContext.Provider value={{player,map,config,user,smallNotices,clearSmallNotices,pushSmallNotices,avatarUrl,avatars,latidoName:profileName,capabilities,refreshConfig,settings,reduced,savePlayer,updateSettings,signOut,setQuestionVisible,setAudioQuestionVisible}}><MomentProvider reduced={reduced} owner={player?.jugador_id}><MomentArrival enabled={!resetting&&!onboarding&&entered&&ready&&!!config&&!opening} onSettled={arrivalSettled}/>{homePushReady&&<PushPrompt key={user.id} enabled/>}<div className={'sv-root'+(admin?' sv-admin-root':'')+(showNavigation?' sv-has-nav':'')} onPointerDownCapture={warmLink} onFocusCapture={warmLink}>
     <Feedback music={ready&&!!config&&!authLoading&&backgroundMusicFor({pathname:location.pathname,onboarding,opening:opening&&onboarding,question:audioQuestionVisible})}/><InstallMetadata/>
     <InstallBanner hidden={wordScreen||onboarding||playing||rewardScreen||questionVisible&&/^\/suizamente\/(minuto|espejo)\//.test(location.pathname)||location.pathname==='/suizamente/perfil/nuevo'}/>
-    {authLoading||resetting?<Loading/>:onboarding&&config?<Suspense fallback={<Loading/>}><Onboarding/></Suspense>:!entered?<Login/>:error?<section className="sv-screen"><div className="sv-welcome"><Logo size={90}/><h1>No se pudo abrir Suizamente</h1><p role="alert">{error}</p><Button onClick={()=>setRetry(n=>n+1)}>Reintentar</Button></div></section>:!config||!ready||!player&&!profileMetaLoaded?<Loading/>:
+    {authLoading||resetting?<Loading/>:onboarding&&config?<Suspense fallback={<Loading/>}><Onboarding/></Suspense>:!entered?<Login/>:error||configError?<section className="sv-screen"><div className="sv-welcome"><Logo size={90}/><h1>No se pudo abrir Suizamente</h1><p role="alert">{error||configError}</p><Button onClick={()=>setRetry(n=>n+1)}>Reintentar</Button></div></section>:!config||!ready||!player&&!profileMetaLoaded?<Loading/>:
     <ScreenRecovery><Suspense fallback={<Loading/>}><Routes>
       <Route path="admin/*" element={<IconScope enabled={false}><AdminPanel/></IconScope>}/>
       <Route path="negocios/*" element={config.negocios?.activo===true?gate(<Businesses/>):<Navigate to="/suizamente" replace/>}/>
