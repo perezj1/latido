@@ -1,5 +1,7 @@
 -- Hiding a creator must not delete thousands of inbox rows in the same request.
 -- RLS hides their broadcast immediately; maintenance removes it in small batches.
+-- Follow this bootstrap with creator_notification_cleanup_queue.sql to avoid
+-- scanning all broadcast notifications on each maintenance run.
 BEGIN;
 SET LOCAL lock_timeout='3s';
 CREATE OR REPLACE FUNCTION public.is_notification_creator_visible(creator text) RETURNS boolean
