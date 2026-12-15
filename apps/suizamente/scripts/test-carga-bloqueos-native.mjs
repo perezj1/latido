@@ -44,6 +44,13 @@ try{
   await db.query('INSERT INTO auth.users(id) VALUES($1)',[actor]);await db.query('INSERT INTO public.profiles(id) VALUES($1)',[actor]);await api(actor,'guardar_jugador',profile('Carga'+index));await api(actor,'bienvenida')
  }
  await db.exec('DELETE FROM suizamente_private.suizamente_limites')
+ for(const name of ['65_inicio_agrupado','66_estadisticas_rapidas','67_mantenimiento_tablas','68_entrada_ligera'])await db.exec(await readFile('supabase/suizamente_v'+name+'.sql','utf8'))
+ const startupStart=performance.now()
+ const entries=await Promise.all(players.map(actor=>withActor(actor,async c=>(await c.query('SELECT public.suizamente_entrada() result')).rows[0].result)))
+ assert.ok(entries.every((entry,index)=>entry.jugador.jugador_id===players[index]),'Concurrent lightweight entries are isolated by account')
+ const startup=await Promise.all(players.map(actor=>withActor(actor,async c=>(await c.query('SELECT public.suizamente_arranque() result')).rows[0].result)))
+ assert.ok(startup.every((entry,index)=>entry.jugador.jugador_id===players[index]&&entry.lecturas.tienda&&entry.lecturas.partidas),'Concurrent Home bundles use authorized snapshots')
+ console.log('PASS native startup: '+players.length+' isolated entries and Home bundles in '+Math.round(performance.now()-startupStart)+'ms')
  const timings=[],burstStart=performance.now(),actions=['jugador','partidas','misiones','liga','tienda','album']
  const burst=await Promise.all(players.flatMap(actor=>actions.map(action=>(async()=>{const start=performance.now();const result=await api(actor,action);timings.push(performance.now()-start);return result})())))
  assert.equal(burst.length,192);assert.ok(burst.every(result=>result&&typeof result==='object'))

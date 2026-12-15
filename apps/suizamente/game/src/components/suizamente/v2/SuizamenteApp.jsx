@@ -12,8 +12,6 @@ import {warmInvitations} from '../../../lib/suizamenteInvitations'
 import {SuizamenteContext} from './Context'
 import {Brand,Button,Logo,Navigation} from './Shared'
 import {HowTo,Login,Menu,ProfileForm,Settings,Welcome} from './Account'
-import {NewGame} from './Lobby'
-import {NewGamePage} from './ModePage'
 import './suizamente.css'
 import './community.css'
 import './world.css'
@@ -31,6 +29,7 @@ import {MomentArrival} from './MomentArrival'
 import {PushPrompt} from './PushPrompt'
 import {isAbsenceNotice} from './moments'
 import {LoadingScreen} from '../../../../Loading'
+import {beginScreenLoading} from '../../../../loadingActivity'
 import {ScreenRecovery} from '../../../../Recovery'
 import {backgroundMusicFor,feedback} from '../../../lib/suizamenteFeedback'
 import {loadScreen,warmNavigationCode,warmNavigationData,warmLink} from './preload'
@@ -38,6 +37,8 @@ import {loadScreen,warmNavigationCode,warmNavigationData,warmLink} from './prelo
 // Only load a screen when its route is opened. Navigation remains mounted.
 const screen=(group,name)=>lazy(()=>loadScreen(group).then(module=>({default:module[name]})))
 const Onboarding=screen('Onboarding','Onboarding')
+const NewGame=screen('Lobby','NewGame')
+const NewGamePage=screen('ModePage','NewGamePage')
 const Home=screen('Home','Home')
 const Game=screen('Game','Game')
 const Profile=screen('Economy','Profile')
@@ -101,6 +102,7 @@ export default function SuizamenteApp(){
   const rewardScreen=/^\/suizamente\/(sobre|cofre)(\/|$)/.test(location.pathname)
   const [config,setConfig]=useState(null),[player,setPlayer]=useState(null),[ready,setReady]=useState(false),[error,setError]=useState('')
   const [configError,setConfigError]=useState('')
+  const [startupPending,setStartupPending]=useState(false)
   const [settings,setSettings]=useState(szSettings),[retry,setRetry]=useState(0)
   const latestSettings=useRef(settings)
   latestSettings.current=settings
@@ -120,29 +122,29 @@ export default function SuizamenteApp(){
   const [systemReduced,setSystemReduced]=useState(()=>matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [waiting,setWaiting]=useState(0)
   useEffect(()=>{
-    if(!entered||!player||!ready){setWaiting(0);return}
+    if(!entered||!player||!ready||startupPending){setWaiting(0);return}
     if(playing)return
     let alive=true
     const refresh=()=>{if(!document.hidden)szApi('partidas').then(d=>{if(alive)setWaiting(d.partidas.filter(m=>m.estado==='jugando'&&m.teToca&&m.rival).length)}).catch(()=>{})}
     refresh();const timer=setInterval(refresh,15000);window.addEventListener('focus',refresh)
     return()=>{alive=false;clearInterval(timer);window.removeEventListener('focus',refresh)}
-  },[entered,ready,player?.jugador_id,playing])
-  useEffect(()=>{if(entered&&ready&&player?.ajustes?.onboarding)return warmNavigationCode()},[entered,ready,player?.jugador_id,player?.ajustes?.onboarding])
+  },[entered,ready,player?.jugador_id,playing,startupPending])
+  useEffect(()=>{if(entered&&ready&&!startupPending&&player?.ajustes?.onboarding)return warmNavigationCode()},[entered,ready,player?.jugador_id,player?.ajustes?.onboarding,startupPending])
   useEffect(()=>{
-    if(!entered||!ready||!config||!player?.ajustes?.onboarding)return
+    if(!entered||!ready||!config||startupPending||!player?.ajustes?.onboarding)return
     let cancelled=false,dispose
     // Prepared invitations are writes. Finish them before warming reads so their
     // normal cache invalidation cannot discard the just-loaded shop and album.
     const prepared=user&&/^\/suizamente\/?(?:$|nueva$|amigos$)/.test(window.location.pathname)?warmInvitations(user.id,config.partida.invitacionDias):Promise.resolve()
     prepared.then(()=>{if(!cancelled)dispose=warmNavigationData(player.jugador_id,window.location.pathname)})
     return()=>{cancelled=true;dispose?.()}
-  },[entered,ready,player?.jugador_id,player?.ajustes?.onboarding,config?.partida?.invitacionDias])
+  },[entered,ready,player?.jugador_id,player?.ajustes?.onboarding,config?.partida?.invitacionDias,startupPending])
   useEffect(()=>{
-    if(!entered||!ready||!user||!config||!player?.ajustes?.onboarding||!/^\/suizamente\/?(?:$|nueva$|amigos$)/.test(location.pathname))return
+    if(!entered||!ready||!user||!config||startupPending||!player?.ajustes?.onboarding||!/^\/suizamente\/?(?:$|nueva$|amigos$)/.test(location.pathname))return
     const warm=()=>{if(!document.hidden)warmInvitations(user.id,config.partida.invitacionDias)}
     warm();window.addEventListener('focus',warm);window.addEventListener('online',warm)
     return()=>{window.removeEventListener('focus',warm);window.removeEventListener('online',warm)}
-  },[entered,ready,user?.id,!!config,player?.ajustes?.onboarding,location.pathname])
+  },[entered,ready,user?.id,!!config,player?.ajustes?.onboarding,location.pathname,startupPending])
   useEffect(()=>{const media=matchMedia('(prefers-reduced-motion: reduce)'),change=()=>setSystemReduced(media.matches);media.addEventListener('change',change);return()=>media.removeEventListener('change',change)},[])
   const configRevision=useRef(-1)
   const refreshConfig=useCallback(async()=>{const d=await szApi('config',{fresh:true});configRevision.current=d.version??0;setConfig(d)},[])
@@ -201,11 +203,11 @@ export default function SuizamenteApp(){
     window.addEventListener('online',recover)
     return()=>window.removeEventListener('online',recover)
   },[error,configError])
-  useEffect(()=>{let active=true;setCapabilities(null);if(!entered||!ready)return;szApi('capacidades',{priority:'low'}).then(d=>{if(active)setCapabilities(d)}).catch(()=>{if(active)setCapabilities({admin:false})});return()=>{active=false}},[user?.id,entered,ready,retry])
+  useEffect(()=>{let active=true;setCapabilities(null);if(!entered||!ready||startupPending)return;szApi('capacidades',{priority:'low'}).then(d=>{if(active)setCapabilities(d)}).catch(()=>{if(active)setCapabilities({admin:false})});return()=>{active=false}},[user?.id,entered,ready,retry,startupPending])
   useEffect(()=>{
     if(authLoading)return
-    let active=true
-    setReady(false);setPlayer(null);setError('')
+    let active=true,releaseStartup=()=>{}
+    setReady(false);setPlayer(null);setError('');setStartupPending(false)
     currentPlayer.current=null;setMap(null);setNotices([]);setSmallNotices(savedExperienceNotices(user?.id));setAvatars({})
     if(!entered){setReady(true);return}
     ;(async()=>{
@@ -216,10 +218,21 @@ export default function SuizamenteApp(){
           localStorage.removeItem('suizamente:jugador')
         }catch(e){if(e.status!==401)throw e}
       }
-      const data=await szApi('jugador')
-      if(active){savePlayer(data);setReady(true)}
+      const home=/^\/suizamente\/?$/.test(location.pathname)
+      if(active)setStartupPending(home)
+      const data=await szApi('entrada')
+      if(!active)return
+      savePlayer(data);setReady(true)
+      if(home&&data.jugador){
+        const release=beginScreenLoading()
+        releaseStartup=release
+        try{const refreshed=await szApi('arranque',{priority:'low'});if(active)savePlayer(refreshed)}
+        catch(e){if(active&&[401,403].includes(e.status))setError(e.message)}
+        finally{release()}
+      }
+      if(active)setStartupPending(false)
     })().catch(e=>{if(active)setError(e.message)})
-    return()=>{active=false}
+    return()=>{active=false;releaseStartup()}
   },[user?.id,entered,authLoading,retry,savePlayer])
   useEffect(()=>{
     if(!ready||!player)return
@@ -271,7 +284,7 @@ export default function SuizamenteApp(){
   const admin=location.pathname.startsWith('/suizamente/admin'),showNavigation=!wordScreen&&!resetting&&!onboarding&&entered&&!!player&&ready&&!questionVisible&&!playing&&!rewardScreen
   const activeTab=['mapa','album','tienda','amigos'].find(tab=>location.pathname.startsWith('/suizamente/'+tab))||'inicio'
   const homePushReady=entered&&ready&&!onboarding&&!opening&&arrival?.owner===user?.id&&arrival?.key===location.key&&/^\/suizamente\/?$/.test(location.pathname)&&!location.search
-  return <SuizamenteContext.Provider value={{player,map,config,user,smallNotices,clearSmallNotices,pushSmallNotices,avatarUrl,avatars,latidoName:profileName,capabilities,refreshConfig,settings,reduced,savePlayer,updateSettings,signOut,setQuestionVisible,setAudioQuestionVisible}}><MomentProvider reduced={reduced} owner={player?.jugador_id}><MomentArrival enabled={!resetting&&!onboarding&&entered&&ready&&!!config&&!opening} onSettled={arrivalSettled}/>{homePushReady&&<PushPrompt key={user.id} enabled/>}<div className={'sv-root'+(admin?' sv-admin-root':'')+(showNavigation?' sv-has-nav':'')} onPointerDownCapture={warmLink} onFocusCapture={warmLink}>
+  return <SuizamenteContext.Provider value={{player,map,config,user,startupPending,smallNotices,clearSmallNotices,pushSmallNotices,avatarUrl,avatars,latidoName:profileName,capabilities,refreshConfig,settings,reduced,savePlayer,updateSettings,signOut,setQuestionVisible,setAudioQuestionVisible}}><MomentProvider reduced={reduced} owner={player?.jugador_id}><MomentArrival enabled={!startupPending&&!resetting&&!onboarding&&entered&&ready&&!!config&&!opening} onSettled={arrivalSettled}/>{homePushReady&&<PushPrompt key={user.id} enabled/>}<div className={'sv-root'+(admin?' sv-admin-root':'')+(showNavigation?' sv-has-nav':'')} onPointerDownCapture={warmLink} onFocusCapture={warmLink}>
     <Feedback music={ready&&!!config&&!authLoading&&backgroundMusicFor({pathname:location.pathname,onboarding,opening:opening&&onboarding,question:audioQuestionVisible})}/><InstallMetadata/>
     <InstallBanner hidden={wordScreen||onboarding||playing||rewardScreen||questionVisible&&/^\/suizamente\/(minuto|espejo)\//.test(location.pathname)||location.pathname==='/suizamente/perfil/nuevo'}/>
     {authLoading||resetting?<Loading/>:onboarding&&config?<Suspense fallback={<Loading/>}><Onboarding/></Suspense>:!entered?<Login/>:error||configError?<section className="sv-screen"><div className="sv-welcome"><Logo size={90}/><h1>No se pudo abrir Suizamente</h1><p role="alert">{error||configError}</p><Button onClick={()=>setRetry(n=>n+1)}>Reintentar</Button></div></section>:!config||!ready||!player&&!profileMetaLoaded?<Loading/>:

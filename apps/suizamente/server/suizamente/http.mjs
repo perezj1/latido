@@ -10,7 +10,7 @@ const COOKIE = 'szm_invitado'
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 const methods = {
   'GET primera-vez':'primera_vez', 'POST primera-vez/respuesta':'primera_vez_responder', 'POST primera-vez/finalizar':'primera_vez_finalizar',
-  'GET jugador':'jugador', 'PUT jugador':'guardar_jugador', 'DELETE jugador':'borrar_jugador',
+  'GET jugador':'jugador', 'GET arranque':'arranque', 'GET entrada':'entrada', 'PUT jugador':'guardar_jugador', 'DELETE jugador':'borrar_jugador',
   'POST jugador/vincular':'vincular', 'POST jugador/bienvenida':'bienvenida',
   'GET inicio':'inicio', 'GET partidas':'partidas', 'POST partidas':'crear_partida',
   'GET jugadores':'jugadores', 'GET emparejamiento':'emparejamiento', 'POST invitaciones':'invitaciones',
@@ -137,9 +137,9 @@ export function createSuizamenteHandler({ fetchImpl = fetch,modosConfig=()=>getS
       const deadline=Date.now()+(action==='config'?2500:15000)
       const focusedRead=req.method==='GET'&&['tienda','album','amigos','nueva'].includes(action)
       const rpc=async(operation,parameters)=>{
-        const rpcBody=JSON.stringify({p_action:soloMode?.action||business?.action||improvement?.action||operation,p_args:parameters,p_guest_id:session.id,p_guest_token:session.token})
+        const rpcBody=JSON.stringify(['arranque','entrada'].includes(action)?{}:{p_action:soloMode?.action||business?.action||improvement?.action||operation,p_args:parameters,p_guest_id:session.id,p_guest_token:session.token})
         for(let attempt=0;;attempt++){
-          const response=await fetchImpl(endpoint + '/rest/v1/rpc/'+(action==='modos_pagina'?'suizamente_modos_pagina':soloMode?'suizamente_modos':business?'suizamente_negocios':improvement?'suizamente_mejoras':focusedRead?'suizamente_lectura':'suizamente_v2'), {
+          const response=await fetchImpl(endpoint + '/rest/v1/rpc/'+(action==='entrada'?'suizamente_entrada':action==='arranque'?'suizamente_arranque':action==='modos_pagina'?'suizamente_modos_pagina':soloMode?'suizamente_modos':business?'suizamente_negocios':improvement?'suizamente_mejoras':focusedRead?'suizamente_lectura':'suizamente_v2'), {
             method:'POST',
             headers:{ apikey:anon, Authorization:operation==='config'?'Bearer '+anon:auth || 'Bearer ' + anon, 'Content-Type':'application/json' },
             body:rpcBody,

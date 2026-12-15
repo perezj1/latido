@@ -9,14 +9,14 @@ import {notify} from '../../../lib/suizamenteNotices'
 import {flushMomentReads,pendingMomentReads,queueMomentReads} from './momentReads'
 
 const gifts=new Map()
-export function useDailyGift(){
+export function useDailyGift({fresh=true}={}){
   const {player}=useSv(),{show}=useMoment()
   return useCallback(()=>{
     const owner=player?.jugador_id
     if(!owner)return Promise.resolve()
     if(gifts.has(owner))return gifts.get(owner)
     const task=(async()=>{
-      const shop=await szApi('tienda',{fresh:true})
+      const shop=await szApi('tienda',{fresh})
       if(!shop.regaloDisponible)return
       // Claim before presenting either step; skipping the presentation cannot lose a gift.
       let result
@@ -24,11 +24,11 @@ export function useDailyGift(){
       await show(giftSteps(result,shop),{key:'regalo:'+result.jugador.actualizado_en})
     })().finally(()=>gifts.delete(owner))
     gifts.set(owner,task);return task
-  },[player?.jugador_id,show])
+  },[player?.jugador_id,show,fresh])
 }
 
 export function MomentArrival({enabled,onSettled}){
-  const {pathname}=useLocation(),{player,config}=useSv(),{show}=useMoment(),gift=useDailyGift(),running=useRef(false)
+  const {pathname}=useLocation(),{player,config}=useSv(),{show}=useMoment(),gift=useDailyGift({fresh:false}),running=useRef(false)
   useEffect(()=>{
     if(!enabled||!player)return
     const flush=()=>{flushMomentReads(player.jugador_id)}

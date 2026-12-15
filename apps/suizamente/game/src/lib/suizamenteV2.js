@@ -8,7 +8,7 @@ import {holdAppUpdate} from '../../updateSafety'
 export {cantonNames} from './suizamentePlaces'
 const pendingReads=new Map()
 const handoffs=new Map()
-const recentReads=new Map(),readTtl={'mejoras/resumen':1500,'mejoras/decorar':1500,negocios:1500,config:30000,jugador:1000,partidas:1000,emparejamiento:1000,mapa:1500,album:1500,tienda:1500,amigos:1500,perfil:3000,logros:5000,misiones:3000,liga:5000,dia:1000}
+const recentReads=new Map(),readTtl={entrada:3000,arranque:3000,'mejoras/resumen':1500,'mejoras/decorar':1500,negocios:1500,config:30000,jugador:1000,partidas:1000,emparejamiento:1000,mapa:1500,album:1500,tienda:1500,amigos:1500,perfil:3000,logros:5000,misiones:3000,liga:5000,dia:1000}
 let revision=0,handoffRevision=0,reader=null
 supabase.auth.onAuthStateChange((_event,session)=>{
  const actor=session?.user?.id||'invitado'
@@ -44,8 +44,8 @@ async function requestSzApi(path, {method='GET',body,fresh=false,priority='auto'
   // Preparing a share code cannot change balances, cards, matches or friends.
   // Do not discard already loaded tabs when these drafts are warmed in Amigos.
   const draftOnly=method==='POST'&&['invitaciones','amigos/invitaciones'].includes(path)
-  const stateWrite=method!=='GET'&&!draftOnly
-  const gameWrite=stateWrite&&path!=='novedades/leer'
+  const stateWrite=method!=='GET'&&!draftOnly&&path!=='novedades/leer'
+  const gameWrite=stateWrite
   if(gameWrite){handoffs.clear();handoffRevision++}
   if(reader!==actor||stateWrite){recentReads.clear();revision++;reader=actor}
   const key=path+'|'+actor+'|'+revision,ttl=readTtl[path]||0,startedRevision=revision,startedHandoff=handoffRevision,cached=recentReads.get(key)||handoffs.get(path+'|'+actor)
@@ -86,6 +86,14 @@ async function requestSzApi(path, {method='GET',body,fresh=false,priority='auto'
   if(current)window.dispatchEvent(new Event('suizamente:conexion-restablecida'))
   const billingView=/^negocios\/[0-9a-f-]{36}\/panel(?:\?|$)/i.test(path)?data:null
   data=withGermanPlaces(withoutFlags(data))
+  // Prime Home cards from the same authorized transaction before they mount.
+  if(current&&path==='arranque'&&data.lecturas){
+    const reads=data.lecturas;delete data.lecturas
+    for(const [resource,value] of [...Object.entries(reads),['jugador',data]]){
+      if(!['jugador','partidas','misiones','liga','dia','tienda'].includes(resource))continue
+      recentReads.set(resource+'|'+actor+'|'+revision,{until:Date.now()+3000,displayUntil:Date.now()+30000,value:structuredClone(value)})
+    }
+  }
   // Only the new, server-authorized business panel may show its invoice email.
   // Every legacy response and every public business profile keeps the old filter.
   if(billingView?.negocio?.datos?.email&&data.negocio?.datos)data.negocio.datos.email=billingView.negocio.datos.email

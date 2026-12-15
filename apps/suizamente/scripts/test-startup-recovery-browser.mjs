@@ -14,7 +14,7 @@ try{
  const gate=new Promise(resolve=>{releasePlayer=resolve})
  const configGate=new Promise(resolve=>{releaseConfig=resolve})
  await ctx.route('**/api/suizamente/config',async route=>{await configGate;await route.continue()})
- await ctx.route('**/api/suizamente/jugador',async route=>{playerRequested=true;await gate;await route.continue()})
+ await ctx.route('**/api/suizamente/{jugador,entrada,arranque}',async route=>{playerRequested=true;await gate;await route.continue()})
  await ctx.route('**/api/suizamente/capacidades',route=>{capabilities++;return route.continue()})
  let page=await ctx.newPage();const errors=[];page.on('pageerror',error=>errors.push(error.message))
  await page.goto(preview.origin+'/suizamente')
@@ -24,7 +24,7 @@ try{
  assert.deepEqual(errors,[],'A player response arriving before config never crashes invitation preloading')
  await expect(page.locator('.standalone-recovery')).toHaveCount(0)
  releaseConfig();await expect(page.locator('.sv-home-screen')).toBeVisible({timeout:20000})
- await ctx.unroute('**/api/suizamente/jugador')
+ await ctx.unroute('**/api/suizamente/{jugador,entrada,arranque}')
  await ctx.unroute('**/api/suizamente/config')
  assert.deepEqual(errors,[])
  await page.close();errors.length=0

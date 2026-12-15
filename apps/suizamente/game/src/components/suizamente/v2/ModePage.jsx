@@ -1,6 +1,6 @@
 import {Link} from 'react-router-dom'
 import {useSv} from './Context'
-import {useData} from './useData'
+import {useModePage} from './useModePage'
 import {Header,Wallet,Button,Avatar} from './Shared'
 import {Icono,Sello} from './Icono'
 import {NewGame} from './Lobby'
@@ -8,7 +8,7 @@ import {timeLeft} from '../../../lib/suizamenteV2'
 import {modeChip,modeDescription,modesPageEnabled} from '../../../lib/suizamenteModes'
 import './modePage.css'
 
-export function useModePage(){const {config}=useSv();return useData('modos/pagina',{enabled:modesPageEnabled(config),refreshMs:15000,reuseCached:true})}
+export {useModePage} from './useModePage'
 export function NewGamePage(){const {config}=useSv();return modesPageEnabled(config)?<ModePage/>:<NewGame/>}
 const badgeLabel=m=>m.globo==='!'?'Sin resolver':m.globo>0?m.globo+' '+(m.globo===1?'reto por jugar':'retos por jugar'):''
 function ModeBadge({mode}){return mode.globo?<i className="sv-mode-badge" aria-hidden="true">{mode.globo}</i>:null}

@@ -69,6 +69,18 @@ export async function lecturaCall(db,actor,action,args={}){
   return(await tx.query('SELECT public.suizamente_lectura($1,$2::jsonb) result',[action,JSON.stringify(args)])).rows[0].result
  })
 }
+export async function arranqueCall(db,actor){
+ return db.transaction(async tx=>{
+  await tx.query("SELECT set_config('test.uid',$1,true)",[actor||'']);await tx.exec('SET LOCAL ROLE '+(actor?'authenticated':'anon'))
+  return(await tx.query('SELECT public.suizamente_arranque() result')).rows[0].result
+ })
+}
+export async function entradaCall(db,actor){
+ return db.transaction(async tx=>{
+  await tx.query("SELECT set_config('test.uid',$1,true)",[actor||'']);await tx.exec('SET LOCAL ROLE '+(actor?'authenticated':'anon'))
+  return(await tx.query('SELECT public.suizamente_entrada() result')).rows[0].result
+ })
+}
 export function profile(name='Alex') {
   return {apodo:name,color:'menta',pais:'ES',canton:'ZH',anos_suiza:'1a3',ajustes:{}}
 }

@@ -5,7 +5,7 @@ import {realpathSync} from 'node:fs'
 import {readFile} from 'node:fs/promises'
 import react from '@vitejs/plugin-react'
 import {createSuizamenteHandler} from '../../server/suizamente/http.mjs'
-import {database,call,lecturaCall,profile,A,B,C} from './suizamente-v2-test-db.mjs'
+import {database,call,lecturaCall,arranqueCall,entradaCall,profile,A,B,C} from './suizamente-v2-test-db.mjs'
 import {mejorasDatabase,mejoraCall} from './mejoras-test-db.mjs'
 import {negociosDatabase,negocioCall,cobroCall} from './negocios-test-db.mjs'
 import {createBusinessPayments} from '../../server/suizamente/negocios-pagos.mjs'
@@ -22,6 +22,9 @@ export async function startSuizamentePreview(port=5265,{demo=false,host='127.0.0
   const extras=negocios?await negociosDatabase(negocios===true,mejoras,{payments:cobroAutomatico,gratis:negociosGratis}):mejoras?await mejorasDatabase(mejoras):null,db=extras?.db||await database({emparejamiento:true})
   if(modos||nuevaPartida)await installModes(db)
   if(retoques)await db.exec(await readFile('supabase/suizamente_v59_retoques_inicio.sql','utf8'))
+  await db.exec(await readFile('supabase/suizamente_v65_inicio_agrupado.sql','utf8'))
+  await db.exec(await readFile('supabase/suizamente_v66_estadisticas_rapidas.sql','utf8'))
+  await db.exec(await readFile('supabase/suizamente_v68_entrada_ligera.sql','utf8'))
   for(const [id,name] of [[A,'Alex'],[B,'Lu'],[C,'Caro']]){
     await call(db,id,'guardar_jugador',profile(name))
     await call(db,id,'bienvenida')
@@ -39,7 +42,7 @@ export async function startSuizamentePreview(port=5265,{demo=false,host='127.0.0
   process.env.SUPABASE_ANON_KEY='test-anon'
   const sqlFetch=async(_url,options)=>{
     const b=JSON.parse(options.body),actor=actorFrom(options.headers.Authorization)
-    try{return Response.json(await(_url.endsWith('/suizamente_modos_pagina')?modePageCall(db,actor):_url.endsWith('/suizamente_modos')?modoCall(db,actor,b.p_action,b.p_args):_url.endsWith('/suizamente_lectura')?lecturaCall(db,actor,b.p_action,b.p_args):_url.endsWith('/suizamente_negocios_cobros')?cobroCall(db,actor,b.p_action,b.p_args):_url.endsWith('/suizamente_negocios')?negocioCall(db,actor,b.p_action,b.p_args):_url.endsWith('/suizamente_mejoras')?mejoraCall(db,actor,b.p_action,b.p_args):call(db,actor,b.p_action,b.p_args,b.p_guest_id,b.p_guest_token)))}
+    try{return Response.json(await(_url.endsWith('/suizamente_entrada')?entradaCall(db,actor):_url.endsWith('/suizamente_arranque')?arranqueCall(db,actor):_url.endsWith('/suizamente_modos_pagina')?modePageCall(db,actor):_url.endsWith('/suizamente_modos')?modoCall(db,actor,b.p_action,b.p_args):_url.endsWith('/suizamente_lectura')?lecturaCall(db,actor,b.p_action,b.p_args):_url.endsWith('/suizamente_negocios_cobros')?cobroCall(db,actor,b.p_action,b.p_args):_url.endsWith('/suizamente_negocios')?negocioCall(db,actor,b.p_action,b.p_args):_url.endsWith('/suizamente_mejoras')?mejoraCall(db,actor,b.p_action,b.p_args):call(db,actor,b.p_action,b.p_args,b.p_guest_id,b.p_guest_token)))}
     catch(e){if(!e.message.startsWith('SZV2:'))console.error('QA SQL:',e.message,e.where||'');return Response.json({message:e.message,code:e.code},{status:400})}
   }
   const previewMejoras=structuredClone(getSuizamenteConfig().juego.mejoras)

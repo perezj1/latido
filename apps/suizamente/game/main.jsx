@@ -1,7 +1,7 @@
 import React,{lazy,Suspense} from 'react'
 import './installation'
 import {startAppUpdates} from './appUpdates'
-import {LoadingScreen} from './Loading'
+import {LoadingScreen,PageLoadingActivity} from './Loading'
 import {AppRecovery,ScreenRecovery} from './Recovery'
 import {initializeNotificationEntry} from './notificationEntry'
 import {szApi} from './src/lib/suizamenteV2'
@@ -31,9 +31,9 @@ function WarmGameData(){
   if(!authUser){warmed.current=null;return}
   if(loading||!pathname.startsWith('/suizamente')||warmed.current===authUser.id||localStorage.getItem('suizamente:invitado-con-datos'))return
   warmed.current=authUser.id
-  szApi('jugador').catch(()=>{})
+  szApi('entrada').catch(()=>{})
+  if(/^\/suizamente\/?$/.test(pathname))szApi('arranque',{priority:'low'}).catch(()=>{})
   warmDestination(pathname)
-  if(/^\/suizamente\/?$/.test(pathname))szApi('partidas').catch(()=>{})
  },[authUser?.id,loading,pathname])
  return null
 }
@@ -48,7 +48,7 @@ function Callback(){
 function Return(){const [params]=useSearchParams();return <Navigate replace to={nextPath('?next='+encodeURIComponent(params.get('next')||'/suizamente'))}/>}
 function ExternalLegal({path}){React.useEffect(()=>location.replace('https://www.latido.ch'+path),[path]);return <Loading/>}
 function PushSync(){const {authUser}=useAuth();React.useEffect(()=>{if(authUser)import('./src/lib/pushNotifications').then(p=>p.syncExistingPushRegistration({user:authUser,settings:p.loadPushSettings(),userCanton:authUser.user_metadata?.canton})).catch(()=>{})},[authUser?.id]);return null}
-function App(){return <AuthProvider><EntryProvider><BrowserRouter><GameNavigationProvider><WarmGameData/><PushSync/><ScreenRecovery><Suspense fallback={<Loading/>}><Routes>
+function App(){return <AuthProvider><EntryProvider><BrowserRouter><GameNavigationProvider><PageLoadingActivity/><WarmGameData/><PushSync/><ScreenRecovery><Suspense fallback={<Loading/>}><Routes>
  <Route path="/suizamente/*" element={<Game/>}/>
  <Route path="/auth" element={<Account/>}/><Route path="/cuenta" element={<Account/>}/>
  <Route path="/auth/callback" element={<Callback/>}/><Route path="/auth/onboarding" element={<Return/>}/>

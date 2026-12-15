@@ -8,6 +8,13 @@ html,body,#root{margin:0;min-height:100%;width:100%}
 .sv-loading-preview{display:flex;flex-direction:column;gap:16px;width:min(100%,340px)}.sv-loading-preview>.sv-skeleton{height:160px;border-radius:26px}.sv-loading-bar{display:block;height:14px;min-height:14px;width:100%}.sv-loading-bar.short{width:65%}
 .sv-loading-cards{display:flex;flex-direction:column;gap:12px;width:100%}.sv-loading-card{display:flex;align-items:center;gap:14px;padding:18px 16px;border-radius:22px;background:#F4F7FB}.sv-loading-avatar{display:block;flex:none;width:48px;height:48px;border-radius:50%}.sv-loading-card>div{display:flex;flex-direction:column;gap:12px;flex:1;min-width:0}
 .sv-avatar-loading{position:absolute;inset:0;border-radius:inherit;pointer-events:none}.sv-avatar>img.sv-image-pending{opacity:0}.sv-avatar>img.sv-image-ready{opacity:1;transition:opacity .2s ease}
+.sv-progress{position:relative;display:block;overflow:hidden;flex:none;width:min(100%,340px);height:8px;min-height:8px;border-radius:999px;background:#DCE9F2}
+.sv-progress>span{display:block;width:40%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#03AA98,#4A76EF);animation:sv-progress-travel 1.1s ease-in-out infinite;will-change:transform}
+@keyframes sv-progress-travel{from{transform:translateX(-105%)}to{transform:translateX(355%)}}
+.sv-page-progress{position:fixed;z-index:6000;top:env(safe-area-inset-top,0px);left:0;width:100%;pointer-events:none}.sv-page-progress>.sv-progress{width:100%;height:4px;min-height:4px;border-radius:0}
+.sv-skeleton[role=status]>.sv-progress{margin:24px auto;z-index:1}.sv-loading-cards>.sv-progress{align-self:center}
+@media(prefers-reduced-motion:reduce){.sv-progress>span{animation:none;transform:none;width:100%;opacity:.7}}
+html[data-suizamente-reduced=true] .sv-progress>span{animation:none;transform:none;width:100%;opacity:.7}
 .standalone-recovery{gap:18px}.standalone-recovery h1{font-size:22px;color:inherit;margin:0}.standalone-recovery p{max-width:320px;margin:0}.standalone-recovery button,.standalone-recovery a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border:0;border-radius:999px;font:700 16px Poppins,system-ui,sans-serif;text-decoration:none}.standalone-recovery button{background:#4A76EF;color:#FFF}.standalone-recovery a{color:inherit}.standalone-recovery :focus-visible{outline:3px solid #24BFE2;outline-offset:4px}
 html[data-suizamente-theme=oscura] .standalone-recovery{background:#0D1118;color:#B5BFCD}
 .sv-world-map>.sv-map-loading{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none}.sv-world-map>.sv-map-loading+svg{z-index:1}

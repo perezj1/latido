@@ -2,12 +2,12 @@ import {szApi,peekSzData} from '../../../lib/suizamenteV2'
 
 // Share imports with React.lazy. No administration, 3D engine or private questions
 // are downloaded speculatively; data warming is limited to read-only tab summaries.
-const loaders={Home:()=>import('./Home'),Onboarding:()=>import('./Onboarding'),Game:()=>import('./Game'),Economy:()=>import('./Economy'),Rewards:()=>import('./Rewards'),MapPage3D:()=>import('./MapPage3D'),Raid:()=>import('./Raid'),Community:()=>import('./Community'),Admin:()=>import('./Admin'),VictoryAttack:()=>import('./VictoryAttack')},modules=new Map()
+const loaders={Home:()=>import('./Home'),Onboarding:()=>import('./Onboarding'),Lobby:()=>import('./Lobby'),ModePage:()=>import('./ModePage'),Game:()=>import('./Game'),Economy:()=>import('./Economy'),Rewards:()=>import('./Rewards'),MapPage3D:()=>import('./MapPage3D'),Raid:()=>import('./Raid'),Community:()=>import('./Community'),Admin:()=>import('./Admin'),VictoryAttack:()=>import('./VictoryAttack')},modules=new Map()
 export function loadScreen(group){
  if(!modules.has(group))modules.set(group,loaders[group]().catch(error=>{modules.delete(group);throw error}))
  return modules.get(group)
 }
-const destinations={album:['Rewards','album'],tienda:['Economy','tienda'],amigos:['Community','amigos'],perfil:['Economy','perfil'],mapa:['MapPage3D','mapa'],nueva:[null,'nueva']}
+const destinations={album:['Rewards','album'],tienda:['Economy','tienda'],amigos:['Community','amigos'],perfil:['Economy','perfil'],mapa:['MapPage3D','mapa'],nueva:['ModePage','nueva']}
 export function warmDestination(path,{data=true}={}){
  if(typeof path!=='string')return
  const name=path.replace(/^\/suizamente\/?/,'').split(/[/?#]/)[0],target=destinations[name]
@@ -18,7 +18,7 @@ export function warmDestination(path,{data=true}={}){
 export function warmNavigationCode(){
  if(navigator.connection?.saveData||/^(slow-)?2g$/.test(navigator.connection?.effectiveType||''))return()=>{}
  let cancelled=false,timer,idle,index=0,running=0,scheduled=false
- const groups=['Game','Rewards','Economy','Community','MapPage3D']
+ const groups=['Game','Rewards','Economy','Community']
  const schedule=()=>{if(cancelled||scheduled||index===groups.length||document.hidden)return;scheduled=true;if(window.requestIdleCallback)idle=window.requestIdleCallback(next,{timeout:1000});else timer=setTimeout(next,50)}
  const next=()=>{scheduled=false;if(cancelled||document.hidden)return;while(running<2&&index<groups.length){running++;loadScreen(groups[index++]).catch(()=>{}).finally(()=>{running--;schedule()})}}
  schedule()
