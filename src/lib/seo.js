@@ -102,9 +102,9 @@ const ROUTE_SEO = [
   {
     path:'/navidad',
     robots:'noindex, nofollow',
-    title:'Estas fiestas, nadie solo | Latido × Road to Swiss',
-    description:'¿Pasas Navidad en Suiza? Encuentra compañía hispanohablante en tu cantón y comparte planes por WhatsApp. Una iniciativa de Road to Swiss con Latido, sin registro.',
-    socialDescription:'Lejos de casa. Cerca de alguien. Encuentra tu cantón y comparte estas fiestas en Suiza. Gratis y sin registro en Latido. Latido × Road to Swiss.',
+    title:'Estas fiestas, nadie solo | aridondetoque × Road to Swiss × Latido.ch',
+    description:'Un proyecto de aridondetoque, Road to Swiss y Latido.ch para toda la comunidad hispanohablante en Suiza. Seis grupos de WhatsApp por zonas. Gratis y sin registro.',
+    socialDescription:'Cualquier persona hispanohablante en Suiza puede participar. Seis grupos para compartir estas fiestas. aridondetoque × Road to Swiss × Latido.ch. Gratis y sin registro.',
     image:'/navidad/og-navidad-postal.jpg',
   },
   {
@@ -973,11 +973,11 @@ export function getEnhancedStructuredData(seo = DEFAULT_SEO) {
 export function getSeoSnapshot(seo = DEFAULT_SEO) {
   if (seo.path === '/navidad') {
     return {
-      eyebrow:'Latido × Road to Swiss · Navidad y Año Nuevo 2026–2027',
+      eyebrow:'aridondetoque × Road to Swiss × Latido.ch · Navidad y Año Nuevo 2026–2027',
       title:'Estas fiestas, nadie solo.',
       description:seo.description,
-      body:'Gracias a Road to Swiss por la idea de este proyecto y por contar con nosotros para llevarlo a cabo.',
-      facts:['Acceso público y gratuito, sin registro en Latido.', 'Busca entre los 26 cantones de Suiza.', 'Los grupos de WhatsApp se activan cuando estén disponibles sus enlaces.'],
+      body:'Un proyecto de aridondetoque, Road to Swiss y Latido.ch para toda la comunidad hispanohablante en Suiza.',
+      facts:['Cualquier persona hispanohablante en Suiza puede participar. Gratis y sin registro.', 'Busca tu cantón o ciudad para encontrar uno de los seis grupos regionales.', 'Los 26 cantones están cubiertos por los grupos de WhatsApp.'],
       links:[{ label:'Encontrar mi cantón', href:'/navidad#cantones' }],
     }
   }

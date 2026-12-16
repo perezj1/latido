@@ -1,4 +1,4 @@
-import { CHRISTMAS_CANTONS, searchChristmasCantons, getChristmasWhatsappUrl } from '../../lib/navidad.js'
+import { CHRISTMAS_CANTONS, getChristmasGroup, searchChristmasGroups, getChristmasWhatsappUrl } from '../../lib/navidad.js'
 import { buildChristmasMap, ChristmasMapLights } from './mapa-navideno.js'
 import { openCookieSettings } from '../../lib/cookieConsent.js'
 import { createScenes } from './escenas.js'
@@ -38,7 +38,7 @@ const FAQ = [
   ['¿Necesito registrarme?', 'No. Esta iniciativa está abierta a todas las personas hispanohablantes que pasen las fiestas en Suiza. No necesitas registrarte, ser miembro de una comunidad ni seguir ninguna cuenta en redes sociales.'],
   ['¿Puedo participar aunque no esté completamente solo o sola?', 'Claro. Puedes venir si estás lejos de tu familia, si te apetece conocer gente o si quieres compartir tus fiestas con alguien. También son bienvenidas las parejas y familias que quieran sumar compañía.'],
   ['¿Qué vamos a hacer en los grupos?', 'La idea es conocernos y proponer planes cerca: un café, un paseo, una cena compartida o una quedada en Navidad o Año Nuevo. Los planes y sus posibles gastos se acuerdan entre las personas del grupo; no hay un encuentro confirmado por el hecho de unirte.'],
-  ['¿Por qué mi cantón aparece en preparación?', 'Estamos preparando los grupos con Road to Swiss. Cuando el enlace de tu cantón esté disponible, aquí aparecerá el botón para entrar en WhatsApp. Puedes guardar esta página y volver a consultarla.'],
+  ['¿Por qué hay seis grupos y 26 cantones?', 'Agrupamos los cantones por zonas para que sea más fácil encontrar compañía cerca. Busca tu cantón o ciudad para ver qué grupo te corresponde, o elige directamente una de las seis zonas. Cualquier persona hispanohablante en Suiza puede participar.'],
   ['¿Y si vivo cerca de otro cantón?', 'Elige el cantón en el que te resulte más fácil encontrarte con otras personas. No tiene que ser necesariamente el de tu domicilio.'],
 ]
 const PARTNER_EMAIL = 'info@latido.ch'
@@ -104,15 +104,20 @@ class Snow {
   }
 }
 
-/* ================= Gracias: frase que se ilumina ================= */
+/* ================= Proyecto: frase que se ilumina ================= */
 const quote = $('#quote')
 ;(function splitQuote() {
-  const parts = []
-  for (const node of [...quote.childNodes]) {
-    if (node.nodeType === 3) node.textContent.split(/(\s+)/).forEach(t => parts.push(t.trim() ? `<span class="w">${esc(t)}</span>` : t))
-    else parts.push(`<span class="w ${node.className}">${esc(node.textContent)}</span>`)
+  const walker = document.createTreeWalker(quote, NodeFilter.SHOW_TEXT), nodes = []
+  while (walker.nextNode()) nodes.push(walker.currentNode)
+  for (const node of nodes) {
+    const parts = document.createDocumentFragment()
+    node.textContent.split(/(\s+)/).forEach(text => {
+      if (!text.trim()) { parts.append(document.createTextNode(text)); return }
+      const word = document.createElement('span')
+      word.className = 'w'; word.textContent = text; parts.append(word)
+    })
+    node.replaceWith(parts)
   }
-  quote.innerHTML = parts.join('')
 })()
 const qWords = [...quote.querySelectorAll('.w')], duo = $('#duo'), steps = $('#steps')
 
@@ -162,41 +167,44 @@ function renderPanel(animate) {
   if (!selected) {
     panel.replaceChildren()
   } else {
-    const url = getChristmasWhatsappUrl(selected.code)
-    panel.innerHTML = `<span class="st">${stampSvg(selected.code)}</span><span class="pill${url ? ' ready' : ''}">${url ? 'Grupo disponible' : 'En preparación'}</span><h3>Estas fiestas en <em>${esc(selected.name)}</em></h3><p>${url ? 'Tu próximo «hola» está a un clic. Entra, preséntate y empieza a compartir planes.' : `Estamos preparando el grupo de ${esc(selected.name)} con Road to Swiss. Vuelve a esta página para consultar cuándo esté disponible.`}</p><small>Al unirte a un grupo de WhatsApp, tu número será visible para sus participantes.</small>`
+    const url = getChristmasWhatsappUrl(selected.id)
+    const cantons = selected.cantons.map(code => CHRISTMAS_CANTONS.find(c => c.code === code).name).join(', ')
+    panel.innerHTML = `<span class="st">${stampSvg(selected.code)}</span><span class="pill${url ? ' ready' : ''}">${url ? 'Grupo disponible' : 'En preparación'}</span><h3>Estas fiestas en <em>${esc(selected.name)}</em></h3><p class="group-coverage">${selected.cantons.length > 1 ? 'Cantones de esta zona: ' : 'Cantón: '}${esc(cantons)}.</p><p>${url ? 'Tu próximo «hola» está a un clic. Cualquier persona hispanohablante en Suiza puede participar. Entra, preséntate y comparte un plan.' : 'Estamos preparando el grupo de esta zona. Vuelve a consultar esta página.'}</p><small>Al unirte a un grupo de WhatsApp, tu número será visible para sus participantes.</small>`
       + (url ? `<a class="btn btn-wa" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Entrar en WhatsApp</a>` : `<button type="button" class="btn btn-off" disabled>Grupo en preparación</button><span class="soon">El enlace estará disponible aquí.</span>`)
   }
   mapLights.resize()
   if (selected && animate && !reduce) { panel.classList.remove('panel-in'); void panel.offsetWidth; panel.classList.add('panel-in') }
 }
 function render() {
-  const matches = searchChristmasCantons(q.value)
-  const signature = matches.map(c => c.code).join('|')
+  const matches = searchChristmasGroups(q.value)
+  const signature = matches.map(c => c.id).join('|')
   if (signature !== lastOptions) {
-    sel.innerHTML = '<option value="">Elige tu cantón</option>' + matches.map(c => `<option value="${c.code}">${esc(c.name)} · ${c.code}</option>`).join('')
+    sel.innerHTML = '<option value="">Elige tu zona</option>' + matches.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')
     lastOptions = signature
   }
   sel.disabled = matches.length === 0
-  sel.value = matches.some(c => c.code === selected?.code) ? selected.code : ''
+  sel.value = matches.some(c => c.id === selected?.id) ? selected.id : ''
   empty.hidden = matches.length !== 0
   qClear.hidden = !q.value
   status.textContent = q.value.trim()
-    ? `${matches.length} ${matches.length === 1 ? 'cantón encontrado' : 'cantones encontrados'}`
-    : '26 cantones disponibles en el selector.'
+    ? `${matches.length} ${matches.length === 1 ? 'grupo encontrado' : 'grupos encontrados'}`
+    : '6 grupos regionales para los 26 cantones de Suiza.'
   mapEl.classList.toggle('has-selection', Boolean(selected))
-  mapEl.setAttribute('aria-label', selected ? `Mapa navideño de Suiza. Cantón destacado: ${selected.name}.` : 'Mapa navideño de Suiza')
+  mapEl.setAttribute('aria-label', selected ? `Mapa navideño de Suiza. Zona destacada: ${selected.name}.` : 'Mapa navideño de Suiza')
   regions.forEach(region => {
-    region.classList.toggle('is-selected', region.dataset.code === selected?.code)
-    region.classList.toggle('is-muted', Boolean(selected && region.dataset.code !== selected.code))
+    const chosen = Boolean(selected?.cantons.includes(region.dataset.code))
+    region.classList.toggle('is-selected', chosen)
+    region.classList.toggle('is-muted', Boolean(selected && !chosen))
   })
-  mapLights.focus(selected?.code)
+  mapLights.focus(selected?.code, selected?.cantons)
 }
 function selectCanton(code, { scroll = false } = {}) {
-  const c = CHRISTMAS_CANTONS.find(x => x.code === (code || '').toUpperCase()) || null
-  const changed = c?.code !== selected?.code
+  const c = getChristmasGroup(code)
+  const changed = c?.id !== selected?.id
   selected = c
   const url = new URL(location.href)
-  if (c) url.searchParams.set('canton', c.code); else url.searchParams.delete('canton')
+  url.searchParams.delete('canton')
+  if (c) url.searchParams.set('grupo', c.id); else url.searchParams.delete('grupo')
   onNavigate(url.pathname + url.search + url.hash)
   render(); if (changed) renderPanel(true)
   if (scroll && c) requestAnimationFrame(() => {
@@ -233,7 +241,7 @@ const shareBtn = $('#share-btn'), shareStatus = $('#share-status')
 listen(shareBtn, 'click', async () => {
   shareStatus.textContent = ''
   if (navigator.share) {
-    try { await navigator.share({ title: 'Estas fiestas, nadie solo · Latido × Road to Swiss', text: '¿Pasas las fiestas en Suiza? Encuentra compañía en tu cantón. Sin registro.', url: SHARE_URL }); return }
+    try { await navigator.share({ title: 'Estas fiestas, nadie solo · aridondetoque × Road to Swiss × Latido.ch', text: 'Para toda la comunidad hispanohablante en Suiza. Encuentra tu grupo y comparte estas fiestas. Gratis y sin registro.', url: SHARE_URL }); return }
     catch (err) { if (err.name === 'AbortError') return }
   }
   try { await navigator.clipboard.writeText(SHARE_URL); shareStatus.textContent = 'Enlace copiado. Compártelo con quien pueda necesitarlo.' }
@@ -246,7 +254,11 @@ listen(shareBtn, 'click', async () => {
 /* ================= Arranque ================= */
 const snows = reduce ? [] : [new Snow($('#snow-hero'), .5), new Snow($('#snow-share'), .45)]
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { snows.forEach(s => s.resize()); mapLights.resize(); dirty = true }, 120) })
-selected = CHRISTMAS_CANTONS.find(x => x.code === (new URLSearchParams(location.search).get('canton') || '').toUpperCase()) || null
+function selectedFromLocation() {
+  const params = new URLSearchParams(window.location.search)
+  return getChristmasGroup(params.get('grupo') || params.get('canton') || '')
+}
+selected = selectedFromLocation()
 renderPanel(false); render()
 requestAnimationFrame(frame)
 const go = () => root.classList.add('is-loaded')
@@ -255,7 +267,7 @@ Promise.race([document.fonts?.ready || Promise.resolve(), new Promise(r => setTi
 
   return {
     syncLocation() {
-      selected = CHRISTMAS_CANTONS.find(c => c.code === (new URLSearchParams(window.location.search).get('canton') || '').toUpperCase()) || null
+      selected = selectedFromLocation()
       renderPanel(false); render()
     },
     destroy() {

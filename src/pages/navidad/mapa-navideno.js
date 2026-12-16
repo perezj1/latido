@@ -146,6 +146,7 @@ export class ChristmasMapLights {
     this.glow = sprite(64, [[0, 'rgba(255,214,140,.95)'], [.25, 'rgba(255,190,100,.45)'], [1, 'rgba(255,170,80,0)']])
     this.flake = sprite(32, [[0, 'rgba(255,255,255,1)'], [.35, 'rgba(255,255,255,.8)'], [1, 'rgba(255,255,255,0)']])
     this.focusCode = null; this.prevCode = null; this.focusAt = -1e9
+    this.focusCodes = []; this.prevCodes = []
     this.started = false; this.t0 = 0; this.visible = false; this.running = false; this.sparks = []; this.meteor = null; this.nextMeteor = 4000
     this.resize()
     new IntersectionObserver(([e]) => {
@@ -180,19 +181,23 @@ export class ChristmasMapLights {
     }
     this.stars = stars
     this.flakes = Array.from({ length: Math.round(Math.min(70, this.w * this.h / 7000)) }, () => this.makeFlake(true))
-    this.halo = { all: this.renderHalo(null), one: this.focusCode ? this.renderHalo(this.focusCode) : null }
+    this.halo = { all: this.renderHalo(null), one: this.focusCode ? this.renderHalo(this.focusCodes) : null }
     if (this.reduce && this.started) this.draw(1e9)
   }
 
-  renderHalo(code) {
+  renderHalo(selection) {
     const c = document.createElement('canvas'); c.width = this.c.width; c.height = this.c.height
-    const g = c.getContext('2d'), codes = code ? [code] : Object.keys(this.paths)
+    const g = c.getContext('2d'), codes = selection || Object.keys(this.paths)
     g.setTransform(this.dpr * this.k, 0, 0, this.dpr * this.k, this.dpr * this.ox, this.dpr * this.oy)
-    if (code) { const [cx, cy] = this.cantons[code].center; g.translate(cx, cy - 3); g.scale(1.06, 1.06); g.translate(-cx, -cy) }
-    g.shadowColor = 'rgba(255,196,110,1)'; g.shadowBlur = (code ? 16 : 22) * this.dpr; g.fillStyle = 'rgba(255,210,140,1)'
-    codes.forEach(k => g.fill(this.paths[k])); codes.forEach(k => g.fill(this.paths[k]))
+    const fill = code => {
+      g.save()
+      if (selection) { const [cx, cy] = this.cantons[code].center; g.translate(cx, cy - 3); g.scale(1.06, 1.06); g.translate(-cx, -cy) }
+      g.fill(this.paths[code]); g.restore()
+    }
+    g.shadowColor = 'rgba(255,196,110,1)'; g.shadowBlur = (selection ? 16 : 22) * this.dpr; g.fillStyle = 'rgba(255,210,140,1)'
+    codes.forEach(fill); codes.forEach(fill)
     g.shadowBlur = 0; g.globalCompositeOperation = 'destination-out'
-    codes.forEach(k => g.fill(this.paths[k]))
+    codes.forEach(fill)
     return c
   }
 
@@ -201,13 +206,14 @@ export class ChristmasMapLights {
     return { x: Math.random() * this.w, y: init ? Math.random() * this.h : -8, z, r: .5 + z * 1.9, vy: .12 + z * .5, ph: Math.random() * 6.28, a: .3 + z * .5 }
   }
 
-  focus(code) {
+  focus(code, codes = code ? [code] : []) {
     code = code || null
-    if (code === this.focusCode) return
+    if (code === this.focusCode && codes.join() === this.focusCodes.join()) return
     const regions = this.svg.querySelector('.xmas-map-regions')
-    if (code && regions) { const el = regions.querySelector(`[data-code="${code}"]`); if (el) regions.appendChild(el) } // encima de sus vecinos
+    if (regions) codes.forEach(k => { const el = regions.querySelector(`[data-code="${k}"]`); if (el) regions.appendChild(el) }) // encima de sus vecinos
     this.prevCode = this.focusCode; this.focusCode = code; this.focusAt = performance.now()
-    this.halo.prev = this.halo.one; this.halo.one = code ? this.renderHalo(code) : null
+    this.prevCodes = this.focusCodes; this.focusCodes = codes
+    this.halo.prev = this.halo.one; this.halo.one = code ? this.renderHalo(codes) : null
     this.sparks = []
     if (this.reduce) this.draw(1e9); else this.loop()
   }
@@ -289,7 +295,8 @@ export class ChristmasMapLights {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     // Mientras el cantón sube o baja se lee su transformación; después se guarda y no se vuelve a leer
     if (since < 900 || !this.lifts || this.lifts.code !== this.focusCode) {
-      this.lifts = { code: this.focusCode, [this.focusCode]: this.liftOf(this.focusCode), [this.prevCode]: since < 900 ? this.liftOf(this.prevCode) : null }
+      const codes = new Set([...this.focusCodes, ...this.prevCodes])
+      this.lifts = { code: this.focusCode, ...Object.fromEntries([...codes].map(code => [code, this.focusCodes.includes(code) || since < 900 ? this.liftOf(code) : null])) }
     }
     const lifts = this.lifts
     const place = (l) => {
@@ -302,7 +309,7 @@ export class ChristmasMapLights {
     for (const l of this.lights) {
       const on = this.reduce ? 1 : smooth(l.on, l.on + .6, t / 1000)
       if (on <= 0) continue
-      const chosen = this.focusCode === l.code, muted = this.focusCode && !chosen
+      const chosen = this.focusCodes.includes(l.code), muted = this.focusCode && !chosen
       const back = .22 + .78 * mixIn
       const fade = muted ? 1 - .78 * mixIn : chosen ? (this.prevCode ? back : 1) : (this.prevCode && !this.focusCode ? back : 1)
       let tw = this.reduce ? .85 : .7 + .3 * Math.sin(now * l.sp + l.ph)

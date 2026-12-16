@@ -1,4 +1,4 @@
-# Navidad · Latido × Road to Swiss
+# Navidad · aridondetoque × Road to Swiss × Latido.ch
 
 Página pública: `/navidad` (también admite `/navidad/`). No requiere cuenta,
 instalación ni completar el perfil de Latido. La campaña es Navidad y Año Nuevo
@@ -27,10 +27,10 @@ encendida en cada pueblo y edificios en las ciudades. El relieve viene ya calcul
 en `src/pages/navidad/mapa-relieve.js`, que genera `node scripts/generar-mapa-navideno.mjs`;
 para cambiarlo, edita el script y vuelve a ejecutarlo. Encima del SVG, un canvas
 (`#map-fx`) hace que las luces titilen y pinta estrellas, una estrella fugaz, nieve
-y el halo dorado. Sin cantón elegido, toda Suiza brilla con su halo. Al elegir uno,
-el cantón sube, se ilumina con borde y halo dorados y una estrella en su capital,
+y el halo dorado. Sin zona elegida, toda Suiza brilla con su halo. Al elegir una,
+sus cantones suben, se iluminan con borde y halo dorados y una estrella en la capital principal,
 y los demás quedan en penumbra. Los cantones entran de oeste a este la primera vez
-que se ve el mapa. El selector elige el cantón; la búsqueda filtra sus opciones;
+que se ve el mapa. El selector elige la zona; la búsqueda filtra sus opciones;
 el mapa no recibe clics y no hay una segunda lista de tarjetas de cantón.
 Los botones de acción muestran solo texto y los campos usan un único foco dorado.
 Se han retirado las copias
@@ -38,16 +38,28 @@ públicas de la plantilla y del mapa del diseño anterior, que no utilizaba la p
 
 ## Activar los grupos
 
-En `src/lib/navidad.js`, completar `CHRISTMAS_WHATSAPP_LINKS` con el enlace de
-invitación `https://chat.whatsapp.com/...` del cantón correspondiente. Un valor
-vacío o inválido mantiene el estado «En preparación» sin enlace de salida.
-No hace falta cambiar la página ni crear registros en Supabase.
+En `src/lib/navidad.js`, `CHRISTMAS_GROUPS` agrupa los 26 cantones en seis zonas,
+y `CHRISTMAS_WHATSAPP_LINKS` configura una única invitación por grupo:
 
-Cada entrada tiene las siglas oficiales de su cantón. Por ejemplo, ZH es Zúrich,
-GE es Ginebra, VD es Vaud (Lausana) y LU es Lucerna. Después de añadir enlaces,
-compilar y desplegar la web para publicarlos.
+| Grupo | Cantones |
+| --- | --- |
+| Zúrich y este | ZH, AG, AI, AR, GL, GR, SG, SH, TG |
+| Tesino | TI |
+| Ginebra | GE |
+| Vaud y Valais | VD, VS, FR, NE |
+| Berna y Basilea | BE, BL, BS, JU, SO |
+| Lucerna y centro | LU, NW, OW, SZ, UR, ZG |
 
-Se puede compartir una selección con `/navidad?canton=ZH`. El botón de compartir
+El selector muestra seis zonas; la búsqueda acepta sus nombres, los 26 cantones y
+sus ciudades. Al elegir una zona se destacan todos sus cantones en el mapa.
+El panel del grupo solo aparece con una selección. Cualquier persona
+hispanohablante en Suiza puede participar, gratis y sin registro. Los créditos
+nombran a aridondetoque (con enlace a Instagram), Road to Swiss y Latido.ch.
+Un enlace vacío o inválido conserva el estado «En preparación» sin salida.
+No se crean registros en Supabase ni se participa automáticamente en los grupos.
+
+Se puede compartir una zona con `/navidad?grupo=zurich-este`. Los enlaces anteriores
+como `/navidad?canton=ZH` siguen abriendo el grupo de esa zona. El botón de compartir
 envía la página general, utiliza el menú nativo cuando está disponible y ofrece
 copia al portapapeles o un campo seleccionable como alternativa.
 
@@ -59,5 +71,5 @@ copia al portapapeles o un campo seleccionable como alternativa.
 
 La compilación genera `dist/navidad/index.html` con metadatos y contenido para
 buscadores. Vercel sirve ese archivo para la URL pública y su variante con barra.
-Los enlaces individuales se activan al recibirlos; no hay encuentros confirmados
+Las seis invitaciones están activas; no hay encuentros confirmados
 ni inscripciones guardadas en esta página.

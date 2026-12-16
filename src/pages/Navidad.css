@@ -117,7 +117,9 @@ html:has(.xmas-page){-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-
 
 /* ---------- gracias ---------- */
 .xmas-page .thanks{text-align:center}
-.xmas-page .duo{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,22px)}
+.xmas-page .duo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(12px,2vw,22px)}
+.xmas-page .duo-ari{font-size:16px;font-weight:600;overflow-wrap:anywhere}
+.xmas-page .duo-cross{color:var(--muted)}
 .xmas-page .duo-lat{display:flex;align-items:center;gap:8px;font-weight:800;font-size:26px;letter-spacing:-.045em;color:#2563eb}
 .xmas-page .duo-lat img{width:30px;height:30px}
 .xmas-page .duo-rts{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.12em;line-height:1.25;text-align:left}
@@ -165,6 +167,7 @@ html:has(.xmas-page){-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-
 .xmas-page .panel h3 em{font-style:italic}
 .xmas-page .panel p{color:var(--muted)}
 .xmas-page .panel small{font-size:13px;color:var(--muted)}
+.xmas-page .panel .group-coverage{font-size:14px}
 .xmas-page .panel .btn{margin-top:auto}
 .xmas-page .panel .soon{font-size:13px;color:var(--muted)}
 .xmas-page .panel-in{animation:xmas-panelIn .7s var(--out)}

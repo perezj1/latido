@@ -1,10 +1,21 @@
-// Añadir aquí los enlaces de invitación que facilite Road to Swiss.
-// Un enlace vacío mantiene el grupo visible, con el estado «En preparación».
+// Seis grupos regionales para los 26 cantones; cada invitación se configura una sola vez.
 export const CHRISTMAS_WHATSAPP_LINKS = {
-  AG: '', AI: '', AR: '', BE: '', BL: '', BS: '', FR: '', GE: '', GL: '',
-  GR: '', JU: '', LU: '', NE: '', NW: '', OW: '', SG: '', SH: '', SO: '',
-  SZ: '', TG: '', TI: '', UR: '', VD: '', VS: '', ZG: '', ZH: '',
+  'zurich-este': 'https://chat.whatsapp.com/JB6Yn6HoloG0lE5xBFTECW?s=cl&p=i&iam=2',
+  tesino: 'https://chat.whatsapp.com/JvnYw6JJQYgJNKuBuB7Qwh?s=cl&p=i&iam=2',
+  ginebra: 'https://chat.whatsapp.com/I2Vdv3hbXG1Dx3nlzM6ezv?s=cl&p=i&iam=2',
+  'vaud-valais': 'https://chat.whatsapp.com/KuNKev4jZcaIW8hHseabp1?s=cl&p=i&iam=2',
+  'berna-basilea': 'https://chat.whatsapp.com/Di2H2uYYKku2MnGgPTJbl4?s=cl&p=i&iam=2',
+  'lucerna-centro': 'https://chat.whatsapp.com/CmE8Drx4iMKEufOy7TrGjm?s=cl&p=i&iam=2',
 }
+
+export const CHRISTMAS_GROUPS = [
+  { id:'zurich-este', code:'ZH', name:'Zúrich y este', cantons:['ZH', 'AG', 'AI', 'AR', 'GL', 'GR', 'SG', 'SH', 'TG'] },
+  { id:'tesino', code:'TI', name:'Tesino', cantons:['TI'] },
+  { id:'ginebra', code:'GE', name:'Ginebra', cantons:['GE'] },
+  { id:'vaud-valais', code:'VD', name:'Vaud y Valais', cantons:['VD', 'VS', 'FR', 'NE'] },
+  { id:'berna-basilea', code:'BE', name:'Berna y Basilea', cantons:['BE', 'BL', 'BS', 'JU', 'SO'] },
+  { id:'lucerna-centro', code:'LU', name:'Lucerna y centro', cantons:['LU', 'NW', 'OW', 'SZ', 'UR', 'ZG'] },
+]
 
 export const CHRISTMAS_CANTONS = [
   { code:'AG', name:'Argovia', local:'Aargau', places:'Aarau Baden Wettingen' },
@@ -47,8 +58,22 @@ export function searchChristmasCantons(query = '') {
   })
 }
 
+export function getChristmasGroup(value = '') {
+  return CHRISTMAS_GROUPS.find(group => group.id === value.toLowerCase() || group.cantons.includes(value.toUpperCase())) || null
+}
+
+export function searchChristmasGroups(query = '') {
+  const terms = normalizeCantonSearch(query).split(/\s+/).filter(Boolean)
+  return CHRISTMAS_GROUPS.filter(group => {
+    const cantons = CHRISTMAS_CANTONS.filter(canton => group.cantons.includes(canton.code))
+    const haystack = normalizeCantonSearch(`${group.name} ${cantons.map(c => `${c.code} ${c.name} ${c.local} ${c.places}`).join(' ')}`)
+    return terms.every(term => haystack.includes(term))
+  })
+}
+
 export function getChristmasWhatsappUrl(code) {
-  const value = CHRISTMAS_WHATSAPP_LINKS[code]?.trim()
+  const group = getChristmasGroup(code)
+  const value = CHRISTMAS_WHATSAPP_LINKS[group?.id]?.trim()
   if (!value) return null
   try {
     const url = new URL(value)
