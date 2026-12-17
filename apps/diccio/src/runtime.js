@@ -1,4 +1,4 @@
-import {alternateTopics} from './rotation.js';
+import {alternateTopics,feedBatch} from './rotation.js';
 import {alertsEnabled,deliverLocal,toggleAlerts,remotePush,disableAlerts} from './daily-alerts.js';
 import { guide } from './guide.js';
 import { createDiscoverBack } from './discover-back.js';
@@ -13,7 +13,7 @@ import { createPronunciation } from './pronunciation.js';
 import { canonicalPath, sectionPath, sectionForPath } from './navigation.js';
 import { backgrounds as FONDOS, effectiveBackground } from './backgrounds.js';
 import { photoStore, preparePhoto } from './photo.js';
-import { chapterWords } from './game-rules.js';
+import { chapterWords, eligible } from './game-rules.js';
 import { observeTitles } from './fit.js';
 import { contentAvailable } from './features.js';
 import { topicSelection, toggleAllTopics } from './topic-selection.js';
@@ -298,15 +298,16 @@ function aplicarTema(){app.classList.toggle('noche',S.aj.tema==='noche');app.cla
 // ===== Palabras: el feed =====
 let cola=[],iVista=-1,tVista=null,diaP=null;
 function palabraDelDia(base){const h=[...hoy()].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);const topics=[...new Set(base.map(p=>p.cat))].sort();const o=base.filter(p=>p.cat===topics[h%topics.length]).sort((a,b)=>a.id<b.id?-1:1);return o[Math.floor(h/topics.length)%o.length]}
+function gamePool(mode){
+ const selected=poolFeed();
+ const playable=mode==='escucha'&&!vozDE?'significa':mode;
+ return selected.some(p=>eligible(playable,p,!!vozDE))?selected:pool();
+}
 function rellenar(){
  const base=poolFeed();if(!base.length)return;
- const rec=new Set(cola.slice(-10).map(p=>p.id));
- const candidates=mezclar(base).filter(p=>base.length<=14||!rec.has(p.id));
- candidates.sort((a,b)=>(!!S.w[a.id]?.v)-(!!S.w[b.id]?.v));
- const orden=alternateTopics(candidates,cola.slice(-24));
- const primera=!cola.length;let n=0;
- for(const p of orden){if(n>=12)break;if(rec.has(p.id)&&base.length>14)continue;cola.push(p);rec.add(p.id);n++}
- if(primera){diaP=palabraDelDia(base);const k=cola.indexOf(diaP);if(k>0)cola.splice(k,1);else if(k<0){const same=cola.findIndex(p=>p.cat===diaP.cat);if(same>=0)cola.splice(same,1)}if(k!==0)cola.unshift(diaP)}
+ if(!cola.length)diaP=palabraDelDia(base);
+ const candidates=mezclar(base).sort((a,b)=>(!!S.w[a.id]?.v)-(!!S.w[b.id]?.v));
+ cola.push(...feedBatch(candidates,cola.slice(-24),cola.length?null:diaP));
 }
 function tarjeta(p,i){
  const fs=titleSize(p);
@@ -1137,8 +1138,8 @@ const A={
  fallos:()=>{const f=fallos();if(!f.length)return aviso('Todavía no tienes fallos. ¡Sigue así!');nuevaPartida({modo:'mezcla',pool:f,n:Math.min(10,Math.max(5,f.length)),vidas:3})},
  test:()=>{cerrarHoja();abrirTest()},eligeNivel:()=>elegirNivel(),
  guardarNivel:()=>{S.perfil.nivel=Q.nivel;S.test=1;guardar();temasCambio=true;cerrar();aviso('Nivel guardado: '+S.perfil.nivel)},
- reto:v=>nuevaPartida({modo:'mezcla',pool:pool(),reto:v,n:v==='cero'?15:1e9,vidas:v==='cero'?1:3}),
- modo:v=>nuevaPartida({modo:v,pool:pool(),n:10,vidas:3}),
+ reto:v=>nuevaPartida({modo:'mezcla',pool:gamePool('mezcla'),reto:v,n:v==='cero'?15:1e9,vidas:v==='cero'?1:3}),
+ modo:v=>nuevaPartida({modo:v,pool:gamePool(v),n:10,vidas:3}),
  resp:v=>responder(+v),
  sigQ:()=>{const f=$('#quiz .fb');if(f)f.remove();siguiente()},
  otra:()=>{const c=Q?Q.cfg:null;cerrar();if(c)c.test?abrirTest():nuevaPartida(c)},

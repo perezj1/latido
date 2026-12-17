@@ -956,3 +956,9 @@ Para regenerar, ejecutar `python -B scripts/build-vocabulary.py`. Los datos nuev
 Descubre, juegos y retos alternan los temas disponibles. En la Ruta los mazos se barajan en cada visita sin reiniciar las casillas. Las tarjetas y partidas por tema usan el nivel activo, salvo que se elija explícitamente otro nivel. El test sigue evaluando cuatro palabras de cada nivel de alemán estándar. En los repasos personales se mantienen los conjuntos elegidos. Los avisos favorecen temas distintos durante el día. Escucha evita dialecto y usa el ejercicio de significado si no hay voz. El plural requiere un plural registrado. Los verbos nuevos de alemán estándar incluyen su forma de pasado.
 
 Comprobaciones con `npm run lint`, `npm test`, `npm run build`, `node scripts/words20-browser.mjs` y `node scripts/topics22-browser.mjs` con Vite en el puerto 5280. Capturas en `output/diccio/22/`. Probado en Chromium y WebKit a 375 × 667, 390 × 844 y 1280 × 900 con cuentas simuladas.
+
+## 23 · Límite de dos palabras seguidas por tema
+
+`src/rotation.js` tiene en cuenta la palabra del día y las tandas anteriores de Descubre. `src/runtime.js` aplica la selección de temas a las partidas generales y retos. Si ningún tema elegido permite el ejercicio, se conserva el banco del nivel. `src/game-rules.js` reconstruye el historial en orden y prioriza cambiar de tema incluso si debe recuperar una palabra ya usada. En ejercicios de un tema o con una sola categoría apta se puede continuar. El test conserva sus bloques de cuatro preguntas de temas diferentes por nivel.
+
+`test/topics22.test.mjs` comprueba las transiciones entre 15 tandas, los siete modos y el caso de un único tema apto. Pasaron lint, 78 pruebas, build y `node scripts/topics22-browser.mjs` en Chromium y WebKit.

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {LEVELS} from '../src/levels.js';
-import {alternateTopics} from '../src/rotation.js';
+import {alternateTopics,feedBatch} from '../src/rotation.js';
 import {buildLevelTest,eligible,modes,nextQuestion} from '../src/game-rules.js';
 import {dueAlerts} from '../src/daily-alerts.js';
 
@@ -58,4 +58,37 @@ test('evaluación y avisos también se reparten por temas',()=>{
   assert.equal(new Set(selected.map(p=>p.cat)).size,5);
   assert.ok(selected.every(p=>p.niv===nivel&&p.cat!=='suizo'));
  }
+});
+
+function assertTopicLimit(list){
+ for(let i=2;i<list.length;i++){
+  assert.ok(list[i].cat!==list[i-1].cat||list[i].cat!==list[i-2].cat,'Tres preguntas de '+list[i].cat+' en '+i);
+ }
+}
+test('Descubre cuenta palabra del día, historial, tandas y temas pequeños',()=>{
+ const many=words.filter(p=>p.cat==='trabajo'&&p.niv==='B1');
+ const only=words.find(p=>p.cat==='familia'&&p.niv==='B1');
+ const base=[...many,only],history=[];
+ for(let i=0;i<15;i++){
+  const batch=feedBatch(base,history.slice(-24),i===0?only:null,()=>0);
+  assert.equal(batch.length,12);
+  history.push(...batch);
+ }
+ assert.equal(history[0],only);
+ assertTopicLimit(history);
+ assert.equal(feedBatch(many).length,12);
+});
+test('dos como máximo en cada modo incluso cuando hay que repetir una palabra',()=>{
+ for(const mode of [...modes,'mezcla']){
+  const candidates=words.filter(p=>p.niv==='B1'&&eligible(mode,p));
+  const pool=[...candidates.filter(p=>p.cat==='trabajo'),candidates.find(p=>p.cat==='familia')];
+  const game={pool,modo:mode,usadas:[]};
+  const sequence=Array.from({length:28},()=>nextQuestion(game,candidates,true,()=>0.25).w);
+  assertTopicLimit(sequence);
+ }
+});
+test('un ejercicio sin otra categoría apta se mantiene jugable',()=>{
+ const nouns=words.filter(p=>p.cat==='trabajo'&&p.niv==='A2'&&eligible('plural',p));
+ const game={pool:[...nouns,...words.filter(p=>p.tipo==='v')],modo:'plural',usadas:[]};
+ for(let i=0;i<10;i++)assert.equal(nextQuestion(game,words).w.cat,'trabajo');
 });

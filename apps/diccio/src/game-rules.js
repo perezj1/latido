@@ -1,4 +1,4 @@
-import {alternateTopics} from './rotation.js';
+import {alternateTopics,category,repeatedTopic} from './rotation.js';
 import { noun, lema, esc } from './lema.js';
 export { noun };
 import {assessVocabulary,LEVELS,learningLevel} from './levels.js';
@@ -38,15 +38,22 @@ export function nextQuestion(game,bank,voice=true,random=Math.random){
  const combined=[...game.pool,...bank];
  const pool=game.orden?[game.orden[game.i]]:shuffle(game.pool,random);
  const choices=game.modo==='mezcla'?shuffle(modes,random):[game.modo==='escucha'&&!voice?'significa':game.modo];
- const used=new Set(game.usadas),recent=new Set(game.usadas.slice(-24));
- const previous=game.pool.filter(p=>recent.has(p.id));
- // Exhaust playable new targets before recycling in long challenges.
- for(const repeat of [false,true]){
-  for(const mode of choices){
-   const candidates=pool.filter(p=>p&&used.has(p.id)===repeat&&eligible(mode,p,voice));
-   for(const p of alternateTopics(candidates,previous,random)){
-    const q=buildQuestion(mode,p,combined,random);
-    if(q){game.usadas.push(p.id);return q}
+ const used=new Set(game.usadas);
+ const byId=new Map(game.pool.map(p=>[p.id,p]));
+ const previous=game.usadas.slice(-24).map(id=>byId.get(id)).filter(Boolean);
+ const blocked=game.orden?null:repeatedTopic(previous);
+ const other=blocked===null?pool:pool.filter(p=>category(p)!==blocked);
+ // In mixed games try every eligible mode and even a previously used word
+ // from another topic before falling back to the only playable topic.
+ const groups=blocked===null?[pool]:[other,pool.filter(p=>category(p)===blocked)];
+ for(const group of groups){
+  for(const repeat of [false,true]){
+   for(const mode of choices){
+    const candidates=group.filter(p=>p&&used.has(p.id)===repeat&&eligible(mode,p,voice));
+    for(const p of alternateTopics(candidates,previous,random)){
+     const q=buildQuestion(mode,p,combined,random);
+     if(q){game.usadas.push(p.id);return q}
+    }
    }
   }
  }
