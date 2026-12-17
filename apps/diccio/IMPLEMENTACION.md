@@ -911,3 +911,7 @@ Para regenerar los JSON, ejecutar `python -B scripts/build-vocabulary.py` desde 
 - Comparar a 375 × 812, 375 × 667, 390 × 844 y 1280 × 900. Probar Guardar desde la ficha y la tarjeta y comprobar los cuatro apartados en Mochila. En Yo, abrir Nivel y dificultad y hacer la prueba de 24 preguntas.
 - Respecto a la referencia, la lectura sencilla sustituye a la transcripción IPA, se han abreviado significados y el historial de prueba tiene otro orden y recuento. Los ejemplos largos admiten desplazamiento interno en pantalla pequeña.
 - Tras publicar ejecutar `node scripts/production-smoke.mjs`. Se usan sesiones simuladas para comprobar la interfaz sin crear cuentas reales.
+
+### Revisión del español de A1 a C2
+
+Revisadas las 3.089 entradas. Cambian 697 significados y 821 ejemplos en español. Se conservan los identificadores, los niveles y el contenido en alemán. Las traducciones que dependen de la combinación de verbo y sustantivo se editan en `content/expresiones-es.json` con la expresión alemana como clave. El generador aplica la misma traducción a la variante suiza y ajusta los pronombres de los ejemplos. Para comprobarlo, buscar «pérdida de ingresos» y abrir las fichas de «den Ertragsausfall ausgleichen» y «de Ertragsuusfall uusgliiche».

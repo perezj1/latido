@@ -234,7 +234,7 @@ die|Kopie|Kopien|la copia
 das|Original|Originale|el original
 das|Dokument|Dokumente|el documento
 der|Pass|Pässe|el pasaporte
-die|Behörde|Behörden|la autoridad administrativa
+die|Behörde|Behörden|la autoridad
 die|Anmeldung|Anmeldungen|la inscripción
 die|Abmeldung|Abmeldungen|la baja administrativa
 die|Bestätigung|Bestätigungen|la confirmación
@@ -249,13 +249,13 @@ die|Öffnungszeit|Öffnungszeiten|el horario de apertura
 der|Umzug|Umzüge|la mudanza
 der|Mietvertrag|Mietverträge|el contrato de alquiler
 die|Miete|Mieten|el alquiler
-der|Vermieter|Vermieter|el arrendador
-die|Vermieterin|Vermieterinnen|la arrendadora
+der|Vermieter|Vermieter|el casero
+die|Vermieterin|Vermieterinnen|la casera
 der|Mieter|Mieter|el inquilino
 die|Mieterin|Mieterinnen|la inquilina
 die|Heizung|Heizungen|la calefacción
 der|Strom|—|la electricidad
-der|Abfall|Abfälle|el residuo
+der|Abfall|Abfälle|la basura
 der|Haushalt|Haushalte|el hogar
 die|Waschmaschine|Waschmaschinen|la lavadora
 der|Geschirrspüler|Geschirrspüler|el lavavajillas
@@ -267,7 +267,7 @@ das|Kissen|Kissen|el cojín
 der|Vorhang|Vorhänge|la cortina
 die|Garage|Garagen|el garaje
 @A2|trabajo
-die|Bewerbung|Bewerbungen|la candidatura laboral
+die|Bewerbung|Bewerbungen|la solicitud de empleo
 der|Lebenslauf|Lebensläufe|el currículum
 das|Vorstellungsgespräch|Vorstellungsgespräche|la entrevista de trabajo
 der|Arbeitsvertrag|Arbeitsverträge|el contrato laboral
@@ -284,7 +284,7 @@ die|Aufgabe|Aufgaben|la tarea
 der|Fehler|Fehler|el error
 die|Erfahrung|Erfahrungen|la experiencia
 die|Ausbildung|Ausbildungen|la formación profesional
-das|Zeugnis|Zeugnisse|el certificado académico o laboral
+das|Zeugnis|Zeugnisse|el certificado
 die|Abteilung|Abteilungen|el departamento
 das|Werkzeug|Werkzeuge|la herramienta
 @A2|salud
@@ -297,7 +297,7 @@ das|Pflaster|Pflaster|la tirita
 der|Verband|Verbände|el vendaje
 das|Fieber|—|la fiebre
 der|Husten|—|la tos
-der|Schnupfen|—|el resfriado nasal
+der|Schnupfen|—|catarro
 die|Erkältung|Erkältungen|el resfriado
 die|Verletzung|Verletzungen|la lesión
 der|Schmerz|Schmerzen|el dolor
@@ -311,8 +311,8 @@ die|Schulter|Schultern|el hombro
 @A2|compras
 das|Angebot|Angebote|la oferta
 der|Rabatt|Rabatte|el descuento
-der|Kassenbon|Kassenbons|el tique de compra
-die|Quittung|Quittungen|el recibo
+der|Kassenbon|Kassenbons|recibo de compra
+die|Quittung|Quittungen|recibo
 die|Rechnung|Rechnungen|la factura
 das|Wechselgeld|—|el cambio en monedas
 die|Kreditkarte|Kreditkarten|la tarjeta de crédito
@@ -327,22 +327,22 @@ die|Garantie|Garantien|la garantía
 @A2|transporte
 der|Fahrplan|Fahrpläne|el horario de transportes
 die|Verbindung|Verbindungen|la conexión
-der|Anschluss|Anschlüsse|el enlace entre transportes
+der|Anschluss|Anschlüsse|conexión de transporte
 die|Verspätung|Verspätungen|el retraso
 das|Gleis|Gleise|la vía del tren
 der|Bahnsteig|Bahnsteige|el andén
-die|Abfahrt|Abfahrten|la salida de un transporte
+die|Abfahrt|Abfahrten|salida
 die|Ankunft|Ankünfte|la llegada
 die|Rückfahrt|Rückfahrten|el viaje de vuelta
 das|Abonnement|Abonnemente|el abono
-der|Führerausweis|Führerausweise|el permiso de conducir suizo
+der|Führerausweis|Führerausweise|el permiso de conducir
 die|Kreuzung|Kreuzungen|el cruce
 die|Ampel|Ampeln|el semáforo
 der|Stau|Staus|el atasco
 die|Tankstelle|Tankstellen|la gasolinera
 @A2|familia
 der|Kindergarten|Kindergärten|el jardín de infancia
-die|Betreuung|Betreuungen|el cuidado o la atención
+die|Betreuung|Betreuungen|el cuidado
 der|Unterricht|—|la clase o enseñanza
 die|Hausaufgabe|Hausaufgaben|el deber escolar
 die|Prüfung|Prüfungen|el examen
@@ -363,7 +363,7 @@ die|Portion|Portionen|la ración
 der|Geschmack|Geschmäcke|el sabor
 das|Getränk|Getränke|la bebida
 @A2|ocio
-die|Ermässigung|Ermässigungen|la reducción de precio
+die|Ermässigung|Ermässigungen|el descuento
 die|Eröffnung|Eröffnungen|la inauguración
 die|Freizeit|—|el tiempo libre
 der|Ausflug|Ausflüge|la excursión
@@ -376,18 +376,18 @@ der|Spielplatz|Spielplätze|el parque infantil
 das|Schwimmbad|Schwimmbäder|la piscina
 die|Bibliothek|Bibliotheken|la biblioteca
 @A2|verbos
-v|vereinbaren|hat vereinbart|concertar, acordar|Wir möchten einen Termin *vereinbaren*.|Nos gustaría concertar una cita.
+v|vereinbaren|hat vereinbart|acordar|Wir möchten einen Termin *vereinbaren*.|Nos gustaría concertar una cita.
 v|ausfüllen|hat ausgefüllt|rellenar|Bitte das Formular vollständig *ausfüllen*.|Por favor, rellene el formulario por completo.
 v|unterschreiben|hat unterschrieben|firmar|Sie müssen den Vertrag *unterschreiben*.|Tiene que firmar el contrato.
 v|umziehen|ist umgezogen|mudarse|Wir möchten nächsten Monat *umziehen*.|Queremos mudarnos el mes que viene.
-v|mieten|hat gemietet|alquilar como inquilino|Wir möchten eine Wohnung *mieten*.|Nos gustaría alquilar un piso.
+v|mieten|hat gemietet|alquilar|Wir möchten eine Wohnung *mieten*.|Nos gustaría alquilar un piso.
 v|vermieten|hat vermietet|alquilar como propietario|Sie möchte ihr Zimmer *vermieten*.|Ella quiere alquilar su habitación a otra persona.
 v|reparieren|hat repariert|reparar|Können Sie die Waschmaschine *reparieren*?|¿Puede reparar la lavadora?
 v|abholen|hat abgeholt|recoger|Ich möchte mein Paket *abholen*.|Quiero recoger mi paquete.
 v|zurückgeben|hat zurückgegeben|devolver|Ich möchte diese Jacke *zurückgeben*.|Quiero devolver esta chaqueta.
 v|umsteigen|ist umgestiegen|hacer transbordo|Müssen wir in Zürich *umsteigen*?|¿Tenemos que hacer transbordo en Zúrich?
-v|einsteigen|ist eingestiegen|subir a un transporte|Sie können hier *einsteigen*.|Puede subir aquí.
-v|aussteigen|ist ausgestiegen|bajar de un transporte|Wir müssen an der nächsten Haltestelle *aussteigen*.|Tenemos que bajar en la próxima parada.
+v|einsteigen|ist eingestiegen|subirse|Sie können hier *einsteigen*.|Puede subir aquí.
+v|aussteigen|ist ausgestiegen|bajarse|Wir müssen an der nächsten Haltestelle *aussteigen*.|Tenemos que bajar en la próxima parada.
 v|erklären|hat erklärt|explicar|Können Sie mir das *erklären*?|¿Puede explicármelo?
 v|wiederholen|hat wiederholt|repetir|Könnten Sie die Frage *wiederholen*?|¿Podría repetir la pregunta?
 v|vergleichen|hat verglichen|comparar|Wir *vergleichen* die Preise.|Comparamos los precios.
@@ -427,21 +427,21 @@ e|Alles Gute||que te vaya bien|*Alles Gute* zum Geburtstag!|¡Felicidades por tu
 @B1|papeles
 die|Bewilligung|Bewilligungen|la autorización
 die|Aufenthaltsbewilligung|Aufenthaltsbewilligungen|el permiso de residencia
-die|Niederlassung|Niederlassungen|el establecimiento o la residencia permanente
+die|Niederlassung|Niederlassungen|la residencia permanente
 die|Staatsangehörigkeit|Staatsangehörigkeiten|la nacionalidad
 die|Einbürgerung|Einbürgerungen|la naturalización
 die|Verlängerung|Verlängerungen|la prórroga
 die|Voraussetzung|Voraussetzungen|el requisito
 der|Nachweis|Nachweise|el justificante
-die|Unterlage|Unterlagen|el documento necesario para un trámite
-die|Vollmacht|Vollmachten|el poder de representación
-der|Bescheid|Bescheide|la notificación administrativa
+die|Unterlage|Unterlagen|el documento
+die|Vollmacht|Vollmachten|el poder para representar a alguien
+der|Bescheid|Bescheide|la notificación
 der|Ansprechpartner|Ansprechpartner|la persona de contacto
-die|Zuständigkeit|Zuständigkeiten|la competencia administrativa
+die|Zuständigkeit|Zuständigkeiten|la responsabilidad
 die|Gemeindeverwaltung|Gemeindeverwaltungen|la administración municipal
 das|Zivilstandsamt|Zivilstandsämter|el registro civil
 die|Steuererklärung|Steuererklärungen|la declaración de impuestos
-das|Einkommen|Einkommen|el ingreso económico
+das|Einkommen|Einkommen|los ingresos
 das|Vermögen|—|el patrimonio
 der|Abzug|Abzüge|la deducción
 die|Rückerstattung|Rückerstattungen|el reembolso
@@ -453,15 +453,15 @@ die|Wohnungsübergabe|Wohnungsübergaben|la entrega del piso
 das|Übergabeprotokoll|Übergabeprotokolle|el acta de entrega
 die|Kündigung|Kündigungen|la rescisión del contrato
 die|Kündigungsfrist|Kündigungsfristen|el plazo de preaviso
-der|Nachmieter|Nachmieter|el inquilino sustituto
+der|Nachmieter|Nachmieter|el nuevo inquilino
 der|Hauswart|Hauswarte|el conserje
-die|Hausordnung|Hausordnungen|el reglamento de la comunidad
+die|Hausordnung|Hausordnungen|las normas de convivencia
 der|Mangel|Mängel|el defecto
 der|Schaden|Schäden|el daño
 die|Reparatur|Reparaturen|la reparación
 die|Renovierung|Renovierungen|la renovación
-die|Lärmbelästigung|Lärmbelästigungen|la molestia por ruido
-die|Entsorgung|—|la eliminación de residuos
+die|Lärmbelästigung|Lärmbelästigungen|las molestias por ruido
+die|Entsorgung|—|la eliminación de basura
 die|Sammelstelle|Sammelstellen|el punto de recogida
 der|Sperrmüll|—|los residuos voluminosos|Der *Sperrmüll* muss richtig entsorgt werden.|Los residuos voluminosos deben desecharse correctamente.
 die|Wärme|—|el calor
@@ -472,7 +472,7 @@ die|Weiterbildung|Weiterbildungen|la formación continua
 die|Probezeit|Probezeiten|el periodo de prueba
 die|Arbeitszeit|Arbeitszeiten|el horario laboral
 die|Teilzeit|—|el trabajo a tiempo parcial
-die|Vollzeit|—|el trabajo a tiempo completo
+die|Vollzeit|—|la jornada completa
 die|Überstunde|Überstunden|la hora extra
 die|Lohnabrechnung|Lohnabrechnungen|la nómina
 der|Ferienanspruch|Ferienansprüche|el derecho a vacaciones
@@ -482,9 +482,9 @@ die|Qualifikation|Qualifikationen|la cualificación
 die|Fähigkeit|Fähigkeiten|la capacidad
 die|Verantwortung|Verantwortungen|la responsabilidad
 die|Zusammenarbeit|—|la colaboración
-die|Vertretung|Vertretungen|la sustitución o representación
+die|Vertretung|Vertretungen|la sustitución
 der|Auftrag|Aufträge|el encargo
-die|Rückmeldung|Rückmeldungen|la respuesta o valoración
+die|Rückmeldung|Rückmeldungen|los comentarios
 die|Beförderung|Beförderungen|el ascenso laboral
 das|Praktikum|Praktika|las prácticas profesionales|Ich mache ein *Praktikum* in einer Firma.|Hago prácticas profesionales en una empresa.
 @B1|salud
@@ -496,9 +496,9 @@ die|Behandlung|Behandlungen|el tratamiento
 die|Vorsorge|—|la prevención
 die|Impfung|Impfungen|la vacunación
 die|Nebenwirkung|Nebenwirkungen|el efecto secundario
-die|Dosierung|Dosierungen|la dosificación
+die|Dosierung|Dosierungen|la dosis
 die|Beschwerde|Beschwerden|la molestia o reclamación
-die|Genesung|—|la recuperación de la salud
+die|Genesung|—|la recuperación
 die|Notaufnahme|Notaufnahmen|el servicio de urgencias
 der|Facharzt|Fachärzte|el médico especialista
 die|Sprechstunde|Sprechstunden|el horario de consulta
@@ -519,17 +519,17 @@ die|Verwandtschaft|Verwandtschaften|el parentesco
 die|Freundschaft|Freundschaften|la amistad
 die|Nachbarschaft|Nachbarschaften|el vecindario
 das|Missverständnis|Missverständnisse|el malentendido
-die|Rücksicht|—|la consideración hacia otras personas
+die|Rücksicht|—|la consideración
 die|Vereinbarung|Vereinbarungen|el acuerdo
 die|Unterstützung|Unterstützungen|el apoyo
 die|Gewohnheit|Gewohnheiten|la costumbre
 das|Vertrauen|—|la confianza
 @B1|compras
-die|Reklamation|Reklamationen|la reclamación por un producto
+die|Reklamation|Reklamationen|la reclamación
 der|Umtausch|—|el cambio de un producto
 die|Rückgabe|Rückgaben|la devolución
 die|Ratenzahlung|Ratenzahlungen|el pago a plazos
-die|Mahnung|Mahnungen|el requerimiento de pago
+die|Mahnung|Mahnungen|el aviso de pago
 das|Budget|Budgets|el presupuesto disponible
 die|Ausgabe|Ausgaben|el gasto
 die|Einnahme|Einnahmen|el ingreso
@@ -537,12 +537,12 @@ die|Ersparnis|Ersparnisse|el ahorro
 der|Zins|Zinsen|el interés bancario
 @B1|transporte
 die|Umleitung|Umleitungen|el desvío
-die|Baustelle|Baustellen|la obra en construcción
+die|Baustelle|Baustellen|la zona de obras
 die|Fahrbahn|Fahrbahnen|la calzada
 die|Geschwindigkeit|Geschwindigkeiten|la velocidad
 die|Verkehrsregel|Verkehrsregeln|la norma de circulación
 der|Fussgänger|Fussgänger|el peatón
-der|Veloweg|Velowege|el carril bici suizo
+der|Veloweg|Velowege|el carril bici
 der|Zebrastreifen|Zebrastreifen|el paso de peatones
 das|Gepäck|—|el equipaje
 die|Sitzplatzreservierung|Sitzplatzreservierungen|la reserva de asiento
@@ -564,35 +564,35 @@ der|Nebel|—|la niebla
 die|Glätte|—|el suelo resbaladizo
 die|Wettervorhersage|Wettervorhersagen|el pronóstico del tiempo
 @B1|verbos
-v|beantragen|hat beantragt|solicitar formalmente|Sie können die Bewilligung online *beantragen*.|Puede solicitar la autorización por internet.
-v|nachweisen|hat nachgewiesen|acreditar, demostrar|Sie müssen Ihre Berufserfahrung *nachweisen*.|Debe acreditar su experiencia profesional.
+v|beantragen|hat beantragt|solicitar|Sie können die Bewilligung online *beantragen*.|Puede solicitar la autorización por internet.
+v|nachweisen|hat nachgewiesen|demostrar|Sie müssen Ihre Berufserfahrung *nachweisen*.|Debe acreditar su experiencia profesional.
 v|einreichen|hat eingereicht|presentar documentación|Bitte die Unterlagen rechtzeitig *einreichen*.|Por favor, presente los documentos a tiempo.
 v|berücksichtigen|hat berücksichtigt|tener en cuenta|Wir müssen die Kosten *berücksichtigen*.|Tenemos que tener en cuenta los costes.
 v|vermeiden|hat vermieden|evitar|So können wir Fehler *vermeiden*.|Así podemos evitar errores.
 v|entscheiden|hat entschieden|decidir|Wir müssen heute *entscheiden*.|Tenemos que decidir hoy.
 v|vorschlagen|hat vorgeschlagen|proponer|Darf ich einen anderen Termin *vorschlagen*?|¿Puedo proponer otra fecha?
-v|begründen|hat begründet|justificar, fundamentar|Können Sie Ihre Entscheidung *begründen*?|¿Puede justificar su decisión?
+v|begründen|hat begründet|justificar|Können Sie Ihre Entscheidung *begründen*?|¿Puede justificar su decisión?
 v|bestätigen|hat bestätigt|confirmar|Bitte den Empfang *bestätigen*.|Por favor, confirme la recepción.
 v|ablehnen|hat abgelehnt|rechazar|Wir müssen das Angebot *ablehnen*.|Tenemos que rechazar la oferta.
 v|zustimmen|hat zugestimmt|estar de acuerdo, consentir|Ich kann diesem Vorschlag *zustimmen*.|Puedo estar de acuerdo con esta propuesta.
 v|verhandeln|hat verhandelt|negociar|Wir *verhandeln* über den Lohn.|Negociamos el salario.
-v|kündigen|hat gekündigt|rescindir o renunciar|Ich möchte den Vertrag *kündigen*.|Quiero rescindir el contrato.
+v|kündigen|hat gekündigt|cancelar un contrato o dimitir|Ich möchte den Vertrag *kündigen*.|Quiero rescindir el contrato.
 v|verschreiben|hat verschrieben|recetar|Die Ärztin kann ein Medikament *verschreiben*.|La médica puede recetar un medicamento.
-v|überweisen|hat überwiesen|transferir dinero o derivar|Bitte den Betrag auf dieses Konto *überweisen*.|Por favor, transfiera el importe a esta cuenta.
+v|überweisen|hat überwiesen|hacer una transferencia|Bitte den Betrag auf dieses Konto *überweisen*.|Por favor, transfiera el importe a esta cuenta.
 v|sich bewerben|hat sich beworben|solicitar un empleo|Sie möchte *sich bewerben*.|Ella quiere presentar su candidatura.
 v|sich beschweren|hat sich beschwert|quejarse|Er möchte *sich beschweren*.|Él quiere presentar una queja.
 v|sich kümmern|hat sich gekümmert|ocuparse|Sie muss *sich kümmern*, damit alles klappt.|Ella tiene que ocuparse para que todo salga bien.
 v|erreichen|hat erreicht|alcanzar, contactar|Wie kann ich Sie *erreichen*?|¿Cómo puedo contactar con usted?
-v|erwarten|hat erwartet|esperar que ocurra algo|Was dürfen wir *erwarten*?|¿Qué podemos esperar?
+v|erwarten|hat erwartet|esperar|Was dürfen wir *erwarten*?|¿Qué podemos esperar?
 @B1|adjetivos
 a|zuverlässig||fiable
 a|verfügbar||disponible
 a|zuständig||competente, responsable
-a|verbindlich||vinculante
+a|verbindlich||de obligado cumplimiento
 a|vorläufig||provisional
 a|gültig||válido
 a|ungültig||inválido
-a|erforderlich||obligatorio, necesario
+a|erforderlich||obligatorio
 a|verständlich||comprensible
 a|deutlich||claro, evidente
 a|ausreichend||suficiente
@@ -609,68 +609,68 @@ aP|selbstständig||autónomo
 e|im Voraus||por adelantado|Vielen Dank *im Voraus*.|Muchas gracias por adelantado.
 e|in Frage kommen||ser una opción|Diese Stelle könnte *in Frage kommen*.|Este puesto podría ser una opción.
 e|zur Verfügung stehen||estar disponible|Der Raum soll morgen *zur Verfügung stehen*.|La sala estará disponible mañana.
-e|Bescheid wissen||estar al tanto|Sie sollte darüber *Bescheid wissen*.|Ella debería estar al tanto.
+e|Bescheid wissen||estar al día|Sie sollte darüber *Bescheid wissen*.|Ella debería estar al tanto.
 e|auf jeden Fall||en cualquier caso|Ich komme *auf jeden Fall*.|Vendré en cualquier caso.
 e|es kommt darauf an||depende|*Es kommt darauf an*, wie viel Zeit wir haben.|Depende de cuánto tiempo tengamos.
-e|Rücksicht nehmen||tener consideración|Wir müssen auf die Nachbarn *Rücksicht nehmen*.|Tenemos que tener consideración con los vecinos.
+e|Rücksicht nehmen||tener en cuenta a los demás|Wir müssen auf die Nachbarn *Rücksicht nehmen*.|Tenemos que tener consideración con los vecinos.
 e|einen Antrag stellen||presentar una solicitud|Sie können hier *einen Antrag stellen*.|Puede presentar una solicitud aquí.
 e|eine Entscheidung treffen||tomar una decisión|Wir müssen bald *eine Entscheidung treffen*.|Tenemos que tomar una decisión pronto.
 e|sich Mühe geben||esforzarse|Er will *sich Mühe geben*.|Él quiere esforzarse.
 
 @B2|papeles
-die|Verfügung|Verfügungen|la resolución administrativa
+die|Verfügung|Verfügungen|la resolución
 der|Entscheid|Entscheide|la decisión oficial
-die|Einsprache|Einsprachen|la oposición formal suiza
-der|Rechtsanspruch|Rechtsansprüche|el derecho exigible
-die|Rechtsgrundlage|Rechtsgrundlagen|la base jurídica
-die|Verordnung|Verordnungen|el reglamento normativo
-die|Richtlinie|Richtlinien|la directriz
-die|Vorschrift|Vorschriften|la disposición normativa
+die|Einsprache|Einsprachen|la reclamación formal
+der|Rechtsanspruch|Rechtsansprüche|el derecho que se puede exigir
+die|Rechtsgrundlage|Rechtsgrundlagen|la base legal
+die|Verordnung|Verordnungen|el reglamento
+die|Richtlinie|Richtlinien|la pauta
+die|Vorschrift|Vorschriften|la norma
 die|Auflage|Auflagen|la condición impuesta
 die|Ausnahme|Ausnahmen|la excepción
 die|Genehmigung|Genehmigungen|la aprobación oficial
-die|Begründung|Begründungen|la fundamentación
-die|Stellungnahme|Stellungnahmen|el pronunciamiento
-die|Berichtigung|Berichtigungen|la rectificación
-der|Widerspruch|Widersprüche|la contradicción u oposición
+die|Begründung|Begründungen|la justificación
+die|Stellungnahme|Stellungnahmen|la declaración de postura
+die|Berichtigung|Berichtigungen|la corrección
+der|Widerspruch|Widersprüche|la objeción
 die|Beschwerdefrist|Beschwerdefristen|el plazo para recurrir
-die|Datenschutzerklärung|Datenschutzerklärungen|la declaración de privacidad
+die|Datenschutzerklärung|Datenschutzerklärungen|la política de privacidad
 die|Einwilligung|Einwilligungen|el consentimiento
 die|Vertraulichkeit|—|la confidencialidad
-die|Identitätsprüfung|Identitätsprüfungen|la verificación de identidad
+die|Identitätsprüfung|Identitätsprüfungen|el control de identidad
 @B2|trabajo
-die|Anforderung|Anforderungen|la exigencia o requisito profesional
+die|Anforderung|Anforderungen|el requisito
 die|Zielvereinbarung|Zielvereinbarungen|el acuerdo sobre objetivos
-die|Leistungsbeurteilung|Leistungsbeurteilungen|la evaluación del rendimiento
-die|Lohnverhandlung|Lohnverhandlungen|la negociación salarial
+die|Leistungsbeurteilung|Leistungsbeurteilungen|la evaluación del trabajo
+die|Lohnverhandlung|Lohnverhandlungen|la negociación del sueldo
 die|Lohngleichheit|—|la igualdad salarial
-die|Gleichstellung|—|la igualdad de oportunidades
+die|Gleichstellung|—|la igualdad
 die|Arbeitsbelastung|Arbeitsbelastungen|la carga de trabajo
-die|Entlastung|Entlastungen|el alivio de una carga
-die|Einarbeitung|Einarbeitungen|la incorporación y formación inicial
+die|Entlastung|Entlastungen|el alivio
+die|Einarbeitung|Einarbeitungen|la formación inicial
 die|Betriebsvereinbarung|Betriebsvereinbarungen|el acuerdo de empresa
-der|Gesamtarbeitsvertrag|Gesamtarbeitsverträge|el convenio colectivo suizo
+der|Gesamtarbeitsvertrag|Gesamtarbeitsverträge|el convenio colectivo
 die|Sozialleistung|Sozialleistungen|la prestación social
 die|Altersvorsorge|—|la previsión para la jubilación
 die|Pensionskasse|Pensionskassen|la caja de pensiones
-die|Erwerbstätigkeit|Erwerbstätigkeiten|la actividad laboral remunerada
-die|Selbstständigkeit|—|la actividad por cuenta propia
+die|Erwerbstätigkeit|Erwerbstätigkeiten|la actividad laboral
+die|Selbstständigkeit|—|la autonomía
 die|Personalentwicklung|—|el desarrollo del personal
 die|Führungskraft|Führungskräfte|el cargo directivo
-die|Fachkompetenz|Fachkompetenzen|la competencia especializada
+die|Fachkompetenz|Fachkompetenzen|los conocimientos técnicos
 die|Verhandlung|Verhandlungen|la negociación
 @B2|vivienda
 die|Mietzinsanpassung|Mietzinsanpassungen|el ajuste del alquiler
 der|Referenzzinssatz|Referenzzinssätze|el tipo de interés de referencia
-die|Mängelanzeige|Mängelanzeigen|la notificación de desperfectos
+die|Mängelanzeige|Mängelanzeigen|el aviso de defectos
 die|Instandhaltung|—|el mantenimiento
-die|Instandsetzung|Instandsetzungen|la reparación para restablecer el estado
-die|Sanierung|Sanierungen|la rehabilitación de un inmueble
+die|Instandsetzung|Instandsetzungen|la reparación
+die|Sanierung|Sanierungen|la rehabilitación
 die|Energieeffizienz|—|la eficiencia energética
 die|Wärmedämmung|Wärmedämmungen|el aislamiento térmico
-die|Betriebskosten|=|los costes de funcionamiento|Die *Betriebskosten* sind gestiegen.|Los costes de funcionamiento han aumentado.
+die|Betriebskosten|=|los gastos de funcionamiento|Die *Betriebskosten* sind gestiegen.|Los costes de funcionamiento han aumentado.
 die|Abrechnung|Abrechnungen|la liquidación de cuentas
-die|Schlichtungsbehörde|Schlichtungsbehörden|la autoridad de conciliación
+die|Schlichtungsbehörde|Schlichtungsbehörden|la oficina de conciliación
 das|Nachbarschaftsrecht|—|el derecho de vecindad
 die|Eigentumswohnung|Eigentumswohnungen|el piso en propiedad
 die|Hypothek|Hypotheken|la hipoteca
@@ -679,25 +679,25 @@ der|Kaufvertrag|Kaufverträge|el contrato de compraventa
 die|Grundversicherung|Grundversicherungen|el seguro básico de salud
 die|Zusatzversicherung|Zusatzversicherungen|el seguro complementario
 der|Selbstbehalt|Selbstbehalte|el copago
-die|Kostenbeteiligung|Kostenbeteiligungen|la participación en los costes
-die|Leistungspflicht|Leistungspflichten|la obligación de prestación
-die|Kostengutsprache|Kostengutsprachen|la garantía de cobertura de costes
+die|Kostenbeteiligung|Kostenbeteiligungen|la parte de los gastos que pagas
+die|Leistungspflicht|Leistungspflichten|la obligación de cubrir los gastos
+die|Kostengutsprache|Kostengutsprachen|la confirmación de cobertura
 die|Arbeitsunfähigkeit|—|la incapacidad laboral
 die|Krankschreibung|Krankschreibungen|la baja médica
 die|Rehabilitation|Rehabilitationen|la rehabilitación
-die|Nachsorge|—|la atención de seguimiento
+die|Nachsorge|—|el seguimiento médico
 die|Diagnose|Diagnosen|el diagnóstico
 die|Therapie|Therapien|la terapia
 die|Überlastung|Überlastungen|la sobrecarga
 die|Prävention|—|la prevención sanitaria
-die|Versorgung|—|el suministro o la atención asistencial
+die|Versorgung|—|la atención médica
 @B2|compras
-das|Widerrufsrecht|—|el derecho de desistimiento
-die|Gewährleistung|—|la garantía legal por defectos
-die|Haftung|—|la responsabilidad por daños
+das|Widerrufsrecht|—|el derecho a cancelar el contrato
+die|Gewährleistung|—|la garantía
+die|Haftung|—|la responsabilidad
 die|Zahlungsbedingung|Zahlungsbedingungen|la condición de pago
 die|Zahlungsfrist|Zahlungsfristen|el plazo de pago
-die|Forderung|Forderungen|la deuda reclamada o exigencia
+die|Forderung|Forderungen|la cantidad reclamada
 die|Verschuldung|Verschuldungen|el endeudamiento
 die|Bonität|—|la solvencia
 die|Kaufkraft|—|el poder adquisitivo
@@ -708,21 +708,21 @@ die|Nachhaltigkeit|—|la sostenibilidad
 die|Lieferkette|Lieferketten|la cadena de suministro
 die|Ressource|Ressourcen|el recurso
 @B2|familia
-die|Vereinbarkeit|—|la compatibilidad entre ámbitos de vida
-die|Chancengleichheit|—|la igualdad de oportunidades educativas
-die|Benachteiligung|Benachteiligungen|la desventaja impuesta
-die|Förderung|Förderungen|el fomento o apoyo específico
+die|Vereinbarkeit|—|la compatibilidad
+die|Chancengleichheit|—|la igualdad de oportunidades
+die|Benachteiligung|Benachteiligungen|el trato desigual
+die|Förderung|Förderungen|el apoyo
 die|Integration|Integrationen|la integración
 die|Teilhabe|—|la participación social
 die|Mehrsprachigkeit|—|el multilingüismo
-die|Zugehörigkeit|Zugehörigkeiten|el sentimiento de pertenencia
+die|Zugehörigkeit|Zugehörigkeiten|la pertenencia
 die|Betreuungsmöglichkeit|Betreuungsmöglichkeiten|la opción de cuidado
 die|Unterhaltspflicht|Unterhaltspflichten|la obligación de manutención
 die|Lebensgemeinschaft|Lebensgemeinschaften|la convivencia en pareja
 das|Sorgerecht|—|la custodia legal
 die|Selbstbestimmung|—|la autodeterminación
-die|Auseinandersetzung|Auseinandersetzungen|la discusión o confrontación
-der|Kompromiss|Kompromisse|el compromiso negociado
+die|Auseinandersetzung|Auseinandersetzungen|el enfrentamiento
+der|Kompromiss|Kompromisse|el acuerdo entre las partes
 @B2|emociones
 die|Wahrnehmung|Wahrnehmungen|la percepción
 die|Einschätzung|Einschätzungen|la valoración
@@ -734,7 +734,7 @@ die|Bereitschaft|—|la disposición a actuar
 die|Anstrengung|Anstrengungen|el esfuerzo
 die|Ausdauer|—|la perseverancia
 das|Selbstvertrauen|—|la confianza en uno mismo
-die|Belastbarkeit|—|la capacidad de soportar presión
+die|Belastbarkeit|—|la capacidad de aguantar la presión
 die|Wertschätzung|—|el aprecio
 die|Entschlossenheit|—|la determinación
 die|Unsicherheit|Unsicherheiten|la inseguridad
@@ -751,221 +751,221 @@ die|Hitzewelle|Hitzewellen|la ola de calor
 der|Niederschlag|Niederschläge|la precipitación
 die|Lawinengefahr|—|el peligro de aludes
 @B2|verbos
-v|abwägen|hat abgewogen|sopesar|Wir müssen die Vor- und Nachteile *abwägen*.|Tenemos que sopesar las ventajas y los inconvenientes.
+v|abwägen|hat abgewogen|valorar las opciones|Wir müssen die Vor- und Nachteile *abwägen*.|Tenemos que sopesar las ventajas y los inconvenientes.
 v|überzeugen|hat überzeugt|convencer|Die Argumente können mich nicht *überzeugen*.|Los argumentos no logran convencerme.
-v|beurteilen|hat beurteilt|evaluar, juzgar|Wie würden Sie die Lage *beurteilen*?|¿Cómo evaluaría la situación?
+v|beurteilen|hat beurteilt|evaluar|Wie würden Sie die Lage *beurteilen*?|¿Cómo evaluaría la situación?
 v|gewährleisten|hat gewährleistet|garantizar|Wir müssen die Sicherheit *gewährleisten*.|Tenemos que garantizar la seguridad.
-v|veranlassen|hat veranlasst|disponer, hacer que se realice|Ich werde die Reparatur *veranlassen*.|Haré que se realice la reparación.
+v|veranlassen|hat veranlasst|hacer que algo ocurra|Ich werde die Reparatur *veranlassen*.|Haré que se realice la reparación.
 v|verpflichten|hat verpflichtet|obligar, comprometer|Kann man uns dazu *verpflichten*?|¿Pueden obligarnos a hacerlo?
-v|beeinträchtigen|hat beeinträchtigt|perjudicar, limitar|Der Lärm kann die Konzentration *beeinträchtigen*.|El ruido puede perjudicar la concentración.
+v|beeinträchtigen|hat beeinträchtigt|perjudicar|Der Lärm kann die Konzentration *beeinträchtigen*.|El ruido puede perjudicar la concentración.
 v|beitragen|hat beigetragen|contribuir|Alle können zu einer Lösung *beitragen*.|Todos pueden contribuir a una solución.
 v|umsetzen|hat umgesetzt|poner en práctica|Wir wollen den Vorschlag *umsetzen*.|Queremos poner en práctica la propuesta.
-v|bewältigen|hat bewältigt|afrontar y superar|Wie können wir diese Aufgabe *bewältigen*?|¿Cómo podemos afrontar esta tarea?
+v|bewältigen|hat bewältigt|superar|Wie können wir diese Aufgabe *bewältigen*?|¿Cómo podemos afrontar esta tarea?
 v|nachvollziehen|hat nachvollzogen|comprender un razonamiento|Ich kann Ihre Entscheidung *nachvollziehen*.|Puedo comprender su decisión.
 v|hervorheben|hat hervorgehoben|destacar|Ich möchte einen Punkt *hervorheben*.|Me gustaría destacar un punto.
 v|ableiten|hat abgeleitet|deducir, derivar|Welche Folgen können wir daraus *ableiten*?|¿Qué consecuencias podemos deducir de ello?
 v|einhalten|hat eingehalten|cumplir, respetar|Wir müssen die Fristen *einhalten*.|Tenemos que respetar los plazos.
 v|durchsetzen|hat durchgesetzt|hacer valer o imponer|Sie möchte ihre Rechte *durchsetzen*.|Ella quiere hacer valer sus derechos.
 v|sich einigen|hat sich geeinigt|ponerse de acuerdo|Die Parteien müssen *sich einigen*.|Las partes tienen que ponerse de acuerdo.
-v|sich auswirken|hat sich ausgewirkt|repercutir|Die Änderung wird *sich auswirken*.|El cambio tendrá repercusiones.
+v|sich auswirken|hat sich ausgewirkt|tener efecto|Die Änderung wird *sich auswirken*.|El cambio tendrá repercusiones.
 v|erläutern|hat erläutert|explicar con detalle|Könnten Sie das Verfahren *erläutern*?|¿Podría explicar el procedimiento con detalle?
 v|einschränken|hat eingeschränkt|restringir|Die Baustelle kann den Verkehr *einschränken*.|La obra puede restringir el tráfico.
 v|erweitern|hat erweitert|ampliar|Ich möchte meinen Wortschatz *erweitern*.|Quiero ampliar mi vocabulario.
 @B2|adjetivos
-a|nachvollziehbar||comprensible por su lógica
+a|nachvollziehbar||comprensible
 a|ausschlaggebend||decisivo
 a|erheblich||considerable
 a|wesentlich||esencial
 a|massgeblich||determinante
 a|nachhaltig||sostenible
-a|zeitgemäss||acorde con la época
-a|zumutbar||razonablemente exigible
+a|zeitgemäss||actual|Das ist *zeitgemäss*.|Eso está al día.
+a|zumutbar||razonable
 a|unvermeidlich||inevitable
-a|umstritten||controvertido
+a|umstritten||polémico
 a|vielseitig||versátil
-a|eindeutig||inequívoco
+a|eindeutig||claro y sin dudas
 a|widersprüchlich||contradictorio
-a|stichhaltig||sólido como argumento
+a|stichhaltig||convincente
 a|lückenhaft||incompleto
 a|umfangreich||extenso
-a|zweckmässig||adecuado para su finalidad
+a|zweckmässig||adecuado
 aP|aufgeschlossen||abierto a nuevas ideas
-aP|voreingenommen||prejuicioso
-aP|pflichtbewusst||consciente de sus obligaciones
+aP|voreingenommen||con prejuicios|Er wirkt *voreingenommen*.|Parece tener prejuicios.
+aP|pflichtbewusst||responsable
 @B2|expresiones
-e|in Anspruch nehmen||hacer uso de un servicio|Sie können die Beratung *in Anspruch nehmen*.|Puede hacer uso del servicio de asesoramiento.
-e|in Betracht ziehen||tomar en consideración|Wir sollten einen Wechsel *in Betracht ziehen*.|Deberíamos considerar un cambio.
-e|zur Sprache bringen||sacar un tema a colación|Ich möchte das Problem *zur Sprache bringen*.|Quiero sacar el problema a colación.
+e|in Anspruch nehmen||usar un servicio|Sie können die Beratung *in Anspruch nehmen*.|Puede hacer uso del servicio de asesoramiento.
+e|in Betracht ziehen||tener en cuenta|Wir sollten einen Wechsel *in Betracht ziehen*.|Deberíamos considerar un cambio.
+e|zur Sprache bringen||sacar un tema|Ich möchte das Problem *zur Sprache bringen*.|Quiero sacar el problema a colación.
 e|in Kauf nehmen||aceptar un inconveniente|Diesen Nachteil müssen wir *in Kauf nehmen*.|Tenemos que aceptar este inconveniente.
 e|auf dem Laufenden bleiben||mantenerse al día|Ich möchte *auf dem Laufenden bleiben*.|Quiero mantenerme al día.
 e|den Überblick behalten||mantener una visión de conjunto|Es ist wichtig, *den Überblick behalten* zu können.|Es importante poder mantener una visión de conjunto.
 e|unter Druck stehen||estar bajo presión|Niemand sollte ständig *unter Druck stehen*.|Nadie debería estar constantemente bajo presión.
 e|zum Ausdruck bringen||expresar|Ich möchte meinen Dank *zum Ausdruck bringen*.|Quiero expresar mi agradecimiento.
-e|auf etwas hinauslaufen||desembocar en algo|Das könnte *auf etwas hinauslaufen*, das niemand will.|Eso podría desembocar en algo que nadie desea.
-e|eine Rolle spielen||desempeñar un papel|Erfahrung kann hier *eine Rolle spielen*.|La experiencia puede desempeñar un papel aquí.
+e|auf etwas hinauslaufen||llevar a algo|Das könnte *auf etwas hinauslaufen*, das niemand will.|Eso podría desembocar en algo que nadie desea.
+e|eine Rolle spielen||tener un papel|Erfahrung kann hier *eine Rolle spielen*.|La experiencia puede desempeñar un papel aquí.
 
 @C1|papeles
 die|Rechtssicherheit|—|la seguridad jurídica
-die|Rechtsstaatlichkeit|—|el Estado de derecho como principio
+die|Rechtsstaatlichkeit|—|el Estado de derecho
 die|Verhältnismässigkeit|—|la proporcionalidad
 die|Ermessensentscheidung|Ermessensentscheidungen|la decisión discrecional
-der|Ermessensspielraum|Ermessensspielräume|el margen de apreciación
+der|Ermessensspielraum|Ermessensspielräume|el margen de decisión
 die|Anfechtung|Anfechtungen|la impugnación
 die|Anhörung|Anhörungen|la audiencia formal
 die|Akteneinsicht|—|el acceso al expediente
 der|Sachverhalt|Sachverhalte|los hechos de un asunto|Der *Sachverhalt* muss geklärt werden.|Deben aclararse los hechos del asunto.
-die|Beweislage|Beweislagen|el estado de las pruebas
+die|Beweislage|Beweislagen|las pruebas disponibles
 die|Beweislast|—|la carga de la prueba
-die|Rechtsfolge|Rechtsfolgen|la consecuencia jurídica
+die|Rechtsfolge|Rechtsfolgen|la consecuencia legal
 die|Verjährung|Verjährungen|la prescripción
-die|Verfahrensdauer|—|la duración del procedimiento
+die|Verfahrensdauer|—|la duración del proceso
 die|Verfahrensgarantie|Verfahrensgarantien|la garantía procesal
-die|Rechtsmittelbelehrung|Rechtsmittelbelehrungen|la información sobre los recursos disponibles
+die|Rechtsmittelbelehrung|Rechtsmittelbelehrungen|las instrucciones para recurrir
 der|Geltungsbereich|Geltungsbereiche|el ámbito de aplicación
-die|Auslegung|Auslegungen|la interpretación de una disposición
-die|Zuwiderhandlung|Zuwiderhandlungen|la infracción
-die|Haftungsfrage|Haftungsfragen|la cuestión de responsabilidad jurídica
+die|Auslegung|Auslegungen|la interpretación
+die|Zuwiderhandlung|Zuwiderhandlungen|el incumplimiento
+die|Haftungsfrage|Haftungsfragen|la cuestión de quién responde por los daños
 @C1|trabajo
 die|Wertschöpfung|—|la creación de valor
 die|Wettbewerbsfähigkeit|—|la competitividad
-die|Unternehmensführung|—|la dirección empresarial
+die|Unternehmensführung|—|la dirección de la empresa
 die|Führungsverantwortung|—|la responsabilidad directiva
-die|Entscheidungsbefugnis|Entscheidungsbefugnisse|la facultad de decisión
-die|Weisungsbefugnis|Weisungsbefugnisse|la facultad de dar instrucciones
+die|Entscheidungsbefugnis|Entscheidungsbefugnisse|el poder de decisión
+die|Weisungsbefugnis|Weisungsbefugnisse|la autoridad para dar órdenes
 die|Personalfluktuation|—|la rotación de personal
-der|Fachkräftemangel|—|la escasez de profesionales cualificados
-das|Vergütungsmodell|Vergütungsmodelle|el modelo de remuneración
-die|Leistungserwartung|Leistungserwartungen|la expectativa de rendimiento
-die|Zielvorgabe|Zielvorgaben|el objetivo fijado desde la dirección
+der|Fachkräftemangel|—|la escasez de especialistas
+das|Vergütungsmodell|Vergütungsmodelle|el sistema de pago
+die|Leistungserwartung|Leistungserwartungen|el rendimiento esperado
+die|Zielvorgabe|Zielvorgaben|el objetivo fijado
 die|Interessenkollision|Interessenkollisionen|el conflicto de intereses
 die|Wirtschaftlichkeit|—|la eficiencia económica
 die|Rentabilität|—|la rentabilidad
-die|Tragfähigkeit|—|la viabilidad sostenible
+die|Tragfähigkeit|—|la viabilidad a largo plazo
 die|Rechenschaft|—|la rendición de cuentas
 die|Sorgfaltspflicht|Sorgfaltspflichten|el deber de diligencia
 die|Wissensvermittlung|—|la transmisión de conocimientos
-die|Handlungskompetenz|Handlungskompetenzen|la capacidad de actuar de forma competente
-die|Arbeitsmarktintegration|—|la integración en el mercado laboral
+die|Handlungskompetenz|Handlungskompetenzen|la capacidad de actuar
+die|Arbeitsmarktintegration|—|la incorporación al trabajo
 @C1|familia
 die|Chancengerechtigkeit|—|la equidad de oportunidades
 die|Bildungsbenachteiligung|Bildungsbenachteiligungen|la desventaja educativa
 die|Bildungsgerechtigkeit|—|la equidad educativa
-die|Erwerbsbiografie|Erwerbsbiografien|la trayectoria laboral
-die|Betreuungsverantwortung|—|la responsabilidad de cuidados
-die|Mehrfachbelastung|Mehrfachbelastungen|la acumulación de cargas
-die|Selbstwirksamkeit|—|la percepción de la propia capacidad de influir
-die|Resilienz|—|la resiliencia
-die|Fürsorge|—|el cuidado protector
-die|Bevormundung|Bevormundungen|el paternalismo que limita la autonomía
-die|Entmündigung|Entmündigungen|la privación de autonomía
+die|Erwerbsbiografie|Erwerbsbiografien|la trayectoria profesional
+die|Betreuungsverantwortung|—|la responsabilidad de cuidar
+die|Mehrfachbelastung|Mehrfachbelastungen|la acumulación de responsabilidades
+die|Selbstwirksamkeit|—|la confianza en la propia capacidad
+die|Resilienz|—|la capacidad de recuperarse
+die|Fürsorge|—|el cuidado
+die|Bevormundung|Bevormundungen|el paternalismo
+die|Entmündigung|Entmündigungen|la pérdida de autonomía
 die|Eigenverantwortung|—|la responsabilidad personal
-die|Lebensgestaltung|—|la organización de la propia vida
-das|Zusammengehörigkeitsgefühl|—|el sentimiento de comunidad
+die|Lebensgestaltung|—|el modo de vida
+das|Zusammengehörigkeitsgefühl|—|el sentimiento de unión
 die|Wertvorstellung|Wertvorstellungen|la idea sobre los valores
 @C1|papeles
-die|Partizipation|—|la participación en la toma de decisiones
+die|Partizipation|—|la participación
 die|Mitwirkung|—|la colaboración activa
 die|Mitbestimmung|—|la participación en las decisiones
-die|Vernehmlassung|Vernehmlassungen|la consulta legislativa suiza
+die|Vernehmlassung|Vernehmlassungen|la consulta pública
 die|Volksinitiative|Volksinitiativen|la iniciativa popular
 das|Referendum|Referenden|el referéndum
-die|Stimmberechtigung|—|el derecho de voto
-die|Abstimmungsvorlage|Abstimmungsvorlagen|la propuesta sometida a votación
+die|Stimmberechtigung|—|el derecho a votar
+die|Abstimmungsvorlage|Abstimmungsvorlagen|la propuesta que se vota
 die|Gewaltenteilung|—|la separación de poderes
 die|Verfassung|Verfassungen|la constitución
 der|Föderalismus|—|el federalismo
 die|Subsidiarität|—|la subsidiariedad
 die|Verhältnisse|=|las circunstancias o condiciones|Die sozialen *Verhältnisse* haben sich verändert.|Las condiciones sociales han cambiado.
-die|Trägerschaft|Trägerschaften|la entidad titular o responsable
+die|Trägerschaft|Trägerschaften|la entidad responsable
 die|Zivilgesellschaft|—|la sociedad civil
 @C1|emociones
-die|Ambivalenz|Ambivalenzen|la ambivalencia
-die|Zwiespältigkeit|—|la dualidad de sentimientos
+die|Ambivalenz|Ambivalenzen|los sentimientos encontrados
+die|Zwiespältigkeit|—|la mezcla de sentimientos opuestos
 die|Empathie|—|la empatía
 die|Befangenheit|—|la falta de imparcialidad
-die|Unvoreingenommenheit|—|la ausencia de prejuicios
-die|Besonnenheit|—|la prudencia serena
-die|Beharrlichkeit|—|la tenacidad
-die|Nachsicht|—|la indulgencia
+die|Unvoreingenommenheit|—|la falta de prejuicios
+die|Besonnenheit|—|la prudencia
+die|Beharrlichkeit|—|la constancia
+die|Nachsicht|—|la comprensión
 die|Selbstreflexion|Selbstreflexionen|la reflexión sobre uno mismo
 die|Selbstwahrnehmung|Selbstwahrnehmungen|la percepción de uno mismo
-die|Verunsicherung|Verunsicherungen|el desconcierto o pérdida de seguridad
-die|Ernüchterung|Ernüchterungen|el desencanto tras conocer la realidad
-die|Verbitterung|—|la amargura persistente
-die|Genugtuung|—|la satisfacción moral
+die|Verunsicherung|Verunsicherungen|la inseguridad
+die|Ernüchterung|Ernüchterungen|el desencanto
+die|Verbitterung|—|la amargura
+die|Genugtuung|—|la satisfacción
 die|Kränkung|Kränkungen|la ofensa personal
-die|Sehnsucht|Sehnsüchte|el anhelo
-die|Geborgenheit|—|la sensación de amparo
-die|Entfremdung|Entfremdungen|el distanciamiento o alienación
-die|Verbindlichkeit|Verbindlichkeiten|el carácter vinculante o compromiso
+die|Sehnsucht|Sehnsüchte|la añoranza
+die|Geborgenheit|—|la sensación de seguridad
+die|Entfremdung|Entfremdungen|el distanciamiento
+die|Verbindlichkeit|Verbindlichkeiten|la obligatoriedad
 die|Aufrichtigkeit|—|la sinceridad
 @C1|sustantivos
-die|Wechselwirkung|Wechselwirkungen|la interacción recíproca
-die|Kausalität|Kausalitäten|la causalidad
-der|Zusammenhang|Zusammenhänge|la relación contextual
-der|Sachzusammenhang|Sachzusammenhänge|el contexto material de un asunto
-die|Wechselbeziehung|Wechselbeziehungen|la interrelación
-die|Diskrepanz|Diskrepanzen|la discrepancia
+die|Wechselwirkung|Wechselwirkungen|la influencia mutua
+die|Kausalität|Kausalitäten|la relación de causa y efecto
+der|Zusammenhang|Zusammenhänge|la relación
+der|Sachzusammenhang|Sachzusammenhänge|el contexto
+die|Wechselbeziehung|Wechselbeziehungen|la relación mutua
+die|Diskrepanz|Diskrepanzen|la diferencia
 die|Übereinstimmung|Übereinstimmungen|la coincidencia
-die|Abwägung|Abwägungen|la ponderación
-die|Differenzierung|Differenzierungen|la diferenciación matizada
+die|Abwägung|Abwägungen|la valoración de las opciones
+die|Differenzierung|Differenzierungen|la distinción
 die|Verallgemeinerung|Verallgemeinerungen|la generalización
-die|Schlussfolgerung|Schlussfolgerungen|la conclusión deducida
-die|Herangehensweise|Herangehensweisen|el enfoque de actuación
-die|Vorgehensweise|Vorgehensweisen|el modo de proceder
+die|Schlussfolgerung|Schlussfolgerungen|la conclusión
+die|Herangehensweise|Herangehensweisen|la manera de abordar un problema
+die|Vorgehensweise|Vorgehensweisen|la forma de proceder
 der|Blickwinkel|Blickwinkel|el punto de vista
-die|Tragweite|—|el alcance de las consecuencias
-die|Auswirkung|Auswirkungen|la repercusión
-die|Prämisse|Prämissen|la premisa
+die|Tragweite|—|el alcance
+die|Auswirkung|Auswirkungen|el efecto
+die|Prämisse|Prämissen|la idea de partida
 die|Annahme|Annahmen|la suposición
-die|Plausibilität|—|la plausibilidad
+die|Plausibilität|—|la credibilidad
 die|Aussagekraft|—|el valor informativo
 @C1|salud
-die|Gesundheitskompetenz|—|la capacidad de comprender información de salud
-die|Versorgungsqualität|—|la calidad de la atención asistencial
-die|Patientenverfügung|Patientenverfügungen|el documento de voluntades anticipadas
-die|Urteilsfähigkeit|—|la capacidad de discernimiento
-die|Einwilligungsfähigkeit|—|la capacidad de prestar consentimiento
-die|Schweigepflicht|—|el deber de secreto profesional
-die|Verhältnismässigkeitsprüfung|Verhältnismässigkeitsprüfungen|el examen de proporcionalidad
-die|Langzeitfolge|Langzeitfolgen|la consecuencia a largo plazo
-die|Begleiterscheinung|Begleiterscheinungen|el fenómeno acompañante
-die|Beeinträchtigung|Beeinträchtigungen|la limitación o perjuicio
+die|Gesundheitskompetenz|—|la capacidad de entender información sobre salud
+die|Versorgungsqualität|—|la calidad de la atención
+die|Patientenverfügung|Patientenverfügungen|las instrucciones médicas anticipadas
+die|Urteilsfähigkeit|—|la capacidad de juicio
+die|Einwilligungsfähigkeit|—|la capacidad de dar consentimiento
+die|Schweigepflicht|—|el secreto profesional
+die|Verhältnismässigkeitsprüfung|Verhältnismässigkeitsprüfungen|la evaluación de la proporcionalidad
+die|Langzeitfolge|Langzeitfolgen|la secuela
+die|Begleiterscheinung|Begleiterscheinungen|el efecto asociado
+die|Beeinträchtigung|Beeinträchtigungen|la limitación
 @C1|vivienda
-die|Raumplanung|—|la ordenación del territorio
-die|Verdichtung|Verdichtungen|la densificación urbanística
-die|Zersiedelung|—|la expansión urbana dispersa
-die|Wohnraumknappheit|—|la escasez de vivienda
+die|Raumplanung|—|la ordenación territorial
+die|Verdichtung|Verdichtungen|la densificación
+die|Zersiedelung|—|el crecimiento urbano disperso
+die|Wohnraumknappheit|—|la falta de viviendas
 die|Gentrifizierung|—|la gentrificación
-die|Bestandserhaltung|—|la conservación de lo existente
+die|Bestandserhaltung|—|la conservación
 die|Nutzungsänderung|Nutzungsänderungen|el cambio de uso
-die|Zweckentfremdung|Zweckentfremdungen|el uso ajeno a la finalidad prevista
-die|Erschliessung|Erschliessungen|la dotación de accesos e infraestructuras
-das|Stockwerkeigentum|—|la propiedad por pisos suiza
+die|Zweckentfremdung|Zweckentfremdungen|el uso indebido
+die|Erschliessung|Erschliessungen|la urbanización
+das|Stockwerkeigentum|—|la propiedad horizontal
 @C1|tiempo
-die|Klimaanpassung|—|la adaptación al cambio climático
-die|Ressourcenschonung|—|la conservación de recursos
+die|Klimaanpassung|—|la adaptación climática
+die|Ressourcenschonung|—|el ahorro de recursos
 die|Kreislaufwirtschaft|—|la economía circular
-die|Umweltverträglichkeit|—|la compatibilidad con el medioambiente
+die|Umweltverträglichkeit|—|el respeto por el medio ambiente
 die|Biodiversität|—|la biodiversidad
 die|Artenvielfalt|—|la diversidad de especies
 die|Energiewende|—|la transición energética
 die|Versorgungssicherheit|—|la seguridad del suministro
 die|Emissionsminderung|Emissionsminderungen|la reducción de emisiones
-die|Folgenabschätzung|Folgenabschätzungen|la evaluación de consecuencias
+die|Folgenabschätzung|Folgenabschätzungen|la evaluación de impacto
 @C1|verbos
 v|differenzieren|hat differenziert|distinguir con matices|Wir müssen zwischen Ursachen und Folgen *differenzieren*.|Tenemos que distinguir entre causas y consecuencias.
 v|präzisieren|hat präzisiert|precisar|Könnten Sie Ihre Aussage *präzisieren*?|¿Podría precisar su afirmación?
 v|veranschaulichen|hat veranschaulicht|ilustrar para hacer comprensible|Ein Beispiel kann das Problem *veranschaulichen*.|Un ejemplo puede ilustrar el problema.
 v|relativieren|hat relativiert|relativizar|Neue Daten können das Ergebnis *relativieren*.|Los nuevos datos pueden relativizar el resultado.
-v|hinterfragen|hat hinterfragt|cuestionar críticamente|Wir sollten diese Annahme *hinterfragen*.|Deberíamos cuestionar esta suposición.
+v|hinterfragen|hat hinterfragt|cuestionar|Wir sollten diese Annahme *hinterfragen*.|Deberíamos cuestionar esta suposición.
 v|untermauern|hat untermauert|respaldar con pruebas|Zahlen können das Argument *untermauern*.|Las cifras pueden respaldar el argumento.
-v|entkräften|hat entkräftet|refutar o restar fuerza|Diese Belege können den Vorwurf *entkräften*.|Estas pruebas pueden refutar la acusación.
-v|widerlegen|hat widerlegt|refutar con pruebas|Die Untersuchung kann die These *widerlegen*.|La investigación puede refutar la tesis.
-v|belegen|hat belegt|acreditar con pruebas|Lässt sich diese Behauptung *belegen*?|¿Puede acreditarse esta afirmación?
+v|entkräften|hat entkräftet|quitar fuerza a un argumento|Diese Belege können den Vorwurf *entkräften*.|Estas pruebas pueden refutar la acusación.
+v|widerlegen|hat widerlegt|demostrar que es falso|Die Untersuchung kann die These *widerlegen*.|La investigación puede refutar la tesis.
+v|belegen|hat belegt|demostrar con pruebas|Lässt sich diese Behauptung *belegen*?|¿Puede acreditarse esta afirmación?
 v|implizieren|hat impliziert|implicar de forma implícita|Was würde diese Änderung *implizieren*?|¿Qué implicaría este cambio?
 v|einräumen|hat eingeräumt|admitir, conceder|Wir müssen einen Fehler *einräumen*.|Tenemos que admitir un error.
-v|abwenden|hat abgewendet|evitar un daño inminente|Die Massnahmen sollen Schaden *abwenden*.|Las medidas deben evitar daños.
+v|abwenden|hat abgewendet|evitar un peligro|Die Massnahmen sollen Schaden *abwenden*.|Las medidas deben evitar daños.
 v|aufrechterhalten|hat aufrechterhalten|mantener en vigor o funcionamiento|Wir wollen die Zusammenarbeit *aufrechterhalten*.|Queremos mantener la colaboración.
 v|vorbeugen|hat vorgebeugt|prevenir|Mit Planung lässt sich Missverständnissen *vorbeugen*.|Con planificación se pueden prevenir malentendidos.
 v|ausgleichen|hat ausgeglichen|compensar|Die Unterstützung soll Nachteile *ausgleichen*.|El apoyo debe compensar las desventajas.
@@ -975,280 +975,280 @@ v|einhergehen|ist einhergegangen|ir acompañado de algo|Damit können neue Risik
 v|unterstellen|hat unterstellt|atribuir una intención sin demostrarla|Man darf ihm keine böse Absicht *unterstellen*.|No se le debe atribuir una mala intención sin pruebas.
 v|antizipieren|hat antizipiert|anticipar|Wir versuchen, mögliche Folgen zu *antizipieren*.|Intentamos anticipar posibles consecuencias.
 @C1|adjetivos
-a|schlüssig||coherente en su razonamiento
+a|schlüssig||coherente
 a|fundiert||bien fundamentado
 a|nuanciert||matizado
-a|differenziert||analizado con matices
+a|differenziert||con matices
 a|ambivalent||ambivalente
-a|kohärent||coherente en su conjunto
+a|kohärent||coherente
 a|konsistent||consistente
-a|plausibel||plausible
+a|plausibel||creíble
 a|unabdingbar||indispensable
 a|unverhältnismässig||desproporcionado
-a|rechtsverbindlich||jurídicamente vinculante
+a|rechtsverbindlich||obligatorio por ley|Das ist *rechtsverbindlich*.|Eso es obligatorio por ley.
 a|nachweisbar||demostrable
 a|belastbar||sólido y fiable
-a|zielführend||conducente al objetivo
+a|zielführend||útil para lograr el objetivo|Das ist *zielführend*.|Eso ayuda a lograr el objetivo.
 a|vorausschauend||previsor
-a|weitsichtig||de miras amplias
+a|weitsichtig||con visión de futuro|Das ist *weitsichtig*.|Eso demuestra visión de futuro.
 a|grundlegend||fundamental
 a|weitreichend||de amplio alcance
 a|unerlässlich||imprescindible
 aP|besonnen||sereno y prudente
-aP|umsichtig||cuidadoso y atento al contexto
-aP|unvoreingenommen||imparcial y sin prejuicios
-aP|durchsetzungsfähig||capaz de hacer valer su postura
+aP|umsichtig||prudente
+aP|unvoreingenommen||imparcial
+aP|durchsetzungsfähig||asertivo
 aP|einfühlsam||empático
-aP|gewissenhaft||concienzudo
+aP|gewissenhaft||minucioso
 @C1|expresiones
 e|in Anbetracht||en vista de|*In Anbetracht* der Kosten ändern wir den Plan.|En vista de los costes cambiamos el plan.
-e|im Hinblick auf||con miras a|*Im Hinblick auf* die Prüfung üben wir täglich.|Con miras al examen practicamos a diario.
-e|ungeachtet dessen||pese a ello|*Ungeachtet dessen* halten wir am Ziel fest.|Pese a ello mantenemos el objetivo.
+e|im Hinblick auf||con vistas a|*Im Hinblick auf* die Prüfung üben wir täglich.|Con miras al examen practicamos a diario.
+e|ungeachtet dessen||a pesar de eso|*Ungeachtet dessen* halten wir am Ziel fest.|Pese a ello mantenemos el objetivo.
 e|nicht zuletzt||entre otras razones importantes|Das liegt *nicht zuletzt* an der guten Planung.|Eso se debe, entre otras razones importantes, a la buena planificación.
 e|dem Rechnung tragen||tener en cuenta esa circunstancia|Die Lösung muss *dem Rechnung tragen*.|La solución debe tener en cuenta esa circunstancia.
-e|zur Debatte stehen||ser objeto de debate|Diese Änderung soll morgen *zur Debatte stehen*.|Este cambio será objeto de debate mañana.
-e|ins Gewicht fallen||tener un peso relevante|Die Mehrkosten dürften kaum *ins Gewicht fallen*.|Los costes adicionales apenas deberían tener un peso relevante.
+e|zur Debatte stehen||estar en discusión|Diese Änderung soll morgen *zur Debatte stehen*.|Este cambio será objeto de debate mañana.
+e|ins Gewicht fallen||tener importancia|Die Mehrkosten dürften kaum *ins Gewicht fallen*.|Los costes adicionales apenas deberían tener un peso relevante.
 e|etwas in den Raum stellen||plantear algo para debatir|Ich möchte *etwas in den Raum stellen*: eine gemeinsame Lösung.|Quiero plantear algo para debatir: una solución conjunta.
-e|an etwas festhalten||mantenerse firme en algo|Wir wollen *an etwas festhalten*, das sich bewährt hat.|Queremos mantenernos firmes en algo que ha dado buenos resultados.
-e|zu kurz kommen||recibir menos atención de la debida|Die praktischen Fragen dürfen nicht *zu kurz kommen*.|Las cuestiones prácticas no deben recibir menos atención de la debida.
-e|auf den Punkt bringen||expresar de forma precisa|Sie kann das Problem *auf den Punkt bringen*.|Ella puede expresar el problema de forma precisa.
+e|an etwas festhalten||mantener una postura|Wir wollen *an etwas festhalten*, das sich bewährt hat.|Queremos mantenernos firmes en algo que ha dado buenos resultados.
+e|zu kurz kommen||quedar en segundo plano|Die praktischen Fragen dürfen nicht *zu kurz kommen*.|Las cuestiones prácticas no deben recibir menos atención de la debida.
+e|auf den Punkt bringen||ir al grano|Sie kann das Problem *auf den Punkt bringen*.|Ella puede expresar el problema de forma precisa.
 e|unter Vorbehalt||con reservas, de forma condicionada|Wir stimmen *unter Vorbehalt* zu.|Damos nuestra conformidad con reservas.
-e|nach Massgabe||con arreglo a|Die Prüfung erfolgt *nach Massgabe* der Vorschriften.|La evaluación se realiza con arreglo a las normas.
-e|zur Geltung kommen||ponerse de relieve|Seine Stärken sollen besser *zur Geltung kommen*.|Sus puntos fuertes deberían ponerse más de relieve.
-e|sich als tragfähig erweisen||demostrar ser viable|Die Lösung muss *sich als tragfähig erweisen*.|La solución tiene que demostrar ser viable.
+e|nach Massgabe||según|Die Prüfung erfolgt *nach Massgabe* der Vorschriften.|La evaluación se realiza con arreglo a las normas.
+e|zur Geltung kommen||destacar|Seine Stärken sollen besser *zur Geltung kommen*.|Sus puntos fuertes deberían ponerse más de relieve.
+e|sich als tragfähig erweisen||demostrar que funciona|Die Lösung muss *sich als tragfähig erweisen*.|La solución tiene que demostrar ser viable.
 
 @C2|sustantivos
-die|Widerspruchsfreiheit|—|la ausencia de contradicciones
-die|Stichhaltigkeit|—|la solidez probatoria de un argumento
-die|Trennschärfe|—|la precisión para distinguir conceptos
-die|Begriffsschärfe|—|la precisión conceptual
-die|Begriffsbestimmung|Begriffsbestimmungen|la delimitación de un concepto
+die|Widerspruchsfreiheit|—|la coherencia
+die|Stichhaltigkeit|—|la solidez
+die|Trennschärfe|—|la capacidad de distinguir
+die|Begriffsschärfe|—|la precisión de los conceptos
+die|Begriffsbestimmung|Begriffsbestimmungen|la definición
 die|Bedeutungsnuance|Bedeutungsnuancen|el matiz de significado
 die|Konnotation|Konnotationen|la connotación
-die|Mehrdeutigkeit|Mehrdeutigkeiten|la ambigüedad semántica
-die|Eindeutigkeit|—|el carácter inequívoco
+die|Mehrdeutigkeit|Mehrdeutigkeiten|la variedad de significados
+die|Eindeutigkeit|—|la claridad
 die|Doppeldeutigkeit|Doppeldeutigkeiten|el doble sentido
-die|Implikation|Implikationen|la consecuencia o significado implícito
-die|Vielschichtigkeit|—|la complejidad de múltiples capas
-die|Vieldeutigkeit|—|la multiplicidad de interpretaciones
+die|Implikation|Implikationen|la implicación
+die|Vielschichtigkeit|—|la complejidad
+die|Vieldeutigkeit|—|la ambigüedad
 die|Deutungshoheit|—|el poder de imponer una interpretación
-die|Lesart|Lesarten|la interpretación posible de un texto
-die|Sinnhaftigkeit|—|el carácter significativo o razonable
-die|Sinnwidrigkeit|—|el carácter contrario al sentido
-der|Sinnzusammenhang|Sinnzusammenhänge|la relación global de sentido
-die|Gedankenführung|Gedankenführungen|el desarrollo lógico de las ideas
-der|Argumentationsgang|Argumentationsgänge|la secuencia de una argumentación
-die|Schlüssigkeit|—|la coherencia lógica de un razonamiento
-die|Prägnanz|—|la concisión expresiva
-die|Weitschweifigkeit|—|la prolijidad innecesaria
-die|Redundanz|Redundanzen|la redundancia
-die|Stringenz|—|el rigor y la continuidad de un razonamiento
-die|Kontingenz|Kontingenzen|el carácter posible pero no necesario
-die|Unwägbarkeit|Unwägbarkeiten|el factor de incertidumbre difícil de calcular
-die|Unzulänglichkeit|Unzulänglichkeiten|la insuficiencia o deficiencia
+die|Lesart|Lesarten|la interpretación
+die|Sinnhaftigkeit|—|el sentido
+die|Sinnwidrigkeit|—|el absurdo
+der|Sinnzusammenhang|Sinnzusammenhänge|el contexto
+die|Gedankenführung|Gedankenführungen|el hilo de las ideas
+der|Argumentationsgang|Argumentationsgänge|la línea de razonamiento
+die|Schlüssigkeit|—|la coherencia
+die|Prägnanz|—|la claridad en pocas palabras
+die|Weitschweifigkeit|—|el exceso de palabras
+die|Redundanz|Redundanzen|la repetición innecesaria
+die|Stringenz|—|el rigor lógico
+die|Kontingenz|Kontingenzen|la posibilidad de que algo ocurra o no
+die|Unwägbarkeit|Unwägbarkeiten|la incertidumbre
+die|Unzulänglichkeit|Unzulänglichkeiten|la insuficiencia
 die|Unvereinbarkeit|Unvereinbarkeiten|la incompatibilidad
 die|Unverhältnismässigkeit|Unverhältnismässigkeiten|la desproporción
-die|Unabweisbarkeit|—|el carácter imposible de rechazar
-die|Unumgänglichkeit|—|el carácter ineludible
-die|Zwangsläufigkeit|—|el carácter inevitable de una consecuencia
-die|Folgerichtigkeit|—|la coherencia consecuente
-die|Streitfrage|Streitfragen|la cuestión controvertida
+die|Unabweisbarkeit|—|la necesidad ineludible
+die|Unumgänglichkeit|—|la necesidad inevitable
+die|Zwangsläufigkeit|—|la inevitabilidad
+die|Folgerichtigkeit|—|la lógica
+die|Streitfrage|Streitfragen|el tema en discusión
 die|Gegenposition|Gegenpositionen|la postura contraria
-die|Gegendarstellung|Gegendarstellungen|la réplica rectificativa
-die|Gegeneinrede|Gegeneinreden|la objeción a una alegación contraria
-der|Einwand|Einwände|la objeción razonada
-der|Vorbehalt|Vorbehalte|la reserva o salvedad
+die|Gegendarstellung|Gegendarstellungen|la versión de la otra parte
+die|Gegeneinrede|Gegeneinreden|la respuesta a una objeción
+der|Einwand|Einwände|la objeción
+der|Vorbehalt|Vorbehalte|la reserva
 @C2|papeles
-die|Obliegenheit|Obliegenheiten|la carga de conducta exigida en interés propio
+die|Obliegenheit|Obliegenheiten|la obligación
 die|Rechtsvermutung|Rechtsvermutungen|la presunción jurídica
-die|Rechtswirkung|Rechtswirkungen|el efecto jurídico
-die|Rechtskraft|—|el carácter firme de una resolución
-die|Bestandskraft|—|la firmeza de un acto administrativo
-die|Rechtsfortbildung|—|el desarrollo interpretativo del derecho
+die|Rechtswirkung|Rechtswirkungen|el efecto legal
+die|Rechtskraft|—|la firmeza de una sentencia
+die|Bestandskraft|—|la firmeza de una decisión administrativa
+die|Rechtsfortbildung|—|el desarrollo del derecho
 die|Rechtsvereinheitlichung|—|la unificación jurídica
 die|Normenkollision|Normenkollisionen|el conflicto entre normas
-die|Normenhierarchie|Normenhierarchien|la jerarquía normativa
-die|Gesetzeslücke|Gesetzeslücken|la laguna legal
-die|Rechtslücke|Rechtslücken|la laguna del ordenamiento jurídico
-die|Tatbestandsvoraussetzung|Tatbestandsvoraussetzungen|el requisito del supuesto normativo
-der|Tatbestand|Tatbestände|el supuesto de hecho jurídico
+die|Normenhierarchie|Normenhierarchien|el orden de prioridad de las normas
+die|Gesetzeslücke|Gesetzeslücken|el vacío en la ley
+die|Rechtslücke|Rechtslücken|el vacío legal
+die|Tatbestandsvoraussetzung|Tatbestandsvoraussetzungen|el requisito legal
+der|Tatbestand|Tatbestände|el supuesto de hecho
 der|Erfüllungsanspruch|Erfüllungsansprüche|el derecho a exigir el cumplimiento
-der|Vertrauensschutz|—|la protección de la confianza legítima
-die|Güterabwägung|Güterabwägungen|la ponderación de bienes o intereses protegidos
-die|Interessenabwägung|Interessenabwägungen|la ponderación de intereses
-die|Ermessensüberschreitung|Ermessensüberschreitungen|el exceso en el ejercicio de la discrecionalidad
-die|Ermessensunterschreitung|Ermessensunterschreitungen|el uso insuficiente de la discrecionalidad
+der|Vertrauensschutz|—|la confianza legítima
+die|Güterabwägung|Güterabwägungen|la comparación de los bienes en juego
+die|Interessenabwägung|Interessenabwägungen|la valoración de los intereses en juego
+die|Ermessensüberschreitung|Ermessensüberschreitungen|el exceso en el uso del poder de decisión
+die|Ermessensunterschreitung|Ermessensunterschreitungen|la falta de uso del margen de decisión
 die|Willkür|—|la arbitrariedad
 die|Willkürfreiheit|—|la ausencia de arbitrariedad
-die|Zumutbarkeit|—|el carácter razonablemente exigible
-die|Billigkeit|—|la equidad en un caso concreto
-die|Redlichkeit|—|la rectitud o buena fe
-die|Lauterkeit|—|la integridad en la conducta
-die|Treuwidrigkeit|—|la conducta contraria a la buena fe
-die|Offenkundigkeit|—|el carácter manifiesto de un hecho
-die|Rechtmässigkeit|—|la conformidad con el derecho
-die|Nichtigkeit|—|la nulidad de pleno derecho
-die|Anfechtbarkeit|—|el carácter impugnable de un acto
+die|Zumutbarkeit|—|lo que es razonable exigir
+die|Billigkeit|—|la equidad
+die|Redlichkeit|—|la honradez
+die|Lauterkeit|—|la integridad
+die|Treuwidrigkeit|—|la mala fe
+die|Offenkundigkeit|—|la evidencia
+die|Rechtmässigkeit|—|la legalidad
+die|Nichtigkeit|—|la nulidad legal
+die|Anfechtbarkeit|—|la posibilidad de impugnar
 @C2|emociones
-die|Unerschütterlichkeit|—|la firmeza inquebrantable
-die|Unverbrüchlichkeit|—|el carácter que se mantiene sin quebrarse
-die|Unbeirrbarkeit|—|la determinación que no se deja desviar
-die|Unvoreingenommenheit|—|la ausencia de prejuicios
-die|Unbekümmertheit|—|la despreocupación espontánea
-die|Unbefangenheit|—|la naturalidad libre de inhibiciones o prejuicios
-die|Beflissenheit|—|el afán solícito por complacer
-die|Geflissentlichkeit|—|la diligencia deliberada y marcada
-die|Befindlichkeit|Befindlichkeiten|el estado subjetivo o sensibilidad personal
-die|Befremdung|—|la extrañeza con distanciamiento
-die|Betroffenheit|—|la conmoción personal
-die|Betulichkeit|—|la solicitud excesivamente lenta o cuidadosa
-die|Borniertheit|—|la cerrazón de miras
-die|Kleinlichkeit|Kleinlichkeiten|la mezquindad o fijación en detalles menores
+die|Unerschütterlichkeit|—|la firmeza
+die|Unverbrüchlichkeit|—|la inviolabilidad
+die|Unbeirrbarkeit|—|la determinación
+die|Unvoreingenommenheit|—|la falta de prejuicios
+die|Unbekümmertheit|—|la despreocupación
+die|Unbefangenheit|—|la espontaneidad
+die|Beflissenheit|—|el empeño
+die|Geflissentlichkeit|—|la intención deliberada
+die|Befindlichkeit|Befindlichkeiten|el estado de ánimo
+die|Befremdung|—|la extrañeza
+die|Betroffenheit|—|la conmoción
+die|Betulichkeit|—|la lentitud excesiva
+die|Borniertheit|—|la falta de apertura mental
+die|Kleinlichkeit|Kleinlichkeiten|la fijación en detalles sin importancia
 die|Pedanterie|Pedanterien|la pedantería
-die|Selbstgefälligkeit|—|la complacencia consigo mismo
-die|Selbstgerechtigkeit|—|la convicción inflexible de tener razón moral
-die|Anmassung|Anmassungen|la pretensión arrogante de atribuirse algo
-die|Überheblichkeit|—|la arrogancia de superioridad
-die|Geringschätzung|—|el menosprecio
-die|Herablassung|—|la condescendencia desde una posición de superioridad
-die|Nachdrücklichkeit|—|la insistencia enfática
-die|Unnachgiebigkeit|—|la inflexibilidad ante una exigencia
-die|Unverblümtheit|—|la franqueza sin rodeos
-die|Unverfrorenheit|—|el descaro sin pudor
-die|Abgeklärtheit|—|la serenidad nacida de la experiencia
-die|Wehmut|—|la nostalgia teñida de tristeza
-die|Schadenfreude|—|la alegría ante el mal ajeno
-die|Torschlusspanik|—|el miedo a que se agoten las oportunidades vitales
-die|Zerrissenheit|—|el conflicto interior profundo
+die|Selbstgefälligkeit|—|la autocomplacencia
+die|Selbstgerechtigkeit|—|la actitud de creerse siempre justo
+die|Anmassung|Anmassungen|la actitud de creerse superior
+die|Überheblichkeit|—|la arrogancia
+die|Geringschätzung|—|el desprecio
+die|Herablassung|—|la actitud de superioridad
+die|Nachdrücklichkeit|—|la insistencia
+die|Unnachgiebigkeit|—|la falta de flexibilidad
+die|Unverblümtheit|—|la franqueza
+die|Unverfrorenheit|—|el descaro
+die|Abgeklärtheit|—|la serenidad
+die|Wehmut|—|la nostalgia
+die|Schadenfreude|—|la alegría por el mal ajeno
+die|Torschlusspanik|—|el miedo a perder la oportunidad
+die|Zerrissenheit|—|el conflicto interior
 @C2|trabajo
-die|Durchsetzbarkeit|—|la posibilidad real de hacer valer una medida
-die|Umsetzbarkeit|—|la posibilidad de poner algo en práctica
-die|Realisierbarkeit|—|la posibilidad de realizar una idea
-die|Verwertbarkeit|—|la posibilidad de aprovechar un resultado
-die|Übertragbarkeit|—|la posibilidad de trasladar un modelo a otro ámbito
-die|Anschlussfähigkeit|—|la capacidad de enlazar con otros enfoques
-die|Pfadabhängigkeit|—|la dependencia de decisiones tomadas anteriormente
-die|Folgewirkung|Folgewirkungen|el efecto derivado posterior
+die|Durchsetzbarkeit|—|la posibilidad de hacer cumplir algo
+die|Umsetzbarkeit|—|la posibilidad de llevarlo a la práctica
+die|Realisierbarkeit|—|la posibilidad de llevar algo a cabo
+die|Verwertbarkeit|—|la utilidad
+die|Übertragbarkeit|—|la posibilidad de aplicar algo a otro caso
+die|Anschlussfähigkeit|—|la compatibilidad
+die|Pfadabhängigkeit|—|la dependencia de decisiones anteriores
+die|Folgewirkung|Folgewirkungen|la consecuencia
 die|Rückkopplung|Rückkopplungen|la retroalimentación
-die|Verflechtung|Verflechtungen|el entrelazamiento estructural
-die|Entflechtung|Entflechtungen|la separación de estructuras entrelazadas
-die|Verschränkung|Verschränkungen|la interconexión inseparable de elementos
+die|Verflechtung|Verflechtungen|la conexión mutua
+die|Entflechtung|Entflechtungen|la separación
+die|Verschränkung|Verschränkungen|el entrelazamiento
 die|Zielkonkurrenz|Zielkonkurrenzen|la competencia entre objetivos
-der|Zielkonflikt|Zielkonflikte|el conflicto entre objetivos
-die|Sachzwanglogik|—|la lógica de las supuestas necesidades inevitables
+der|Zielkonflikt|Zielkonflikte|el conflicto de objetivos
+die|Sachzwanglogik|—|la idea de que no hay otra opción
 der|Handlungsdruck|—|la presión para actuar
-die|Handlungsmaxime|Handlungsmaximen|el principio rector de la actuación
-die|Richtungsentscheidung|Richtungsentscheidungen|la decisión que marca una orientación
-die|Weichenstellung|Weichenstellungen|la decisión que encauza el futuro
-die|Bestandsaufnahme|Bestandsaufnahmen|el balance del estado de una situación
+die|Handlungsmaxime|Handlungsmaximen|el principio que guía la acción
+die|Richtungsentscheidung|Richtungsentscheidungen|la decisión estratégica
+die|Weichenstellung|Weichenstellungen|el cambio de rumbo
+die|Bestandsaufnahme|Bestandsaufnahmen|el balance de la situación
 @C2|sustantivos
-der|Widerhall|—|el eco o repercusión de una idea
-der|Nachhall|—|la resonancia que perdura
-der|Nachklang|Nachklänge|la reminiscencia que permanece
-der|Unterton|Untertöne|el matiz implícito en una expresión
-der|Beiklang|Beiklänge|la connotación secundaria
-der|Anklang|Anklänge|la evocación o semejanza perceptible
-der|Anschein|—|la apariencia de algo
-der|Augenschein|—|la observación directa de los hechos
-der|Trugschluss|Trugschlüsse|la conclusión errónea con apariencia lógica
-der|Fehlschluss|Fehlschlüsse|la inferencia incorrecta
+der|Widerhall|—|el eco
+der|Nachhall|—|el eco que perdura
+der|Nachklang|Nachklänge|el eco
+der|Unterton|Untertöne|el matiz
+der|Beiklang|Beiklänge|el matiz adicional
+der|Anklang|Anklänge|la acogida
+der|Anschein|—|la apariencia
+der|Augenschein|—|la observación directa
+der|Trugschluss|Trugschlüsse|la conclusión equivocada
+der|Fehlschluss|Fehlschlüsse|el error de lógica
 der|Zirkelschluss|Zirkelschlüsse|el razonamiento circular
-der|Kurzschluss|Kurzschlüsse|el cortocircuito o razonamiento precipitado
-der|Denkansatz|Denkansätze|el punto de partida de una reflexión
+der|Kurzschluss|Kurzschlüsse|el cortocircuito
+der|Denkansatz|Denkansätze|el enfoque
 der|Denkfehler|Denkfehler|el error de razonamiento
 der|Kunstgriff|Kunstgriffe|el recurso ingenioso
-der|Kunstverstand|—|el conocimiento y criterio artístico
-der|Sprachduktus|—|el modo característico de expresarse
-der|Sprachgebrauch|—|el uso lingüístico
-der|Sprachwandel|—|el cambio lingüístico
+der|Kunstverstand|—|el criterio artístico
+der|Sprachduktus|—|el estilo verbal
+der|Sprachgebrauch|—|el uso del idioma
+der|Sprachwandel|—|el cambio del idioma
 der|Bedeutungswandel|—|el cambio de significado
 @C2|verbos
 v|konterkarieren|hat konterkariert|contrarrestar frustrando una intención|Die Massnahme könnte das Ziel *konterkarieren*.|La medida podría frustrar el objetivo perseguido.
-v|unterlaufen|hat unterlaufen|socavar o eludir|Ein solches Vorgehen würde die Vereinbarung *unterlaufen*.|Ese proceder socavaría el acuerdo.
-v|unterminieren|hat unterminiert|minar progresivamente|Das kann das Vertrauen *unterminieren*.|Eso puede minar la confianza.
-v|untergraben|hat untergraben|socavar las bases|Solche Aussagen können die Glaubwürdigkeit *untergraben*.|Esas afirmaciones pueden socavar la credibilidad.
-v|verwässern|hat verwässert|diluir restando fuerza|Die Ausnahmen würden die Regelung *verwässern*.|Las excepciones diluirían la norma.
+v|unterlaufen|hat unterlaufen|debilitar o evitar|Ein solches Vorgehen würde die Vereinbarung *unterlaufen*.|Actuar así debilitaría el acuerdo.
+v|unterminieren|hat unterminiert|debilitar poco a poco|Das kann das Vertrauen *unterminieren*.|Eso puede debilitar poco a poco la confianza.
+v|untergraben|hat untergraben|debilitar|Solche Aussagen können die Glaubwürdigkeit *untergraben*.|Esas afirmaciones pueden debilitar la credibilidad.
+v|verwässern|hat verwässert|quitar fuerza|Die Ausnahmen würden die Regelung *verwässern*.|Las excepciones diluirían la norma.
 v|verkennen|hat verkannt|no reconocer o juzgar mal|Wir dürfen die Tragweite nicht *verkennen*.|No debemos juzgar mal el alcance de las consecuencias.
-v|verharmlosen|hat verharmlost|restar importancia indebidamente|Man sollte die Risiken nicht *verharmlosen*.|No se deben minimizar indebidamente los riesgos.
+v|verharmlosen|hat verharmlost|quitar importancia|Man sollte die Risiken nicht *verharmlosen*.|No hay que quitar importancia a los riesgos.
 v|beschönigen|hat beschönigt|embellecer ocultando lo negativo|Der Bericht darf die Lage nicht *beschönigen*.|El informe no debe maquillar la situación.
-v|verschleiern|hat verschleiert|encubrir dificultando la comprensión|Komplizierte Begriffe können den Sachverhalt *verschleiern*.|Los términos complicados pueden oscurecer los hechos.
-v|verschleppen|hat verschleppt|demorar indebidamente|Wir sollten das Verfahren nicht *verschleppen*.|No deberíamos demorar indebidamente el procedimiento.
-v|vereiteln|hat vereitelt|frustrar por completo|Der Fehler könnte das Vorhaben *vereiteln*.|El error podría frustrar por completo el proyecto.
+v|verschleiern|hat verschleiert|ocultar|Komplizierte Begriffe können den Sachverhalt *verschleiern*.|Las palabras complicadas pueden ocultar los hechos.
+v|verschleppen|hat verschleppt|retrasar sin motivo|Wir sollten das Verfahren nicht *verschleppen*.|No deberíamos retrasar el proceso sin motivo.
+v|vereiteln|hat vereitelt|impedir que algo salga adelante|Der Fehler könnte das Vorhaben *vereiteln*.|El error podría frustrar por completo el proyecto.
 v|verhehlen|hat verhehlt|ocultar un sentimiento o hecho|Ich will meine Bedenken nicht *verhehlen*.|No quiero ocultar mis reservas.
 v|verlautbaren|hat verlautbart|hacer público de manera oficial|Die Behörde wird ihre Entscheidung *verlautbaren*.|La autoridad hará pública su decisión.
-v|subsumieren|hat subsumiert|incluir un caso bajo una categoría general|Lässt sich dieser Fall darunter *subsumieren*?|¿Puede incluirse este caso en esa categoría?
+v|subsumieren|hat subsumiert|incluir en una categoría|Lässt sich dieser Fall darunter *subsumieren*?|¿Puede incluirse este caso en esa categoría?
 v|präjudizieren|hat präjudiziert|predeterminar una decisión posterior|Wir wollen die Entscheidung nicht *präjudizieren*.|No queremos predeterminar la decisión.
 v|diskreditieren|hat diskreditiert|desacreditar|Unbelegte Vorwürfe können jemanden *diskreditieren*.|Las acusaciones sin pruebas pueden desacreditar a alguien.
-v|perpetuieren|hat perpetuiert|perpetuar|Solche Gewohnheiten können Ungleichheit *perpetuieren*.|Esas costumbres pueden perpetuar la desigualdad.
-v|akzentuieren|hat akzentuiert|acentuar un aspecto|Die Beispiele sollen den Unterschied *akzentuieren*.|Los ejemplos deben acentuar la diferencia.
-v|differieren|hat differiert|diferir|Die Einschätzungen können erheblich *differieren*.|Las valoraciones pueden diferir considerablemente.
-v|divergieren|hat divergiert|divergir|Die Interessen können stark *divergieren*.|Los intereses pueden divergir mucho.
-v|konvergieren|hat konvergiert|converger|Die Positionen könnten langfristig *konvergieren*.|Las posturas podrían converger a largo plazo.
+v|perpetuieren|hat perpetuiert|hacer que algo perdure|Solche Gewohnheiten können Ungleichheit *perpetuieren*.|Esas costumbres pueden perpetuar la desigualdad.
+v|akzentuieren|hat akzentuiert|destacar un aspecto|Die Beispiele sollen den Unterschied *akzentuieren*.|Los ejemplos deben acentuar la diferencia.
+v|differieren|hat differiert|ser diferente|Die Einschätzungen können erheblich *differieren*.|Las valoraciones pueden ser muy distintas.
+v|divergieren|hat divergiert|separarse|Die Interessen können stark *divergieren*.|Los intereses pueden ser muy distintos.
+v|konvergieren|hat konvergiert|acercarse a un mismo punto|Die Positionen könnten langfristig *konvergieren*.|Con el tiempo, las posturas podrían acercarse.
 @C2|adjetivos
 a|kontrafaktisch||contrario a los hechos
-a|kontingent||posible pero no necesario
-a|apodiktisch||expresado como una certeza absoluta
-a|dichotom||dividido en dos categorías opuestas
-a|disparat||heterogéneo y difícil de conciliar
-a|inkongruent||incongruente por falta de correspondencia
-a|kommensurabel||comparable mediante una medida común
-a|inkommensurabel||no comparable mediante una medida común
-a|intrinsisch||inherente por su propia naturaleza
-a|extrinsisch||procedente de factores externos
-a|immanent||inherente a un sistema
-a|latent||presente pero no manifiesto
-a|manifest||claramente perceptible
-a|virulent||activo e intenso en sus efectos
+a|kontingent||posible, pero no seguro
+a|apodiktisch||categórico
+a|dichotom||dividido en dos opuestos|Das ist *dichotom*.|Eso se divide en dos grupos opuestos.
+a|disparat||muy diferente
+a|inkongruent||incoherente
+a|kommensurabel||comparable
+a|inkommensurabel||sin una medida común|Das ist *inkommensurabel*.|Eso no se puede medir con la misma escala.
+a|intrinsisch||propio de algo|Das ist *intrinsisch*.|Eso forma parte de su naturaleza.
+a|extrinsisch||de origen externo|Das ist *extrinsisch*.|Eso viene de fuera.
+a|immanent||propio del sistema
+a|latent||presente, pero oculto
+a|manifest||evidente|Das ist *manifest*.|Eso es evidente.
+a|virulent||virulento
 a|prekär||inestable y delicado
-a|obsolet||obsoleto
+a|obsolet||anticuado
 a|triftig||válido y de peso
-a|stichhaltig||sólido como argumento
-a|substanziell||sustancial
-a|unzweideutig||sin ambigüedad
-a|unmissverständlich||imposible de malinterpretar
+a|stichhaltig||convincente
+a|substanziell||esencial
+a|unzweideutig||sin doble sentido|Das ist *unzweideutig*.|Eso no tiene doble sentido.
+a|unmissverständlich||muy claro|Das ist *unmissverständlich*.|Eso está muy claro.
 a|unverbrüchlich||inquebrantable
-a|unwiderlegbar||irrefutable
-a|unhintergehbar||ineludible como fundamento
-a|unveräusserlich||inalienable
+a|unwiderlegbar||imposible de rebatir|Das ist *unwiderlegbar*.|Eso no se puede rebatir.
+a|unhintergehbar||inevitable
+a|unveräusserlich||que no se puede ceder|Das ist *unveräusserlich*.|Eso no se puede ceder.
 a|unabdingbar||indispensable
-a|unumstösslich||imposible de refutar o alterar
-a|unverhohlen||no disimulado
-aP|unbeirrbar||firme pese a los intentos de desviarlo
-aP|unerschütterlich||inquebrantable ante las dificultades
-aP|beflissen||solícito en exceso por agradar
-aP|borniert||de miras estrechas
+a|unumstösslich||que no se puede cambiar|Das ist *unumstösslich*.|Eso no se puede cambiar.
+a|unverhohlen||sin disimulo|Das ist *unverhohlen*.|Eso se hace sin disimulo.
+aP|unbeirrbar||imperturbable
+aP|unerschütterlich||inquebrantable
+aP|beflissen||muy servicial
+aP|borniert||de mente cerrada
 @C2|expresiones
-e|zwischen den Zeilen lesen||captar un significado implícito|Hier muss man *zwischen den Zeilen lesen*.|Aquí hay que captar el significado implícito.
+e|zwischen den Zeilen lesen||captar un significado implícito|Hier muss man *zwischen den Zeilen lesen*.|Aquí hay que leer entre líneas.
 e|den Nagel auf den Kopf treffen||dar exactamente en el clavo|Mit dieser Bemerkung dürfte sie *den Nagel auf den Kopf treffen*.|Con ese comentario probablemente dará en el clavo.
-e|etwas auf die lange Bank schieben||aplazar algo indefinidamente|Man sollte nicht *etwas auf die lange Bank schieben*, das dringend ist.|No se debería aplazar indefinidamente algo urgente.
+e|etwas auf die lange Bank schieben||dejar para más adelante|Man sollte nicht *etwas auf die lange Bank schieben*, das dringend ist.|No se debería aplazar indefinidamente algo urgente.
 e|den Bogen überspannen||llevar algo demasiado lejos|Mit weiteren Forderungen würde er *den Bogen überspannen*.|Con más exigencias llevaría las cosas demasiado lejos.
-e|die Spreu vom Weizen trennen||separar lo valioso de lo que no lo es|Eine genaue Prüfung soll *die Spreu vom Weizen trennen*.|Una evaluación precisa debe separar lo valioso de lo que no lo es.
+e|die Spreu vom Weizen trennen||separar lo útil de lo que no sirve|Eine genaue Prüfung soll *die Spreu vom Weizen trennen*.|Una evaluación precisa debe separar lo valioso de lo que no lo es.
 e|etwas ad absurdum führen||llevar algo al absurdo|Damit würde man *etwas ad absurdum führen*, das sinnvoll sein sollte.|Con ello se llevaría al absurdo algo que debería tener sentido.
 e|etwas auf die Spitze treiben||llevar algo al extremo|Man kann auch *etwas auf die Spitze treiben*, das harmlos beginnt.|También se puede llevar al extremo algo que empieza de forma inofensiva.
 e|jemandem den Wind aus den Segeln nehmen||dejar a alguien sin argumentos|Eine ehrliche Antwort kann *jemandem den Wind aus den Segeln nehmen*.|Una respuesta sincera puede dejar a alguien sin argumentos.
 e|ein zweischneidiges Schwert||algo con ventajas y riesgos a la vez|Diese Entwicklung ist *ein zweischneidiges Schwert*.|Este cambio tiene ventajas y riesgos a la vez.
 e|ein Sturm im Wasserglas||una gran alarma por algo insignificante|Am Ende war es nur *ein Sturm im Wasserglas*.|Al final fue una gran alarma por algo insignificante.
 e|auf tönernen Füssen stehen||carecer de una base sólida|Die Behauptung dürfte *auf tönernen Füssen stehen*.|La afirmación probablemente carece de una base sólida.
-e|das Kind mit dem Bade ausschütten||eliminar lo bueno al intentar quitar lo malo|Wir dürfen nicht *das Kind mit dem Bade ausschütten*.|No debemos eliminar lo bueno al intentar quitar lo malo.
+e|das Kind mit dem Bade ausschütten||eliminar lo bueno junto con lo malo|Wir dürfen nicht *das Kind mit dem Bade ausschütten*.|No debemos eliminar lo bueno al intentar quitar lo malo.
 e|etwas unter den Teppich kehren||ocultar deliberadamente un problema|Man darf nicht *etwas unter den Teppich kehren*, das geklärt werden muss.|No se debe ocultar deliberadamente algo que necesita aclararse.
 e|sich auf dünnes Eis begeben||entrar en un terreno arriesgado|Mit dieser Behauptung würde er *sich auf dünnes Eis begeben*.|Con esa afirmación entraría en un terreno arriesgado.
 e|ins Leere laufen||no producir el efecto buscado|Ohne Vertrauen können die Massnahmen *ins Leere laufen*.|Sin confianza, las medidas pueden no producir el efecto buscado.
 e|den Stein ins Rollen bringen||poner en marcha un proceso|Ein Gespräch kann *den Stein ins Rollen bringen*.|Una conversación puede poner en marcha un proceso.
 e|eine Gratwanderung||una situación que exige un equilibrio delicado|Diese Entscheidung bleibt *eine Gratwanderung*.|Esta decisión exige un equilibrio delicado.
 e|der Dreh- und Angelpunkt||el punto central del que depende todo|Vertrauen ist *der Dreh- und Angelpunkt* der Zusammenarbeit.|La confianza es el punto central de la colaboración.
-e|mit zweierlei Mass messen||aplicar criterios distintos de manera injusta|Wir dürfen nicht *mit zweierlei Mass messen*.|No debemos aplicar criterios distintos de manera injusta.
-e|etwas im Keim ersticken||impedir que algo se desarrolle desde el principio|Eine vorschnelle Absage kann *etwas im Keim ersticken*.|Un rechazo precipitado puede impedir que algo se desarrolle desde el principio.
+e|mit zweierlei Mass messen||juzgar con dos criterios distintos|Wir dürfen nicht *mit zweierlei Mass messen*.|No debemos aplicar criterios distintos de manera injusta.
+e|etwas im Keim ersticken||impedir que algo se desarrolle desde el principio|Eine vorschnelle Absage kann *etwas im Keim ersticken*.|Un rechazo precipitado puede cortar algo de raíz.
 
 @B1|ocio
 die|Veranstaltung|Veranstaltungen|el evento
-die|Besichtigung|Besichtigungen|la visita guiada a un lugar
+die|Besichtigung|Besichtigungen|la visita
 die|Anmeldung zum Kurs|Anmeldungen zum Kurs|la inscripción al curso
-die|Mitgliedschaft|Mitgliedschaften|la pertenencia como miembro
+die|Mitgliedschaft|Mitgliedschaften|la condición de socio
 der|Mitgliedsbeitrag|Mitgliedsbeiträge|la cuota de socio
 die|Ausrüstung|Ausrüstungen|el equipo necesario
 die|Unterkunft|Unterkünfte|el alojamiento
-die|Verpflegung|—|la manutención durante una actividad
-die|Erholung|—|el descanso reparador
+die|Verpflegung|—|la comida incluida
+die|Erholung|—|el descanso
 der|Wettbewerb|Wettbewerbe|el concurso o competición
 die|Teilnahme|Teilnahmen|la participación
 die|Anleitung|Anleitungen|las instrucciones|Die *Anleitung* erklärt die einzelnen Schritte.|Las instrucciones explican los distintos pasos.
@@ -1257,10 +1257,10 @@ der|Hinweis|Hinweise|la indicación
 die|Empfehlung|Empfehlungen|la recomendación
 @B2|basicos
 die|Entwicklung|Entwicklungen|la evolución
-die|Veränderung|Veränderungen|el cambio de una situación
-die|Erkenntnis|Erkenntnisse|el conocimiento obtenido
-die|Aussage|Aussagen|la afirmación
-die|Behauptung|Behauptungen|la afirmación no necesariamente demostrada
+die|Veränderung|Veränderungen|el cambio
+die|Erkenntnis|Erkenntnisse|el conocimiento adquirido
+die|Aussage|Aussagen|la declaración
+die|Behauptung|Behauptungen|la afirmación
 das|Argument|Argumente|el argumento
 die|Tatsache|Tatsachen|el hecho comprobable
 die|Ursache|Ursachen|la causa
@@ -1269,27 +1269,27 @@ die|Folge|Folgen|la consecuencia
 die|Bedingung|Bedingungen|la condición
 der|Einfluss|Einflüsse|la influencia
 der|Umstand|Umstände|la circunstancia
-der|Standpunkt|Standpunkte|el punto de vista defendido
+der|Standpunkt|Standpunkte|el punto de vista
 die|Perspektive|Perspektiven|la perspectiva
-die|Vermutung|Vermutungen|la conjetura
+die|Vermutung|Vermutungen|la suposición
 die|Bewertung|Bewertungen|la evaluación
-die|Bewältigung|—|la superación de una dificultad
+die|Bewältigung|—|la superación
 die|Gelegenheit|Gelegenheiten|la oportunidad concreta
 die|Herausforderung|Herausforderungen|el desafío
-die|Maßnahme|Maßnahmen|la medida adoptada
+die|Maßnahme|Maßnahmen|la medida
 die|Umsetzung|Umsetzungen|la puesta en práctica
 die|Verbesserung|Verbesserungen|la mejora
 die|Verschlechterung|Verschlechterungen|el empeoramiento
 die|Anerkennung|Anerkennungen|el reconocimiento
 die|Ablehnung|Ablehnungen|el rechazo
 die|Zustimmung|Zustimmungen|la conformidad
-die|Beteiligung|Beteiligungen|la participación en un asunto
-die|Auffassung|Auffassungen|la manera de entender un asunto
+die|Beteiligung|Beteiligungen|la participación
+die|Auffassung|Auffassungen|la opinión
 die|Abhängigkeit|Abhängigkeiten|la dependencia
 @C1|ocio
 die|Auseinandersetzung mit Kunst|—|el examen crítico del arte
-die|Kulturvermittlung|—|la mediación cultural
-die|Rezeption|Rezeptionen|la recepción e interpretación de una obra
+die|Kulturvermittlung|—|la difusión de la cultura
+die|Rezeption|Rezeptionen|la recepción
 die|Urheberschaft|—|la autoría
 die|Schaffensphase|Schaffensphasen|la etapa creativa
 die|Inszenierung|Inszenierungen|la puesta en escena

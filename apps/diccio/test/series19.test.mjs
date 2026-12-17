@@ -57,3 +57,13 @@ test('La esquina identifica dialecto, helvetismos y notas de alemán estándar',
  assert.equal(altTxt({alt:'DE:lecker'}),'En alemán se dice «lecker»');
  assert.equal(altTxt({alt:'STD:Hallo'}),'En alemán estándar: «Hallo»');
 });
+
+test('El significado y el ejemplo se mantienen en ambas variedades del alemán',()=>{
+ for(const term of ['den Ertragsausfall ausgleichen','de Ertragsuusfall uusgliiche']){
+  const entry=words.find(p=>p.palabra===term);
+  assert.equal(entry.es,'compensar la pérdida de ingresos');
+  assert.equal(entry.ejemploEs,'Podríamos compensar la pérdida de ingresos.');
+ }
+ assert.equal(words.find(p=>p.palabra==='Ertragsausfall').es,'pérdida de ingresos');
+ assert.equal(words.find(p=>p.palabra==='den Pullover anziehen').ejemploEs,'Tenemos que ponernos el jersey.');
+});

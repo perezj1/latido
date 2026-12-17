@@ -7,12 +7,17 @@ def expand(root, words):
     source = (root/'content/serie19.txt').read_text(encoding='utf8')
     rows, variants = source.split('@alternativas')
     alternatives = {n:(v,t) for n,v,t in (line.split() for line in variants.strip().splitlines())}
+    phrases = json.loads((root/'content/expresiones-es.json').read_text(encoding='utf8'))
     glosses = json.loads((root/'content/significados.json').read_text(encoding='utf8'))
     plurals = json.loads((root/'content/plurales19.json').read_text(encoding='utf8'))
     for p in words:
         if p['palabra'] in glosses:
             p['es'] = glosses[p['palabra']]
         p['ejemploEs'] = p.get('ejemploEs','').replace('Me gustaría','Quisiera')
+        if p['palabra']=='Quittung':
+            p['ejemploEs']='¿Quiere el recibo?'
+        if p['palabra']=='Halbtax':
+            p['ejemploEs']='Con el abono de media tarifa pagas la mitad.'
         if p['palabra']=='Abgeklärtheit':
             p.update(ejemplo='Sie reagierte mit *Abgeklärtheit*.', ejemploEs='Reaccionó con serenidad.')
         if p['palabra']=='wissen' and p.get('nota'):
@@ -47,7 +52,7 @@ def expand(root, words):
             def phrase(v,t):
                 expression = f'{acc} {noun} {v}'.replace('_',' ')
                 translation = f'{t} {meaning}'.replace('_',' ').replace(' a el ',' al ').replace(' de el ',' del ')
-                return expression,translation
+                return expression,phrases.get(expression,translation)
 
             standard,es=phrase(verb,spanish)
             swiss = (local+ch+' '+dialect).replace('_',' ')
@@ -56,11 +61,20 @@ def expand(root, words):
                 ('Ich möchte','Ich möcht','Quiero'),('Wir könnten','Mir chönnted','Podríamos'),
                 ('Wer kann','Wer cha','¿Quién puede')][i]
             end='?' if prefix.startswith('¿') else '.'
+            # El infinitivo de la tarjeta conserva «se», el ejemplo concuerda con su sujeto.
+            def sentence(start, text, punctuation):
+                pronoun={'Tenemos que':'nos','¿Puedes':'te','Quiero':'me','Podríamos':'nos','Deberíamos':'nos'}.get(start,'se')
+                verb_es,sep,rest=text.partition(' ')
+                if verb_es.endswith(('arse','erse','irse')):
+                    verb_es=verb_es[:-2]+pronoun
+                return f'{start} {verb_es}{sep}{rest}{punctuation}'
+
+            translated=sentence(prefix,es,end)
             if noun.casefold() in seen:
                 other,tr=phrase(*alternatives[noun])
-                add(other,tr,'e',f'Wir sollten *{other}*.',f'Deberíamos {tr}.')
+                add(other,tr,'e',f'Wir sollten *{other}*.',sentence('Deberíamos',tr,'.'))
             else:
                 add(noun,meaning.split(' ',1)[1],article,
-                    f'{starter} {acc} *{noun}* {verb.replace("_"," ")}{end}',f'{prefix} {es}{end}')
-            add(standard,es,'e',f'{starter} *{standard}*{end}',f'{prefix} {es}{end}')
-            add(swiss,es,'e',f'{regional} *{swiss}*{end}',f'{prefix} {es}{end}',standard)
+                    f'{starter} {acc} *{noun}* {verb.replace("_"," ")}{end}',translated)
+            add(standard,es,'e',f'{starter} *{standard}*{end}',translated)
+            add(swiss,es,'e',f'{regional} *{swiss}*{end}',translated,standard)
