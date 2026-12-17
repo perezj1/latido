@@ -39,19 +39,19 @@ for(const[name,engine]of [['chromium',chromium],['webkit',webkit]]){
    assert.equal(await page.locator('.pestas [data-v=guardadas] svg path').count(),4);
    await snap(page,`${name}-${theme}-${width}-mochila`);
    await page.locator('#barra [data-v=yo]').click();await page.locator('[data-a=fondos]').click();
-   assert.deepEqual(await page.locator('#fds .fnd span').allTextContents(),backgrounds.map(b=>b.t));
+   assert.deepEqual(await page.locator('#fds .fnd span:not(.ff-in),#fds .ff-in b').allTextContents(),backgrounds.map(b=>b.t));
    assert.equal(await page.locator('#fds .lock,[data-a=plus]').count(),0);
    const thumbnails=await page.locator('#fds .fnd svg').evaluateAll(nodes=>nodes.map(n=>n.outerHTML));
    const key=width+'-thumbs',old=scenes.get(key);if(old)assert.deepEqual(thumbnails.map(stable),old);else scenes.set(key,thumbnails.map(stable));
    await snap(page,`${name}-${theme}-${width}-fondos`);
    await page.locator('#fds .fnd').last().evaluate(el=>el.scrollIntoView({block:'end'}));await snap(page,`${name}-${theme}-${width}-fondos-final`);
    await page.keyboard.press('Escape');
-   for(const id of(width===390?backgrounds.map(b=>b.id):['suave','nieve','oscuro','alpes'])){
+   for(const id of(width===390?backgrounds.slice(1).map(b=>b.id):['suave','montana','oscuro','valle'])){
     await page.locator('[data-a=fondos]').click();await page.locator(`#fds [data-v=${id}]`).click();await page.keyboard.press('Escape');
     await page.locator('#barra [data-v=descubre]').click();await page.locator(`.fondo-${id}`).waitFor();
-    const svg=stable(await page.locator('#fondo svg').evaluate(n=>n.outerHTML)),sceneKey=width+'-'+id;
+    const svg=stable(await page.locator('#fondo > :first-child').evaluate(n=>n.outerHTML)),sceneKey=width+'-'+id;
     const previous=scenes.get(sceneKey);if(previous)assert.equal(svg,previous,'el paisaje cambia al cambiar el tema');else scenes.set(sceneKey,svg);
-    const light=['suave','nieve'].includes(id);
+    const light=backgrounds.find(b=>b.id===id).claro;
     assert.equal(await page.locator('#feed article').first().evaluate(n=>getComputedStyle(n).color),light?'rgb(29, 34, 48)':'rgb(255, 255, 255)');
     assert.equal(await page.locator('.temachip').evaluate(n=>getComputedStyle(n).color),light?'rgb(29, 34, 48)':'rgb(255, 255, 255)');
     assert.equal(await page.locator('#app').evaluate(n=>n.classList.contains('noche')),theme==='noche');
@@ -88,7 +88,7 @@ for(const[name,engine]of [['chromium',chromium],['webkit',webkit]]){
   const onboard=await browser.newContext({viewport:{width:375,height:667},reducedMotion:'reduce'});
   await mockAccounts(onboard,{authenticated:true,state:{v3:1,onb:0,_onboarding:{i:12,d:{fondo:'azul'}}}});
   const welcome=await onboard.newPage();await welcome.goto(base);await welcome.locator('#onb [data-a=onbFondo]').first().waitFor();await welcome.locator('#carga').waitFor({state:'detached'});
-  assert.deepEqual(await welcome.locator('#onb .fnd span').allTextContents(),backgrounds.map(b=>b.t));
+  assert.deepEqual(await welcome.locator('#onb .fnd span:not(.ff-in),#onb .ff-in b').allTextContents(),backgrounds.map(b=>b.t));
   assert.equal(await welcome.locator('#onb [data-v=suave]').getAttribute('aria-pressed'),'true');
   await welcome.locator('#onb [data-v=oscuro]').click();assert.equal(await welcome.locator('#onb [data-v=oscuro]').getAttribute('aria-pressed'),'true');
   await snap(welcome,name+'-bienvenida-fondos');await onboard.close();

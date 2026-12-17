@@ -925,3 +925,24 @@ El catálogo activo tiene 3.089 palabras distintas, 611 de ellas de suizo alemá
 `scripts/build-vocabulary.py` utiliza `scripts/words20.py` y las fuentes `content/palabras20.txt`, `content/ejemplos20.txt` y `content/escenas20.txt`. En los ejemplos agrupados, `#` indica nominativo, `@` acusativo, `%` dativo y `~` forma sin artículo. La marca entre asteriscos mantiene el resaltado y la pregunta de hueco. Los ejemplos comparten estructuras por situación. La pronunciación escrita sigue siendo aproximada. Las formas regionales necesitan revisión por hablantes nativos. Los sustantivos nuevos sin plural documentado no participan en El plural.
 
 Se verificó la integridad de los datos anteriores y el reparto por nivel. Ejecutar `npm run lint`, `npm test`, `npm run build` y, con Vite en 5280, `node scripts/words20-browser.mjs`, `npm run test:route` y `npm run test:lema`. Esta última prueba también necesita la maqueta en 8000. Se comprobó la altura de todas las tarjetas abiertas a 375 × 667. La compilación avisa del tamaño del vocabulario, unos 159 kB comprimidos.
+
+## 20 y 21 · Fondos, lectura, Ruta y avisos locales
+
+Trabajo local en la rama `diccio`. Sin cambios en Supabase, Vercel ni en otras aplicaciones.
+
+- `public/fondos/` contiene los 13 SVG del paquete sin modificaciones, verificados por SHA-256. `src/backgrounds.js` migra los identificadores en el progreso local, la bienvenida y las fusiones de cuenta. Los siete fondos de la tarea 20 se mantienen en orden entre Tu foto y los cuatro animados. Los paisajes y sus capas se cargan como imágenes independientes. El service worker los incluye en la compilación.
+- `src/photo.js` procesa la foto en el dispositivo y guarda el JPEG en IndexedDB por usuario. En el progreso solo queda el identificador del fondo. La luminosidad se obtiene localmente. Otro dispositivo sin imagen usa Claro. Se puede cambiar o quitar desde la bienvenida y desde Yo.
+- `src/runtime.js`, `src/integration.js.txt`, `src/viewport.js` y `src/app.css` integran el selector, las vistas previas y el tono del fondo. La tarjeta tiene más opacidad para mantener el contraste. En móviles altos con la frase abierta cambia de posición según el paisaje. El recorte centrado puede ocultar detalles en pantallas anchas o bajas. La opción Menos animaciones omite la capa móvil.
+- `src/fit.js` mide la palabra con su fuente al montar, añadir palabras o cambiar de tamaño. `src/notifications.css` deja margen a ambos lados de las etiquetas de comparación.
+- `src/game-rules.js` usa el nivel actual en cada etapa, con A1 para principiantes desde cero. Mantiene las casillas superadas. Si falta vocabulario del tema se completa el conjunto con palabras del mismo nivel. La etapa de suizo alemán conserva su filtro.
+- `src/daily-alerts.js` y `public/sw.js` permiten activar avisos desde Yo en una compilación con service worker. Se revisa la hora local cada 20 segundos y al volver a la app. Se guardan los turnos enviados por dispositivo, cuenta y fecha. Se usa el número elegido de 1 a 5 y el horario configurado. El recordatorio de racha va aparte. El aviso abre la ficha al tocarlo. Al suspenderse o cerrarse la app se pueden perder turnos. Para entrega en segundo plano falta el permiso para Web Push descrito en `NOTIFICACIONES.md`.
+
+### Comprobaciones
+
+Desde `apps/diccio` ejecutar `npm run lint`, `npm test` y `npm run build`. Pruebas en `test/backgrounds.test.mjs` y `test/notifications.test.mjs`. Con Vite local en 5280 ejecutar `node scripts/landscapes-browser.mjs`. Con la vista previa del build en 5281 ejecutar `node scripts/daily-alerts-browser.mjs`. Ambos usan cuentas simuladas. El segundo intercepta la presentación de avisos del sistema y comprueba la deduplicación y los márgenes. Se actualizaron las referencias a los fondos antiguos en los scripts de apariencia, lema, notificaciones y comprobación de producción.
+
+Capturas locales en `output/diccio/20/` y `output/diccio/21/`. Chromium a 375 × 812, 390 × 844, 375 × 667 y 1280 × 900, Día y Noche. Medición de contraste de texto sobre capturas a 375 × 812. Prueba de desplazamiento con CPU ralentizada ×4, sin medición de fotogramas. Falta comprobar la galería y la entrega de avisos en móviles físicos.
+
+## Publicación de 20 y 21 y activación posterior de Web Push
+
+El titular autorizó activar, hacer commit y push. Se activaron en Supabase `infra/002-push.sql` y `infra/supabase/functions/diccio-push/index.ts`. La clave de `src/push-key.js` es pública. `scripts/push-catalog.mjs` genera el módulo de la función a partir de las reglas y las palabras activas. Ver `NOTIFICACIONES.md`. Verificados el rechazo sin credenciales, los privilegios, la ejecución de Cron y el cifrado y firma de un aviso sintético sin entrega real.

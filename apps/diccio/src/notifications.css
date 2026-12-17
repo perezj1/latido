@@ -41,7 +41,7 @@
 @media (prefers-reduced-motion:reduce){#notiban{transition:none;transform:none}}
 /* tú y los demás */
 .cmp{padding:14px 16px 14px;margin:8px 0 22px}
-.cmp-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:2px 16px}
+.cmp-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 14px;padding:2px;scroll-padding-inline:2px}
 .cmp-chips::-webkit-scrollbar{display:none}
 .cmp-chips button{flex:none;min-height:44px;padding:0 13px;border-radius:99px;background:var(--card2);color:var(--mut);font-size:13px;font-weight:600;white-space:nowrap}
 .cmp-chips [aria-pressed=true]{background:var(--lat);color:#fff}

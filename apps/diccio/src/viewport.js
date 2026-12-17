@@ -28,6 +28,7 @@ export function syncStatusBar(app) {
   // Use the actual sky gradient or solid fill, independent of the navigation theme.
   const sky = !layer && app.querySelector('#vista #fondo svg');
   let color = sky && (sky.querySelector('stop')?.getAttribute('stop-color') || sky.querySelector('rect')?.getAttribute('fill'));
+  if (!layer && !color) color = app.querySelector("#vista #fondo [data-sky]")?.dataset.sky;
   if (!color) color = getComputedStyle(app).getPropertyValue(layer?.matches('.acceso') ? '--card' : '--bg').trim();
   if (app.querySelector('#hoja.on') && !app.querySelector('#carga')) {
     // Match the backdrop of the bottom sheet.

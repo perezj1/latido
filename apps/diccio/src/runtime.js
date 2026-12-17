@@ -1,3 +1,4 @@
+import {alertsEnabled,deliverLocal,toggleAlerts,remotePush,disableAlerts} from './daily-alerts.js';
 import { guide } from './guide.js';
 import { createDiscoverBack } from './discover-back.js';
 import { esc, esCH, altTxt, lema, renderLema, renderTitle, noun as esSust, spoken, titleSize, toggleExample } from './lema.js';
@@ -9,7 +10,10 @@ import { LEVELS, LEVEL_NAMES, LEVEL_DESCRIPTIONS, learningLevel, levelPool } fro
 import { syncStatusBar } from './viewport.js';
 import { createPronunciation } from './pronunciation.js';
 import { canonicalPath, sectionPath, sectionForPath } from './navigation.js';
-import { backgrounds as FONDOS } from './backgrounds.js';
+import { backgrounds as FONDOS, effectiveBackground } from './backgrounds.js';
+import { photoStore, preparePhoto } from './photo.js';
+import { chapterWords } from './game-rules.js';
+import { observeTitles } from './fit.js';
 import { contentAvailable } from './features.js';
 import { topicSelection, toggleAllTopics } from './topic-selection.js';
 import WORDS from './data/palabras.json';
@@ -39,6 +43,7 @@ const RETOS=Object.fromEntries(GAME.retos.map(r=>[r.id,{t:r.titulo,d:r.descripci
 
 // ===== Iconos de línea (24×24) =====
 const ICO={
+ imagen:'<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 15.5l-4.6-4.6L7 19.5"/>',
  cartas:'<rect x="4" y="7" width="12" height="14" rx="2"/><path d="M8 3.5h10a2 2 0 0 1 2 2V17"/>',
  rejilla:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/>',
  mapa:'<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4z"/><path d="M9 4v14M15 6v14"/>',
@@ -163,7 +168,7 @@ const il=(n,c='il')=>{const k=IL[n]?n:'basicos';return`<svg class="${c}" viewBox
 const ilCat=(cat)=>il(IL[cat]?cat:'basicos');
 medirIL();
 
-// Sello de capítulo completado: borde perforado, anillo con los seis colores de Latido
+// Sello de capítulo completado: borde perforado, anillo con la banda multicolor
 function sello(cat){
  const cols=['#FFC531','#FF5A5F','#3D7BFF','#2CC4F4','#1ED8BE','#12A8A0'];
  const L=2*Math.PI*78, seg=L/6;
@@ -171,73 +176,27 @@ function sello(cat){
  return `<svg class="sello" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="94" fill="#F4EFE6" stroke="${TINTA}" stroke-width="3"/><circle cx="100" cy="100" r="94" fill="none" stroke="var(--card)" stroke-width="9" stroke-dasharray="0 11.8" stroke-linecap="round"/>${aros}<circle cx="100" cy="100" r="68" fill="#FFFFFF" stroke="${TINTA}" stroke-width="3"/><g transform="translate(46 50) scale(.9)">${(IL[cat]||IL.trofeo)()}</g></svg>`;
 }
 
-// ===== Fondos del feed: paisajes suizos hechos con código (400×860) =====
-function azar(s){return()=>{s=s*16807%2147483647;return(s-1)/2147483646}}
-function pico(cx,base,w,h,c,cs,nieve,ns){
- const l=cx-w/2,r=cx+w/2,t=base-h,k=.26;
- let s=`<path d="M${l} ${base}L${cx} ${t}L${r} ${base}z" fill="${c}"/><path d="M${cx} ${t}L${r} ${base}L${cx+w*.06} ${base}z" fill="${cs}"/>`;
- if(nieve){const yl=t+h*k,xl=cx-w/2*k,xr=cx+w/2*k;
-  s+=`<path d="M${cx} ${t}L${xr} ${yl}L${cx+w*.07} ${yl-h*.05}L${cx} ${yl+h*.04}L${cx-w*.06} ${yl-h*.06}L${xl} ${yl}z" fill="${nieve}"/><path d="M${cx} ${t}L${xr} ${yl}L${cx+w*.07} ${yl-h*.05}L${cx+w*.02} ${yl}z" fill="${ns}"/>`;}
- return s;
-}
-function abeto(x,y,h,c){
- const t=[[.22,.38],[.12,.38],[.3,.68],[.17,.68],[.38,1]];
- const der=t.map(([a,b])=>`L${(x+a*h).toFixed(1)} ${(y-h+b*h).toFixed(1)}`).join('');
- const izq=t.slice().reverse().map(([a,b])=>`L${(x-a*h).toFixed(1)} ${(y-h+b*h).toFixed(1)}`).join('');
- return `<path d="M${x} ${y-h}${der}${izq}z" fill="${c}"/>`;
-}
-function estrellas(r,n,hmax){let s='';for(let i=0;i<n;i++){s+=`<circle cx="${(r()*400).toFixed(1)}" cy="${(r()*hmax).toFixed(1)}" r="${(r()*1.3+.3).toFixed(2)}" fill="#fff" opacity="${(r()*.6+.3).toFixed(2)}"/>`}return s}
-const cielo=(id,a,b,y2=1)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="860" fill="url(#${id})"/>`;
 const ESCENAS={
  suave(u,K=['#E6EDFF','#EEF3FF','#E3E9F6','#D7DFF0'],op=.2){let s=`<defs><linearGradient id="s${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${K[0]}"/><stop offset="1" stop-color="${K[1]}"/></linearGradient><filter id="b${u}" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="38"/></filter></defs><rect width="400" height="860" fill="url(#s${u})"/>`;
   s+=`<g filter="url(#b${u})" opacity="${op}">`+[[40,120,110,'#2CC4F4'],[370,290,130,'#4A76EF'],[20,610,120,'#FFC531'],[380,720,120,'#FF5A5F'],[200,450,90,'#1ED8BE']].map(([x,y,r,c])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('')+'</g>';
   s+=`<path d="M-10 860V706l78-78 52 44 86-104 76 74 48-36 80 70v184z" fill="${K[2]}"/><path d="M-10 860V764l96-58 70 40 92-66 84 58 78-34v156z" fill="${K[3]}"/>`;
   return s},
  oscuro(u){return ESCENAS.suave(u,['#1A2034','#1A2440','#1B2132','#161B2A'],.26)},
- alpes(u){const r=azar(11);let s=cielo('c'+u,'#0A1330','#2C467C')+estrellas(r,70,520);
-  s+='<circle cx="300" cy="150" r="34" fill="#F3EBD3"/><circle cx="290" cy="140" r="7" fill="#E4D9B8"/><circle cx="312" cy="162" r="5" fill="#E4D9B8"/>';
-  [[-10,600,220,230],[90,600,200,190],[190,600,240,260],[300,600,210,200],[400,600,230,240]].forEach(([x,b,w,h])=>s+=pico(x,b,w,h,'#3D5690','#2D4374','#C9D5EE','#A8B8DC'));
-  [[40,690,260,210],[230,690,280,250],[400,690,240,190]].forEach(([x,b,w,h])=>s+=pico(x,b,w,h,'#22375F','#1A2B4D','#9FB2D6','#8296BE'));
-  s+='<path d="M0 700Q110 650 210 688T400 676V860H0z" fill="#111D38"/><path d="M0 760Q150 724 260 752T400 740V860H0z" fill="#0B1428"/>';
-  s+='<circle cx="122" cy="712" r="40" fill="#FFC531" opacity=".12"/><path d="M98 724l24-20 24 20v26H98z" fill="#2A2238"/><path d="M92 726l30-26 30 26" fill="none" stroke="#3A2E44" stroke-width="5"/><rect x="106" y="728" width="9" height="9" fill="#FFC531"/><rect x="127" y="728" width="9" height="9" fill="#FFC531"/>';
-  [[30,722,48],[58,716,38],[180,712,44],[214,718,56],[330,708,50],[362,716,40],[20,800,70],[300,790,80],[380,800,64]].forEach(([x,y,h])=>s+=abeto(x,y,h,'#081022'));
-  return s},
- lago(u){let s=cielo('c'+u,'#F2876A','#FFD9A8',.72);
-  s+='<circle cx="200" cy="520" r="62" fill="#FFF1CC"/><circle cx="200" cy="520" r="96" fill="#FFF1CC" opacity=".25"/>';
-  [[60,600,260,200],[240,600,300,240],[400,600,240,180]].forEach(([x,b,w,h])=>s+=pico(x,b,w,h,'#C27E8E','#AD6C80','#F7D9D6','#E9C3C3'));
-  [[-20,620,300,180],[330,620,320,210]].forEach(([x,b,w,h])=>s+=pico(x,b,w,h,'#8C5A80','#784C70'));
-  s+=`<defs><linearGradient id="l${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A5D8C"/><stop offset="1" stop-color="#2E2450"/></linearGradient></defs><rect y="612" width="400" height="248" fill="url(#l${u})"/>`;
-  [[640,100],[662,68],[686,44],[712,28]].forEach(([y,w])=>s+=`<rect x="${200-w/2}" y="${y}" width="${w}" height="4" rx="2" fill="#FFE3B0" opacity=".7"/>`);
-  s+='<path d="M0 780Q100 760 180 790T400 770V860H0z" fill="#21193D"/>';
-  return s},
- bosque(u){const r=azar(5);let s=cielo('c'+u,'#3A4B5A','#7D919C');
-  for(let i=0;i<14;i++)s+=abeto(i*32-10+r()*10,560+r()*20,110+r()*40,'#62757F');
-  s+='<rect y="520" width="400" height="120" fill="#C9D4D9" opacity=".25"/>';
-  for(let i=0;i<11;i++)s+=abeto(i*40-10+r()*14,660+r()*24,160+r()*60,'#3E505A');
-  s+='<rect y="620" width="400" height="90" fill="#DDE5E8" opacity=".18"/>';
-  for(let i=0;i<8;i++)s+=abeto(i*56-20+r()*20,820+r()*30,240+r()*80,'#1C2A32');
-  s+='<rect y="800" width="400" height="60" fill="#121C22"/>';
-  return s},
- ciudad(u){const r=azar(23);let s=cielo('c'+u,'#0B1430','#24406E')+estrellas(r,40,360);
-  let x=-10;while(x<410){const w=36+r()*46,h=140+r()*220,y=720-h;s+=`<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="#1A2B4E"/>`;
-   for(let wy=y+14;wy<700;wy+=22)for(let wx=x+8;wx<x+w-10;wx+=14)if(r()>.62)s+=`<rect x="${wx.toFixed(0)}" y="${wy.toFixed(0)}" width="6" height="9" fill="#FFC531" opacity="${(r()*.5+.5).toFixed(2)}"/>`;
-   x+=w+4}
-  x=-20;while(x<420){const w=50+r()*60,h=80+r()*120,y=780-h;s+=`<path d="M${x.toFixed(0)} 780V${(y+16).toFixed(0)}l${(w/2).toFixed(0)}-16l${(w/2).toFixed(0)} 16V780z" fill="#0F1A33"/>`;
-   for(let wy=y+24;wy<770;wy+=24)for(let wx=x+10;wx<x+w-12;wx+=16)if(r()>.7)s+=`<rect x="${wx.toFixed(0)}" y="${wy.toFixed(0)}" width="7" height="10" fill="#FFD36B"/>`;
-   x+=w+6}
-  s+='<rect y="776" width="400" height="84" fill="#0A1124"/><path d="M0 800h400" stroke="#3D7BFF" stroke-width="2" opacity=".5"/>';
-  return s},
- nieve(u){let s='<rect width="400" height="860" fill="#F3F5F9"/><circle cx="300" cy="170" r="30" fill="none" stroke="#C3CCDC" stroke-width="3"/>';
-  s+='<path d="M-10 640 70 470l50 80 80-170 90 160 50-70 70 170" fill="none" stroke="#B9C4D6" stroke-width="3" stroke-linejoin="round"/><path d="M-10 700 90 600l60 50 90-90 80 70 90-40" fill="none" stroke="#D3DAE6" stroke-width="3" stroke-linejoin="round"/><path d="M170 420l30 30 20-14 22 24" fill="none" stroke="#B9C4D6" stroke-width="3" stroke-linejoin="round"/>';
-  const cols=['#FFC531','#FF5A5F','#3D7BFF','#2CC4F4','#1ED8BE','#12A8A0'];cols.forEach((c,i)=>s+=`<rect x="${140+i*20}" y="780" width="20" height="5" fill="${c}"/>`);return s},
- banda(u){let s='<rect width="400" height="860" fill="#161A26"/>';
-  const cols=['#FFC531','#FF5A5F','#3D7BFF','#2CC4F4','#1ED8BE','#12A8A0'];
-  cols.forEach((c,i)=>s+=`<path d="M${-200+i*44} 1000L${260+i*44} 520L${304+i*44} 520L${-156+i*44} 1000z" fill="${c}"/>`);
-  cols.forEach((c,i)=>s+=`<path d="M${180+i*44} 340L${560+i*44} -60L${604+i*44} -60L${224+i*44} 340z" fill="${c}" opacity=".9"/>`);
-  return s},
+
 };
 let nEsc=0;
-const escena=(id)=>`<svg viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(ESCENAS[id]||ESCENAS.alpes)('e'+(nEsc++))}</svg>`;
+let photo=null;
+function setPhoto(value){
+ if(photo)URL.revokeObjectURL(photo.url);
+ photo=value?{url:URL.createObjectURL(value.blob),light:value.light,temporary:value.temporary}:null;
+}
+const background=id=>effectiveBackground(id,photo);
+function escena(id){
+ const f=background(id);
+ if(f.id==='foto')return `<img alt="" class="landscape" src="${photo.url}" data-sky="${f.sky}"><i class="landscape" style="background:${f.claro?'rgba(255,255,255,.10)':'rgba(0,0,0,.14)'}"></i>`;
+ if(f.sky)return `<img alt="" class="landscape" src="/fondos/${f.id}.svg" data-sky="${f.sky}">${f.anim&&!S.aj.quieto&&!matchMedia('(prefers-reduced-motion: reduce)').matches?`<img alt="" class="landscape moving" src="/fondos/${f.id}-anim.svg">`:''}`;
+ return `<svg viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ESCENAS[f.id]('e'+nEsc++)}</svg>`;
+}
 
 // ===== utilidades =====
 const $=(s,r=document)=>r.querySelector(s);
@@ -263,7 +222,7 @@ let S=BASE();
 function cargar(d){ d=persistence.load(d);
  let x=d&&typeof d==='object'&&!Array.isArray(d)?d:null;
  if(!x){try{x=JSON.parse(localStorage.getItem(CLAVE)||'null')}catch(e){}}
- if(x){const b=BASE();S=Object.assign(b,x);S.perfil=Object.assign(BASE().perfil,x.perfil||{});S.aj=Object.assign(BASE().aj,x.aj||{});if(!x.v3){S.v3=1;S.aj.tema='dia';S.aj.estilo='moderno';if(S.perfil.fondo==='alpes')S.perfil.fondo='suave'}}
+ if(x){const b=BASE();S=Object.assign(b,x);S.perfil=Object.assign(BASE().perfil,x.perfil||{});S.aj=Object.assign(BASE().aj,x.aj||{});if(!x.v3){S.v3=1;S.aj.tema='dia';S.aj.estilo='moderno'}}
 }
 function guardar(){ persistence.save(S); }
 
@@ -322,7 +281,7 @@ const MONTAR={descubre:montarPalabras,ruta:()=>{$('.nodo.ahora')?.scrollIntoView
 function irTab(t){clearTimeout(tVista);iVista=-1;t=ALIAS[t]||t;if(!VISTAS[t])t='descubre';tab=t;temasCambio=false;capa.innerHTML='';cerrarHoja();pararQuiz();pintar()}
 function pintar(){
  app.classList.toggle('enfeed',tab==='descubre');
- const f=FONDOS.find(x=>x.id===S.perfil.fondo)||FONDOS[0];
+ const f=background(S.perfil.fondo);
  app.classList.toggle('fclaro',tab==='descubre'&&!!f.claro);
  document.querySelectorAll('#barra button').forEach(b=>{if(b.dataset.v===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  vista.innerHTML=VISTAS[tab]();
@@ -363,7 +322,7 @@ function tarjeta(p,i){
  </div></article></section>`;
 }
 function vPalabras(){
- const f=FONDOS.find(x=>x.id===S.perfil.fondo)||FONDOS[0];
+ const f=background(S.perfil.fondo);
  cola=[];iVista=-1;rellenar();
  return `<div class="fondo-${f.id} ${f.claro?'fclaro':'foscuro'}" style="position:absolute;inset:0">
  <div id="fondo">${escena(f.id)}</div>
@@ -375,6 +334,7 @@ function vPalabras(){
  ${S.pista?'':`<button class="pista" data-a="sigPal">${ic('arriba')}Desliza hacia arriba</button>`}</div>`;
 }
 function montarPalabras(){
+ observeTitles($('#feed'));
  const fe=$('#feed');let t=null;
  fe.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>enPalabra(Math.round(fe.scrollTop/fe.clientHeight)),120);if(!S.pista&&fe.scrollTop>40){S.pista=1;guardar();const p=$('.pista');if(p)p.remove()}},{passive:true});
  let y0=null;
@@ -556,13 +516,13 @@ function vCamino(cab){
  return h;
 }
 function jugarNodo(ci,i){
- const C=CAPITULOS[ci],m=C.j[i],ps=palabrasDe(C.cat);
+ const C=CAPITULOS[ci],m=C.j[i],ps=chapterWords(PAL,C.cat,S.perfil.nivel,ci);
  if(m==='descubre')return abrirTarjetas(ps,{titulo:C.t,cap:[ci,i],orden:1});
  nuevaPartida({modo:m==='repaso'?'mezcla':m,pool:ps,n:m==='repaso'?10:8,vidas:3,cap:[ci,i]});
 }
 function capCompleto(ci){
  const C=CAPITULOS[ci],sig=CAPITULOS[ci+1];
- abrirHoja(`${sello(C.cat)}<p class="mut" style="font-weight:600;font-size:14px">Etapa ${ci+1} completada</p><h3 style="margin-top:4px">${C.t}</h3><p class="mut" style="margin-top:8px">${palabrasDe(C.cat).length} palabras nuevas en tu mochila.${sig?' Lo siguiente: '+sig.t+'.':''}</p><button class="btn" data-a="cerrarHoja" style="margin-top:20px">Continuar</button>`,true);
+ abrirHoja(`${sello(C.cat)}<p class="mut" style="font-weight:600;font-size:14px">Etapa ${ci+1} completada</p><h3 style="margin-top:4px">${C.t}</h3><p class="mut" style="margin-top:8px">${chapterWords(PAL,C.cat,S.perfil.nivel,ci).length} palabras nuevas en tu mochila.${sig?' Lo siguiente: '+sig.t+'.':''}</p><button class="btn" data-a="cerrarHoja" style="margin-top:20px">Continuar</button>`,true);
 }
 
 // ===== Navegación versión B =====
@@ -758,7 +718,7 @@ function vYo(){
  ${S.plus?'':bannerPlus('Diccio Plus','Todos los temas, fondos y estilos, sin límites.')}
  <h2 class="etq">Tu Diccio</h2><div class="grupo">
  ${S.cuenta?`<button class="aj" data-a="miCuenta"><span class="avatar mini">${esc(S.cuenta.correo.charAt(0).toUpperCase())}</span><div><b>Mi cuenta</b><small>${esc(S.cuenta.correo)}</small></div>${ic('sig')}</button>`:''}
- ${fila('fondos','Fondo de las palabras',(FONDOS.find(f=>f.id===P.fondo)||FONDOS[0]).t,'fondos')}
+ ${fila('fondos','Fondo de las palabras',(background(P.fondo)).t,'fondos')}
  ${fila('estilos','Tema y letra',(S.aj.tema==='dia'?'Día':'Noche')+' · '+(ESTILOS.find(e=>e.id===S.aj.estilo)||ESTILOS[0]).t,'estilos')}
  ${fila('recordatorios','Notificaciones',txtNoti(P.aviso),'avisos')}
  ${fila('instalar','Instalar en el móvil','Ábrela como una app','instalar')}</div>
@@ -782,7 +742,8 @@ function htmlAjustes(){
  <div class="aj apilado"><b>Velocidad de la voz</b><div class="seg">${[[.75,'Lenta'],[.9,'Normal'],[1.05,'Rápida']].map(([v,t])=>`<button data-a="ajVel" data-v="${v}" aria-pressed="${J.vel==v}">${t}</button>`).join('')}</div></div></div>
  <h2 class="etq">Apariencia</h2><div class="grupo">
  <button class="aj" data-a="estilos"><div><b>Tema y letra</b><small>${J.tema==='dia'?'Día':'Noche'} · ${(ESTILOS.find(e=>e.id===J.estilo)||ESTILOS[0]).t}</small></div>${ic('sig')}</button>
- <button class="aj" data-a="fondos"><div><b>Fondo de las palabras</b><small>${(FONDOS.find(f=>f.id===P.fondo)||FONDOS[0]).t}</small></div>${ic('sig')}</button></div>
+ <button class="aj" data-a="fondos"><div><b>Fondo de las palabras</b><small>${(background(P.fondo)).t}</small></div>${ic('sig')}</button></div>
+ ${sw('quieto','Menos animaciones','Deja los paisajes quietos')}
  <h2 class="etq">Tus datos</h2><div class="grupo">
  <button class="aj" data-a="repetirOnb"><div><b>Ver otra vez la bienvenida</b></div>${ic('sig')}</button>
  <button class="aj peligro" data-a="borrar"><div><b>Borrar mi progreso</b><small>Tu progreso se guarda solo en este navegador</small></div></button></div>
@@ -794,8 +755,42 @@ function htmlEstilos(){
  return `<h2 class="etq" style="margin-top:8px">Tema</h2><div class="g2">${[['dia','Día','#F4F6FB','#1D2230'],['noche','Noche','#131722','#F2F3F7']].map(([v,t,bg,c])=>`<button class="card estilo" data-a="tema" data-v="${v}" aria-pressed="${J.tema===v}" style="flex-direction:column;align-items:stretch;margin:0"><span class="mue" style="width:100%;height:90px;background:${bg};color:${c};border:2px solid var(--line)">Aa</span><b style="text-align:center">${t}</b></button>`).join('')}</div>
  <h2 class="etq">Letra de las palabras</h2>${ESTILOS.map(e=>{const lk=!contentAvailable(e,S.plus);return `<button class="card estilo" data-a="${lk?'plus':'estilo'}" data-v="${e.id}" aria-pressed="${J.estilo===e.id}"><span class="mue" style="font-family:${e.f};${e.id==='mano'?'font-size:38px':''}" lang="de">Wort</span><div style="flex:1"><b>${e.t}</b><small class="mut" style="display:block" lang="de">die Wohnung · der Zug</small></div>${lk?ic('candado'):J.estilo===e.id?ic('check'):''}</button>`}).join('')}`;
 }
-function abrirFondos(){abrir(`${tb('Fondos')}<div class="cuerpo"><p class="mut" style="margin-top:0">El paisaje que ves detrás de cada palabra.</p><div class="fondos" id="fds">${htmlFondos()}</div></div>`)}
-function htmlFondos(){return FONDOS.map(f=>{const lk=!contentAvailable(f,S.plus);return `<button class="fnd" data-a="${lk?'plus':'fondo'}" data-v="${f.id}" aria-pressed="${S.perfil.fondo===f.id}">${escena(f.id)}${lk?`<span class="lock">${ic('candado')}</span>`:''}<span>${f.t}</span></button>`}).join('')}
+function abrirFondos(){abrir(`${tb('Fondos')}<div class="cuerpo"><p class="mut" style="margin-top:0">El paisaje que ves detrás de cada palabra. Si eliges una foto tuya, se queda solo en este dispositivo.</p><div class="fondos" id="fds">${htmlFondos()}</div></div>`)}
+function htmlFondos(onb=false){
+ const selected=background((onb?O.d:S.perfil).fondo).id;
+ return FONDOS.map(f=>{
+  if(f.id==='foto'&&!photo)return `<button class="fnd fnd-foto" data-a="fotoElegir"><span class="ff-in">${ic('imagen')}<b>Tu foto</b><small>Elige una de tu galería</small></span></button>`;
+  const tile=`<button class="fnd" data-a="${onb?'onbFondo':'fondo'}" data-v="${f.id}" aria-pressed="${selected===f.id}">${escena(f.id)}${f.anim?'<i class="animb">Animado</i>':''}<span>${f.t}</span></button>`;
+  return f.id==='foto'?`<div class="fndw">${tile}<button class="fpill" data-a="fotoElegir">${ic('imagen')}Cambiar</button><button class="fqui" data-a="fotoQuitar" aria-label="Quitar tu foto">${ic('x')}</button></div>`:tile;
+ }).join('');
+}
+function updatePhoto(value,message){
+ setPhoto(value);
+ const profile=O?O.d:S.perfil;
+ const id=value?'foto':profile.fondo==='foto'?'suave':profile.fondo;
+ if(O)A.onbFondo(id);else A.fondo(id);
+ aviso(message);
+}
+function choosePhoto(){
+ const input=document.createElement('input'),user=sessionUser.id;
+ input.type='file';input.accept='image/*';input.hidden=true;
+ input.onchange=async()=>{
+  const file=input.files[0];if(!file)return;
+  if(!file.type.startsWith('image/'))return aviso('Elige una imagen');
+  try{
+   const value=await preparePhoto(file);
+   let message='Tu foto ya es el fondo';
+   try{await photoStore(user,value)}catch{value.temporary=true;message='Tu foto se usará hasta que cierres la app'}
+   if(user===sessionUser?.id)updatePhoto(value,message);
+  }catch{aviso('No se pudo abrir la foto')}
+ };
+ input.click();
+}
+async function removePhoto(){
+ const user=sessionUser.id;
+ try{await photoStore(user,null)}catch{if(!photo?.temporary)return aviso('No se pudo quitar la foto')}
+ if(user===sessionUser?.id)updatePhoto(null,'Foto quitada');
+}
 function abrirSeguir(){abrir(`${tb('Temas que sigues')}<div class="cuerpo"><p class="mut" style="margin-top:0">Tu feed de palabras sale de estos temas.</p>${filaTodos('seguir')}<div class="grupo" id="sgs">${htmlSeguir()}</div></div>`)}
 function htmlSeguir(){return SECCIONES.flatMap(s=>s.cats).filter(c=>!/^[ABC][12]$/.test(c)).map(c=>{const lk=!libre(c);return `<button class="aj" ${lk?'':`role="switch" aria-checked="${S.seguir.includes(c)}"`} data-a="${lk?'plus':'swSeguir'}" data-v="${c}">${il(IL[c]?c:'basicos','mi')}<div><b>${CATS[c].t}</b><small>${palabrasDe(c).length} palabras${lk?' · Plus':''}</small></div>${lk?ic('candado'):'<span class="sw"></span>'}</button>`}).join('')}
 // ===== notificaciones: palabras en el móvil (hasta 5 al día) y el recordatorio de la racha =====
@@ -806,7 +801,7 @@ function palNoti(previousId,profile){
 }
 const notiHTML=p=>`<div class="noti"><span class="noti-ic"><img src="/marca/diccio-icono.svg" alt=""></span><div><small><b>Diccio</b> · ahora</small><strong lang="de">${esc(lema(p))}</strong><span>${esc(p.es)}</span></div></div>`;
 let NOTI_P=null,ONB_P=null;
-function htmlBloqueo(){const f=FONDOS.find(x=>x.id===S.perfil.fondo)||FONDOS[0],d=new Date(),p=NOTI_P||(NOTI_P=palNoti());
+function htmlBloqueo(){const f=background(S.perfil.fondo),d=new Date(),p=NOTI_P||(NOTI_P=palNoti());
  return `<div class="bloqueo ${f.claro?'claro':''}" aria-label="Así se verá en tu móvil"><div class="bgw">${escena(f.id)}</div><div class="bl-h" aria-hidden="true"><b>${formatTime(d.getHours()*60+d.getMinutes())}</b><span>${DIAS_ES[d.getDay()]} ${d.getDate()} de ${MESES_ES[d.getMonth()]}</span></div><button class="bl-n" data-a="otraNoti" aria-label="Ejemplo: ${esc(lema(p))}, ${esc(p.es)}. Toca para ver otra palabra">${notiHTML(p)}</button></div>`}
 function abrirAvisos(){NOTI_P=null;abrir(`${tb('Notificaciones')}<div class="cuerpo" id="avs">${htmlAvisos()}</div>`,'notifications')}
 
@@ -853,9 +848,9 @@ function htmlAvisos(){const A=S.perfil.aviso,hs=notificationTimes(A),hora=(id,v)
  <h2 class="etq">Tu racha</h2><div class="grupo">
  <button class="aj" role="switch" aria-checked="${!!A.on}" data-a="swAviso"><div><b>Recordatorio diario</b><small>Solo si ese día aún no has jugado</small></div><span class="sw"></span></button>
  ${A.on?`<label class="aj"><div><b>Hora</b></div>${hora('avh',A.hora)}</label><div class="aj apilado"><b>Días</b><div class="dias">${['L','M','X','J','V','S','D'].map((d,i)=>`<button data-a="avDia" data-v="${i}" aria-pressed="${A.dias.includes(i)}" aria-label="${['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'][i]}">${d}</button>`).join('')}</div></div>`:''}</div>
- <p class="peque">De momento solo verás la prueba dentro de Diccio.</p>
  ${installationPlatform().ios&&!installationState().installed?'<button class="install-link" data-a="instalar">Cómo instalar Diccio en tu iPhone</button>':''}
- <p class="peque">Las notificaciones llegan cuando instalas Diccio en tu móvil (en iPhone, con iOS 16.4 o posterior). Nunca más de 5 palabras al día.</p>`}
+ <button class="btn" style="margin-top:12px" data-a="avisosLocal">${alertsEnabled(sessionUser?.id)?'Desactivar avisos aquí':'Activar avisos aquí'}</button>
+ <p class="peque">${remotePush()?'Hasta 5 palabras al día, incluso con Diccio cerrada. Recibirás los avisos en el último dispositivo que actives. En iPhone, abre Diccio desde la pantalla de inicio.':'Hasta 5 palabras al día mientras la app local esté abierta.'}</p>`}
 
 function quitarNoti(){
  clearTimeout(lanzarNoti.t);
@@ -957,9 +952,9 @@ function pintaOnb(){
  else if(P.k==='uno'){cue=P.ops.map(([v,t,s])=>opcion(v,t,s,String(d[P.id])===String(v))).join('');ok=d[P.id]!==''&&d[P.id]!=null}
  else if(P.k==='temas'){cue=`${filaTodos('onb')}<div class="chips">${ONB_TEMAS().map(c=>`<button data-a="onbChip" data-v="${c}" aria-pressed="${d.temas.includes(c)}">${il(c,'')}${CATS[c].t}</button>`).join('')}</div>`;ok=topicSelection(d.temas,ONB_TEMAS()).count>0}
  else if(P.k==='aviso'){const p=ONB_P||(ONB_P=palNoti(null,d));cue=`<div class="noti-demo">${notiHTML(p)}</div><div class="grupo"><button class="aj" role="switch" aria-checked="${!!d.aviso.npal}" data-a="onbSwPal"><div><b>Recibir palabras</b></div><span class="sw"></span></button>${d.aviso.npal?`<div class="aj apilado"><b>¿Cuántas al día?</b><div class="seg cuantas">${[1,2,3,4,5].map(n=>`<button data-a="onbPal" data-v="${n}" aria-pressed="${d.aviso.pal===n}" aria-label="${n} ${n===1?'palabra':'palabras'} al día">${n}</button>`).join('')}</div></div>`:''}</div><p class="peque" style="text-align:left">Llegan entre las ${esc(d.aviso.desde)} y las ${esc(d.aviso.hasta)}. Lo cambias cuando quieras en Yo › Notificaciones.</p>`}
- else if(P.k==='fondo')cue=`<div class="fondos">${FONDOS.map(f=>`<button class="fnd" data-a="onbFondo" data-v="${f.id}" aria-pressed="${d.fondo===f.id}">${escena(f.id)}<span>${f.t}</span></button>`).join('')}</div>`;
+ else if(P.k==='fondo')cue=`<div class="fondos">${htmlFondos(true)}</div>`;
  else if(P.k==='cuenta'){ACC={modo:'crear',desde:'onb'};cue=`${botonesAcceso('crear')}<p class="ac-nota">${ic('escudo')}<span>¿Tienes cuenta en Latido? Úsala aquí.</span></p>`;btn='Ahora no'}
- else if(P.k==='listo'){const f=FONDOS.find(x=>x.id===d.fondo)||FONDOS[0];cue=`<div class="movil ${f.claro?'claro':''}"><div class="bgw">${escena(f.id)}</div><div class="pw" lang="de">${renderTitle({w:'Wohnung',tipo:'die'},S.aj.color)}<small>piso, vivienda</small></div><span class="mano">${ic('arriba')}</span></div><h1>${P.t}</h1><p class="sub">${P.s}</p>`;btn='Empezar a aprender'}
+ else if(P.k==='listo'){const f=background(d.fondo);cue=`<div class="movil ${f.claro?'claro':''}"><div class="bgw">${escena(f.id)}</div><div class="pw" lang="de">${renderTitle({w:'Wohnung',tipo:'die'},S.aj.color)}<small>piso, vivienda</small></div><span class="mano">${ic('arriba')}</span></div><h1>${P.t}</h1><p class="sub">${P.s}</p>`;btn='Empezar a aprender'}
  el.className='onb'+(centro?' centro':'');
  el.innerHTML=`${P.k==='hola'?'':`<div class="top"><button class="rb" data-a="onbAtras" aria-label="Atrás">${ic('atras')}</button><div class="prog"><b style="width:${O.i/(PASOS.length-1)*100}%"></b></div></div>`}
  ${centro?'':`<h1>${P.t}</h1>${P.s?`<p class="sub">${P.s}</p>`:''}`}<div class="cue">${cue}</div>
@@ -1149,13 +1144,14 @@ const A={
  tarjOtra:()=>{const r=T.otra,o=T.o;cerrar();abrirTarjetas(r,{titulo:o.titulo})},
  nodo:v=>{const[ci,i]=v.split('|').map(Number),h=S.camino[ci]||0;if(!capAbierto(ci))return aviso('Termina primero la etapa '+ci);if(i>h)return aviso('Termina primero el juego anterior');jugarNodo(ci,i)},
  ajustes:()=>abrirAjustes(),estilos:()=>abrirEstilos(),fondos:()=>abrirFondos(),avisos:()=>navigate('/yo/notificaciones'),instalar:()=>abrirInstalar(),
- sw:v=>{S.aj[v]=!S.aj[v];guardar();repAj()},
+ sw:v=>{S.aj[v]=!S.aj[v];if(v==='quieto'){const el=$('#fondo');if(el)el.innerHTML=escena(S.perfil.fondo)}guardar();repAj()},
  swSuizo:()=>{S.perfil.suizo=S.perfil.suizo==='no'?'si':'no';guardar();repAj()},
  ajNivel:v=>{if(!['A0',...LEVELS].includes(v))return;S.perfil.nivel=v;guardar();temasCambio=true;repAj();if(hoja.dataset.tipo==='nivel'){cerrarHoja();aviso('Nivel '+v+' guardado')}refrescar()},
  ajDiaN:v=>{S.perfil.dia=+v;guardar();repAj();if(hoja.classList.contains('on')){cerrarHoja();aviso('Objetivo: '+v+' palabras al día')}actMeta()},
  ajVel:v=>{S.aj.vel=+v;guardar();repAj();decir('Guten Tag')},
  tema:v=>{S.aj.tema=v;guardar();aplicarTema();const e=$('#est');if(e)e.innerHTML=htmlEstilos();repAj()},
  estilo:v=>{S.aj.estilo=v;guardar();aplicarTema();const e=$('#est');if(e)e.innerHTML=htmlEstilos();repAj()},
+ fotoElegir:choosePhoto,fotoQuitar:removePhoto,
  fondo:v=>{S.perfil.fondo=v;guardar();const e=$('#fds');if(e)e.innerHTML=htmlFondos();repAj();aviso('Fondo cambiado')},
  swSeguir:(v,b)=>{const on=!S.seguir.includes(v);S.seguir=on?[...S.seguir,v]:S.seguir.filter(x=>x!==v);guardar();temasCambio=true;b.setAttribute('aria-checked',on);refTodos()},
  swAviso:()=>{S.perfil.aviso.on=!S.perfil.aviso.on;guardar();repAv()},
@@ -1163,7 +1159,13 @@ const A={
  avPal:v=>{S.perfil.aviso.pal=notificationSettings({pal:v}).pal;guardar();repAv()},
  avQue:v=>{S.perfil.aviso.que=v;NOTI_P=null;guardar();repAv()},
  otraNoti:()=>{NOTI_P=palNoti(NOTI_P?.id);repAv()},
- probarNoti:()=>lanzarNoti(),
+ avisosLocal:async()=>{try{aviso(await toggleAlerts(sessionUser.id,accounts.client));repAv();checkAlerts()}catch{aviso('No se pudieron configurar los avisos en este dispositivo.')}} ,
+ probarNoti:async()=>{
+  if(!alertsEnabled(sessionUser?.id))return lanzarNoti();
+  const p=NOTI_P||palNoti();
+  try{const reg=await navigator.serviceWorker.ready;await reg.showNotification(lema(p),{body:p.es,icon:'/marca/icon-192.png',data:{word:p.id}})}
+  catch{aviso('Comprueba los permisos de notificaciones.')}
+ },
  notiAbrir:v=>{quitarNoti();hInfo(v)},
  cmpG:selectComparison,
  avDia:(v,b)=>{const d=S.perfil.aviso.dias,i=+v;S.perfil.aviso.dias=d.includes(i)?d.filter(x=>x!==i):[...d,i];guardar();b.setAttribute('aria-pressed',S.perfil.aviso.dias.includes(i))},
@@ -1383,8 +1385,17 @@ persistence.configure({getState:()=>S,onChange:value=>{
  propiasActivas().forEach(p=>POR[p.id]=p);aplicarTema();voces();if(before!==JSON.stringify([S.seguir,S.propias,S.perfil.fondo,S.perfil.nivel,S.aj.trad,S.aj.color]))temasCambio=true;
  if(!Q&&!O){refrescar();document.querySelectorAll('#feed [data-a=marcar]').forEach(b=>{const on=S.listas[0].ids.includes(b.dataset.v);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);const label=b.querySelector('span');if(label)label.textContent=on?'Guardada':'Guardar'})}
 },onStatus:message=>{const node=$('#sync-status');if(node)node.textContent=message}});
-const accounts=createAccounts({onStatus:aviso,onSignedOut:()=>{sessionUser=null;S.cuenta=null;persistence.logout();capa.innerHTML='';welcome();history.replaceState(null,'','/');},onSession:async(session,client)=>{
- const user=session.user;sessionUser=user;sessionReady=false;
+let requestedWord=new URLSearchParams(location.search).get('palabra');
+function checkAlerts(){
+ if(remotePush()||!sessionReady||!sessionUser||!S.onb||!accounts.session)return;
+ const date=new Date();
+ deliverLocal(PAL,S,sessionUser.id,date,fecha(date)).catch(()=>{});
+}
+setInterval(checkAlerts,20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAlerts()});
+const accounts=createAccounts({onStatus:aviso,onSignedOut:()=>{setPhoto(null);sessionUser=null;S.cuenta=null;persistence.logout();capa.innerHTML='';welcome();history.replaceState(null,'','/');},onSession:async(session,client)=>{
+ const user=session.user,changed=user.id!==sessionUser?.id;sessionUser=user;sessionReady=false;
+ if(changed){setPhoto(null);const stored=await photoStore(user.id).catch(()=>null);if(sessionUser?.id!==user.id)return;setPhoto(stored)}
  const identity={correo:user.email,formas:[...new Set((user.identities||[]).map(i=>i.provider==='email'?'correo':i.provider))],desde:(user.created_at||new Date().toISOString()).slice(0,10)};
  if(!identity.formas.length)identity.formas=['correo'];
  S.cuenta=identity;await persistence.connect(client,session);S.cuenta=identity;sessionReady=true;
@@ -1392,6 +1403,8 @@ const accounts=createAccounts({onStatus:aviso,onSignedOut:()=>{sessionUser=null;
  O=null;$('#onb')?.remove();$('#barra').hidden=false;
  navigate(accountReturn||'/descubre',true);
  if(!S.onb)abrirOnb();
+ else if(requestedWord&&PAL.some(p=>p.id===requestedWord)){hInfo(requestedWord);requestedWord=null}
+ checkAlerts();
 }});
 A.accSin=()=>cerrarAcceso();
 A.accModo=mode=>{ACC.modo=mode;accountPath(mode==='crear'?'/crear-cuenta':'/entrar');pintaEntrar();capa.querySelector('.ac-modo [aria-selected=true]')?.focus()};
@@ -1414,13 +1427,13 @@ A.onbAtras=()=>{if(O?.i>1)referenceOnboardingBack()};
 A.accPermitir=()=>{capa.querySelectorAll('.acceso:not(#acc)').forEach(e=>e.remove());abrirCorreo('entrar');$('#acErr').textContent='Puedes entrar con el correo y la contraseña de tu cuenta de Latido. El acceso desde su sesión abierta estará disponible más adelante.';};
 A.accConectar=provider=>operation(async()=>{if(provider==='latido')return abrirConLatido();if(provider==='correo'){abrirRecuperar();$('#acR').value=S.cuenta.correo;return}await accounts.link(provider)});
 A.accQuitar=provider=>confirmar('¿Quitar esta forma de entrar?','Este método pertenece a tu identidad compartida. Si usas Latido u otra app con ella, también afecta a su acceso.','Quitar',()=>operation(()=>accounts.unlink(provider==='correo'?'email':provider)));
-A.accSalir=()=>confirmar('¿Cerrar sesión?','Tu progreso queda guardado en tu cuenta. Tendrás que entrar de nuevo para usar Diccio.','Cerrar sesión',()=>operation(async()=>{await persistence.flush();await accounts.logout();await persistence.logout();S=BASE();sessionUser=null;capa.innerHTML='';aplicarTema();navigate('/',true);aviso('Has cerrado sesión')}));
+A.accSalir=()=>confirmar('¿Cerrar sesión?','Tu progreso queda guardado en tu cuenta. Tendrás que entrar de nuevo para usar Diccio.','Cerrar sesión',()=>operation(async()=>{await persistence.flush();await disableAlerts(sessionUser.id,accounts.client).catch(()=>{});await accounts.logout();await persistence.logout();S=BASE();sessionUser=null;capa.innerHTML='';aplicarTema();navigate('/',true);aviso('Has cerrado sesión')}));
 A.accDescargar=()=>operation(async()=>{
  await persistence.pull();
  const data={app:'Diccio de latido.ch',fecha:new Date().toISOString(),cuenta:sessionUser?{id:sessionUser.id,correo:sessionUser.email}:null,progreso:{...S,cuenta:undefined}};
  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='diccio-mis-datos.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
-A.accEliminar=()=>confirmar('¿Eliminar tus datos de Diccio?','Se borrarán tus palabras, listas y progreso de Diccio. Se conservará la identidad de acceso compartida para no afectar a Latido u otras apps. No se puede deshacer.','Eliminar datos',()=>operation(async()=>{await accounts.request({action:'delete_data'},true);persistence.reset();await accounts.logout();await persistence.logout();S=BASE();sessionUser=null;capa.innerHTML='';navigate('/',true);aviso('Tus datos de Diccio se han eliminado')}));
+A.accEliminar=()=>confirmar('¿Eliminar tus datos de Diccio?','Se borrarán tus palabras, listas y progreso de Diccio. Se conservará la identidad de acceso compartida para no afectar a Latido u otras apps. No se puede deshacer.','Eliminar datos',()=>operation(async()=>{await accounts.request({action:'delete_data'},true);await disableAlerts(sessionUser.id,accounts.client).catch(()=>{});await photoStore(sessionUser.id,null).catch(()=>{});setPhoto(null);persistence.reset();await accounts.logout();await persistence.logout();S=BASE();sessionUser=null;capa.innerHTML='';navigate('/',true);aviso('Tus datos de Diccio se han eliminado')}));
 A.borrar=()=>confirmar('¿Borrar todo tu progreso?','Se borrarán tus palabras, listas, rachas y ajustes de Diccio en este dispositivo y, con sesión, en tu cuenta.','Borrar todo',()=>operation(async()=>{const reset=accounts.session?await accounts.request({action:'delete_data'},true):{resetAt:Date.now()};const account=S.cuenta;persistence.reset();S=BASE();S._sync={resetAt:reset.resetAt,clocks:{},deleted:{lists:{},words:{}},events:{}};S.cuenta=account;guardar();capa.innerHTML='';navigate('/descubre');abrirOnb()}));
 F.password=form=>operation(async()=>{const values=new FormData(form);if(values.get('password')!==values.get('repeat'))throw new Error('Las contraseñas no coinciden.');await accounts.password(values.get('password'));capa.innerHTML='';navigate('/yo');aviso('Contraseña guardada');},form.querySelector('[role=alert]'));
 function resetPassword(){capa.innerHTML='';abrir(`${banda}${tb('Nueva contraseña')}<div class="cuerpo"><p>Si utilizas esta identidad en Latido u otra app, la nueva contraseña servirá también allí.</p><form data-f="password"><label class="campo">Contraseña<input class="inp" name="password" type="password" minlength="8" autocomplete="new-password" required></label><label class="campo">Repite la contraseña<input class="inp" name="repeat" type="password" minlength="8" autocomplete="new-password" required></label><p role="alert" class="ac-error"></p><button class="btn">Guardar contraseña</button></form></div>`,'acceso');}

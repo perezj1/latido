@@ -26,13 +26,11 @@ html,body,#root,#root>div{height:100%;margin:0}#root{width:100%}button,a,input{t
 #app .foscuro{color-scheme:dark;--tx:#fff;--mut:#DDE2EF;--pri:#9DB4FF;color:#fff}
 #app .fclaro .pcard .art.die{color:#C42B31}
 #app .fclaro .pcard .art.das{color:#08795D}
-#app .fclaro .pcard{--fm:#50596B}
+#app .fclaro .pcard{--fm:#394259;background:rgba(255,255,255,.78)}
 /* Denser glass on bright scenery keeps secondary text readable. */
-.foscuro:not(.fondo-alpes) .pcard{background:rgba(12,16,28,.72)}
-.fondo-lago .pcard{background:rgba(12,16,28,.82)}
+.foscuro .pcard{background:rgba(12,16,28,.82)}
 .foscuro .pista{background:rgba(12,16,28,.72);color:#fff}
 .foscuro .pista svg{color:#9DB4FF}
-.fondo-lago .temachip,.fondo-lago .feedtop .anillo,.fondo-bosque .temachip,.fondo-bosque .feedtop .anillo{background:rgba(12,16,28,.72)}
 .niveles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
 .niveles button{min-width:0;min-height:44px}
 @media(max-height:659px){
@@ -136,4 +134,38 @@ html,body{overflow:hidden}
  .t2:has(.ej:not([hidden])) :is(.def,.ipa,.nch){line-height:1.25}
  .t2:has(.ej:not([hidden])) .nch{font-size:13px}
  .pal .t2:has(.ej:not([hidden])) .ej{min-height:50px}
+}
+
+.fnd .animb{position:absolute;top:8px;left:8px;display:flex;align-items:center;gap:5px;padding:3px 9px 3px 8px;border-radius:999px;background:rgba(255,255,255,.9);color:#1B2132;font-size:11.5px;font-weight:600;font-style:normal;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.fndw{position:relative}.fndw .fnd{display:block;width:100%}
+.fnd-foto{background:var(--lat1);border:2px dashed color-mix(in srgb,var(--latx) 45%,transparent);box-shadow:none}
+.fnd-foto .ff-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px;background:none;color:var(--latx);text-align:center}
+.fnd-foto .ff-in svg{width:36px;height:36px;margin-bottom:6px}.fnd-foto .ff-in b{font-size:15px}.fnd-foto .ff-in small{font-size:12.5px;font-weight:500;color:var(--mut)}
+.fndw .fpill{position:absolute;top:8px;left:8px;display:flex;align-items:center;gap:5px;padding:4px 10px 4px 8px;border-radius:999px;background:rgba(255,255,255,.92);color:#1B2132;font-size:12px;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.14)}
+.fndw .fpill svg{width:15px;height:15px;color:#2F5BD6}
+.fndw .fqui{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#1B2132;box-shadow:0 2px 6px rgba(0,0,0,.14)}
+.fndw .fqui svg{width:16px;height:16px}
+.fnd .animb::before{content:"";border-left:6px solid #2F5BD6;border-top:4px solid transparent;border-bottom:4px solid transparent}
+.fndw .fpill,.fndw .fqui{min-height:0}
+.landscape{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.moving{will-change:transform}
+.foscuro .temachip,.foscuro .feedtop .anillo{background:rgba(12,16,28,.76)}
+.pal .w{width:100%;white-space:nowrap;hyphens:none}
+
+#app .fclaro .pcard .art.der{color:#214EB3}
+#app .fclaro .pcard .art{background:rgba(255,255,255,.84)}
+#app .foscuro .pcard .art{background:rgba(6,12,30,.48)}
+#app .fclaro .temachip,#app .fclaro .feedtop .anillo{background:rgba(255,255,255,.86)}
+@media(max-width:500px) and (min-height:740px){
+ .pal .t2:has(.ej:not([hidden])) :is(.ej,.def,.acc3){margin-top:9px}
+ .pal .t2:has(.ej:not([hidden])) .ej{padding:8px 12px;font-size:15px}
+ .pal .t2:has(.ej:not([hidden])) .acc3 button{min-height:56px}
+}
+
+/* Leave the summit, cabin and train above an expanded example on tall phones. */
+@media(max-width:500px) and (min-aspect-ratio:2/5) and (max-aspect-ratio:1/2){
+ #app :is(.fondo-viaducto,.fondo-teleferico,.fondo-alpino) .pal:has(.ej:not([hidden])){padding-top:26dvh}
+ #app .fondo-valle .pal:has(.ej:not([hidden])){padding-bottom:calc(30dvh + env(safe-area-inset-bottom))}
+ #app .pal .t2:has(.ej:not([hidden])){overflow-y:auto}
+ #app .pal .t2 .ej:not([hidden]){min-height:60px}
 }

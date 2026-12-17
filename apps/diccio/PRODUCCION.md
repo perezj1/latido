@@ -135,3 +135,14 @@ correo/contraseña, sin afirmar que se reutiliza automáticamente su sesión abi
 
 `node scripts/verify-production.mjs` comprueba HTTP y la conexión SMTP sin enviar
 mensajes. Lee las credenciales existentes solo en memoria; no imprime claves.
+
+## Actualización del 17 de diciembre de 2026
+
+Se añade `diccio_push` con RLS y la función `diccio-push`. Para actualizar la función al cambiar el vocabulario o las reglas, desde apps/diccio:
+
+```powershell
+node scripts/push-catalog.mjs
+npx --yes supabase@3.6.0 functions deploy diccio-push --remote=zmievixfjefjppofebbh --workdir infra --no-verify-jwt --use-api --yes
+```
+
+La función valida la sesión internamente o la credencial de Cron. No regenerar las claves. La publicación web se verifica con `node scripts/production-smoke.mjs`. Para comprobar la entrega, activar desde Yo, elegir un turno próximo y cerrar la app. Confirmar que al pulsar el aviso se abre la ficha.

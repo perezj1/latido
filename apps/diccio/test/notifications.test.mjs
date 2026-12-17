@@ -85,3 +85,18 @@ test('percentil interpolado por barras, media y privacidad del reparto',()=>{
  assert.equal(comparison(0,data).mean,100);
  assert.equal(comparison(0,{...data,media:43}).mean,43);
 });
+
+import {dueAlerts} from '../src/daily-alerts.js';
+test('avisos locales por turno, nivel, significado y límite entre recargas',()=>{
+ const words=Array.from({length:8},(_,i)=>({id:'w'+i,niv:i<6?'C1':'B2',w:'Termin'+i,tipo:'der',es:'cita',ej:'ejemplo'}));
+ const aviso={on:false,pal:5,desde:'09:00',hasta:'21:00'},state={perfil:{nivel:'C1',aviso}},sent={};
+ for(const hour of [9,12,15,18,21]){
+  const now=new Date(2026,11,14,hour),due=()=>dueAlerts(words,state,now,'2026-12-14',sent);
+  const [alert]=due();assert.match(alert.title,/^Termin[0-5], der$/);assert.equal(alert.body,'cita');
+  sent[alert.slot]=alert.id;assert.deepEqual(due(),[]);
+ }
+ assert.equal(new Set(Object.values(sent)).size,5);
+ aviso.npal=false;aviso.on=true;aviso.dias=[0];
+ const reminder=()=>dueAlerts(words,state,new Date(2026,11,14,19),'2026-12-14',sent);
+ assert.equal(reminder()[0].slot,'reminder');state.dias=['2026-12-14'];assert.deepEqual(reminder(),[]);
+});

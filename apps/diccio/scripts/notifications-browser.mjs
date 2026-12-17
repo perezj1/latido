@@ -153,7 +153,7 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
  try{
   for(const [width,height] of name==='chromium'?[[375,667],[390,844],[1280,900]]:[[390,844]]){
    for(const theme of name==='chromium'?['dia','noche']:['dia']){
-    await Promise.all(['suave','alpes','bienvenida'].map(fondo=>compare(browser,name,theme,width,height,fondo)));
+    await Promise.all(['suave','valle','bienvenida'].map(fondo=>compare(browser,name,theme,width,height,fondo)));
    }
   }
  }finally{await browser.close()}

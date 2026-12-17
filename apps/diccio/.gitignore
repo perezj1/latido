@@ -5,3 +5,5 @@ dist/
 !.env.example
 output/
 infra/supabase/.temp/
+
+infra/supabase/functions/diccio-push/catalog.js

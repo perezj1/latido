@@ -26,7 +26,7 @@ async function seed(route){
  const body=(await response.text())
   .replace('function rellenar(){',`function rellenar(){
    if(!cola.length){cola=['See','fein','Tram','poschte'].map(w=>PAL.find(p=>p.w===w));
-    if(S.perfil.fondo==='alpes')cola.unshift(cola.splice(2,1)[0]);diaP=cola[0];cola.push({...cola[0],ej:''},...PAL.slice(0,8));return}`)
+    if(S.perfil.fondo==='valle')cola.unshift(cola.splice(2,1)[0]);diaP=cola[0];cola.push({...cola[0],ej:''},...PAL.slice(0,8));return}`)
   .replace('function abrirTarjetas(ps,o={}){',"function abrirTarjetas(ps,o={}){ps=[POR.Lehrerin,POR.See,POR.gehen];o={orden:true,titulo:'Para repasar'};")
   .replace('function verPalabra(p){','function verPalabra(p){return;')
   .replace('function nuevaPartida(o){',"function nuevaPartida(o){o.orden=[POR.See,POR.See];")
@@ -68,7 +68,7 @@ async function run(browser,name,theme,width,height,fondo){
    if(design)gallery.push(id);
   }
   await section('/descubre','descubre','#feed .pal .acc3');
-  const deck=fondo==='alpes'?['Tram, das','See, der','fein','poschte']:['See, der','fein','Tram, das','poschte'];
+  const deck=fondo==='valle'?['Tram, das','See, der','fein','poschte']:['See, der','fein','Tram, das','poschte'];
   for(const [index,expected] of deck.entries()){
    const card='#feed .pal[data-i="'+index+'"]';
    if(index){
@@ -178,7 +178,7 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
  try{
   for(const [width,height] of name==='chromium'?[[375,812],[375,667],[390,844],[1280,900]]:[[390,844]]){
    await Promise.all((name==='chromium'?['dia','noche']:['dia']).map(async theme=>{
-    await Promise.all(['suave','alpes'].map(fondo=>run(browser,name,theme,width,height,fondo)));
+    await Promise.all(['suave','valle'].map(fondo=>run(browser,name,theme,width,height,fondo)));
    }));
   }
  }finally{await browser.close()}

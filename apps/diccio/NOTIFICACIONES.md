@@ -1,6 +1,16 @@
 # Diccio · Propuesta de notificaciones y comparación
 
-**Pendiente de autorización.** La parte A guarda preferencias y aciertos en el progreso existente. La prueba es un aviso dentro de Diccio. No solicita permisos, no envía mensajes ni recopila suscripciones. En Yo se muestran los totales propios sin simular una población.
+## Estado de producción del 17 de diciembre de 2026
+
+En Yo › Notificaciones, Activar avisos aquí solicita permiso y registra la suscripción del navegador en `diccio-push`. La cuenta utiliza el último dispositivo activado. Para trasladar los avisos, desactivar en el anterior y activar en el nuevo. La prueba activa usa el service worker del dispositivo. Sin permiso se muestra una vista previa. En desarrollo, solo se simulan turnos con la app abierta.
+
+`infra/002-push.sql` está aplicado. La tabla `diccio_push` tiene RLS sin acceso directo de clientes y referencia el progreso. El trabajo `diccio-push-minute` solo invoca la función cuando hay suscripciones. Lee el secreto del trabajo en Vault. Las claves privadas permanecen en Supabase. El navegador solo incluye la clave VAPID pública. No ejecutar la migración otra vez ni reemplazar las claves al publicar.
+
+El servidor consulta el progreso sincronizado y el horario local registrado al activar, reserva cada turno con control de versión y elimina los destinos caducados. Si se cambia de zona horaria, volver a activar. La entrega depende de los permisos, la conexión y el sistema operativo. No se recuperan turnos perdidos. Falta verificar la recepción en dispositivos físicos.
+
+## Propuesta original y estadísticas pendientes
+
+Las secciones siguientes son el diseño histórico. El trabajo desplegado usa una sola tabla para los turnos y no activa las estadísticas agregadas.
 
 ## 1. Activación por dispositivo
 

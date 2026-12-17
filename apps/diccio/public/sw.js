@@ -29,3 +29,20 @@ self.addEventListener('fetch',event=>{
  // Only the build's explicit public asset list is cacheable. No credentials or API responses.
  if(FILES.includes(url.pathname)&&!url.search)event.respondWith(caches.open(CACHE).then(cache=>cache.match(req,{ignoreVary:true})).then(cached=>cached||fetch(req)));
 });
+
+self.addEventListener('notificationclick',event=>{
+ event.notification.close();
+ const url=new URL('/descubre',self.location.origin);
+ const word=event.notification.data?.word;
+ if(word)url.searchParams.set('palabra',word);
+ event.waitUntil(self.clients.openWindow(url.href));
+});
+
+self.addEventListener('push',event=>{
+ const alert=event.data?.json();
+ if(!alert?.title||!alert.body)return;
+ event.waitUntil(self.registration.showNotification(alert.title,{
+  body:alert.body,icon:'/marca/icon-192.png',tag:'diccio-'+alert.slot,
+  data:{word:alert.id}
+ }));
+});

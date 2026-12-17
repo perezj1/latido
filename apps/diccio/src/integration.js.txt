@@ -106,8 +106,17 @@ persistence.configure({getState:()=>S,onChange:value=>{
  propiasActivas().forEach(p=>POR[p.id]=p);aplicarTema();voces();if(before!==JSON.stringify([S.seguir,S.propias,S.perfil.fondo,S.perfil.nivel,S.aj.trad,S.aj.color]))temasCambio=true;
  if(!Q&&!O){refrescar();document.querySelectorAll('#feed [data-a=marcar]').forEach(b=>{const on=S.listas[0].ids.includes(b.dataset.v);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);const label=b.querySelector('span');if(label)label.textContent=on?'Guardada':'Guardar'})}
 },onStatus:message=>{const node=$('#sync-status');if(node)node.textContent=message}});
-const accounts=createAccounts({onStatus:aviso,onSignedOut:()=>{sessionUser=null;S.cuenta=null;persistence.logout();capa.innerHTML='';welcome();history.replaceState(null,'','/');},onSession:async(session,client)=>{
- const user=session.user;sessionUser=user;sessionReady=false;
+let requestedWord=new URLSearchParams(location.search).get('palabra');
+function checkAlerts(){
+ if(remotePush()||!sessionReady||!sessionUser||!S.onb||!accounts.session)return;
+ const date=new Date();
+ deliverLocal(PAL,S,sessionUser.id,date,fecha(date)).catch(()=>{});
+}
+setInterval(checkAlerts,20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAlerts()});
+const accounts=createAccounts({onStatus:aviso,onSignedOut:()=>{setPhoto(null);sessionUser=null;S.cuenta=null;persistence.logout();capa.innerHTML='';welcome();history.replaceState(null,'','/');},onSession:async(session,client)=>{
+ const user=session.user,changed=user.id!==sessionUser?.id;sessionUser=user;sessionReady=false;
+ if(changed){setPhoto(null);const stored=await photoStore(user.id).catch(()=>null);if(sessionUser?.id!==user.id)return;setPhoto(stored)}
  const identity={correo:user.email,formas:[...new Set((user.identities||[]).map(i=>i.provider==='email'?'correo':i.provider))],desde:(user.created_at||new Date().toISOString()).slice(0,10)};
  if(!identity.formas.length)identity.formas=['correo'];
  S.cuenta=identity;await persistence.connect(client,session);S.cuenta=identity;sessionReady=true;
@@ -115,6 +124,8 @@ const accounts=createAccounts({onStatus:aviso,onSignedOut:()=>{sessionUser=null;
  O=null;$('#onb')?.remove();$('#barra').hidden=false;
  navigate(accountReturn||'/descubre',true);
  if(!S.onb)abrirOnb();
+ else if(requestedWord&&PAL.some(p=>p.id===requestedWord)){hInfo(requestedWord);requestedWord=null}
+ checkAlerts();
 }});
 A.accSin=()=>cerrarAcceso();
 A.accModo=mode=>{ACC.modo=mode;accountPath(mode==='crear'?'/crear-cuenta':'/entrar');pintaEntrar();capa.querySelector('.ac-modo [aria-selected=true]')?.focus()};
@@ -137,13 +148,13 @@ A.onbAtras=()=>{if(O?.i>1)referenceOnboardingBack()};
 A.accPermitir=()=>{capa.querySelectorAll('.acceso:not(#acc)').forEach(e=>e.remove());abrirCorreo('entrar');$('#acErr').textContent='Puedes entrar con el correo y la contraseña de tu cuenta de Latido. El acceso desde su sesión abierta estará disponible más adelante.';};
 A.accConectar=provider=>operation(async()=>{if(provider==='latido')return abrirConLatido();if(provider==='correo'){abrirRecuperar();$('#acR').value=S.cuenta.correo;return}await accounts.link(provider)});
 A.accQuitar=provider=>confirmar('¿Quitar esta forma de entrar?','Este método pertenece a tu identidad compartida. Si usas Latido u otra app con ella, también afecta a su acceso.','Quitar',()=>operation(()=>accounts.unlink(provider==='correo'?'email':provider)));
-A.accSalir=()=>confirmar('¿Cerrar sesión?','Tu progreso queda guardado en tu cuenta. Tendrás que entrar de nuevo para usar Diccio.','Cerrar sesión',()=>operation(async()=>{await persistence.flush();await accounts.logout();await persistence.logout();S=BASE();sessionUser=null;capa.innerHTML='';aplicarTema();navigate('/',true);aviso('Has cerrado sesión')}));
+A.accSalir=()=>confirmar('¿Cerrar sesión?','Tu progreso queda guardado en tu cuenta. Tendrás que entrar de nuevo para usar Diccio.','Cerrar sesión',()=>operation(async()=>{await persistence.flush();await disableAlerts(sessionUser.id,accounts.client).catch(()=>{});await accounts.logout();await persistence.logout();S=BASE();sessionUser=null;capa.innerHTML='';aplicarTema();navigate('/',true);aviso('Has cerrado sesión')}));
 A.accDescargar=()=>operation(async()=>{
  await persistence.pull();
  const data={app:'Diccio de latido.ch',fecha:new Date().toISOString(),cuenta:sessionUser?{id:sessionUser.id,correo:sessionUser.email}:null,progreso:{...S,cuenta:undefined}};
  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='diccio-mis-datos.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
-A.accEliminar=()=>confirmar('¿Eliminar tus datos de Diccio?','Se borrarán tus palabras, listas y progreso de Diccio. Se conservará la identidad de acceso compartida para no afectar a Latido u otras apps. No se puede deshacer.','Eliminar datos',()=>operation(async()=>{await accounts.request({action:'delete_data'},true);persistence.reset();await accounts.logout();await persistence.logout();S=BASE();sessionUser=null;capa.innerHTML='';navigate('/',true);aviso('Tus datos de Diccio se han eliminado')}));
+A.accEliminar=()=>confirmar('¿Eliminar tus datos de Diccio?','Se borrarán tus palabras, listas y progreso de Diccio. Se conservará la identidad de acceso compartida para no afectar a Latido u otras apps. No se puede deshacer.','Eliminar datos',()=>operation(async()=>{await accounts.request({action:'delete_data'},true);await disableAlerts(sessionUser.id,accounts.client).catch(()=>{});await photoStore(sessionUser.id,null).catch(()=>{});setPhoto(null);persistence.reset();await accounts.logout();await persistence.logout();S=BASE();sessionUser=null;capa.innerHTML='';navigate('/',true);aviso('Tus datos de Diccio se han eliminado')}));
 A.borrar=()=>confirmar('¿Borrar todo tu progreso?','Se borrarán tus palabras, listas, rachas y ajustes de Diccio en este dispositivo y, con sesión, en tu cuenta.','Borrar todo',()=>operation(async()=>{const reset=accounts.session?await accounts.request({action:'delete_data'},true):{resetAt:Date.now()};const account=S.cuenta;persistence.reset();S=BASE();S._sync={resetAt:reset.resetAt,clocks:{},deleted:{lists:{},words:{}},events:{}};S.cuenta=account;guardar();capa.innerHTML='';navigate('/descubre');abrirOnb()}));
 F.password=form=>operation(async()=>{const values=new FormData(form);if(values.get('password')!==values.get('repeat'))throw new Error('Las contraseñas no coinciden.');await accounts.password(values.get('password'));capa.innerHTML='';navigate('/yo');aviso('Contraseña guardada');},form.querySelector('[role=alert]'));
 function resetPassword(){capa.innerHTML='';abrir(`${banda}${tb('Nueva contraseña')}<div class="cuerpo"><p>Si utilizas esta identidad en Latido u otra app, la nueva contraseña servirá también allí.</p><form data-f="password"><label class="campo">Contraseña<input class="inp" name="password" type="password" minlength="8" autocomplete="new-password" required></label><label class="campo">Repite la contraseña<input class="inp" name="repeat" type="password" minlength="8" autocomplete="new-password" required></label><p role="alert" class="ac-error"></p><button class="btn">Guardar contraseña</button></form></div>`,'acceso');}

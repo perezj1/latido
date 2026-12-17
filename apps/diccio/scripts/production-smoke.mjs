@@ -23,7 +23,7 @@ try{
  const entry=assets.find(file=>file.startsWith('index-')&&file.endsWith('.js'));assert.ok((await(await ctx.request.get(base+'/assets/'+entry)).text()).includes(version),'el código y el indicador de versión pertenecen al mismo despliegue');
  assert.ok(runtimeText.includes('Diccio, a un toque'),'banner incluido en el despliegue actual');
  assert.ok(runtimeText.includes('10 preguntas con modo aleatorio')&&runtimeText.includes('Tu mochila'),'nombres y navegación finales publicados');
- assert.ok(runtimeText.includes('Oscuro')&&runtimeText.includes('Colores de Latido')&&!runtimeText.includes('Azul Latido'),'lista nueva de fondos publicada');
+ assert.ok(runtimeText.includes('Oscuro')&&runtimeText.includes('Barco al atardecer')&&!runtimeText.includes('Azul Latido'),'lista nueva de fondos publicada');
  assert.ok(runtimeText.includes('Seleccionar todos')&&runtimeText.includes('role="tablist"'),'selección masiva y pestañas de Mochila publicadas');
  assert.ok(runtimeText.includes('Nivel y dificultad')&&!runtimeText.includes('Voz masculina')&&!runtimeText.includes('Voz femenina'),'niveles y selección de pronunciación publicados');
  const vocabulary=assets.find(file=>file.startsWith('vocabulario-')&&file.endsWith('.js'));
