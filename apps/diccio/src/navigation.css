@@ -1,0 +1,30 @@
+/* ===== versión B: Palabras · Juegos · Ruta (centro) · Bolsillo · Yo ===== */
+#app.vb #barra{gap:0;padding:6px 6px 5px}
+#app.vb #barra button{flex:1 1 0;flex-direction:column;gap:2px;height:56px;padding:0;border-radius:16px;font-size:11px;font-weight:600;color:var(--mut);background:none;box-shadow:none}
+#app.vb #barra .lb{max-width:none;opacity:1}
+#app.vb #barra .ico{width:48px;height:29px;border-radius:15px;transition:background .25s}
+#app.vb #barra [aria-current=page]{flex-grow:1;color:var(--latx);background:none;box-shadow:none}
+#app.vb #barra [aria-current=page] .ico{background:var(--lat1)}
+#app.vb #barra .centro{overflow:visible;color:var(--tx)}
+#app.vb #barra .centro .ico{width:64px;height:64px;margin-top:-32px;border-radius:50%;border:5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from -30deg,#FA2F35 0 60deg,#F9A719 0 120deg,#03AA98 0 180deg,#24E2C9 0 240deg,#24BFE2 0 300deg,#4A76EF 0 360deg) border-box;color:#2F5BD6;box-shadow:0 0 0 4px var(--bg),0 10px 22px rgba(20,30,60,.20);transition:transform .2s}
+#app.vb #barra .centro .ico svg{width:28px;height:28px}
+#app.noche.vb #barra .centro .ico{box-shadow:0 0 0 4px var(--bg),0 10px 24px rgba(0,0,0,.45)}
+#app.vb #barra .centro[aria-current=page]{color:var(--latx)}
+#app.vb #barra .centro[aria-current=page] .ico{background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from -30deg,#FA2F35 0 60deg,#F9A719 0 120deg,#03AA98 0 180deg,#24E2C9 0 240deg,#24BFE2 0 300deg,#4A76EF 0 360deg) border-box;transform:scale(1.06)}
+.juegosV{padding-bottom:150px}
+.juegosV>.rapida{margin-top:4px}
+#app.vb .siguiente{bottom:calc(108px + env(safe-area-inset-bottom))}
+.juegosB{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.jb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:156px;padding:12px 14px 14px;border-radius:22px;background:color-mix(in srgb,var(--c) 16%,var(--card));box-shadow:var(--sh);text-align:left;transition:transform .12s}
+.jb:active,.retosB .card:active{transform:scale(.97)}
+.jb .il{position:static;width:76px;height:64px;margin:0 0 6px -6px}
+.jb b{font-size:15px;font-weight:700;line-height:1.2}
+.jb small{color:var(--mut);font-size:12.5px;line-height:1.3}
+.retosB{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.retosB .card{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px 14px;text-align:center;transition:transform .12s}
+.retosB .il{position:static;width:66px;height:55px;margin-bottom:4px}
+.retosB b{font-size:13.5px;font-weight:700;line-height:1.2}
+.retosB small{color:var(--mut);font-size:11.5px;line-height:1.25}
+#app.noche .jb .il,#app.noche .retosB .il{padding:4px 6px;border-radius:16px;background:color-mix(in srgb,var(--c,#FFFFFF) 22%,#EEF1F7)}
+#app.noche .jb .il{margin-left:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

@@ -1,0 +1,240 @@
+// Adapter between the reference interaction engine, browser routes and real accounts.
+let routing=false,accountReturn=sessionStorage.getItem('diccio:return')||'/descubre',sessionUser=null,sessionReady=false;
+// Only a session accepted by the account service can unlock the application.
+function welcome(){
+ sessionReady=false;
+ clearTimeout(tVista);pararQuiz();O=null;$('#onb')?.remove();cerrarHoja();
+ $('#barra').hidden=true;app.classList.remove('enfeed','fclaro');
+ vista.innerHTML=`<div id="welcome" class="onb centro"><div class="cue"><div class="splash"><h1 class="logo" aria-label="Diccio">${PALABRA}</h1><p class="de">de latido.ch</p><p class="lema">Tu alemán para la vida en Suiza, palabra a palabra.</p><div class="band"></div></div></div><div class="pie"><button class="btn" data-a="entrarCuenta">Entrar</button><button class="ac-link ya" data-a="crearCuenta">Crear cuenta</button><p class="peque">Una herramienta de latido.ch para la comunidad hispanohablante en Suiza</p></div></div>`;
+}
+const referenceTab=irTab;
+irTab=function(name){if(!sessionUser){capa.innerHTML='';welcome();return}if(!sessionReady)return;$('#barra').hidden=false;return referenceTab(name)};
+const referenceRefresh=refrescar;
+refrescar=function(){
+ if(!sessionUser||!sessionReady)return;
+ const chip=document.activeElement.closest('#cmp [data-a=cmpG]')?.dataset.v;
+ referenceRefresh();
+ if(chip)$('#cmp [data-v="'+chip+'"]')?.focus({preventScroll:true});
+};
+preguntar=()=>nextQuestion(Q,PAL.filter(p=>S.perfil.suizo!=='no'||p.cat!=='suizo'),!!vozDE);
+terminada=()=>gameFinished(Q);
+const referenceGame=nuevaPartida;
+nuevaPartida=function(options){if(!nextQuestion({...options,i:0,usadas:[]},PAL,!!vozDE))return aviso('No hay suficientes palabras distintas para este juego. Prueba con tarjetas u otro tema.');return referenceGame(options)};
+const referenceNode=jugarNodo;
+jugarNodo=function(chapter,index){if(CAPITULOS[chapter].cat==='suizo'&&S.perfil.suizo==='no')return aviso('Activa el suizo alemán en Ajustes para jugar esta etapa.');return referenceNode(chapter,index)};
+const referenceSeen=verPalabra;
+const referenceMeta=actMeta;
+actMeta=function(){referenceMeta();document.querySelectorAll('button.anillo').forEach(button=>button.setAttribute('aria-label',`Objetivo de hoy: ${Math.min(S.dia.vistas.length,S.perfil.dia)} de ${S.perfil.dia} palabras`))};
+verPalabra=function(word){
+ if(!sessionUser||document.hidden||$('#onb')||capa.lastElementChild||hoja.classList.contains('on')||tab!=='descubre')return;
+ referenceSeen(word);
+ let announcer=$('#word-announcement');if(!announcer){announcer=document.createElement('div');announcer.id='word-announcement';announcer.className='sr-only';announcer.setAttribute('role','status');announcer.setAttribute('aria-atomic','true');app.append(announcer)}
+ announcer.innerHTML=`<span lang="de">${esc(completa(word))}. ${esc(extra(word))}.</span> ${esc(word.es)}. ${esc(word.nota)} ${esc(altTxt(word))}`;
+ [...document.querySelectorAll('#feed article')].forEach((node,index)=>{node.inert=index!==iVista;node.setAttribute('aria-hidden',String(index!==iVista))});
+};
+for(const [name,correct]of [['tarjSi',true],['tarjNo',false]]){const original=A[name];A[name]=()=>{if(T?.ps[T.i]){const p=T.ps[T.i];persistence.answer(p.id,correct);S.stats.r++;if(correct)S.stats.ok++;else ws(p.id).ko++;}original()};}
+function navigate(path,replace=false){path=path==='/'&&!sessionUser?'/':canonicalPath(path);if(location.pathname!==path)history[replace?'replaceState':'pushState'](null,'',path);route();}
+function route(){
+ if(routing)return;routing=true;
+ try{
+  const raw=location.pathname.replace(/\/$/,'')||'/',path=raw==='/'&&!sessionUser?'/':canonicalPath(raw);
+  if(path!==location.pathname)history.replaceState(null,'',path+location.search+location.hash);
+  if(!sessionUser){
+   welcome();
+   const publicRoutes=['/entrar','/crear-cuenta','/entrar/correo','/crear-cuenta/correo','/revisa-tu-correo','/recuperar-contrasena','/con-latido'];
+   if(path==='/'){accountReturn='/descubre';sessionStorage.setItem('diccio:return',accountReturn);capa.innerHTML='';return}
+   if(!publicRoutes.includes(path)&&!path.startsWith('/auth/')){
+    accountReturn=path;sessionStorage.setItem('diccio:return',path);
+    history.replaceState(null,'','/entrar');capa.innerHTML='';originalEntry('entrar');return;
+   }
+  }
+  if(path==='/yo/notificaciones'){irTab('yo');abrirAvisos();return}
+  const section=sectionForPath(path);
+  if(section){irTab(section);return}
+  const access={'/entrar':'entrar','/crear-cuenta':'crear-cuenta','/entrar/correo':'entrar-correo','/crear-cuenta/correo':'crear-cuenta-correo','/revisa-tu-correo':'revisa-tu-correo','/recuperar-contrasena':'recuperar-contrasena','/con-latido':'con-latido','/mi-cuenta':'mi-cuenta'};
+  if(access[path]){capa.innerHTML='';rutaAcceso(access[path]);return}
+  if(path.startsWith('/auth/')){abrir(`${tb('Tu cuenta')}<div class="cuerpo"><p role="status">Comprobando tu acceso…</p><div class="skeleton"></div></div>`);return}
+  capa.innerHTML='';vista.innerHTML=`<div class="cuerpo"><img src="/marca/diccio-logo.svg" alt="Diccio"><h1>No encontramos esta página</h1><p>Vuelve a tus palabras y sigue aprendiendo.</p><button class="btn" data-a="tab" data-v="descubre">Volver a Descubre</button></div>`;
+ }finally{routing=false}
+}
+const accountPath=(path)=>{if(!routing){if(!/^\/(entrar|crear-cuenta|revisa-tu-correo|recuperar-contrasena|con-latido|mi-cuenta|auth)/.test(location.pathname))accountReturn=location.pathname;sessionStorage.setItem('diccio:return',accountReturn);history.pushState(null,'',path)}};
+const originalEntry=abrirEntrar,originalEmail=abrirCorreo,originalReview=abrirRevisa,originalRecovery=abrirRecuperar,originalMine=abrirMiCuenta;
+abrirConLatido=function(){abrir(`${banda}${tb('Tu cuenta de Latido')}<div class="ac-cuerpo"><div class="ac-lat"><img src="${CORAZON}" alt=""><b>Latido</b></div><h1>Usa tu cuenta de Latido</h1><p class="sub">Tu correo y contraseña existentes también sirven en Diccio.</p><div class="permisos"><h2>Tu Diccio, por separado</h2><p>Tus palabras, listas y progreso se guardan solo en Diccio.</p><p>Lo que publicas en Latido sigue allí.</p></div><button class="btn" data-a="accPermitir">Entrar con mi correo</button><button class="ac-sin" data-a="cerrar">Cancelar</button></div>`,'acceso')};
+abrirEntrar=function(mode='crear',from=''){accountPath(mode==='crear'?'/crear-cuenta':'/entrar');return originalEntry(mode,from)};
+abrirCorreo=function(mode){accountPath(mode==='crear'?'/crear-cuenta/correo':'/entrar/correo');return originalEmail(mode)};
+abrirRevisa=function(email){accountPath('/revisa-tu-correo');return originalReview(email)};
+abrirRecuperar=function(){accountPath('/recuperar-contrasena');return originalRecovery()};
+abrirMiCuenta=function(){accountPath('/mi-cuenta');return originalMine()};
+const originalCloseAccess=cerrarAcceso;
+cerrarAcceso=function(){if(!sessionUser){capa.innerHTML='';return navigate('/',true)}history.replaceState(null,'',canonicalPath(accountReturn||'/descubre'));originalCloseAccess()};
+const referenceClose=cerrar;
+cerrar=function(){
+ const top=capa.lastElementChild;
+ if(top?.querySelector('#avs'))return navigate('/yo',true);
+ if(top?.classList.contains('acceso')){const path=location.pathname==='/recuperar-contrasena'?'/entrar/correo':location.pathname==='/auth/restablecer'?'/yo':ACC?.modo==='crear'?'/crear-cuenta':'/entrar';return navigate(path,true)}
+ if(location.pathname==='/mi-cuenta')return navigate('/yo',true);
+ return referenceClose();
+};
+const operation=async(fn,target)=>{
+ const layer=capa.lastElementChild,buttons=layer?[...layer.querySelectorAll('button[type=submit],button.btn')]:[];
+ if(layer?.getAttribute('aria-busy')==='true')return;
+ layer?.setAttribute('aria-busy','true');buttons.forEach(b=>b.disabled=true);
+ try{return await fn()}catch(error){const node=target||layer?.querySelector('[role=alert]');if(node)node.textContent=error.message;else aviso(error.message)}
+ finally{layer?.removeAttribute('aria-busy');buttons.forEach(b=>b.disabled=false)}
+};
+persistence.configure({getState:()=>S,onChange:value=>{
+ const before=JSON.stringify([S.seguir,S.propias,S.perfil.fondo,S.perfil.nivel,S.aj.trad,S.aj.color]),account=S.cuenta,base=BASE();S={...base,...value,perfil:{...base.perfil,...value.perfil},aj:{...base.aj,...value.aj},cuenta:account};
+ S.propias.forEach(p=>POR[p.id]=p);aplicarTema();voces();if(before!==JSON.stringify([S.seguir,S.propias,S.perfil.fondo,S.perfil.nivel,S.aj.trad,S.aj.color]))temasCambio=true;
+ if(!Q&&!O){refrescar();document.querySelectorAll('#feed [data-a=fav]').forEach(b=>{const on=S.favs.includes(b.dataset.v);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});document.querySelectorAll('#feed [data-a=marcar]').forEach(b=>{const on=S.listas[0].ids.includes(b.dataset.v);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);const label=b.querySelector('span');if(label)label.textContent=on?'En tu mochila':'Guardar'})}
+},onStatus:message=>{const node=$('#sync-status');if(node)node.textContent=message}});
+const accounts=createAccounts({onStatus:aviso,onSignedOut:()=>{sessionUser=null;S.cuenta=null;persistence.logout();capa.innerHTML='';welcome();history.replaceState(null,'','/');},onSession:async(session,client)=>{
+ const user=session.user;sessionUser=user;sessionReady=false;
+ const identity={correo:user.email,formas:[...new Set((user.identities||[]).map(i=>i.provider==='email'?'correo':i.provider))],desde:(user.created_at||new Date().toISOString()).slice(0,10)};
+ if(!identity.formas.length)identity.formas=['correo'];
+ S.cuenta=identity;await persistence.connect(client,session);S.cuenta=identity;sessionReady=true;
+ capa.querySelectorAll('.acceso').forEach(x=>x.remove());
+ O=null;$('#onb')?.remove();$('#barra').hidden=false;
+ navigate(accountReturn||'/descubre',true);
+ if(!S.onb)abrirOnb();
+}});
+A.accSin=()=>cerrarAcceso();
+A.accModo=mode=>{ACC.modo=mode;accountPath(mode==='crear'?'/crear-cuenta':'/entrar');pintaEntrar();capa.querySelector('.ac-modo [aria-selected=true]')?.focus()};
+A.accVia=via=>{if(via==='google')return operation(()=>accounts.google());if(via==='latido')return abrirConLatido();abrirCorreo(ACC.modo)};
+F.accCorreo=form=>operation(async()=>{
+ const creating=form.dataset.v==='crear',email=$('#acE',form).value.trim(),password=$('#acP',form).value,terms=$('#acT',form)?.checked;
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))throw new Error('Escribe un correo válido.');
+ if(!password)throw new Error('Escribe tu contraseña.');ACC.correo=email;
+ await accounts.email({email,password,creating,terms});if(creating)abrirRevisa(email);
+},$('#acErr',form));
+A.accEnviarRec=()=>operation(async()=>{const email=$('#acR').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))throw new Error('Escribe un correo válido.');await accounts.recover(email);$('#recForm').innerHTML='<p class="ac-aviso ok" role="status">Si hay una cuenta con ese correo, te llegará un enlace en unos minutos. Usa el enlace más reciente.</p>';});
+A.accReenviar=()=>operation(async()=>{await accounts.resend(ACC?.correo||'');aviso('Si corresponde, te llegará un nuevo enlace. Revisa tu correo.')});
+A.accConfirmar=()=>aviso('Abre el enlace que has recibido en tu correo.');
+const nativeOnboarding=abrirOnb;
+abrirOnb=function(){if(!sessionUser)return welcome();nativeOnboarding();if(S._onboarding&&S._onboarding.i<PASOS.length)O=structuredClone(S._onboarding);O.i=Math.max(1,O.i);pintaOnb()};
+for(const name of ['onbSig','onbAtras','onbOp','onbChip','onbFondo','onbSwPal','onbPal']){const original=A[name];A[name]=(...args)=>{original(...args);if(O){S._onboarding=structuredClone(O);S.perfil={...S.perfil,...O.d}}else delete S._onboarding;guardar()};}
+A.repetirOnb=()=>{delete S._onboarding;capa.innerHTML='';abrirOnb()};
+const referenceOnboardingBack=A.onbAtras;
+A.onbAtras=()=>{if(O?.i>1)referenceOnboardingBack()};
+A.accPermitir=()=>{capa.querySelectorAll('.acceso:not(#acc)').forEach(e=>e.remove());abrirCorreo('entrar');$('#acErr').textContent='Puedes entrar con el correo y la contraseña de tu cuenta de Latido. El acceso desde su sesión abierta estará disponible más adelante.';};
+A.accConectar=provider=>operation(async()=>{if(provider==='latido')return abrirConLatido();if(provider==='correo'){abrirRecuperar();$('#acR').value=S.cuenta.correo;return}await accounts.link(provider)});
+A.accQuitar=provider=>confirmar('¿Quitar esta forma de entrar?','Este método pertenece a tu identidad compartida. Si usas Latido u otra app con ella, también afecta a su acceso.','Quitar',()=>operation(()=>accounts.unlink(provider==='correo'?'email':provider)));
+A.accSalir=()=>confirmar('¿Cerrar sesión?','Tu progreso queda guardado en tu cuenta. Tendrás que entrar de nuevo para usar Diccio.','Cerrar sesión',()=>operation(async()=>{await persistence.flush();await accounts.logout();await persistence.logout();S=BASE();sessionUser=null;capa.innerHTML='';aplicarTema();navigate('/',true);aviso('Has cerrado sesión')}));
+A.accDescargar=()=>operation(async()=>{
+ await persistence.pull();
+ const data={app:'Diccio de latido.ch',fecha:new Date().toISOString(),cuenta:sessionUser?{id:sessionUser.id,correo:sessionUser.email}:null,progreso:{...S,cuenta:undefined}};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='diccio-mis-datos.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+A.accEliminar=()=>confirmar('¿Eliminar tus datos de Diccio?','Se borrarán tus palabras, listas y progreso de Diccio. Se conservará la identidad de acceso compartida para no afectar a Latido u otras apps. No se puede deshacer.','Eliminar datos',()=>operation(async()=>{await accounts.request({action:'delete_data'},true);persistence.reset();await accounts.logout();await persistence.logout();S=BASE();sessionUser=null;capa.innerHTML='';navigate('/',true);aviso('Tus datos de Diccio se han eliminado')}));
+A.borrar=()=>confirmar('¿Borrar todo tu progreso?','Se borrarán tus palabras, listas, rachas y ajustes de Diccio en este dispositivo y, con sesión, en tu cuenta.','Borrar todo',()=>operation(async()=>{const reset=accounts.session?await accounts.request({action:'delete_data'},true):{resetAt:Date.now()};const account=S.cuenta;persistence.reset();S=BASE();S._sync={resetAt:reset.resetAt,clocks:{},deleted:{lists:{},words:{}},events:{}};S.cuenta=account;guardar();capa.innerHTML='';navigate('/descubre');abrirOnb()}));
+F.password=form=>operation(async()=>{const values=new FormData(form);if(values.get('password')!==values.get('repeat'))throw new Error('Las contraseñas no coinciden.');await accounts.password(values.get('password'));capa.innerHTML='';navigate('/yo');aviso('Contraseña guardada');},form.querySelector('[role=alert]'));
+function resetPassword(){capa.innerHTML='';abrir(`${banda}${tb('Nueva contraseña')}<div class="cuerpo"><p>Si utilizas esta identidad en Latido u otra app, la nueva contraseña servirá también allí.</p><form data-f="password"><label class="campo">Contraseña<input class="inp" name="password" type="password" minlength="8" autocomplete="new-password" required></label><label class="campo">Repite la contraseña<input class="inp" name="repeat" type="password" minlength="8" autocomplete="new-password" required></label><p role="alert" class="ac-error"></p><button class="btn">Guardar contraseña</button></form></div>`,'acceso');}
+// User-created words can be removed from their own details sheet.
+const referenceInfo=hInfo;
+hInfo=function(id){referenceInfo(id);if(S.propias.some(p=>p.id===id))hoja.querySelector('.panel')?.insertAdjacentHTML('beforeend',`<button class="btn sec" data-a="deleteWord" data-v="${esc(id)}" style="margin-top:12px">Eliminar esta palabra</button>`)};
+A.deleteWord=id=>confirmar('¿Eliminar esta palabra?','Se quitará de tus listas y de tu progreso.','Eliminar palabra',()=>{S.propias=S.propias.filter(p=>p.id!==id);S.favs=S.favs.filter(x=>x!==id);S.hist=S.hist.filter(h=>h[0]!==id);S.listas.forEach(l=>l.ids=l.ids.filter(x=>x!==id));delete S.w[id];delete POR[id];guardar();cerrarHoja();refrescar()});
+const nativeOwn=F.propia,nativeList=F.nuevaLista;
+F.propia=form=>{const before=S.propias.length;nativeOwn(form);if(S.propias.length>before){const p=S.propias.at(-1),old=p.id;p.id='u'+crypto.randomUUID();delete POR[old];POR[p.id]=p;guardar();refrescar()}};
+F.nuevaLista=form=>{const before=S.listas.length;nativeList(form);if(S.listas.length>before){S.listas.at(-1).id='l'+crypto.randomUUID();guardar()}};
+const install=registerInstallation();
+let offerThisVisit=true;
+try{offerThisVisit=localStorage.getItem('diccio:install:offered')!=='1'}catch{}
+function dismissInstallOffer(){offerThisVisit=false;$('#install-banner')?.remove()}
+function renderInstallOffer(){
+ const state=installationState(),existing=$('#install-banner');
+ const eligible=sessionUser&&sessionReady&&S.onb&&!O&&!$('#onb')&&!capa.lastElementChild&&!hoja.classList.contains('on')&&!Q&&!T&&!state.installed&&offerThisVisit;
+ if(!eligible){existing?.remove();return}
+ let banner=existing;
+ if(!banner){
+  banner=document.createElement('aside');banner.id='install-banner';banner.className='install-banner';banner.setAttribute('aria-label','Instalar Diccio');
+  banner.innerHTML=`<div class="install-heading"><img src="/marca/icon-192.png" alt="" width="48" height="48"><div><h2>Diccio, a un toque</h2><p>Añádela a tu pantalla de inicio y abre tus palabras como una app.</p></div></div><div class="install-actions"><button class="btn" data-a="installNative"></button><button class="btn sec" data-a="installLater">Ahora no</button></div>`;
+  app.append(banner);try{localStorage.setItem('diccio:install:offered','1')}catch{}
+ }
+ const button=banner.querySelector('[data-a=installNative]'),label=state.busy?'Abriendo…':state.available?'Instalar':'Cómo instalar';
+ if(button.textContent!==label)button.textContent=label;
+ if(button.disabled!==state.busy)button.disabled=state.busy;
+}
+function installationGuide(){
+ if($('#installation-guide'))return;
+ const platform=installationPlatform(),state=installationState();
+ const steps=platform.ios?[
+  'Abre <b>diccio.latido.ch</b> en Safari.',
+  'Pulsa <b>Compartir</b> (el cuadrado con una flecha hacia arriba). Si está dentro de <b>···</b>, abre primero ese menú.',
+  'Busca <b>Añadir a pantalla de inicio</b>. Puede estar dentro de <b>Ver más</b>.',
+  'Deja activado <b>Abrir como app web</b>, si aparece, y confirma con <b>Añadir</b>.'
+ ]:platform.macSafari?[
+  'Abre <b>diccio.latido.ch</b> en Safari.',
+  'Pulsa <b>Compartir</b> en la barra de herramientas y elige <b>Añadir al Dock</b>.',
+  'Confirma con <b>Añadir</b>. Después abre Diccio desde su icono.'
+ ]:platform.android?[
+  'Abre <b>diccio.latido.ch</b> en Chrome.',
+  'Abre el menú de <b>tres puntos</b> y busca <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.',
+  'Confirma la instalación. Después abre Diccio desde su icono.'
+ ]:[
+  'Abre <b>diccio.latido.ch</b> en Chrome o Edge.',
+  'Pulsa el <b>icono de instalación</b> de la barra de direcciones o abre el menú del navegador y busca <b>Instalar aplicación</b>.',
+  'Confirma con <b>Instalar</b>. Si no aparece la opción, prueba con Chrome o Edge actualizados.'
+ ];
+ const video=platform.ios?`<details class="install-video"><summary>Ver el vídeo paso a paso</summary><p>El vídeo muestra Latido. Sigue estos pasos en <b>diccio.latido.ch</b> para añadir <b>Diccio</b>.</p><video data-src="/videos/install-ios.mp4" controls playsinline preload="none" aria-label="Vídeo de Latido: pasos para añadir Diccio a la pantalla de inicio"></video><p class="peque">Si no puedes ver el vídeo, sigue los pasos de arriba.</p></details>`:'';
+ const guide=abrir(`${tb('Instalar Diccio')}<div class="cuerpo install-guide"><div class="heroc">${il('instalar')}<div><h1>Tus palabras, siempre a mano</h1><p>Añade Diccio a tu pantalla de inicio. Gratis y sin pasar por una tienda.</p></div></div>${state.installed?'<p class="install-note" role="status">Diccio ya está instalada en este dispositivo.</p>':`${platform.embedded?'<p class="install-note">Estás en el navegador de otra app. Abre su menú y elige abrir esta página en Safari o Chrome.</p>':''}<button class="btn" data-a="installNative" ${state.available?'':'hidden'}>Instalar Diccio</button><h2>${platform.ios?'En iPhone y iPad':platform.macSafari?'En Safari, en tu Mac':platform.android?'En Android':'En tu ordenador'}</h2><ol class="install-steps">${steps.map(step=>`<li>${step}</li>`).join('')}</ol>${video}`}<p data-install-status role="status"></p><button class="btn sec" data-a="cerrar">Entendido</button></div>`);
+ guide.id='installation-guide';
+}
+async function installOrGuide(){
+ const result=await install();
+ if(result==='busy')return;
+ dismissInstallOffer();
+ if(result==='unavailable')return installationGuide();
+ if(result==='installed')return aviso('Diccio ya está instalada en este dispositivo.');
+ aviso(result==='accepted'?'El navegador está instalando Diccio.':'Puedes instalar Diccio más adelante desde Yo.');
+}
+abrirInstalar=installOrGuide;
+A.installNative=installOrGuide;
+A.installLater=dismissInstallOffer;
+subscribeInstallation(()=>{
+ renderInstallOffer();const guide=$('#installation-guide');if(!guide)return;
+ const state=installationState(),button=guide.querySelector('[data-a=installNative]');
+ if(button){button.hidden=!state.available||state.installed;button.disabled=state.busy}
+ if(state.installed)guide.querySelector('[data-install-status]').textContent='Diccio ya está instalada. Ábrela desde su icono.';
+});
+document.addEventListener('toggle',event=>{
+ const details=event.target;if(!details.matches?.('.install-video')||!details.open)return;
+ const video=details.querySelector('video');if(!video.getAttribute('src')){video.src=video.dataset.src;video.load()}
+},true);
+window.addEventListener('popstate',route);
+window.addEventListener('online',()=>{document.querySelector('.offline')?.remove();persistence.flush()});
+window.addEventListener('offline',()=>{if(!document.querySelector('.offline'))app.insertAdjacentHTML('beforeend','<span class="offline" role="status">Sin conexión · progreso en este dispositivo</span>')});
+window.addEventListener('diccio:storage-error',()=>aviso('El dispositivo no permite guardar más datos. Descarga una copia desde Mi cuenta.'));
+window.addEventListener('diccio:before-update',()=>guardar());
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(tVista);persistence.flush()}else if(tab==='descubre'){iVista=-1;enPalabra(Math.round(($('#feed')?.scrollTop||0)/($('#feed')?.clientHeight||1)))}});
+window.addEventListener('focus',()=>{persistence.flush();persistence.pull()});
+setInterval(()=>{if(!document.hidden)persistence.pull()},30000);
+let activeLayer=null,returnFocus=null;
+new MutationObserver(()=>{
+ renderInstallOffer();
+ syncStatusBar(app);
+ const top=hoja.classList.contains('on')?hoja:capa.lastElementChild||$('#onb');
+ const hideNav=!sessionUser||!sessionReady||!!O||!!$('#quiz,#tarj')||location.pathname==='/mi-cuenta'||!!capa.querySelector('.acceso');
+ if($('#barra').hidden!==hideNav)$('#barra').hidden=hideNav;
+ vista.inert=!!top;$('#barra').inert=!!top;
+ [...capa.children].forEach(node=>node.inert=!!top&&node!==top);
+ if(top===activeLayer)return;
+ if(top){returnFocus=document.activeElement;top.setAttribute('role','dialog');top.setAttribute('aria-modal','true');top.setAttribute('aria-label',top.querySelector('h1,h2,h3')?.textContent||'Diccio');const focus=top.querySelector('input,button,a[href],[tabindex="0"]');focus?.focus({preventScroll:true});}
+ else {if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});if(tab==='descubre'){iVista=-1;enPalabra(Math.round(($('#feed')?.scrollTop||0)/($('#feed')?.clientHeight||1)))}}
+ activeLayer=top;
+}).observe(app,{childList:true,subtree:true});
+document.addEventListener('keydown',event=>{
+ const tabs=event.target.closest('.ac-modo[role=tablist]');
+ if(tabs&&['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){event.preventDefault();const buttons=[...tabs.querySelectorAll('[role=tab]')],index=buttons.indexOf(event.target);const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(index+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;buttons[next].click();capa.querySelectorAll('.ac-modo [role=tab]')[next]?.focus();}
+ const flash=event.target.closest('.cara[role=button]');if(flash&&['Enter',' '].includes(event.key)&&event.target===flash){event.preventDefault();A.girar()}
+ if(event.key==='Tab'&&activeLayer){const nodes=[...activeLayer.querySelectorAll('button:not(:disabled),input:not(:disabled),a[href],[tabindex="0"]')].filter(n=>!n.closest('[inert]')&&n.getClientRects().length);const first=nodes[0],last=nodes.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}}
+});
+// No account or tokens from the design are trusted or persisted as a real session.
+cargar({});S.cuenta=null;S.propias.forEach(p=>{POR[p.id]=p});aplicarTema();
+document.querySelectorAll('#barra .ico').forEach(s=>{s.innerHTML=ic(s.dataset.i)});
+voces();if(TTS)try{speechSynthesis.onvoiceschanged=voces}catch{}
+route();pantallaCarga();
+if(navigator.onLine===false)window.dispatchEvent(new Event('offline'));
+if(location.pathname.startsWith('/auth/'))capa.innerHTML='';
+accounts.initialize().then(result=>{
+ if(result==='recovery'){history.replaceState(null,'','/auth/restablecer');resetPassword()}
+ else if(location.pathname.startsWith('/auth/')){capa.innerHTML='';abrirEntrar('entrar');if(result==='error')aviso('No se pudo confirmar el acceso. Vuelve a entrar o solicita otro enlace.');}
+}).catch(()=>{sessionUser=null;S.cuenta=null;route();aviso('No se ha podido conectar con tu cuenta. Vuelve a intentarlo.');});

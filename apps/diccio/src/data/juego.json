@@ -1,0 +1,191 @@
+{
+ "_leeme": "Juegos, retos y etapas de la Ruta. Los textos van tal cual en la app.",
+ "tipos": {
+  "der": "masc.",
+  "die": "fem.",
+  "das": "neutro",
+  "v": "verbo",
+  "a": "adj.",
+  "e": "expresión",
+  "d": "adverbio"
+ },
+ "juegos": [
+  {
+   "id": "mezcla",
+   "titulo": "Aleatorio",
+   "descripcion": "10 preguntas con modo aleatorio"
+  },
+  {
+   "id": "significa",
+   "titulo": "¿Qué significa?",
+   "descripcion": "Lee la palabra y elige su significado"
+  },
+  {
+   "id": "dice",
+   "titulo": "¿Cómo se dice?",
+   "descripcion": "Del español al alemán"
+  },
+  {
+   "id": "articulo",
+   "titulo": "Der, die, das",
+   "descripcion": "Elige el artículo correcto"
+  },
+  {
+   "id": "hueco",
+   "titulo": "Rellena el hueco",
+   "descripcion": "Completa la frase con la palabra que falta"
+  },
+  {
+   "id": "escucha",
+   "titulo": "Escucha y elige",
+   "descripcion": "Oye la palabra y encuéntrala"
+  },
+  {
+   "id": "plural",
+   "titulo": "El plural",
+   "descripcion": "Elige la forma en plural"
+  },
+  {
+   "id": "descubre",
+   "titulo": "Descubre las palabras",
+   "descripcion": "Conoce las palabras de la etapa con tarjetas"
+  },
+  {
+   "id": "repaso",
+   "titulo": "Completa la etapa",
+   "descripcion": "Una ronda final con todo lo aprendido"
+  }
+ ],
+ "retos": [
+  {
+   "id": "reloj",
+   "titulo": "Contrarreloj",
+   "descripcion": "Todas las que puedas en 60 segundos"
+  },
+  {
+   "id": "racha",
+   "titulo": "Racha",
+   "descripcion": "Sigue hasta el primer fallo"
+  },
+  {
+   "id": "cero",
+   "titulo": "Cero fallos",
+   "descripcion": "15 preguntas sin margen de error"
+  }
+ ],
+ "etapas": [
+  {
+   "numero": 1,
+   "tema": "basicos",
+   "titulo": "Grüezi, primeros pasos",
+   "juegos": [
+    "descubre",
+    "significa",
+    "dice",
+    "hueco",
+    "escucha",
+    "repaso"
+   ]
+  },
+  {
+   "numero": 2,
+   "tema": "papeles",
+   "titulo": "Papeles en la Gemeinde",
+   "juegos": [
+    "descubre",
+    "significa",
+    "articulo",
+    "hueco",
+    "dice",
+    "repaso"
+   ]
+  },
+  {
+   "numero": 3,
+   "tema": "vivienda",
+   "titulo": "Buscando piso",
+   "juegos": [
+    "descubre",
+    "significa",
+    "articulo",
+    "plural",
+    "hueco",
+    "repaso"
+   ]
+  },
+  {
+   "numero": 4,
+   "tema": "trabajo",
+   "titulo": "Primer día de trabajo",
+   "juegos": [
+    "descubre",
+    "significa",
+    "articulo",
+    "hueco",
+    "dice",
+    "repaso"
+   ]
+  },
+  {
+   "numero": 5,
+   "tema": "salud",
+   "titulo": "Me encuentro mal",
+   "juegos": [
+    "descubre",
+    "significa",
+    "articulo",
+    "hueco",
+    "escucha",
+    "repaso"
+   ]
+  },
+  {
+   "numero": 6,
+   "tema": "compras",
+   "titulo": "De compras",
+   "juegos": [
+    "descubre",
+    "significa",
+    "dice",
+    "hueco",
+    "articulo",
+    "repaso"
+   ]
+  },
+  {
+   "numero": 7,
+   "tema": "transporte",
+   "titulo": "En tren por Suiza",
+   "juegos": [
+    "descubre",
+    "significa",
+    "articulo",
+    "plural",
+    "hueco",
+    "repaso"
+   ]
+  },
+  {
+   "numero": 8,
+   "tema": "suizo",
+   "titulo": "Entender el dialecto",
+   "juegos": [
+    "descubre",
+    "significa",
+    "dice",
+    "hueco",
+    "significa",
+    "repaso"
+   ]
+  }
+ ],
+ "nivelTexto": {
+  "A0": "Empiezas de cero. Perfecto: el camino empieza por lo básico.",
+  "A1": "Entiendes palabras y frases muy sencillas del día a día.",
+  "A2": "Te defiendes en tiendas, trámites y transporte.",
+  "B1": "Vocabulario para desenvolverte y explicar experiencias y opiniones.",
+  "B2": "Vocabulario preciso para el trabajo, la actualidad y la argumentación.",
+  "C1": "Matices, registros formales y vocabulario abstracto y profesional.",
+  "C2": "Precisión léxica, expresiones idiomáticas y matices de significado."
+ }
+}

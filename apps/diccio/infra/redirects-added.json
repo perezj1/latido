@@ -1,0 +1,28 @@
+{
+  "added": [
+    "https://diccio.latido.ch/auth/callback",
+    "https://diccio.latido.ch/auth/restablecer",
+    "http://localhost:5280/auth/callback",
+    "http://localhost:5280/auth/restablecer",
+    "http://127.0.0.1:5280/auth/callback",
+    "http://127.0.0.1:5280/auth/restablecer",
+    "http://localhost:5281/auth/callback",
+    "http://localhost:5281/auth/restablecer",
+    "http://127.0.0.1:5281/auth/callback",
+    "http://127.0.0.1:5281/auth/restablecer"
+  ],
+  "preserved": [
+    "http://localhost:8080/reset-password",
+    "https://latido.ch/**",
+    "https://www.latido.ch/**",
+    "https://suizamente.latido.ch/auth/callback",
+    "https://suizamente.latido.ch/auth/restablecer",
+    "https://suizamente.latido.ch/auth/callback[?]next=%2Fsuizamente%2Famigo%2F*",
+    "https://protege.latido.ch/auth/callback",
+    "https://latido-protege.vercel.app/auth/callback",
+    "http://localhost:8080/auth/callback",
+    "http://localhost:8080/auth/callback?live=1",
+    "http://127.0.0.1:8080/auth/callback",
+    "http://127.0.0.1:8080/auth/callback?live=1"
+  ]
+}

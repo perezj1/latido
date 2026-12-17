@@ -1,0 +1,272 @@
+{
+ "_leeme": "Temas del menú (secciones en orden) y cada tema. gratis: se usa sin Plus. filtro: qué palabras entran.",
+ "secciones": [
+  {
+   "titulo": "Vida en Suiza",
+   "temas": [
+    "papeles",
+    "vivienda",
+    "trabajo",
+    "salud",
+    "compras",
+    "transporte",
+    "familia"
+   ]
+  },
+  {
+   "titulo": "Día a día",
+   "temas": [
+    "basicos",
+    "comida",
+    "expresiones",
+    "emociones",
+    "tiempo",
+    "ocio"
+   ]
+  },
+  {
+   "titulo": "Suizo alemán",
+   "temas": [
+    "suizo",
+    "helvetismos"
+   ]
+  },
+  {
+   "titulo": "Gramática",
+   "temas": [
+    "verbos",
+    "sustantivos",
+    "adjetivos"
+   ]
+  },
+  {
+   "titulo": "Niveles",
+   "temas": [
+    "A1",
+    "A2",
+    "B1",
+    "B2",
+    "C1",
+    "C2"
+   ]
+  }
+ ],
+ "temas": [
+  {
+   "id": "papeles",
+   "titulo": "Papeles y Gemeinde",
+   "descripcion": "Todo lo que te piden al llegar",
+   "color": "sky",
+   "gratis": true,
+   "filtro": "tema = papeles",
+   "palabras": 129
+  },
+  {
+   "id": "vivienda",
+   "titulo": "Vivienda",
+   "descripcion": "Buscar piso y vivir en él",
+   "color": "blu",
+   "gratis": false,
+   "filtro": "tema = vivienda",
+   "palabras": 87
+  },
+  {
+   "id": "trabajo",
+   "titulo": "Trabajo",
+   "descripcion": "Del currículum al Feierabend",
+   "color": "yel",
+   "gratis": false,
+   "filtro": "tema = trabajo",
+   "palabras": 112
+  },
+  {
+   "id": "salud",
+   "titulo": "Salud",
+   "descripcion": "Médico, farmacia y urgencias",
+   "color": "red",
+   "gratis": false,
+   "filtro": "tema = salud",
+   "palabras": 79
+  },
+  {
+   "id": "compras",
+   "titulo": "Compras",
+   "descripcion": "Súper, ofertas y caja",
+   "color": "yel",
+   "gratis": false,
+   "filtro": "tema = compras",
+   "palabras": 63
+  },
+  {
+   "id": "transporte",
+   "titulo": "Tren y tranvía",
+   "descripcion": "Moverte por Suiza",
+   "color": "blu",
+   "gratis": false,
+   "filtro": "tema = transporte",
+   "palabras": 39
+  },
+  {
+   "id": "familia",
+   "titulo": "Familia y escuela",
+   "descripcion": "Kita, Kindergarten y deberes",
+   "color": "tur",
+   "gratis": false,
+   "filtro": "tema = familia",
+   "palabras": 79
+  },
+  {
+   "id": "basicos",
+   "titulo": "Lo básico",
+   "descripcion": "Las palabras del primer día",
+   "color": "sky",
+   "gratis": true,
+   "filtro": "tema = basicos",
+   "palabras": 68
+  },
+  {
+   "id": "comida",
+   "titulo": "Comida",
+   "descripcion": "Del Zopf al Rüebli",
+   "color": "red",
+   "gratis": false,
+   "filtro": "tema = comida",
+   "palabras": 42
+  },
+  {
+   "id": "expresiones",
+   "titulo": "Expresiones",
+   "descripcion": "Frases que se oyen a diario",
+   "color": "yel",
+   "gratis": false,
+   "filtro": "tema = expresiones",
+   "palabras": 73
+  },
+  {
+   "id": "emociones",
+   "titulo": "Emociones",
+   "descripcion": "Para decir cómo te sientes",
+   "color": "red",
+   "gratis": false,
+   "filtro": "tema = emociones",
+   "palabras": 82
+  },
+  {
+   "id": "tiempo",
+   "titulo": "El tiempo",
+   "descripcion": "Lluvia, niebla y Föhn",
+   "color": "sky",
+   "gratis": false,
+   "filtro": "tema = tiempo",
+   "palabras": 31
+  },
+  {
+   "id": "ocio",
+   "titulo": "Ocio y montaña",
+   "descripcion": "Lagos, Badi y excursiones",
+   "color": "tur",
+   "gratis": false,
+   "filtro": "tema = ocio",
+   "palabras": 49
+  },
+  {
+   "id": "suizo",
+   "titulo": "Schwiizerdütsch",
+   "descripcion": "Lo justo para entender el dialecto",
+   "color": "red",
+   "gratis": true,
+   "filtro": "tema = suizo",
+   "palabras": 11
+  },
+  {
+   "id": "helvetismos",
+   "titulo": "Palabras de Suiza",
+   "descripcion": "Así se dice aquí y no en Alemania",
+   "color": "yel",
+   "gratis": true,
+   "filtro": "palabras con enAlemania",
+   "palabras": 14
+  },
+  {
+   "id": "verbos",
+   "titulo": "Verbos",
+   "descripcion": "Los que usas cada día",
+   "color": "red",
+   "gratis": false,
+   "filtro": "tema = verbos",
+   "palabras": 127
+  },
+  {
+   "id": "sustantivos",
+   "titulo": "Der, die, das",
+   "descripcion": "Sustantivos con truco",
+   "color": "blu",
+   "gratis": false,
+   "filtro": "tema = sustantivos",
+   "palabras": 88
+  },
+  {
+   "id": "adjetivos",
+   "titulo": "Adjetivos",
+   "descripcion": "Para describir",
+   "color": "tur",
+   "gratis": false,
+   "filtro": "tema = adjetivos",
+   "palabras": 130
+  },
+  {
+   "id": "A1",
+   "titulo": "A1",
+   "descripcion": "Principiante",
+   "color": "tur",
+   "gratis": true,
+   "filtro": "nivel A1",
+   "palabras": 261
+  },
+  {
+   "id": "A2",
+   "titulo": "A2",
+   "descripcion": "Básico",
+   "color": "sky",
+   "gratis": true,
+   "filtro": "nivel A2",
+   "palabras": 201
+  },
+  {
+   "id": "B1",
+   "titulo": "B1",
+   "descripcion": "Intermedio",
+   "color": "blu",
+   "gratis": true,
+   "filtro": "nivel B1",
+   "palabras": 203
+  },
+  {
+   "id": "B2",
+   "titulo": "B2",
+   "descripcion": "Intermedio alto",
+   "color": "yel",
+   "gratis": true,
+   "filtro": "nivel B2",
+   "palabras": 207
+  },
+  {
+   "id": "C1",
+   "titulo": "C1",
+   "descripcion": "Avanzado",
+   "color": "red",
+   "gratis": true,
+   "filtro": "nivel C1",
+   "palabras": 207
+  },
+  {
+   "id": "C2",
+   "titulo": "C2",
+   "descripcion": "Dominio",
+   "color": "tur",
+   "gratis": true,
+   "filtro": "nivel C2",
+   "palabras": 210
+  }
+ ]
+}

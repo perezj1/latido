@@ -1,0 +1,3 @@
+project_id = "diccio"
+[functions.diccio-auth]
+verify_jwt = false

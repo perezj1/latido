@@ -1,0 +1,1 @@
+export default [{ ignores: ['dist/**','node_modules/**','infra/**','output/**'] }, { files: ['**/*.{js,jsx,mjs}'], languageOptions: { ecmaVersion: 'latest', sourceType: 'module', parserOptions: { ecmaFeatures: { jsx: true } } }, rules: { 'no-debugger': 'error', 'no-constant-condition': ['error', {checkLoops: false}], 'no-dupe-keys': 'error', 'no-unreachable': 'error' } }];

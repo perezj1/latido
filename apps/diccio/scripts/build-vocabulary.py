@@ -1,0 +1,67 @@
+"""Build the authored expansion. Existing word IDs and entries are kept intact.
+
+Rows: type|lemma|plural/perfect|Spanish [|German example|Spanish example].
+Headers: @CEFR|topic. Noun examples exercise real case/article usage; aP is
+a person adjective. Levels are editorial learning bands, not official word lists.
+"""
+from pathlib import Path
+import json, hashlib, unicodedata
+
+root=Path(__file__).resolve().parent.parent
+path=root/'src/data/palabras.json'
+data=json.loads(path.read_text(encoding='utf-8'))
+origin='diccio-ampliacion-2026'
+base=[p for p in data['palabras'] if p.get('origen')!=origin]
+seen={unicodedata.normalize('NFC',p['palabra']).casefold().replace('ß','ss') for p in base}
+added=[]
+def cap(s):return s[:1].upper()+s[1:]
+for line in (root/'content/vocabulario-a1-c2.txt').read_text(encoding='utf-8').splitlines():
+    if not line.strip() or line.startswith('#'):continue
+    if line.startswith('@'):
+        level,topic=line[1:].split('|');continue
+    row=line.split('|')
+    assert len(row) in [4,6],line
+    kind,word,extra,es=row[:4]
+    word=word.replace('ß','ss');extra=extra.replace('ß','ss')
+    key=unicodedata.normalize('NFC',word).casefold()
+    if key in seen:continue
+    seen.add(key)
+    tipo='a' if kind=='aP' else kind
+    example=example_es=''
+    if len(row)==6:example,example_es=row[4:]
+    elif kind in ['der','die','das']:
+        acc={'der':'den','die':'die','das':'das'}[kind]
+        dat={'der':'dem','die':'der','das':'dem'}[kind]
+        patterns={
+         'A1':[(f'Das ist {kind} *{word}*.',f'Esto es {es}.'),(f'Wo ist {kind} *{word}*?',f'¿Dónde está {es}?')],
+         'A2':[(f'Ich habe eine Frage zu {dat} *{word}*.',f'Tengo una pregunta sobre {es}.'),(f'Können Sie mir {acc} *{word}* zeigen?',f'¿Puede mostrarme {es}?')],
+         'B1':[(f'Wir sprechen heute über {acc} *{word}*.',f'Hoy hablamos de {es}.'),(f'Ich möchte mehr über {acc} *{word}* erfahren.',f'Me gustaría saber más sobre {es}.')],
+         'B2':[(f'Der Bericht geht auf {acc} *{word}* ein.',f'El informe aborda {es}.'),(f'Wir müssen {acc} *{word}* genauer betrachten.',f'Tenemos que examinar {es} con más detalle.')],
+         'C1':[(f'Bei der Entscheidung berücksichtigen wir {acc} *{word}*.',f'Al tomar la decisión tenemos en cuenta {es}.'),(f'Der Text setzt sich mit {dat} *{word}* auseinander.',f'El texto examina {es}.')],
+         'C2':[(f'In der Debatte wird {kind} *{word}* differenziert betrachtet.',f'En el debate se analiza en detalle {es}.'),(f'Die Stellungnahme befasst sich eingehend mit {dat} *{word}*.',f'La declaración examina a fondo {es}.')]
+        }
+        example,example_es=patterns[level][int(hashlib.sha256(key.encode()).hexdigest()[:2],16)%2]
+        for article in ['el ','la ','los ','las ']:
+            if es.startswith(article):es=es[len(article):];break
+    elif kind=='aP':example=f'Er wirkt *{word}*.';example_es=f'Él parece {es}.'
+    elif kind=='a':example=f'Das ist *{word}*.';example_es=f'Es algo {es}.'
+    else:raise ValueError('A verb/adverb/expression requires an authored example: '+line)
+    example=example.replace('ß','ss')
+    example_es=example_es.replace(' de el ',' del ').replace(' a el ',' al ')
+    example_es=example_es.replace(' de el ',' del ').replace(' a el ',' al ')
+    assert example.count('*')==2,line
+    added.append({'id':'dc-'+hashlib.sha256((tipo+'|'+key).encode()).hexdigest()[:12],'tema':topic,'tipo':tipo,'palabra':word,'extra':extra,'ipa':'','es':es,'ejemplo':example,'ejemploEs':example_es,'nivel':level,'nota':'','origen':origin})
+data['palabras']=base+added
+data['clasificacion']='Niveles editoriales orientativos para practicar vocabulario; no son listas oficiales ni certificación del MCER.'
+path.write_text(json.dumps(data,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
+topics_path=root/'src/data/temas.json';topics=json.loads(topics_path.read_text(encoding='utf-8'))
+for level,name,color in [('A1','Principiante','tur'),('A2','Básico','sky'),('B1','Intermedio','blu'),('B2','Intermedio alto','yel'),('C1','Avanzado','red'),('C2','Dominio','tur')]:
+    topic=next((t for t in topics['temas'] if t['id']==level),None)
+    if topic is None:topic={'id':level};topics['temas'].append(topic)
+    topic.update(titulo=level,descripcion=name,color=color,gratis=True,filtro='nivel '+level)
+for section in topics['secciones']:
+    if 'A1' in section['temas']:section['temas']=['A1','A2','B1','B2','C1','C2']
+for topic in topics['temas']:
+    topic['palabras']=sum(1 for p in data['palabras'] if (p['nivel']==topic['id'] if topic['id'] in ['A1','A2','B1','B2','C1','C2'] else bool(p.get('enAlemania')) if topic['id']=='helvetismos' else p['tema']==topic['id']))
+topics_path.write_text(json.dumps(topics,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
+print('Total',len(data['palabras']),'añadidas',len(added),{n:sum(p['nivel']==n for p in data['palabras']) for n in ['A1','A2','B1','B2','C1','C2']})

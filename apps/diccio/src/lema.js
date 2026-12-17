@@ -1,0 +1,21 @@
+export const noun=p=>['der','die','das'].includes(p.tipo);
+export const lema=p=>noun(p)?p.w+', '+p.tipo:p.w;
+export const spoken=p=>noun(p)?p.tipo+' '+p.w:p.w;
+export const titleSize=p=>Math.max(24,Math.min(50,Math.floor(560/Math.max(p.w.length+(noun(p)?3:0),6))));
+
+export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+export function renderLema(p,color=true){
+ const article=noun(p);
+ return `<span class="lema"><b>${esc(p.w)}${article?',':''}</b>${article?` <span class="art${color?' '+p.tipo:''}">${p.tipo}</span>`:''}</span>`;
+}
+
+export function toggleExample(button){
+ const example=button.ownerDocument.getElementById(button.getAttribute('aria-controls'));
+ if(!example)return;
+ const open=example.hidden;
+ example.hidden=!open;
+ button.setAttribute('aria-expanded',String(open));
+ button.title=open?'Ocultar la frase':'Ver en una frase';
+ button.setAttribute('aria-label',button.title);
+}

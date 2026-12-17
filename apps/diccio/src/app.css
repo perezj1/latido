@@ -1,0 +1,94 @@
+html,body,#root,#root>div{height:100%;margin:0}#root{width:100%}button,a,input{touch-action:manipulation}button{min-height:44px}.rb{min-width:44px;min-height:44px}.lpal>button{min-height:52px}#aviso{pointer-events:none}#app .ac-tabs button:focus-visible,:focus-visible{outline:3px solid var(--pri,#2F5BD6);outline-offset:3px}#app .pant{background:var(--bg)}#app .pant.acceso{background:var(--card)}#app .ac-tabs button{min-height:44px}#app .buscar input{width:100%}.sr-only{position:absolute!important;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}.offline{position:absolute;top:4px;left:50%;transform:translateX(-50%);z-index:110;font-size:11px;border-radius:12px;background:var(--card);color:var(--tx);padding:2px 10px;pointer-events:none}.acceso[aria-busy=true] button{pointer-events:none;opacity:.6}.ac-error{min-height:1.5em}.pestas button{min-height:44px}.pestas{scrollbar-width:none}.flash .cara[role=button]:focus-visible{outline:3px solid var(--pri)}.sync-note{font-size:12px;color:var(--mut);margin:0 0 12px}.skeleton{height:110px;background:var(--card2);border-radius:16px;margin:16px 0;animation:pulse 1.2s ease-in-out infinite alternate}@keyframes pulse{to{opacity:.45}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}@media(max-height:700px){#app .ac-cuerpo{padding-top:16px}#app .ac-cuerpo h1{font-size:25px}#app .ac-logo{max-height:72px}#app .ac-tabs{margin-bottom:14px}}@media(min-width:620px){#root>div{display:grid;place-items:center;width:100%}}
+
+#app [hidden]{display:none!important}
+.install-banner{position:absolute;left:14px;right:14px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:6;padding:18px;border-radius:24px;background:var(--card);color:var(--tx);box-shadow:var(--sh2);border:1px solid var(--soft)}
+.install-heading{display:flex;align-items:flex-start;gap:12px}.install-heading img{flex:none;border-radius:14px}.install-heading h2{font-size:18px;line-height:1.3;margin:0 0 5px}.install-heading p{font-size:13px;line-height:1.5;margin:0;color:var(--mut)}
+.install-actions{display:flex;gap:10px;margin-top:14px}.install-actions .btn{flex:1;min-width:0;min-height:46px;font-size:14px;padding:10px}.install-actions .btn:not(.sec){background:#2F5BD6;color:#fff}.install-actions .sec{box-shadow:none;border:1px solid var(--soft)}
+.install-guide .heroc{align-items:center}.install-guide .heroc>svg{width:100px;flex:none}.install-guide h1{font-size:25px}.install-guide h2{font-size:18px;margin:24px 0 16px}.install-guide .heroc p{color:var(--mut)}
+.install-steps{list-style:none;counter-reset:install;display:grid;gap:18px;padding:0;margin:0 0 24px}.install-steps li{position:relative;counter-increment:install;padding-left:44px;min-height:32px;font-size:15px;line-height:1.6}.install-steps li::before{content:counter(install);position:absolute;left:0;top:0;width:30px;height:30px;display:grid;place-items:center;background:#2F5BD6;color:#fff;border-radius:50%;font-weight:700}
+.install-video{border:1px solid var(--soft);border-radius:18px;padding:0 16px;margin:20px 0}.install-video summary{min-height:48px;cursor:pointer;padding:12px 0;font-weight:600;color:var(--pri)}.install-video p{font-size:14px;line-height:1.6}.install-video video{display:block;width:100%;max-height:48dvh;object-fit:contain;background:#131722;border-radius:12px;margin:12px 0}.install-note{padding:16px;background:var(--card2);border-radius:16px}.install-guide [data-install-status]:empty{display:none}
+@media(max-height:700px){.install-banner{padding:14px}.install-heading img{width:40px;height:40px}.install-heading h2{font-size:17px}.install-guide .heroc{display:block}.install-guide .heroc>svg{width:80px;height:80px}}
+/* Route: the transparent extension lets the decorative token pass taps to its node. */
+.nodo.ahora .disco::after{content:"";position:absolute;left:calc(var(--ficha-left) - 3px);top:-42px;width:54px;height:58px;border-radius:17px}
+#app [data-a=miCuenta]>.avatar.mini{display:grid;place-items:center;flex:0 0 40px;width:40px;min-width:40px;max-width:40px;height:40px;min-height:40px;max-height:40px;aspect-ratio:1;align-self:center;border-radius:50%;padding:0;line-height:1}
+#app .goal-logo{display:block;width:86px;height:86px;object-fit:contain}
+/* Space for the central Route button; the learning content is unchanged. */
+#app.vb .scr{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
+#app.vb .juegosV{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+#app.vb .install-banner{bottom:calc(124px + env(safe-area-inset-bottom))}
+#app.vb #barra .centro:focus-visible{outline:none}
+#app.vb #barra .centro:focus-visible .ico{outline:3px solid var(--latx);outline-offset:7px}
+#app.vb #barra .ico svg{width:22px;height:22px}
+#app.vb #barra .centro .ico svg{width:28px;height:28px}
+#app.vb #barra{border-radius:999px}
+/* The landscape owns feed colors; the navigation still follows the app theme. */
+#app .fclaro{color-scheme:light;--card:#fff;--card2:#EEF1F7;--tx:#1D2230;--mut:#687083;--soft:#E2E6EF;--pri:#2F5BD6;--der:#2F63E0;--die:#C42B31;--das:#08795D;--red:#C42B31;color:var(--tx)}
+#app .foscuro{color-scheme:dark;--tx:#fff;--mut:#DDE2EF;--pri:#9DB4FF;color:#fff}
+#app .fclaro .pcard .art.die{color:#C42B31}
+#app .fclaro .pcard .art.das{color:#08795D}
+#app .fclaro .pcard{--fm:#50596B}
+/* Denser glass on bright scenery keeps secondary text readable. */
+.foscuro .pcard{background:rgba(12,16,28,.72)}
+.fondo-lago .pcard{background:rgba(12,16,28,.82)}
+.foscuro .pista{background:rgba(12,16,28,.72);color:#fff}
+.foscuro .pista svg{color:#9DB4FF}
+.fondo-lago .temachip,.fondo-lago .feedtop .anillo,.fondo-bosque .temachip,.fondo-bosque .feedtop .anillo{background:rgba(12,16,28,.72)}
+.niveles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+.niveles button{min-width:0;min-height:44px}
+@media(max-height:659px){
+ .pal .pcard{padding:18px 14px 0}
+ .pal .w{font-size:min(calc(var(--fs)*var(--wk)),40px);margin:0 0 6px}
+ .pal .pron{min-height:32px;padding:2px 10px;font-size:13px}
+ .pal .def{font-size:16px;line-height:1.35;margin-top:10px}
+ .pal .ext{font-size:12px;margin-top:2px}
+ .pal .ej{font-size:14px;line-height:1.35;margin-top:10px;padding:9px 10px}
+ .pal .ej small{font-size:12px}
+ .pal .acc{margin:12px 0}
+ .pal .chipdia{font-size:12px;margin-bottom:8px}
+}
+.opt[aria-checked=true]{background:color-mix(in srgb,var(--pri) 8%,var(--card));box-shadow:inset 0 0 0 2px var(--pri),var(--sh)}
+.opt[aria-checked=true] .ck{background:var(--grad);border-color:transparent;color:#fff}
+.opt[aria-checked=true] .ck svg{opacity:1}
+html,body,#app{overscroll-behavior-y:none}
+html,body{overflow:hidden}
+#root{height:var(--visible-height,100%);max-height:100dvh;min-height:0}
+#root>div{height:100%;min-height:0}
+@media(max-width:619px){
+ body,body:has(#app.noche){background:var(--status-color,#F4F6FB)}
+}
+#app .pal{padding-top:calc(84px + env(safe-area-inset-top));padding-bottom:calc(128px + env(safe-area-inset-bottom))}
+#app.vb .pista{bottom:calc(120px + env(safe-area-inset-bottom))}
+#app .feed:has(~ .pista) .pal:first-child{padding-bottom:calc(174px + env(safe-area-inset-bottom))}
+#app .feed:has(~ .pista) .pal:first-child .acc{margin-block:12px}
+@media(max-height:720px){
+ #app .pal{padding-top:calc(76px + env(safe-area-inset-top))}
+}
+#app .offline{top:calc(4px + env(safe-area-inset-top))}
+/* Keep the assessment visible independently of the six scrolling levels. */
+#hoja[data-tipo=nivel] .panel{display:flex;flex-direction:column;padding:10px 0 0;overflow:hidden;max-height:min(92%,calc(100% - env(safe-area-inset-top) - 8px))}
+#hoja[data-tipo=nivel] .asa{flex:none;margin-bottom:8px}
+.level-list{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 20px 4px;scroll-padding:8px}
+.level-list p{margin-bottom:16px}
+.level-footer{flex:none;border-top:1px solid var(--soft);padding:14px 20px calc(18px + env(safe-area-inset-bottom));background:var(--card)}
+.level-footer .btn{flex-direction:column;gap:3px;min-height:76px;padding:12px 16px;line-height:1.25;font-weight:700;border-radius:24px;font-size:clamp(17px,4.8vw,20px)}
+.level-footer small{font-size:14px;font-weight:500}
+@media(max-height:440px){
+ .level-footer{padding-block:8px calc(8px + env(safe-area-inset-bottom))}
+ .level-footer .btn{min-height:60px;padding-block:6px}
+}
+
+/* El círculo visible mide 38 px y el área de toque llega a 44 px. */
+.wbtn .frase{position:relative;min-height:38px;min-width:38px}
+.wbtn .frase::after,.wbtn .pron::after{content:"";position:absolute;inset:-3px;border-radius:inherit}
+.wbtn .pron{position:relative;min-height:38px;max-width:100%;overflow-wrap:anywhere}
+.wbtn .pron svg{flex:none}
+.pcard .wbtn{max-width:100%}
+.pcard:has(.ej:not([hidden])){overflow-y:auto;scrollbar-width:thin}
+.pcard>*{flex-shrink:0}
+.pcard .wbtn button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.fclaro .wbtn button:focus-visible{outline-color:#173CA0}
+.foscuro .wbtn button:focus-visible{outline-color:white}
+.fb .pw .lema{min-width:0}
+.flash .lado .w{max-width:100%}
+.panel h3 .lema b{letter-spacing:-.04em}
+.panel h3 .lema{hyphens:auto}

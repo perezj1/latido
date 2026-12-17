@@ -1,0 +1,16 @@
+// ===== Navegación versión B =====
+const JUEGOS6=['significa','dice','articulo','hueco','escucha','plural'],RETO_C={reloj:'60 segundos',racha:'Hasta el primer fallo',cero:'15 sin fallar'};
+function vJuegosB(){
+ const P=S.perfil,rep=paraRepasar().length,fal=fallos().length;
+ return `<div class="scr juegosV"><header class="cab"><h1>Juega</h1><span class="chip">${ic('llama')} ${racha()}</span></header>
+ <button class="card rapida" data-a="modo" data-v="mezcla"><div><small>Partida rápida</small><b>Aleatorio</b><span>10 preguntas con modo aleatorio</span></div><span class="play">${ic('play')}</span></button>
+ <div class="juegosB">${JUEGOS6.map(m=>`<button class="jb" data-a="modo" data-v="${m}" style="--c:var(--${m==='plural'?'sky':MODOS[m].c})">${il(MODOS[m].il)}<b>${MODOS[m].t}</b><small>${MODOS[m].d}</small></button>`).join('')}</div>
+ <h2 class="etq">Retos</h2>
+ <div class="retosB">${Object.entries(RETOS).map(([k,r])=>`<button class="card" data-a="reto" data-v="${k}">${il(r.il)}<b>${r.t}</b><small>${S.records[k]?'Récord: '+S.records[k]:RETO_C[k]||r.d}</small></button>`).join('')}</div>
+ <h2 class="etq">Practica</h2>
+ <div class="g2"><button class="card tile" data-a="tarjetas">${il('tarjetas')}<b>Tarjetas</b><small>${rep?rep+' por repasar':'Repasa a tu ritmo'}</small></button>
+ <button class="card tile" data-a="fallos">${il('significa')}<b>Tus fallos</b><small>${fal?fal+(fal===1?' se te resiste':' se te resisten'):'Sin fallos todavía'}</small></button></div>
+ <div class="grupo" style="margin-top:14px"><button class="aj" data-a="explorar">${il('basicos','mi')}<div><b>Juega con un tema</b><small>Vivienda, trabajo, salud…</small></div>${ic('sig')}</button>
+ <button class="aj" data-a="test">${il('test','mi')}<div><b>${S.test?'Repetir el test de nivel':'Test de nivel'}</b><small>${S.test?'Tu nivel: '+P.nivel:'24 preguntas de A1 a C2'}</small></div>${ic('sig')}</button></div></div>`;
+}
+function vRutaB(){return vCamino(`<header class="cab"><h1>Tu ruta</h1><span class="chip">${ic('llama')} ${racha()}</span></header>`)}
