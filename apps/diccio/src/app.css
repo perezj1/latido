@@ -95,6 +95,8 @@ html,body{overflow:hidden}
 .pal .t2{padding:12px 12px 16px}
 .t2>:not(.t2-top):not(.acc3):not(.ej):not(.esquina){margin-left:6px;margin-right:6px}
 .t2-top{align-self:stretch;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;min-height:44px;margin-bottom:4px}
+.t2-top:not(:has(.chipdia)):has(+ .w .art){margin-bottom:-12px}
+.t2 .mas2{z-index:1}
 .t2 .esquina{position:absolute;left:-1px;top:-1px;z-index:1;width:72px;height:72px;margin:0;pointer-events:none;filter:drop-shadow(2px 3px 3px rgba(110,16,22,.28))}
 .t2 .esquina::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#F2353C 0%,#E5262D 58%,#C41D24 100%);clip-path:polygon(0 0,100% 0,0 100%)}
 .t2 .esquina svg{position:absolute;left:13px;top:13px;width:23px;height:23px}
