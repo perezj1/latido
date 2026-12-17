@@ -4,9 +4,9 @@ import {lema,renderLema,renderTitle,spoken,titleSize,toggleExample} from '../src
 import {buildQuestion} from '../src/game-rules.js';
 
 const see={w:'See',tipo:'der',es:'lago',id:1};
-test('Los sustantivos se leen como en el diccionario y se pronuncian con artículo delante',()=>{
+test('Los sustantivos se leen como en el diccionario y se pronuncian sin artículo',()=>{
  assert.equal(lema(see),'See, der');
- assert.equal(spoken(see),'der See');
+ assert.equal(spoken(see),'See');
  assert.match(renderLema(see),/<b>See,<\/b> <span class="art der">der<\/span>/);
  assert.match(renderLema(see,false),/class="art">der/);
  assert.equal(titleSize({w:'Regenbogen',tipo:'der'}),50);

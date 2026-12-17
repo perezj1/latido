@@ -832,7 +832,7 @@ Sin commit ni push. No se han creado tablas, políticas, RPC, claves, funciones 
 
 ### Prueba en el móvil
 
-1. En [Descubre](https://diccio.latido.ch/descubre), busca un sustantivo. «See, der» conserva la coma en negrita y el artículo en peso 400. Con Artículos en color desactivado hereda el color del texto. Escuchar pronuncia «der See».
+1. En [Descubre](https://diccio.latido.ch/descubre), busca un sustantivo. «See, der» conserva la coma en negrita y el artículo en peso 400. Con Artículos en color desactivado hereda el color del texto. Escuchar pronuncia «See».
 2. Pulsa las comillas para mostrar la frase. Vuelve a pulsarlas para ocultarla. Con teclado, usa Tab desde Escuchar y luego Enter o Espacio. El nombre, `aria-expanded` y la visibilidad cambian juntos. Sin ejemplo no hay botón. El ejemplo respeta Traducir los ejemplos, y en la ficha se mantiene visible.
 3. Comprueba la palabra en el menú de tres puntos, la ficha, A una lista, Mochila › Vistas, las tarjetas y el resultado de una partida. Der, die, das oculta el artículo hasta responder. Las frases alemanas y la información gramatical conservan su orden natural.
 4. En [Notificaciones](https://diccio.latido.ch/yo/notificaciones), compara la vista previa y «Probar una notificación». El aviso y la bienvenida muestran «Termin, der» y «cita», sin ejemplo. El envío del sistema sigue pendiente de la parte B. Su propuesta ya recoge el nuevo formato.
@@ -862,7 +862,7 @@ Para comprobarlo con `scripts/discover-back-browser.mjs`, compilar, iniciar la v
 
 ## Revisión 18 · Artículo en píldora
 
-Esta revisión sustituye el formato anterior de los títulos grandes. En Descubre y en Tarjetas aparece el artículo en una píldora de 16 px sobre el sustantivo. En la vista previa final de la bienvenida mide 12 px. El tamaño del título de Descubre se calcula solo con la palabra. Los verbos, adjetivos y expresiones van sin píldora. En las líneas de texto se conserva «See, der» y el audio sigue pronunciando «der See».
+Esta revisión sustituye el formato anterior de los títulos grandes. En Descubre y en Tarjetas aparece el artículo en una píldora de 16 px sobre el sustantivo. En la vista previa final de la bienvenida mide 12 px. El tamaño del título de Descubre se calcula solo con la palabra. Los verbos, adjetivos y expresiones van sin píldora. En las líneas de texto se conserva «See, der» y el audio pronuncia solo «See».
 
 La ficha mantiene visibles las dos acciones en una línea. «Me gusta» alterna entre el botón azul y «Te gusta» con el corazón rojo, conserva el foco y comunica el estado con `aria-pressed`. En Alpes de noche se recuperó la transparencia del diseño. El aviso de prueba sigue mostrando solo el significado. La entrega Web Push sigue pendiente.
 
@@ -871,6 +871,10 @@ Pasaron `npm run lint`, `npm test` (61 pruebas), `npm run build` y `npm run test
 [Las seis capturas](output/diccio/18/seis.html) siguen el orden de la referencia. La [galería](output/diccio/18/index.html) compara cada vista con el HTML. No se aprecia ninguna diferencia de composición relevante. La referencia es un montaje ampliado y las capturas se guardaron a tamaño nativo. Puede variar el suavizado del texto y de las transparencias. Se mantiene el ajuste de espaciado en títulos largos de la ficha para evitar cortes.
 
 Archivos modificados en esta revisión `src/lema.js`, `src/runtime.js`, `src/design.css`, `src/app.css`, `test/lema.test.mjs`, `scripts/lema-browser.mjs` y esta guía. El titular autorizó el commit, el push a `origin/diccio` y la publicación en `diccio.latido.ch` de la compilación `2026-12-17T10:28:46.349Z`.
+
+## Pronunciación sin artículo
+
+La voz lee solo la palabra en Descubre, al deslizar, en las fichas, Mochila, Tarjetas y los juegos. El artículo sigue visible. «Escucha y elige» evita ofrecer la misma palabra con artículos diferentes. Se mantienen las expresiones completas.
 
 ## Pendiente del titular
 

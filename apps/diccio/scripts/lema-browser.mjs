@@ -78,7 +78,7 @@ async function run(browser,name,theme,width,height,fondo){
    assert.equal(await app.locator(card+' h2').textContent(),['der See','die Aufenthaltsbewilligung','gehen'][index]);
    if(index!==2)assert.equal(await app.locator(card+' .w .art').evaluate(n=>getComputedStyle(n).fontWeight),'600');
    else assert.equal(await app.locator(card+' .w .art').count(),0);
-   if(index===0)assert.equal(await app.locator(card+' .pron').getAttribute('aria-label'),'Escuchar der See');
+   if(index===0)assert.equal(await app.locator(card+' .pron').getAttribute('aria-label'),'Escuchar See');
    assert.equal(await button.getAttribute('aria-expanded'),'false');
    assert.equal(await button.getAttribute('aria-controls'),await ej.getAttribute('id'));
    assert.equal(await button.getAttribute('aria-label'),'Ver en una frase');

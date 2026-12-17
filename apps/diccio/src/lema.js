@@ -1,6 +1,6 @@
 export const noun=p=>['der','die','das'].includes(p.tipo);
 export const lema=p=>noun(p)?p.w+', '+p.tipo:p.w;
-export const spoken=p=>noun(p)?p.tipo+' '+p.w:p.w;
+export const spoken=p=>p.w;
 export const titleSize=p=>Math.max(24,Math.min(50,Math.floor(560/Math.max(p.w.length,6))));
 
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

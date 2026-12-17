@@ -29,7 +29,7 @@ verPalabra=function(word){
  if(!sessionUser||document.hidden||$('#onb')||capa.lastElementChild||hoja.classList.contains('on')||tab!=='descubre')return;
  referenceSeen(word);
  let announcer=$('#word-announcement');if(!announcer){announcer=document.createElement('div');announcer.id='word-announcement';announcer.className='sr-only';announcer.setAttribute('role','status');announcer.setAttribute('aria-atomic','true');app.append(announcer)}
- announcer.innerHTML=`<span lang="de">${esc(completa(word))}. ${esc(extra(word))}.</span> ${esc(word.es)}. ${esc(word.nota)} ${esc(altTxt(word))}`;
+ announcer.innerHTML=`<span lang="de">${esc(spoken(word))}. ${esc(extra(word))}.</span> ${esc(word.es)}. ${esc(word.nota)} ${esc(altTxt(word))}`;
  [...document.querySelectorAll('#feed article')].forEach((node,index)=>{node.inert=index!==iVista;node.setAttribute('aria-hidden',String(index!==iVista))});
 };
 for(const [name,correct]of [['tarjSi',true],['tarjNo',false]]){const original=A[name];A[name]=()=>{if(T?.ps[T.i]){const p=T.ps[T.i];persistence.answer(p.id,correct);S.stats.r++;if(correct)S.stats.ok++;else ws(p.id).ko++;}original()};}

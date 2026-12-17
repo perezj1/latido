@@ -17,7 +17,15 @@ export function buildQuestion(mode,p,bank,random=Math.random){
  if(mode==='significa'){q.main=lema(p);q.de=1;q.ok=p.es;q.ops=options(q.ok,x=>x.es);}
  if(mode==='dice'){q.main=p.es;q.ok=lema(p);q.opsDe=1;q.ops=options(q.ok,lema);}
  if(mode==='hueco'){q.frase=esc(p.ej).replace(/\*[^*]+\*/,'<span class="hueco"></span>');q.sub=p.ejEs;q.ok=form(p);q.opsDe=1;q.ops=options(q.ok,form);}
- if(mode==='escucha'){q.ok=lema(p);q.opsDe=1;q.ops=options(q.ok,lema);}
+ if(mode==='escucha'){
+  const heard=new Set([normalize(p.w)]);
+  q.ok=lema(p);q.opsDe=1;
+  q.ops=options(q.ok,lema,x=>{
+   const text=normalize(x.w);
+   if(!same(x)||heard.has(text))return false;
+   heard.add(text);return true;
+  });
+ }
  if(mode==='plural'){
   q.main=lema(p);q.de=1;q.sub='¿Cómo es en plural?';q.ok='die '+p.ex;q.opsDe=1;
   const bad=[...new Set([p.w,p.w+'e',p.w+'en',p.w+'n',p.w+'er',p.w+'s'].map(x=>'die '+x))].filter(x=>normalize(x)!==normalize(q.ok));

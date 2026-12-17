@@ -1,5 +1,5 @@
 import { createDiscoverBack } from './discover-back.js';
-import { esc, lema, renderLema, renderTitle, noun as esSust, spoken as completa, titleSize, toggleExample } from './lema.js';
+import { esc, lema, renderLema, renderTitle, noun as esSust, spoken, titleSize, toggleExample } from './lema.js';
 import { chooseNotification, formatTime, notificationSettings, notificationTimes } from './notifications.js';
 import { comparison, correctCount, obtenerReparto, recordCorrect } from './comparison.js';
 import { topo } from './topography.js';
@@ -346,7 +346,7 @@ function tarjeta(p,i){
  return `<section class="pal" data-i="${i}"><article class="pcard">
  ${i===0&&p===diaP?`<span class="chipdia">${ic('llama')} Palabra del día</span>`:''}
  <h2 class="w" lang="de" style="--fs:${fs}px">${renderTitle(p,S.aj.color)}</h2>
- <div class="wbtn"><button class="pron" data-a="decir" data-v="${esc(p.id)}" aria-label="Escuchar ${esc(completa(p))}">${p.ipa?'['+esc(p.ipa)+']':'Escuchar'} ${ic('alt')}</button>${p.ej?`<button class="frase" data-a="frase" aria-expanded="false" aria-controls="ej-${i}" aria-label="Ver en una frase" title="Ver en una frase">${ic('comillas')}</button>`:''}</div>
+ <div class="wbtn"><button class="pron" data-a="decir" data-v="${esc(p.id)}" aria-label="Escuchar ${esc(spoken(p))}">${p.ipa?'['+esc(p.ipa)+']':'Escuchar'} ${ic('alt')}</button>${p.ej?`<button class="frase" data-a="frase" aria-expanded="false" aria-controls="ej-${i}" aria-label="Ver en una frase" title="Ver en una frase">${ic('comillas')}</button>`:''}</div>
  <p class="def"><i>(${tipoTxt(p)})</i> ${esc(p.es)}</p>
  ${ex?`<p class="ext" lang="de">${esc(ex)}</p>`:''}
  ${p.ej?`<p class="ej" id="ej-${i}" hidden><span lang="de">${ejHTML(p)}</span>${S.aj.trad&&p.ejEs?`<small>${esc(p.ejEs)}</small>`:''}</p>`:''}
@@ -381,7 +381,7 @@ function montarPalabras(){
 function enPalabra(i){ if(document.hidden)return;
  if(i===iVista)return;iVista=i;clearTimeout(tVista);const p=cola[i];if(!p)return;
  tVista=setTimeout(()=>verPalabra(p),700);
- if(S.aj.auto&&i>0)decir(completa(p));
+ if(S.aj.auto&&i>0)decir(spoken(p));
  if(i>=cola.length-4){const fe=$('#feed'),ini=cola.length;rellenar();fe.insertAdjacentHTML('beforeend',cola.slice(ini).map((q,k)=>tarjeta(q,ini+k)).join(''))}
 }
 function hoyReset(){if(S.dia.f!==hoy())S.dia={f:hoy(),vistas:[]}}
@@ -414,7 +414,7 @@ function hStats(){
 function hDia(){abrirHoja(`<h3>Tu objetivo diario</h3><p class="mut" style="margin-bottom:16px">¿Cuántas palabras nuevas quieres ver cada día?</p>${[[3,'Tranquilo'],[5,'Normal'],[10,'En serio'],[15,'A tope']].map(([n,t])=>`<button class="opt" data-a="ajDiaN" data-v="${n}" aria-pressed="${S.perfil.dia===n}"><div>${n} palabras<small>${t}</small></div><span class="ck">${ic('check')}</span></button>`).join('')}`)}
 function hInfo(id){
  const p=POR[id];if(!p)return;const C=CATS[p.cat],ex=extra(p),fav=S.favs.includes(id);
- abrirHoja(`<div style="display:flex;align-items:center;gap:12px"><div style="flex:1"><h3 lang="de"${p.w.length>=20?' class="long-word"':''}>${lemaHTML(p)}</h3><p class="mut">${p.ipa?'['+esc(p.ipa)+'] · ':''}${tipoTxt(p)}${p.niv?' · '+p.niv:''}${C?' · '+C.t:''}</p></div><button class="rb" data-a="decir" data-v="${esc(id)}" aria-label="Escuchar ${esc(completa(p))}">${ic('alt')}</button></div>
+ abrirHoja(`<div style="display:flex;align-items:center;gap:12px"><div style="flex:1"><h3 lang="de"${p.w.length>=20?' class="long-word"':''}>${lemaHTML(p)}</h3><p class="mut">${p.ipa?'['+esc(p.ipa)+'] · ':''}${tipoTxt(p)}${p.niv?' · '+p.niv:''}${C?' · '+C.t:''}</p></div><button class="rb" data-a="decir" data-v="${esc(id)}" aria-label="Escuchar ${esc(spoken(p))}">${ic('alt')}</button></div>
  <h4>Significado</h4><p style="font-size:19px">${esc(p.es)}</p>
  ${ex?`<h4>${esSust(p)?'Plural':'Pasado'}</h4><p lang="de">${esc(ex.replace(/^(Plural|Pasado): /,''))}</p>`:''}
  ${p.ej?`<h4>Ejemplo</h4><p lang="de" style="font-size:17px">${ejHTML(p)}</p><p class="mut">${esc(p.ejEs)}</p>`:''}
@@ -466,7 +466,7 @@ function abrirTemas(){
  ${SECCIONES.map(s=>`<h2 class="sec-t">${s.t}</h2><div class="${s.tres?'g3':'g2'}">${s.cats.map((c,i)=>tile(c,s.ancha&&i===0)).join('')}</div>`).join('')}
  </div>`);
 }
-const filaPal=p=>`<div class="lpal"><button style="flex:1;text-align:left" data-a="info" data-v="${esc(p.id)}"><b lang="de">${lemaHTML(p)}</b><span>${esc(p.es)}</span></button><button class="rb" data-a="decir" data-v="${esc(p.id)}" aria-label="Escuchar ${esc(completa(p))}">${ic('alt')}</button></div>`;
+const filaPal=p=>`<div class="lpal"><button style="flex:1;text-align:left" data-a="info" data-v="${esc(p.id)}"><b lang="de">${lemaHTML(p)}</b><span>${esc(p.es)}</span></button><button class="rb" data-a="decir" data-v="${esc(p.id)}" aria-label="Escuchar ${esc(spoken(p))}">${ic('alt')}</button></div>`;
 function botonSeguir(c){const s=S.seguir.includes(c);return `<button class="btn peq sec" data-a="seguirCat" data-v="${c}" aria-pressed="${s}">${s?ic('check')+' Siguiendo':ic('mas')+' Seguir'}</button>`}
 function abrirCat(c){
  const C=CATS[c],ps=palabrasDe(c),lk=!libre(c);
@@ -628,7 +628,7 @@ function pararQuiz(){pronunciation.cancel();if(Q&&Q.tim)clearInterval(Q.tim);cle
 const fmtSeg=s=>Math.floor(s/60)+':'+f2(Math.max(0,s)%60);
 function tic(){if(!Q)return;Q.seg--;const s=$('#seg');if(s)s.lastChild.textContent=' '+fmtSeg(Q.seg);const b=$('#quiz .pbar b');if(b)b.style.width=(Q.seg/60*100)+'%';if(Q.seg<=0){clearInterval(Q.tim);fin()}}
 function terminada(){if(Q.test)return Q.i>=Q.n;if(Q.vidas<=0)return true;if(Q.reto==='reloj')return Q.seg<=0;if(Q.reto==='racha')return!!Q.fallo;return Q.i>=Q.n}
-function siguiente(){if(!Q)return;if(terminada())return fin();Q.p=preguntar();Q.resp=0;pintaQuiz();if(Q.p.modo==='escucha')setTimeout(()=>Q&&decir(completa(Q.p.w)),300)}
+function siguiente(){if(!Q)return;if(terminada())return fin();Q.p=preguntar();Q.resp=0;pintaQuiz();if(Q.p.modo==='escucha')setTimeout(()=>Q&&decir(spoken(Q.p.w)),300)}
 function vidasHTML(){return Array.from({length:Q.max},(_,k)=>ic('corazon',k<Q.vidas?'v':'x')).join('')}
 function pintaQuiz(){
  const q=Q.p,el=$('#quiz');if(!el)return;const M=MODOS[q.modo];
@@ -663,7 +663,7 @@ function responder(k){
 function feedback(bien){
  const q=Q.p,p=q.w,el=$('#quiz');
  el.insertAdjacentHTML('beforeend',`<div class="fb ${bien?'':'mal'}" role="status"><div class="r"><i>${ic(bien?'check':'x')}</i>${bien?elegir(['¡Correcto!','¡Muy bien!','¡Eso es!','¡Genial!']):'Casi. La buena era esta:'}</div>
- <div class="pw" lang="de">${lemaHTML(p)}<button class="rb" data-a="decir" data-v="${esc(p.id)}" aria-label="Escuchar ${esc(completa(p))}">${ic('alt')}</button></div>
+ <div class="pw" lang="de">${lemaHTML(p)}<button class="rb" data-a="decir" data-v="${esc(p.id)}" aria-label="Escuchar ${esc(spoken(p))}">${ic('alt')}</button></div>
  <p><b>Significa:</b> ${esc(p.es)}${q.modo==='plural'?` · <b>Plural:</b> <span lang="de">die ${esc(p.ex)}</span>`:''}${p.ej?`<br><span class="mut" lang="de">${ejHTML(p)}</span>`:''}</p>
  <button class="btn" data-a="sigQ">${terminada()?'Ver resultado':'Siguiente'}</button></div>`);
  const b=$('#quiz .fb .btn');if(b)b.focus({preventScroll:true});
@@ -710,7 +710,7 @@ function pintaTarj(){
  el.innerHTML=`<div class="qtop"><button class="rb" data-a="cerrar" aria-label="Salir">${ic('x')}</button><div class="pbar"><b style="width:${T.i/T.ps.length*100}%"></b></div><span class="cnt">${T.i+1}/${T.ps.length}</span></div>
  <span class="modo">${esc(T.o.titulo||'Tarjetas')}</span>
  <div class="flash" style="--mc:var(--${(CATS[p.cat]||{}).c||'blu'})"><div class="cara" data-a="girar" role="button" tabindex="0" aria-label="Dar la vuelta a la tarjeta">
-  <div class="lado"><p class="w" lang="de">${renderTitle(p,S.aj.color)}</p>${p.ipa?`<small>[${esc(p.ipa)}]</small>`:''}<button class="rb" data-a="decir" data-v="${esc(p.id)}" aria-label="Escuchar ${esc(completa(p))}">${ic('alt')}</button><small>Toca la tarjeta para ver qué significa</small></div>
+  <div class="lado"><p class="w" lang="de">${renderTitle(p,S.aj.color)}</p>${p.ipa?`<small>[${esc(p.ipa)}]</small>`:''}<button class="rb" data-a="decir" data-v="${esc(p.id)}" aria-label="Escuchar ${esc(spoken(p))}">${ic('alt')}</button><small>Toca la tarjeta para ver qué significa</small></div>
   <div class="lado atras"><p class="w" style="font-size:30px">${esc(p.es)}</p>${extra(p)?`<small lang="de">${esc(extra(p))}</small>`:''}${p.ej?`<p lang="de" style="margin:12px 0 0">${ejHTML(p)}</p><small>${esc(p.ejEs)}</small>`:''}</div></div></div>
  <div class="dos" style="margin-top:0"><button class="btn sec" data-a="tarjNo">Otra vez</button><button class="btn" data-a="tarjSi">Me la sé</button></div>`;
 }
@@ -1074,8 +1074,8 @@ const A={
  cerrarHoja:()=>cerrarHoja(),
  si:()=>{const f=alConfirmar;alConfirmar=null;cerrarHoja();if(f)f()},
  frase:(_,button)=>toggleExample(button),
- decir:v=>{const p=POR[v];if(p)decir(completa(p))},
- oir:()=>{if(Q&&Q.p)decir(completa(Q.p.w))},
+ decir:v=>{const p=POR[v];if(p)decir(spoken(p))},
+ oir:()=>{if(Q&&Q.p)decir(spoken(Q.p.w))},
  info:v=>hInfo(v),
  fav:(v,b)=>{const on=!S.favs.includes(v);S.favs=on?[v,...S.favs]:S.favs.filter(x=>x!==v);guardar();marcarBotones(`.acc [data-a="fav"][data-v="${CSS.escape(v)}"]`,on);aviso(on?'Añadida a «Me gustan»':'Quitada de «Me gustan»');if(b?.dataset.hoja){
   b.setAttribute('aria-pressed',String(on));b.classList.toggle('sec',on);
@@ -1298,7 +1298,7 @@ verPalabra=function(word){
  if(!sessionUser||document.hidden||$('#onb')||capa.lastElementChild||hoja.classList.contains('on')||tab!=='descubre')return;
  referenceSeen(word);
  let announcer=$('#word-announcement');if(!announcer){announcer=document.createElement('div');announcer.id='word-announcement';announcer.className='sr-only';announcer.setAttribute('role','status');announcer.setAttribute('aria-atomic','true');app.append(announcer)}
- announcer.innerHTML=`<span lang="de">${esc(completa(word))}. ${esc(extra(word))}.</span> ${esc(word.es)}. ${esc(word.nota)} ${esc(altTxt(word))}`;
+ announcer.innerHTML=`<span lang="de">${esc(spoken(word))}. ${esc(extra(word))}.</span> ${esc(word.es)}. ${esc(word.nota)} ${esc(altTxt(word))}`;
  [...document.querySelectorAll('#feed article')].forEach((node,index)=>{node.inert=index!==iVista;node.setAttribute('aria-hidden',String(index!==iVista))});
 };
 for(const [name,correct]of [['tarjSi',true],['tarjNo',false]]){const original=A[name];A[name]=()=>{if(T?.ps[T.i]){const p=T.ps[T.i];persistence.answer(p.id,correct);S.stats.r++;if(correct)S.stats.ok++;else ws(p.id).ko++;}original()};}

@@ -16,6 +16,8 @@ for(const[name,engine]of [['chromium',chromium],['webkit',webkit]]){
    });
    const page=await ctx.newPage();await page.goto(base+'/descubre');await page.locator('#barra').waitFor({state:'visible'});await page.locator('#carga').waitFor({state:'detached'});
    await page.locator('#feed article').first().locator('[data-a=decir]').click();await page.waitForFunction(()=>window.__spoken.length===1);
+   const word=await page.locator('#feed article h2').first().evaluate(n=>n.lastChild.textContent.trim());
+   assert.equal(await page.evaluate(()=>window.__spoken[0].text),word);
    assert.equal((await page.evaluate(()=>window.__spoken))[0].voice,'Hedda');assert.equal(await page.locator('#hoja.on').count(),0);
    await page.locator('#barra [data-v=yo]').click();assert.equal(await page.locator('[data-a=voz]').count(),0);
    await page.screenshot({path:fileURLToPath(new URL(`${name}-${theme}-${width}-yo.png`,out))});

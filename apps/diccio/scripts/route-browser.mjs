@@ -20,7 +20,7 @@ for(const[name,engine]of[['chromium',chromium],['webkit',webkit]]){
     else if(mode==='¿Cómo se dice?')correct=words.filter(p=>p.es===main).map(full).find(t=>options.includes(t));
     else if(mode==='Der, die, das')correct=words.find(p=>p.palabra===main)?.tipo;
     else if(mode==='El plural')correct='die '+words.find(p=>full(p)===main)?.extra;
-    else if(mode==='Escucha y elige')correct=main.replace(/^(der|die|das) (.+)$/,'$2, $1');
+    else if(mode==='Escucha y elige')correct=words.filter(p=>p.palabra===main).map(full).find(t=>options.includes(t));
     else if(mode==='Rellena el hueco')correct=/\*([^*]+)\*/.exec(words.find(p=>p.ejemploEs===sub)?.ejemplo||'')?.[1];
     assert.ok(correct&&options.includes(correct),`Pregunta reconocible: ${mode} ${main}`);
     const counter=await page.locator('#quiz .cnt').innerText();
