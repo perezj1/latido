@@ -9,21 +9,22 @@ import { buildQuestion } from '../src/game-rules.js';
 
 const words=JSON.parse(readFileSync(new URL('../src/data/palabras.json',import.meta.url))).palabras;
 
-test('Cada nivel añade 200 entradas estándar y 100 en dialecto, con equivalente y ejemplo',()=>{
- const seen=new Set(words.filter(w=>w.origen!=='serie19').map(w=>w.palabra.toLowerCase()));
- for(const level of LEVELS){
-  const entries=words.filter(w=>w.origen==='serie19'&&w.nivel===level);
-  assert.equal(entries.length,300);
-  assert.equal(entries.filter(w=>w.tema==='suizo').length,100);
-  for(const w of entries){
-   const key=w.palabra.toLowerCase();
-   assert.ok(!seen.has(key),key);
-   seen.add(key);
-   assert.ok(w.ejemplo.includes('*'+w.palabra+'*')&&w.ejemploEs&&w.es);
-   if(w.tema==='suizo')assert.ok(entries.some(t=>t.palabra===w.estandar&&t.es===w.es));
-  }
+const archive=JSON.parse(readFileSync(new URL('../content/expresiones-ocultas.json',import.meta.url)));
+test('El banco activo tiene una palabra por tarjeta y conserva niveles y variedades',()=>{
+ const ids=new Set(words.map(w=>w.id));
+ assert.equal(words.length,3089);
+ assert.equal(new Set(words.map(w=>w.palabra.toLowerCase())).size,words.length);
+ assert.equal(archive.length,1404);
+ for(const p of archive)assert.ok(!ids.has(p.id)&&/\s/.test(p.palabra));
+ for(const p of words){
+  assert.ok(p.tipo!=='e'&&!/\s/.test(p.palabra));
+  assert.doesNotMatch(p.ejemplo+p.ejemploEs,/[~#@%]/);
+  assert.ok(p.ejemploEs&&p.ejemplo);
  }
- assert.equal(words.find(w=>w.palabra==='Abgeklärtheit').es,'serenidad');
+ for(const level of LEVELS)for(const dialect of [true,false]){
+  const matches=w=>w.nivel===level&&(w.tema==='suizo')===dialect;
+  assert.equal(words.filter(w=>w.origen==='serie20'&&matches(w)).length,archive.filter(matches).length);
+ }
 });
 
 test('La guía de lectura usa grafía sencilla',()=>{
@@ -60,10 +61,21 @@ test('La esquina identifica dialecto, helvetismos y notas de alemán estándar',
 
 test('El significado y el ejemplo se mantienen en ambas variedades del alemán',()=>{
  for(const term of ['den Ertragsausfall ausgleichen','de Ertragsuusfall uusgliiche']){
-  const entry=words.find(p=>p.palabra===term);
+  const entry=archive.find(p=>p.palabra===term);
   assert.equal(entry.es,'compensar la pérdida de ingresos');
   assert.equal(entry.ejemploEs,'Podríamos compensar la pérdida de ingresos.');
  }
  assert.equal(words.find(p=>p.palabra==='Ertragsausfall').es,'pérdida de ingresos');
- assert.equal(words.find(p=>p.palabra==='den Pullover anziehen').ejemploEs,'Tenemos que ponernos el jersey.');
+ assert.equal(archive.find(p=>p.palabra==='den Pullover anziehen').ejemploEs,'Tenemos que ponernos el jersey.');
+});
+
+test('Las tarjetas dan contexto y mantienen el hueco de una sola palabra',()=>{
+ for(const p of words){
+  assert.doesNotMatch(p.ejemplo,/In der Debatte wird|Der Bericht geht auf|Der Text setzt sich mit|Die Stellungnahme befasst sich|Bei der Entscheidung berücksichtigen/);
+  assert.match(p.ejemplo,/\*[^*\s]+\*/);
+ }
+ const loss=words.find(p=>p.palabra==='Ertragsausfall');
+ assert.match(loss.ejemplo,/Hagel/);
+ assert.match(loss.ejemploEs,/granizada/);
+ assert.match(loss.ejemploEs,/pérdida de ingresos/);
 });

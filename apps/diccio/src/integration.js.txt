@@ -103,7 +103,7 @@ const operation=async(fn,target)=>{
 };
 persistence.configure({getState:()=>S,onChange:value=>{
  const before=JSON.stringify([S.seguir,S.propias,S.perfil.fondo,S.perfil.nivel,S.aj.trad,S.aj.color]),account=S.cuenta,base=BASE();S={...base,...value,perfil:{...base.perfil,...value.perfil},aj:{...base.aj,...value.aj},cuenta:account};
- S.propias.forEach(p=>POR[p.id]=p);aplicarTema();voces();if(before!==JSON.stringify([S.seguir,S.propias,S.perfil.fondo,S.perfil.nivel,S.aj.trad,S.aj.color]))temasCambio=true;
+ propiasActivas().forEach(p=>POR[p.id]=p);aplicarTema();voces();if(before!==JSON.stringify([S.seguir,S.propias,S.perfil.fondo,S.perfil.nivel,S.aj.trad,S.aj.color]))temasCambio=true;
  if(!Q&&!O){refrescar();document.querySelectorAll('#feed [data-a=marcar]').forEach(b=>{const on=S.listas[0].ids.includes(b.dataset.v);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);const label=b.querySelector('span');if(label)label.textContent=on?'Guardada':'Guardar'})}
 },onStatus:message=>{const node=$('#sync-status');if(node)node.textContent=message}});
 const accounts=createAccounts({onStatus:aviso,onSignedOut:()=>{sessionUser=null;S.cuenta=null;persistence.logout();capa.innerHTML='';welcome();history.replaceState(null,'','/');},onSession:async(session,client)=>{
@@ -247,7 +247,7 @@ document.addEventListener('keydown',event=>{
  if(event.key==='Tab'&&activeLayer){const nodes=[...activeLayer.querySelectorAll('button:not(:disabled),input:not(:disabled),a[href],[tabindex="0"]')].filter(n=>!n.closest('[inert]')&&n.getClientRects().length);const first=nodes[0],last=nodes.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}}
 });
 // No account or tokens from the design are trusted or persisted as a real session.
-cargar({});S.cuenta=null;S.propias.forEach(p=>{POR[p.id]=p});aplicarTema();
+cargar({});S.cuenta=null;propiasActivas().forEach(p=>{POR[p.id]=p});aplicarTema();
 document.querySelectorAll('#barra .ico').forEach(s=>{s.innerHTML=ic(s.dataset.i)});
 voces();if(TTS)try{speechSynthesis.onvoiceschanged=voces}catch{}
 route();pantallaCarga();

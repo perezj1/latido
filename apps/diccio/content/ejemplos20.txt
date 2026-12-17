@@ -1,0 +1,580 @@
+Name Vorname Nachname Adresse Telefonnummer E-Mail Nummer|Schreib @ bitte hier auf.|Escribe @ aquí, por favor.
+Land Stadt Dorf Ort|# liegt am Meer.|# está junto al mar.
+Sprache|Zu Hause sprechen wir eine andere Sprache.|En casa hablamos otro idioma.
+Strasse Platz Weg|Von hier sehe ich @ vor der Schule.|Desde aquí veo @ que hay delante del colegio.
+Tag Woche Monat Jahr|# geht schnell vorbei.|# pasa rápido.
+Stunde|Ich warte schon eine ~.|Ya llevo una ~ esperando.
+Abend|Am Abend lesen wir zusammen.|Por la tarde leemos juntos.
+Nacht|In der Nacht ist es hier still.|Por la noche aquí hay silencio.
+Montag-Sonntag|Am ~ habe ich frei.|# tengo libre.
+Mutter Vater Sohn Tochter Bruder Schwester Grossmutter Grossvater|Das ist mein^ ~ auf dem Foto.|En la foto aparece mi ~.
+Frau Mann Freund Freundin Nachbar Nachbarin Lehrer Schüler Ärztin Kollege Kollegin|# wohnt nebenan.|# vive al lado.
+Baby|Das Baby schläft im Bett.|El bebé duerme en la cama.
+Schule Büro Bahnhof Flughafen|Ich fahre jeden Morgen zu %.|Cada mañana voy a %.
+Haus|Unser Haus hat einen kleinen Garten.|Nuestra casa tiene un jardín pequeño.
+Zimmer Küche Bad Dusche Toilette|# ist im ersten Stock.|# está en la primera planta.
+Tür Fenster|Mach bitte @ zu, es ist kalt.|Cierra @, por favor, hace frío.
+Tisch Stuhl Bett Schrank Sofa Lampe|# steht am Fenster.|# está junto a la ventana.
+Garten Balkon Keller|Wir haben einen ~.|En casa tenemos ~.
+Treppe|Ich nehme die Treppe statt des Lifts.|Subo por la escalera en vez de usar el ascensor.
+Kühlschrank|Die Milch steht im Kühlschrank.|La leche está en el frigorífico.
+Apfel Banane Orange Birne|Ich esse @ in der Pause.|En el descanso me como @.
+Tomate Kartoffel Karotte Zwiebel|Für die Suppe schneide ich @ klein.|Para la sopa corto @ en trozos pequeños.
+Ei|Zum Frühstück koche ich ein Ei.|Para desayunar cuezo un huevo.
+Milch Saft|# steht im Kühlschrank.|# está en la nevera.
+Fleisch Fisch Reis Suppe Salat|Heute gibt es ~ zum Mittagessen.|Hoy hay ~ para comer.
+Wasser Kaffee Tee|Möchtest du noch etwas ~?|¿Quieres un poco más de ~?
+Zucker Salz|In der Küche fehlt ~.|Falta ~ en la cocina.
+Teller Glas Tasse Flasche|Stell bitte @ auf den Tisch.|Pon @ en la mesa, por favor.
+Laden Supermarkt Bäckerei Markt|# öffnet um acht Uhr.|# abre a las ocho.
+Preis|Der Preis steht auf dem Schild.|El precio está en el cartel.
+Geld|Ich habe kein Geld dabei.|No llevo dinero encima.
+Tasche|Der Schlüssel ist in der Tasche.|La llave está en el bolso.
+Kilo|Ein Kilo Äpfel kostet vier Franken.|Un kilo de manzanas cuesta cuatro francos.
+Hose Hemd Kleid Jacke Schuh Pullover|Kann ich @ anprobieren?|¿Puedo probarme @?
+Grösse|Welche Grösse tragen Sie?|¿Qué talla usa?
+Farbe|Gibt es das in einer anderen Farbe?|¿Lo hay en otro color?
+Bus Fahrrad|Mit % bin ich in zehn Minuten da.|Con % llego en diez minutos.
+Fahrkarte|Bitte zeigen Sie Ihre Fahrkarte.|Enséñeme el billete, por favor.
+Reise|Unsere Reise endet in Bern.|Nuestro viaje termina en Berna.
+Kopf Hand Fuss Auge Ohr Mund Zahn Bauch Rücken|Mir tut # weh.|Me duele #.
+Beruf|Was sind Sie von Beruf?|¿A qué se dedica?
+Computer Telefon|# funktioniert seit gestern nicht.|# no funciona desde ayer.
+Brief Buch|Ich lese @ im Zug.|Leo @ en el tren.
+Papier|Ich brauche Papier zum Schreiben.|Necesito papel para escribir.
+Foto|Darf ich ein Foto machen?|¿Puedo hacer una foto?
+Film|Der Film beginnt um acht.|La película empieza a las ocho.
+Musik|Beim Kochen höre ich Musik.|Escucho música mientras cocino.
+Sport|Nach der Arbeit mache ich Sport.|Hago deporte después del trabajo.
+Park Museum Restaurant|# liegt gleich hinter dem Bahnhof.|# está justo detrás de la estación.
+Antrag Kopie Original Dokument Pass Bestätigung Bescheinigung Anmeldung Abmeldung|Bringen Sie @ bitte zum Schalter.|Lleve @ a la ventanilla, por favor.
+Unterschrift|Auf dem Formular fehlt Ihre Unterschrift.|Falta su firma en el formulario.
+Behörde|Welche Behörde ist für meinen Pass zuständig?|¿Qué autoridad se encarga de mi pasaporte?
+Gebühr|Sie können die Gebühr mit Karte zahlen.|Puede pagar la tasa con tarjeta.
+Frist|Die Frist endet am Freitag.|El plazo termina el viernes.
+Umschlag|Ich stecke den Brief in den Umschlag.|Meto la carta en el sobre.
+Briefmarke|Auf dem Brief fehlt eine Briefmarke.|A la carta le falta un sello.
+Schalter|Am Schalter bekomme ich das Formular.|En la ventanilla me dan el formulario.
+Öffnungszeit|Die Öffnungszeit steht an der Tür.|El horario está en la puerta.
+Umzug|Beim Umzug helfen uns Freunde.|Unos amigos nos ayudan con la mudanza.
+Mietvertrag|Wir unterschreiben morgen den Mietvertrag.|Mañana firmamos el contrato de alquiler.
+Vermieterin Mieter Mieterin|# hat den Wohnungsschlüssel.|# tiene la llave del piso.
+Heizung Waschmaschine Geschirrspüler Backofen|# ist kaputt. Wir rufen den Hauswart.|# no funciona. Llamamos al conserje.
+Strom|Ohne Strom geht das Licht nicht.|Sin electricidad no se enciende la luz.
+Abfall|Bitte bring den Abfall nach draussen.|Saca la basura, por favor.
+Haushalt|Wir teilen uns die Arbeit im Haushalt.|Nos repartimos las tareas de casa.
+Teppich Steckdose|# ist unter dem Tisch.|# está debajo de la mesa.
+Kissen|Ich brauche @ fürs Bett.|Necesito @ para la cama.
+Vorhang|Der Vorhang hält das Licht ab.|La cortina tapa la luz.
+Garage|Unser Auto steht in der Garage.|Nuestro coche está en el garaje.
+Bewerbung Zeugnis|Bitte schicken Sie @ per E-Mail.|Envíe @ por correo electrónico, por favor.
+Pause Schicht Sitzung Ausbildung Untersuchung Prüfung Konzert Wanderung Ausstellung|# beginnt um zehn.|# empieza a las diez.
+Chef Chefin Kunde Kundin|# möchte mit Ihnen sprechen.|# quiere hablar con usted.
+Aufgabe|Für diese Aufgabe brauche ich Hilfe.|Necesito ayuda para esta tarea.
+Fehler|In der Rechnung ist ein Fehler.|Hay un error en la factura.
+Erfahrung|Haben Sie Erfahrung im Verkauf?|¿Tiene experiencia en ventas?
+Abteilung|In welcher Abteilung arbeiten Sie?|¿En qué departamento trabaja?
+Werkzeug|Zum Reparieren brauche ich Werkzeug.|Necesito herramientas para la reparación.
+Medikament Tablette Salbe Pflaster Verband|In der Apotheke bekomme ich @.|En la farmacia consigo @.
+Husten Erkältung Verletzung Unfall Allergie|Mit % bleibe ich heute zu Hause.|Hoy me quedo en casa por %.
+Blutdruck|Die Ärztin misst meinen Blutdruck.|La médica me toma la tensión.
+Blut|Die Ärztin nimmt mir Blut ab.|La médica me saca sangre.
+Knie Hals Schulter|Seit gestern tut mir # weh.|Desde ayer me duele #.
+Angebot Rabatt Ermässigung|# gilt nur heute.|# solo vale hoy.
+Wechselgeld Kreditkarte|An der Kasse bekomme ich @ zurück.|En la caja me devuelven @.
+Kassenbon|Für den Umtausch brauche ich den Kassenbon.|Necesito el recibo para cambiar el producto.
+Bankkonto|Mein Lohn kommt auf mein Bankkonto.|Me ingresan el sueldo en la cuenta bancaria.
+Geldautomat|Am Geldautomaten hole ich Geld.|Saco dinero del cajero automático.
+Überweisung|Für die Überweisung brauche ich die IBAN.|Necesito el IBAN para hacer la transferencia.
+Lieferung Paket Bestellung|# kommt morgen per Post.|# llega mañana por correo.
+Verpackung|Bitte öffnen Sie die Verpackung vorsichtig.|Abra el embalaje con cuidado.
+Garantie|Wie lange gilt die Garantie?|¿Cuánto dura la garantía?
+Fahrplan|Im Fahrplan steht die Abfahrtszeit.|El horario indica la hora de salida.
+Verbindung|Gibt es eine direkte Verbindung nach Basel?|¿Hay una conexión directa con Basilea?
+Anschluss|Der Zug hat Verspätung. Ich verpasse den Anschluss.|El tren lleva retraso. Voy a perder el enlace.
+Bahnsteig|Wir warten auf dem Bahnsteig.|Esperamos en el andén.
+Ankunft|# ist für acht Uhr geplant.|# está prevista para las ocho.
+Abonnement Führerausweis|Ich muss @ erneuern.|Tengo que renovar @.
+Kreuzung Ampel Tankstelle|An % biegen wir rechts ab.|En % giramos a la derecha.
+Stau|Wir stehen seit zehn Minuten im Stau.|Llevamos diez minutos en un atasco.
+Betreuung|Wir brauchen Betreuung für unser Kind.|Necesitamos que cuiden a nuestro hijo.
+Schulweg|Auf dem Schulweg treffe ich meine Freunde.|Veo a mis amigos de camino al colegio.
+Geburtstag|Morgen hat meine Tochter Geburtstag.|Mañana es el cumpleaños de mi hija.
+Einladung Geschenk|Danke für @!|¡Gracias por @!
+Hochzeit|Wir feiern die Hochzeit am See.|Celebramos la boda junto al lago.
+Mittagessen Abendessen|Zum ~ gibt es Fisch.|Hay pescado para #.
+Speisekarte|Kann ich bitte die Speisekarte sehen?|¿Puedo ver la carta, por favor?
+Beilage|Als Beilage nehme ich Reis.|De guarnición quiero arroz.
+Trinkgeld|Ich gebe zwei Franken Trinkgeld.|Dejo dos francos de propina.
+Zutat|Für den Kuchen fehlt noch eine Zutat.|Falta un ingrediente para el pastel.
+Portion|Eine Portion reicht für zwei.|Una ración es suficiente para dos.
+Geschmack|Der Käse hat einen starken Geschmack.|El queso tiene un sabor fuerte.
+Getränk|Ein Getränk ist im Preis enthalten.|El precio incluye una bebida.
+Eröffnung|Zur Eröffnung ist der Eintritt frei.|El día de la inauguración la entrada es gratis.
+Eintrittskarte|Zeigen Sie mir bitte Ihre Eintrittskarte.|Enséñeme su entrada, por favor.
+Verein|Ich spiele im Verein Fussball.|Juego al fútbol en un club.
+Spielplatz Schwimmbad Bibliothek|# ist neben der Schule.|# está junto al colegio.
+Bewilligung Niederlassung Einbürgerung Verlängerung Rückerstattung|Wo kann ich @ beantragen?|¿Dónde puedo solicitar @?
+Staatsangehörigkeit|Im Formular fehlt Ihre Staatsangehörigkeit.|Falta su nacionalidad en el formulario.
+Voraussetzung|Ein gültiger Pass ist Voraussetzung für die Reise.|Un pasaporte válido es un requisito para viajar.
+Nachweis Unterlage Vollmacht|Bitte reichen Sie @ bis Freitag ein.|Presente @ antes del viernes, por favor.
+Bescheid|Der Bescheid kommt per Post.|La notificación llega por correo.
+Ansprechpartner|Wer ist mein Ansprechpartner bei Fragen?|¿A quién puedo dirigirme si tengo preguntas?
+Zuständigkeit|Das fällt nicht in unsere Zuständigkeit.|Eso no es de nuestra competencia.
+Gemeindeverwaltung Zivilstandsamt|Ich melde die Änderung bei %.|Comunico el cambio a %.
+Einkommen Vermögen Abzug|In der Steuererklärung fehlt #.|En la declaración de impuestos falta #.
+Wohnungsbesichtigung Wohnungsübergabe Renovierung Reparatur|Wann findet # statt?|¿Cuándo se hará #?
+Übergabeprotokoll|Wir notieren den Kratzer im Übergabeprotokoll.|Anotamos el arañazo en el acta de entrega.
+Kündigungsfrist|Die Kündigungsfrist beträgt drei Monate.|El plazo de preaviso es de tres meses.
+Nachmieter|Wir suchen einen Nachmieter für Juli.|Buscamos un nuevo inquilino para julio.
+Hausordnung|In der Hausordnung stehen die Ruhezeiten.|Las normas de convivencia indican las horas de silencio.
+Mangel Schaden|Fotografiere @ vor dem Einzug.|Haz una foto de % antes de mudarte.
+Lärmbelästigung|Der Nachbar beschwert sich über die Lärmbelästigung.|El vecino se queja del ruido.
+Entsorgung|Was kostet die Entsorgung des Sofas?|¿Cuánto cuesta deshacerse del sofá?
+Sammelstelle|Ich bringe das Glas zur Sammelstelle.|Llevo el vidrio al punto de recogida.
+Sperrmüll|Das alte Sofa kommt zum Sperrmüll.|El sofá viejo va con los residuos voluminosos.
+Wärme Feuchtigkeit|Die Pflanzen brauchen ~.|Las plantas necesitan ~.
+Berufserfahrung Weiterbildung Qualifikation|Für diese Stelle zählt # besonders.|Para este puesto es muy importante #.
+Probezeit|Die Probezeit endet im Mai.|El periodo de prueba acaba en mayo.
+Arbeitszeit Ferienanspruch|Im Vertrag ist # genau geregelt.|El contrato especifica #.
+Teilzeit|Ich arbeite Teilzeit, nur am Vormittag.|Trabajo a tiempo parcial, solo por la mañana.
+Vollzeit|Seit Januar arbeite ich Vollzeit.|Desde enero trabajo a jornada completa.
+Überstunde|Gestern habe ich eine Überstunde gemacht.|Ayer hice una hora extra.
+Lohnabrechnung Arbeitszeugnis|Die Personalabteilung schickt mir @.|Recursos humanos me envía @.
+Arbeitslosigkeit|Nach langer Arbeitslosigkeit hat er wieder Arbeit.|Tras mucho tiempo en paro ha encontrado trabajo.
+Verantwortung|Wer übernimmt die Verantwortung für das Projekt?|¿Quién se hace responsable del proyecto?
+Zusammenarbeit Unterstützung|Danke für Ihre ~ bei diesem Projekt.|Gracias por su ~ en este proyecto.
+Vertretung|Ich suche eine Vertretung für die Ferien.|Busco a alguien que me sustituya en vacaciones.
+Auftrag|Die Firma hat den Auftrag bekommen.|La empresa ha recibido el encargo.
+Rückmeldung|Ich warte auf eine Rückmeldung zur Bewerbung.|Espero una respuesta a mi solicitud de empleo.
+Beförderung|Seit der Beförderung leitet sie das Team.|Desde el ascenso dirige el equipo.
+Praktikum|Im Sommer mache ich ein Praktikum.|En verano hago prácticas.
+Krankenversicherung|Meine Krankenversicherung bezahlt die Behandlung.|Mi seguro médico paga el tratamiento.
+Versicherungskarte|Bitte zeigen Sie Ihre Versicherungskarte.|Enséñeme la tarjeta del seguro, por favor.
+Behandlung Impfung|Wie lange dauert #?|¿Cuánto dura #?
+Vorsorge|Ich gehe jedes Jahr zur Vorsorge.|Cada año voy a una revisión preventiva.
+Nebenwirkung|Müdigkeit ist eine mögliche Nebenwirkung.|El cansancio es un posible efecto secundario.
+Dosierung|Die Dosierung steht auf der Packung.|La dosis figura en el envase.
+Beschwerde|Ich habe eine Beschwerde über den Service.|Tengo una queja sobre el servicio.
+Genesung|Nach der Operation braucht die Genesung Zeit.|Recuperarse de la operación lleva tiempo.
+Notaufnahme|Nach dem Unfall kam er in die Notaufnahme.|Tras el accidente lo llevaron a urgencias.
+Facharzt|Der Hausarzt überweist mich an einen Facharzt.|Mi médico de cabecera me envía a un especialista.
+Sprechstunde|Die Sprechstunde beginnt um neun.|La consulta empieza a las nueve.
+Entzündung Wunde|Die Ärztin untersucht @ am Bein.|La médica examina @ en la pierna.
+Kreislauf Atmung|Die Ärztin kontrolliert @ nach dem Lauf.|La médica revisa @ después de la carrera.
+Ernährung|Meine Ernährung besteht vor allem aus Gemüse.|Mi alimentación se basa sobre todo en verduras.
+Erziehung|Bei der Erziehung teilen wir uns die Aufgaben.|Nos repartimos las tareas de crianza.
+Elternzeit|Nach der Geburt nehme ich Elternzeit.|Después del nacimiento pediré el permiso parental.
+Schwangerschaft|Während der Schwangerschaft war ich oft müde.|Durante el embarazo tenía mucho sueño.
+Geburt|Die Geburt unserer Tochter war im Mai.|Nuestra hija nació en mayo.
+Partnerschaft Freundschaft Nachbarschaft|Vertrauen ist wichtig für @.|La confianza es importante para @.
+Scheidung|Nach der Scheidung wohnt er allein.|Después del divorcio vive solo.
+Verwandtschaft|An Weihnachten besucht uns die ganze Verwandtschaft.|En Navidad nos visita toda la familia.
+Missverständnis|Es war ein Missverständnis. Ich meinte Dienstag.|Ha sido un malentendido. Me refería al martes.
+Rücksicht|Bitte nehmen Sie Rücksicht auf die Nachbarn.|Tenga en cuenta a los vecinos, por favor.
+Vereinbarung|Wir halten uns an die Vereinbarung.|Cumplimos lo acordado.
+Gewohnheit|Aus Gewohnheit stehe ich früh auf.|Madrugo por costumbre.
+Vertrauen|Sie hat mein Vertrauen gewonnen.|Se ha ganado mi confianza.
+Reklamation Umtausch Rückgabe|Für @ brauche ich den Kaufbeleg.|Para @ necesito el recibo.
+Ratenzahlung|Ist bei diesem Kauf eine Ratenzahlung möglich?|¿Se puede pagar esta compra a plazos?
+Mahnung|Die Rechnung ist noch offen. Heute kam eine Mahnung.|La factura sigue pendiente. Hoy llegó un aviso de pago.
+Budget|Die Reise passt in unser Budget.|El viaje entra en nuestro presupuesto.
+Ausgabe Einnahme|Ich trage @ ins Haushaltsbuch ein.|Anoto @ en las cuentas de casa.
+Ersparnis|Der Wechsel bringt eine Ersparnis von 50 Franken.|Con el cambio ahorramos 50 francos.
+Zins|Wie hoch ist der Zins auf dem Sparkonto?|¿Qué interés da la cuenta de ahorro?
+Umleitung|Die Strasse ist gesperrt. Wir folgen der Umleitung.|La calle está cortada. Seguimos el desvío.
+Baustelle|Der Bus hält vor der Baustelle.|El autobús para delante de la obra.
+Fahrbahn|Schnee bedeckt die Fahrbahn.|La nieve cubre la calzada.
+Geschwindigkeit|Bitte reduzieren Sie die Geschwindigkeit.|Reduzca la velocidad, por favor.
+Verkehrsregel|Welche Verkehrsregel gilt an dieser Kreuzung?|¿Qué norma de tráfico se aplica en este cruce?
+Fussgänger|Der Fussgänger überquert die Strasse.|El peatón cruza la calle.
+Veloweg|Der Veloweg führt am See entlang.|El carril bici bordea el lago.
+Zebrastreifen|Am Zebrastreifen bleibt das Auto stehen.|El coche se detiene en el paso de peatones.
+Gepäck|Mein Gepäck ist noch im Zug.|Mi equipaje sigue en el tren.
+Sitzplatzreservierung|Brauche ich eine Sitzplatzreservierung?|¿Tengo que reservar asiento?
+Entscheidung|Die Entscheidung fällt morgen.|Mañana se toma la decisión.
+Meinung|Was ist deine Meinung zu dem Plan?|¿Qué opinas del plan?
+Hoffnung|Ich habe noch Hoffnung auf eine Zusage.|Aún tengo la esperanza de que me acepten.
+Sorge|Das Wetter macht mir Sorge.|Me preocupa el tiempo.
+Enttäuschung Überraschung|Das Ergebnis war eine grosse ~.|El resultado fue una gran ~.
+Geduld Mut|Für den ersten Schritt braucht man ~.|Para dar el primer paso hace falta ~.
+Ziel|Mein Ziel ist die B1-Prüfung.|Mi objetivo es el examen de B1.
+Erfolg|Das Konzert war ein voller Erfolg.|El concierto fue todo un éxito.
+Gewitter Glätte|Bei % fahren wir langsam.|Con % conducimos despacio.
+Wettervorhersage|Die Wettervorhersage meldet Regen.|El pronóstico anuncia lluvia.
+Veranstaltung Besichtigung|Für @ musst du dich anmelden.|Tienes que inscribirte para @.
+Mitgliedschaft Teilnahme|Was kostet # im Verein?|¿Cuánto cuesta # en el club?
+Mitgliedsbeitrag|Wir zahlen den Mitgliedsbeitrag jährlich.|Pagamos la cuota de socio cada año.
+Ausrüstung Unterkunft|Ist # im Preis enthalten?|¿El precio incluye @?
+Erholung|Nach der Wanderung brauche ich Erholung.|Después de la caminata necesito descansar.
+Anleitung|In der Anleitung steht, wie das Gerät funktioniert.|Las instrucciones explican cómo funciona el aparato.
+Gültigkeit|Prüfe die Gültigkeit deines Passes.|Comprueba si tu pasaporte sigue siendo válido.
+Hinweis Empfehlung|Danke für @ zum Kurs.|Gracias por @ sobre el curso.
+Verfügung Entscheid Bescheid|# kommt per Einschreiben.|# llega por correo certificado.
+Einsprache Widerspruch|Wie viel Zeit habe ich für @?|¿Cuánto tiempo tengo para presentar @?
+Rechtsanspruch|Habe ich einen Rechtsanspruch auf diese Leistung?|¿Tengo derecho a exigir esta prestación?
+Rechtsgrundlage Verordnung Richtlinie Vorschrift Auflage Ausnahme|Gilt # auch für kleine Betriebe?|¿Se aplica # también a pequeñas empresas?
+Genehmigung Begründung Stellungnahme Berichtigung Einwilligung|Wir brauchen @ schriftlich.|Necesitamos @ por escrito.
+Beschwerdefrist|Die Beschwerdefrist läuft morgen ab.|El plazo para recurrir vence mañana.
+Datenschutzerklärung|Lies die Datenschutzerklärung vor der Anmeldung.|Lee la política de privacidad antes de registrarte.
+Vertraulichkeit|Die Ärztin garantiert Vertraulichkeit.|La médica garantiza la confidencialidad.
+Identitätsprüfung|Für die Identitätsprüfung genügt der Pass.|Para comprobar tu identidad basta el pasaporte.
+Anforderung|Welche Anforderung erfüllt mein Antrag nicht?|¿Qué requisito le falta a mi solicitud?
+Zielvereinbarung Leistungsbeurteilung Lohnverhandlung|Morgen treffe ich meine Chefin für @.|Mañana me reúno con mi jefa para @.
+Lohngleichheit Gleichstellung Chancengleichheit Integration Teilhabe Selbstbestimmung|Der Verein setzt sich für ~ ein.|La asociación defiende @.
+Arbeitsbelastung|Seit zwei Kollegen fehlen, steigt die Arbeitsbelastung.|Desde que faltan dos compañeros ha aumentado la carga de trabajo.
+Entlastung|Die neue Kollegin bringt uns Entlastung.|La nueva compañera nos quita trabajo.
+Einarbeitung|Die Einarbeitung dauert zwei Wochen.|La formación inicial dura dos semanas.
+Betriebsvereinbarung Gesamtarbeitsvertrag|# regelt die Arbeitszeiten.|# establece los horarios laborales.
+Sozialleistung|Wo beantrage ich diese Sozialleistung?|¿Dónde solicito esta prestación social?
+Altersvorsorge Pensionskasse|Wir zahlen jeden Monat Geld für @ ein.|Cada mes aportamos dinero para @.
+Erwerbstätigkeit Selbstständigkeit|Wann haben Sie mit % begonnen?|¿Cuándo empezó con %?
+Personalentwicklung|Die Firma investiert in die Personalentwicklung.|La empresa invierte en la formación de su personal.
+Führungskraft|Eine Führungskraft muss gut zuhören können.|Quien dirige un equipo debe saber escuchar.
+Fachkompetenz Ausdauer Selbstvertrauen Belastbarkeit Entschlossenheit Gelassenheit|Für diesen Beruf braucht man ~.|Para esta profesión hace falta ~.
+Verhandlung|Nach der Verhandlung unterschreiben wir den Vertrag.|Después de la negociación firmamos el contrato.
+Mietzinsanpassung Referenzzinssatz Mängelanzeige Betriebskosten Abrechnung|Die Mieter haben Fragen zu %.|Los inquilinos tienen dudas sobre %.
+Instandhaltung Instandsetzung Sanierung Wärmedämmung|Wer bezahlt @ des Hauses?|¿Quién paga @ de la casa?
+Energieeffizienz|Neue Fenster verbessern die Energieeffizienz.|Las ventanas nuevas mejoran la eficiencia energética.
+Schlichtungsbehörde|Bei Streit um die Miete hilft die Schlichtungsbehörde.|La oficina de conciliación ayuda si hay problemas con el alquiler.
+Nachbarschaftsrecht|Was sagt das Nachbarschaftsrecht zu hohen Hecken?|¿Qué dice la ley sobre los setos altos entre vecinos?
+Eigentumswohnung|Wir suchen eine Eigentumswohnung in Bern.|Buscamos un piso para comprar en Berna.
+Hypothek Kaufvertrag|Vor dem Hauskauf prüfen wir @.|Antes de comprar la casa revisamos @.
+Grundversicherung Zusatzversicherung|Bezahlt # diese Behandlung?|¿Cubre # este tratamiento?
+Selbstbehalt Kostenbeteiligung|Wie hoch ist # bei dieser Behandlung?|¿A cuánto asciende # en este tratamiento?
+Leistungspflicht Kostengutsprache|Vor der Operation klären wir @ mit der Versicherung.|Antes de la operación aclaramos @ con la aseguradora.
+Arbeitsunfähigkeit|Die Ärztin bestätigt meine Arbeitsunfähigkeit.|La médica confirma que no puedo trabajar.
+Krankschreibung|Ich schicke die Krankschreibung an meinen Arbeitgeber.|Envío la baja médica a mi empresa.
+Rehabilitation Nachsorge Therapie|Nach der Operation beginnt #.|Después de la operación empieza #.
+Diagnose|Nach der Untersuchung steht die Diagnose fest.|Tras la revisión ya se conoce el diagnóstico.
+Überlastung|Wegen Überlastung kann sie nicht mehr arbeiten.|No puede seguir trabajando por la sobrecarga.
+Versorgung|Die Gemeinde investiert in @ älterer Menschen.|El municipio invierte en @ de las personas mayores.
+Widerrufsrecht Gewährleistung Haftung|Was sagt der Vertrag über @?|¿Qué dice el contrato sobre @?
+Zahlungsbedingung Zahlungsfrist|# steht auf der Rechnung.|# aparece en la factura.
+Forderung|Ich habe schon bezahlt und bestreite die Forderung.|Ya he pagado y rechazo la cantidad reclamada.
+Verschuldung|Hohe Zinsen verstärken die Verschuldung.|Los intereses altos aumentan las deudas.
+Bonität|Vor dem Kredit prüft die Bank meine Bonität.|Antes de darme el préstamo, el banco comprueba si puedo pagar.
+Kaufkraft|Steigende Preise senken unsere Kaufkraft.|Si suben los precios, podemos comprar menos.
+Inflation|Wegen der Inflation wird das Brot teurer.|Por la inflación sube el precio del pan.
+Wechselkurs|Vor der Reise prüfe ich den Wechselkurs.|Antes de viajar consulto el tipo de cambio.
+Verbrauch|Auf der Stromrechnung sehe ich den Verbrauch.|En la factura de la luz veo el consumo.
+Nachhaltigkeit|Beim Einkauf achten wir auf Nachhaltigkeit.|Al comprar tenemos en cuenta la sostenibilidad.
+Lieferkette|Der Streik unterbricht die Lieferkette.|La huelga interrumpe la cadena de suministro.
+Ressource|Wasser ist eine wertvolle Ressource.|El agua es un recurso valioso.
+Vereinbarkeit|Flexible Arbeitszeiten erleichtern die Vereinbarkeit von Beruf und Familie.|Los horarios flexibles ayudan a combinar trabajo y familia.
+Benachteiligung|Gleiche Regeln sollen Benachteiligung verhindern.|Las mismas reglas para todos ayudan a evitar el trato desigual.
+Förderung Mehrsprachigkeit|In der Schule spielt # eine wichtige Rolle.|# es importante en la escuela.
+Zugehörigkeit|Der Verein gibt mir ein Gefühl der Zugehörigkeit.|El club me hace sentir parte del grupo.
+Betreuungsmöglichkeit|Wir suchen eine Betreuungsmöglichkeit für unser Kind.|Buscamos a alguien que cuide a nuestro hijo.
+Unterhaltspflicht Sorgerecht|Nach der Trennung klären die Eltern @.|Después de separarse los padres aclaran @.
+Lebensgemeinschaft|Die beiden leben in einer festen Lebensgemeinschaft.|Los dos viven juntos como pareja estable.
+Auseinandersetzung|Es gab eine Auseinandersetzung um das Geld.|Hubo una discusión por el dinero.
+Kompromiss|Nach langem Streit fanden wir einen Kompromiss.|Tras discutir mucho llegamos a un acuerdo.
+Wahrnehmung Einschätzung Haltung Einstellung Meinung|Seit dem Gespräch hat sich meine ~ geändert.|Desde la conversación cambió mi ~.
+Erwartung|Meine Erwartung war ein besseres Ergebnis.|Esperaba un resultado mejor.
+Überzeugung|Sie hilft aus Überzeugung.|Ayuda por convicción.
+Bereitschaft|Danke für Ihre Bereitschaft zu helfen.|Gracias por su disposición a ayudar.
+Anstrengung|Der Aufstieg kostet viel Anstrengung.|La subida exige mucho esfuerzo.
+Wertschätzung|Ein ehrliches Danke zeigt Wertschätzung.|Un agradecimiento sincero muestra aprecio.
+Unsicherheit|Der unklare Vertrag sorgt für Unsicherheit.|La falta de claridad del contrato genera inseguridad.
+Klimawandel Erderwärmung Dürre Hitzewelle|# verändert das Leben in den Bergen.|# cambia la vida en las montañas.
+Überschwemmung|Nach der Überschwemmung ist der Keller voller Wasser.|Tras la inundación el sótano está lleno de agua.
+Luftverschmutzung|Weniger Autos bedeuten weniger Luftverschmutzung.|Menos coches significan menos contaminación del aire.
+Witterung|Je nach Witterung bleibt die Strasse gesperrt.|Según el tiempo, la carretera seguirá cerrada.
+Niederschlag|Im Juli gab es kaum Niederschlag.|En julio apenas llovió.
+Lawinengefahr|Wegen Lawinengefahr ist der Weg gesperrt.|El camino está cerrado por peligro de avalanchas.
+Entwicklung Veränderung Verbesserung Verschlechterung|Auf der Grafik sieht man @ seit Januar.|La gráfica muestra @ desde enero.
+Erkenntnis|Die wichtigste Erkenntnis war, dass Schlaf beim Lernen hilft.|Lo más importante que aprendimos es que dormir ayuda a aprender.
+Aussage Behauptung Vermutung|Neue Zahlen bestätigen @.|Los nuevos datos confirman @.
+Argument|Der Preis ist ein gutes Argument für den Zug.|El precio es una buena razón para elegir el tren.
+Tatsache|Das ist eine Tatsache, keine Meinung.|Es un hecho, no una opinión.
+Ursache Folge|Die Polizei untersucht @ des Unfalls.|La policía investiga @ del accidente.
+Wirkung|Die Wirkung des Medikaments lässt nach.|El efecto del medicamento disminuye.
+Bedingung|Ich komme unter einer Bedingung mit.|Voy con una condición.
+Einfluss|Der Lärm hat Einfluss auf unseren Schlaf.|El ruido influye en nuestro sueño.
+Umstand|Diesen Umstand kannte ich nicht.|No conocía esa circunstancia.
+Standpunkt|Bitte erklären Sie Ihren Standpunkt.|Explique su punto de vista, por favor.
+Perspektive|Aus ihrer Perspektive sieht das Problem anders aus.|Desde su punto de vista el problema se ve de otra manera.
+Bewertung|Die Bewertung hilft uns bei der Auswahl.|La valoración nos ayuda a elegir.
+Bewältigung|Sport hilft mir bei der Bewältigung von Stress.|El deporte me ayuda a superar el estrés.
+Gelegenheit|Heute habe ich Gelegenheit, Deutsch zu sprechen.|Hoy tengo la oportunidad de hablar alemán.
+Herausforderung|Die erste Woche war eine Herausforderung.|La primera semana fue un reto.
+Massnahme|Diese Massnahme soll Unfälle verhindern.|Esta medida busca evitar accidentes.
+Umsetzung|Die Umsetzung des Plans kostet Zeit.|Poner el plan en práctica lleva tiempo.
+Anerkennung|Sie verdient Anerkennung für ihre Arbeit.|Merece reconocimiento por su trabajo.
+Ablehnung Zustimmung|Der Vorschlag stiess auf ~.|La propuesta recibió ~.
+Beteiligung|Die Beteiligung an der Wahl war hoch.|La participación en las elecciones fue alta.
+Auffassung|Wir sind unterschiedlicher Auffassung.|Tenemos opiniones distintas.
+Abhängigkeit|Solarstrom verringert die Abhängigkeit von Gas.|La energía solar reduce la dependencia del gas.
+Rechtssicherheit Rechtsstaatlichkeit|Klare Gesetze stärken @.|Las leyes claras refuerzan @.
+Verhältnismässigkeit Rechtmässigkeit|Das Gericht prüft @ der Strafe.|El tribunal comprueba @ de la pena.
+Ermessensentscheidung|Die Höhe des Zuschusses ist eine Ermessensentscheidung.|La autoridad puede decidir la cuantía de la ayuda.
+Ermessensspielraum|Bei der Frist hat das Amt kaum Ermessensspielraum.|La oficina tiene poco margen para decidir el plazo.
+Anfechtung Anhörung Akteneinsicht|Für @ bleibt nur eine Woche.|Solo queda una semana para @.
+Beweislage Haftungsfrage|Nach dem Unfall klärt die Polizei @.|Tras el accidente la policía aclara @.
+Beweislast|Wer trägt in diesem Fall die Beweislast?|¿Quién tiene que aportar pruebas en este caso?
+Rechtsfolge|Welche Rechtsfolge hat ein Vertragsbruch?|¿Qué consecuencia legal tiene incumplir un contrato?
+Verjährung|Der Anwalt warnt vor der Verjährung des Anspruchs.|El abogado avisa de que el derecho está a punto de vencer.
+Verfahrensgarantie|Das Recht auf Anhörung ist eine Verfahrensgarantie.|El derecho a ser escuchado es una garantía del proceso.
+Rechtsmittelbelehrung|Die Frist steht in der Rechtsmittelbelehrung.|El plazo aparece en las instrucciones para recurrir.
+Geltungsbereich Auslegung|Die Parteien streiten über @ des Vertrags.|Las partes discuten sobre @ del contrato.
+Zuwiderhandlung|Bei Zuwiderhandlung droht eine Busse.|Incumplir la norma puede suponer una multa.
+Wertschöpfung Wettbewerbsfähigkeit|Die neue Fabrik steigert @ in der Region.|La nueva fábrica aumenta @ en la región.
+Unternehmensführung|Die Unternehmensführung entscheidet über den Standort.|La dirección de la empresa decide dónde instalarse.
+Führungsverantwortung Entscheidungsbefugnis Weisungsbefugnis|In der neuen Stelle hat sie mehr ~.|En su nuevo puesto tiene más ~.
+Personalfluktuation Fachkräftemangel|# erschwert die Planung im Spital.|# dificulta la planificación en el hospital.
+Vergütungsmodell Leistungserwartung Zielvorgabe|Im Bewerbungsgespräch klären wir @.|En la entrevista de trabajo aclaramos @.
+Interessenkollision|Wegen einer Interessenkollision stimmt sie nicht mit ab.|No vota por un conflicto de intereses.
+Wirtschaftlichkeit Rentabilität Tragfähigkeit|Vor dem Bau prüfen wir @ des Projekts.|Antes de construir evaluamos @ del proyecto.
+Rechenschaft|Der Vorstand muss über die Ausgaben Rechenschaft ablegen.|La directiva tiene que rendir cuentas de los gastos.
+Sorgfaltspflicht|Wer Kundendaten offen liegen lässt, verletzt seine Sorgfaltspflicht.|Dejar datos de clientes a la vista incumple el deber de cuidado.
+Wissensvermittlung Handlungskompetenz|Im Kurs steht # im Mittelpunkt.|El curso se centra en @.
+Arbeitsmarktintegration Chancengerechtigkeit Bildungsgerechtigkeit|Kostenlose Sprachkurse fördern @.|Los cursos de idiomas gratuitos favorecen @.
+Bildungsbenachteiligung|Kostenlose Nachhilfe soll Bildungsbenachteiligung abbauen.|Las clases de apoyo gratuitas buscan reducir las desventajas educativas.
+Erwerbsbiografie|Ihre Erwerbsbiografie zeigt mehrere Berufswechsel.|Su trayectoria laboral muestra varios cambios de profesión.
+Betreuungsverantwortung Mehrfachbelastung|Mit % arbeitet sie in Teilzeit.|Trabaja a tiempo parcial por %.
+Selbstwirksamkeit Resilienz Eigenverantwortung Zusammengehörigkeitsgefühl|Gemeinsame Projekte stärken @.|Los proyectos en grupo refuerzan @.
+Fürsorge|Das Kind braucht liebevolle Fürsorge.|El niño necesita cariño y cuidados.
+Bevormundung|Was als Hilfe gemeint war, empfand sie als ~.|Lo que pretendía ser una ayuda le pareció ~.
+Entmündigung|Sie empfand das Verbot als Entmündigung.|Sintió que la prohibición le quitaba autonomía.
+Lebensgestaltung|Die Rente verändert meine Lebensgestaltung.|La jubilación cambia mi forma de vida.
+Wertvorstellung|Diese Wertvorstellung teile ich nicht.|No comparto ese valor.
+Partizipation Mitwirkung Mitbestimmung|Der Schülerrat ermöglicht ~ im Schulalltag.|El consejo de alumnos permite @ en la vida escolar.
+Vernehmlassung|In der Vernehmlassung können Verbände ihre Meinung äussern.|Las asociaciones pueden opinar en la consulta pública.
+Volksinitiative Referendum|Sie sammeln Unterschriften für @.|Recogen firmas para @.
+Stimmberechtigung|Vor der Wahl wird die Stimmberechtigung geprüft.|Antes de la elección se comprueba el derecho a votar.
+Abstimmungsvorlage|Die Abstimmungsvorlage betrifft den öffentlichen Verkehr.|La propuesta que se vota afecta al transporte público.
+Gewaltenteilung|Die Gewaltenteilung begrenzt die Macht der Regierung.|La separación de poderes limita el poder del Gobierno.
+Verfassung|Die Verfassung schützt die Meinungsfreiheit.|La Constitución protege la libertad de expresión.
+Föderalismus Subsidiarität|Bei % spielen die Gemeinden eine wichtige Rolle.|En % los municipios tienen un papel importante.
+Verhältnisse|Die Familie lebt in einfachen Verhältnissen.|La familia vive en condiciones modestas.
+Trägerschaft|Wer übernimmt die Trägerschaft des Kindergartens?|¿Qué entidad se hará cargo de la guardería?
+Zivilgesellschaft|Die Zivilgesellschaft organisiert Hilfe für die Betroffenen.|La sociedad civil organiza ayuda para los afectados.
+Ambivalenz Zwiespältigkeit|Ich spüre ~: Ich will gehen und doch bleiben.|Tengo sentimientos encontrados. Quiero irme y a la vez quedarme.
+Empathie Unvoreingenommenheit Besonnenheit Beharrlichkeit Nachsicht Aufrichtigkeit|Im Umgang mit Kindern braucht man ~.|Al tratar con niños hace falta ~.
+Befangenheit|Die Richterin tritt wegen Befangenheit zurück.|La jueza se retira del caso por falta de imparcialidad.
+Selbstreflexion|Ein Tagebuch hilft mir bei der Selbstreflexion.|Un diario me ayuda a reflexionar sobre mí.
+Selbstwahrnehmung|Das Gespräch hat meine Selbstwahrnehmung verändert.|La conversación cambió la imagen que tengo de mí.
+Verunsicherung Ernüchterung Verbitterung Genugtuung|Die Entscheidung löste bei ihr ~ aus.|La decisión le causó ~.
+Kränkung|Er empfand die Kritik als persönliche Kränkung.|Se tomó la crítica como una ofensa personal.
+Geborgenheit|Bei meiner Familie spüre ich Geborgenheit.|Con mi familia me siento a salvo.
+Entfremdung|Jahre ohne Kontakt führten zur Entfremdung.|Tras años sin contacto se fueron distanciando.
+Verbindlichkeit|Der Anwalt prüft die Verbindlichkeit der Zusage.|El abogado comprueba si la promesa es obligatoria.
+Wechselwirkung Wechselbeziehung Zusammenhang|Die Studie untersucht @ zwischen Schlaf und Stress.|El estudio analiza @ entre el sueño y el estrés.
+Kausalität|Ein Zusammenhang allein beweist keine Kausalität.|Que dos hechos coincidan no demuestra que uno cause el otro.
+Sachzusammenhang|Ohne den Sachzusammenhang ist der Satz unklar.|Sin el contexto no se entiende la frase.
+Diskrepanz Übereinstimmung|Beim Vergleich der Zahlen fällt # auf.|Al comparar las cifras se nota #.
+Abwägung|Nach Abwägung der Risiken sagen wir die Reise ab.|Tras valorar los riesgos cancelamos el viaje.
+Differenzierung|Hier ist eine Differenzierung zwischen Ursache und Wirkung nötig.|Aquí hay que distinguir entre causa y efecto.
+Verallgemeinerung|Ein einziger Fall rechtfertigt keine Verallgemeinerung.|Un solo caso no justifica una generalización.
+Schlussfolgerung|Welche Schlussfolgerung ziehst du aus den Zahlen?|¿Qué conclusión sacas de las cifras?
+Herangehensweise Vorgehensweise Blickwinkel|Das Team ändert @ nach dem ersten Versuch.|El equipo cambia @ tras el primer intento.
+Tragweite Auswirkung|Erst jetzt verstehen wir @ dieser Entscheidung.|Ahora entendemos @ de esta decisión.
+Prämisse Annahme|Unsere Rechnung beruht auf einer falschen ~.|Nuestro cálculo parte de una ~ equivocada.
+Plausibilität Aussagekraft|Wir prüfen @ der Umfrageergebnisse.|Comprobamos @ de los resultados de la encuesta.
+Gesundheitskompetenz Versorgungsqualität|Das Spital will @ verbessern.|El hospital quiere mejorar @.
+Patientenverfügung|In meiner Patientenverfügung steht, welche Behandlung ich wünsche.|Mis instrucciones médicas indican qué tratamiento quiero.
+Urteilsfähigkeit Einwilligungsfähigkeit|Vor dem Eingriff prüft die Ärztin @ des Patienten.|Antes de la intervención la médica evalúa @ del paciente.
+Schweigepflicht|Auch nach der Behandlung gilt die Schweigepflicht.|El secreto profesional sigue vigente después del tratamiento.
+Verhältnismässigkeitsprüfung|Die Massnahme scheiterte an der Verhältnismässigkeitsprüfung.|La medida no superó la evaluación de proporcionalidad.
+Beeinträchtigung|Die Verletzung führte zu einer Beeinträchtigung beim Gehen.|La lesión le dificulta caminar.
+Raumplanung Verdichtung Zersiedelung Wohnraumknappheit Gentrifizierung|# verändert unser Quartier.|# cambia nuestro barrio.
+Bestandserhaltung Nutzungsänderung Erschliessung|Die Gemeinde finanziert @ des Geländes.|El municipio financia @ del terreno.
+Zweckentfremdung|Die Schule untersagt die Zweckentfremdung der Räume.|La escuela prohíbe usar las aulas para otros fines.
+Stockwerkeigentum|Wir kaufen die Wohnung im Stockwerkeigentum.|Compramos el piso en régimen de propiedad horizontal.
+Klimaanpassung Ressourcenschonung Kreislaufwirtschaft Energiewende Emissionsminderung|Die Stadt fördert @ mit neuen Projekten.|La ciudad impulsa @ con nuevos proyectos.
+Umweltverträglichkeit Folgenabschätzung|Vor dem Bau prüfen wir @ des Projekts.|Antes de la obra revisamos @ del proyecto.
+Biodiversität Artenvielfalt|Die neue Wiese fördert @ im Park.|El nuevo prado favorece @ en el parque.
+Versorgungssicherheit|Stromspeicher erhöhen die Versorgungssicherheit.|Las baterías mejoran la seguridad del suministro eléctrico.
+Kulturvermittlung|Führungen sind Teil der Kulturvermittlung im Museum.|Las visitas guiadas forman parte de la difusión cultural del museo.
+Rezeption Urheberschaft Inszenierung|Die Kritik diskutiert @ des Stücks.|La crítica analiza @ de la obra.
+Schaffensphase|Das Bild stammt aus seiner letzten Schaffensphase.|El cuadro es de su última etapa creativa.
+Gestaltungsmittel|Die Regisseurin nutzt Licht als Gestaltungsmittel.|La directora usa la luz como recurso expresivo.
+Ausdrucksweise|Ihre Ausdrucksweise ist klar und direkt.|Su forma de expresarse es clara y directa.
+Widerspruchsfreiheit Stichhaltigkeit Schlüssigkeit Stringenz|Die Prüferin untersucht @ der Argumentation.|La evaluadora comprueba @ del razonamiento.
+Trennschärfe|Der Test hat wenig Trennschärfe: Fast alle erreichen dieselbe Punktzahl.|La prueba apenas distingue niveles. Casi todos sacan la misma nota.
+Begriffsschärfe Begriffsbestimmung Eindeutigkeit|Ohne ~ bleibt der Vertrag unklar.|Sin ~ el contrato resulta confuso.
+Bedeutungsnuance Konnotation|In der Übersetzung geht # verloren.|Al traducir se pierde #.
+Mehrdeutigkeit Doppeldeutigkeit Vieldeutigkeit|# des Titels ist beabsichtigt.|El autor buscaba @ del título.
+Implikation|Welche Implikation hat das Urteil für uns?|¿Qué implica la sentencia para nosotros?
+Vielschichtigkeit|Der Film zeigt die Vielschichtigkeit des Konflikts.|La película muestra la complejidad del conflicto.
+Deutungshoheit|Beide Parteien kämpfen um die Deutungshoheit.|Ambos partidos intentan imponer su interpretación.
+Lesart|Der Satz lässt eine andere Lesart zu.|La frase admite otra interpretación.
+Sinnhaftigkeit|Wir bezweifeln die Sinnhaftigkeit der Regel.|Dudamos de que la norma tenga sentido.
+Sinnwidrigkeit|Dieses Beispiel zeigt die Sinnwidrigkeit des Verbots.|Este ejemplo muestra lo absurda que es la prohibición.
+Sinnzusammenhang|Ein einzelnes Zitat kann den Sinnzusammenhang verzerren.|Una cita aislada puede distorsionar el contexto.
+Gedankenführung Argumentationsgang|Beim Lesen verliere ich @ aus dem Blick.|Al leer pierdo de vista @.
+Prägnanz|Ich schätze die Prägnanz ihrer Rede.|Aprecio que su discurso sea breve y claro.
+Weitschweifigkeit Redundanz|Die Redaktion kritisiert @ des Textes.|La redacción critica @ del texto.
+Kontingenz|Der Historiker betont die Kontingenz der Ereignisse.|El historiador destaca que las cosas pudieron ocurrir de otra manera.
+Unwägbarkeit|Das Wetter bleibt eine Unwägbarkeit bei der Planung.|El tiempo sigue siendo una incógnita al hacer planes.
+Unzulänglichkeit|Der Ausfall zeigt die Unzulänglichkeit des Systems.|El fallo muestra las limitaciones del sistema.
+Unvereinbarkeit|Der Richter stellt die Unvereinbarkeit der beiden Regeln fest.|El juez determina que las dos normas son incompatibles.
+Unverhältnismässigkeit|Das Gericht hebt die Strafe wegen Unverhältnismässigkeit auf.|El tribunal anula la pena por ser desproporcionada.
+Unabweisbarkeit Unumgänglichkeit|Die Zahlen belegen @ einer Reform.|Las cifras muestran que la reforma es necesaria.
+Zwangsläufigkeit|Sie bestreitet die Zwangsläufigkeit der Krise.|Ella niega que la crisis fuera inevitable.
+Folgerichtigkeit|Der letzte Schritt ergibt sich mit Folgerichtigkeit aus dem ersten.|El último paso se deduce del primero por lógica.
+Streitfrage|Wer zahlt, bleibt die Streitfrage.|Quién paga sigue siendo el tema de discusión.
+Gegenposition Gegendarstellung|Die Zeitung veröffentlicht @ am nächsten Tag.|El periódico publica @ al día siguiente.
+Gegeneinrede Einwand Vorbehalt|Der Anwalt formuliert @ schriftlich.|El abogado presenta @ por escrito.
+Obliegenheit|Die rechtzeitige Meldung ist eine vertragliche Obliegenheit.|El contrato exige avisar a tiempo.
+Rechtsvermutung|Neue Beweise widerlegen die Rechtsvermutung.|Las nuevas pruebas desmienten la presunción legal.
+Rechtswirkung|Ohne Unterschrift hat das Schreiben keine Rechtswirkung.|Sin firma el escrito no tiene efecto legal.
+Rechtskraft Bestandskraft|Nach Ablauf der Frist tritt # ein.|Cuando vence el plazo, la decisión queda firme.
+Rechtsfortbildung Rechtsvereinheitlichung|Das Urteil trägt zu % bei.|La sentencia contribuye a %.
+Normenkollision|Wenn zwei Regeln einander widersprechen, liegt eine Normenkollision vor.|Si dos normas se contradicen, hay un conflicto entre ellas.
+Normenhierarchie|In der Normenhierarchie steht die Verfassung ganz oben.|La Constitución ocupa el primer lugar en la jerarquía de las normas.
+Gesetzeslücke Rechtslücke|Das neue Gesetz schliesst @.|La nueva ley cubre @.
+Tatbestandsvoraussetzung Tatbestand|Das Gericht prüft, ob # erfüllt ist.|El tribunal comprueba si se cumple #.
+Erfüllungsanspruch|Nach der Zahlung besteht ein Erfüllungsanspruch.|Después de pagar se puede exigir que se cumpla el contrato.
+Vertrauensschutz|Sie beruft sich auf den Vertrauensschutz nach der Zusage des Amts.|Invoca la confianza legítima tras la promesa de la oficina.
+Güterabwägung Interessenabwägung|Das Gericht begründet @ im Urteil.|En la sentencia el tribunal explica @.
+Ermessensüberschreitung Ermessensunterschreitung Willkür Treuwidrigkeit|Die Beschwerde wirft dem Amt ~ vor.|La reclamación acusa a la oficina de actuar con ~.
+Willkürfreiheit|Klare Kriterien sichern die Willkürfreiheit der Auswahl.|Unos criterios claros evitan una selección arbitraria.
+Zumutbarkeit Billigkeit Rechtmässigkeit Nichtigkeit Anfechtbarkeit|Die Juristin prüft @ der Entscheidung.|La jurista estudia @ de la decisión.
+Redlichkeit Lauterkeit|Niemand zweifelt an seiner ~.|Nadie duda de su ~.
+Offenkundigkeit|Wegen seiner Offenkundigkeit blieb der Fehler unbestritten.|El error era tan evidente que nadie lo discutió.
+Unerschütterlichkeit Unbeirrbarkeit|Auch unter Druck zeigt sie ~.|Incluso bajo presión muestra ~.
+Unverbrüchlichkeit|Er vertraut auf die Unverbrüchlichkeit des Versprechens.|Confía en que la promesa se cumplirá pase lo que pase.
+Unbekümmertheit Unbefangenheit|Ich vermisse die ~ meiner Kindheit.|Echo de menos @ de mi infancia.
+Beflissenheit|Seine Beflissenheit wirkt übertrieben.|Parece que se esfuerza demasiado por agradar.
+Geflissentlichkeit|Mit auffälliger Geflissentlichkeit überging er die Frage.|Ignoró la pregunta de forma claramente intencionada.
+Befindlichkeit|Die Ärztin fragt nach meiner Befindlichkeit.|La médica me pregunta cómo me siento.
+Befremdung Betroffenheit|Die Nachricht löste ~ aus.|La noticia causó ~.
+Betulichkeit Borniertheit Kleinlichkeit Pedanterie Selbstgefälligkeit Selbstgerechtigkeit Anmassung Überheblichkeit Geringschätzung Herablassung Unnachgiebigkeit Unverblümtheit Unverfrorenheit|Seine Antwort klang für mich nach ~.|Su respuesta me sonó a ~.
+Nachdrücklichkeit|Sie bat mit Nachdrücklichkeit um Ruhe.|Pidió silencio con insistencia.
+Wehmut|Mit Wehmut sehe ich die alten Fotos an.|Miro las fotos antiguas con nostalgia.
+Schadenfreude|Als sein Rivale verlor, zeigte er Schadenfreude.|Se alegró de que perdiera su rival.
+Torschlusspanik|Aus Torschlusspanik unterschrieb er sofort.|Firmó enseguida por miedo a perder la oportunidad.
+Zerrissenheit|Seine Zerrissenheit zwischen Familie und Beruf belastet ihn.|Le pesa tener que elegir entre la familia y el trabajo.
+Durchsetzbarkeit Umsetzbarkeit Realisierbarkeit|Vor der Abstimmung prüfen wir @ des Plans.|Antes de votar evaluamos si el plan se puede llevar a cabo.
+Verwertbarkeit Übertragbarkeit Anschlussfähigkeit|Das Team prüft @ der Ergebnisse.|El equipo evalúa @ de los resultados.
+Pfadabhängigkeit|Die alte Technik bindet uns noch heute. Das nennt man Pfadabhängigkeit.|Seguimos atados a la tecnología que elegimos antes. Dependemos de esa decisión.
+Folgewirkung|Höhere Mieten waren eine Folgewirkung des Umbaus.|La subida del alquiler fue una consecuencia de la reforma.
+Rückkopplung|Die Rückkopplung im Mikrofon erzeugt einen Pfeifton.|El micrófono se acopla y produce un pitido.
+Verflechtung Entflechtung Verschränkung|# der beiden Firmen verändert den Markt.|# de las dos empresas cambia el mercado.
+Zielkonkurrenz Zielkonflikt|Zwischen Sparen und Wachstum entsteht ein^ ~.|Ahorrar y crecer son objetivos que entran en conflicto.
+Sachzwanglogik|Sie kritisiert die Sachzwanglogik und nennt Alternativen.|Critica la idea de que no hay otra opción y propone alternativas.
+Handlungsdruck|Durch die Krise steigt der Handlungsdruck.|La crisis aumenta la presión para actuar.
+Handlungsmaxime|Sicherheit vor Tempo ist unsere Handlungsmaxime.|Nuestro principio es dar prioridad a la seguridad frente a la rapidez.
+Richtungsentscheidung Weichenstellung|Die Wahl ist eine ~ für die Zukunft.|La elección supone una ~ para el futuro.
+Bestandsaufnahme|Vor dem Umbau machen wir eine Bestandsaufnahme.|Antes de la reforma hacemos un balance de la situación.
+Widerhall Nachhall Nachklang|Noch im Flur höre ich @ der Musik.|En el pasillo aún oigo @ de la música.
+Unterton Beiklang|Seine Antwort hat einen ironischen ~.|Su respuesta tiene un matiz irónico.
+Anklang|Der Vorschlag fand grossen Anklang.|La propuesta tuvo muy buena acogida.
+Anschein|Es hat den Anschein, dass der Bus ausfällt.|Todo indica que el autobús no va a pasar.
+Augenschein|Wir nehmen die Wohnung selbst in Augenschein.|Vamos a ver el piso en persona.
+Trugschluss Fehlschluss|Teuer heisst gut? Das ist ein ~.|¿Lo caro siempre es bueno? Esa conclusión es errónea.
+Zirkelschluss|Du beweist die These mit der These. Das ist ein Zirkelschluss.|Usas la misma idea para demostrarla. Es un razonamiento circular.
+Kurzschluss|Ein Kurzschluss hat den Stromausfall verursacht.|Un cortocircuito causó el corte de luz.
+Denkansatz|Mit diesem Denkansatz lösen wir das Problem schneller.|Con este enfoque resolvemos el problema antes.
+Denkfehler|Wo liegt der Denkfehler in meiner Rechnung?|¿En qué falla el razonamiento de mi cálculo?
+Kunstgriff|Mit einem Kunstgriff öffnet er das Schloss.|Abre la cerradura con un truco.
+Kunstverstand|Ihre Bildauswahl zeigt Kunstverstand.|Su selección de cuadros muestra criterio artístico.
+Sprachduktus Sprachgebrauch Ausdrucksweise|An % erkenne ich den Autor.|Reconozco al autor por %.
+Sprachwandel Bedeutungswandel|Das Wort ist ein Beispiel für ~.|La palabra es un ejemplo de ~.
+gut schlecht|Der Kaffee ist ~.|El café está ~.
+gross|Der Koffer ist zu ~.|La maleta es demasiado ~.
+billig kostenlos möglich gefährlich sicher|Ist das Parken hier ~?|¿Aparcar aquí es ~?
+richtig gültig vorläufig|Ist der Preis noch ~?|¿Sigue siendo ~ el precio?
+frei besetzt|Ist dieser Platz ~?|¿Está ~ este asiento?
+verfügbar|Ist der Techniker heute ~?|¿Está ~ el técnico hoy?
+erforderlich ausreichend|Ist ein Pass für die Reise ~?|¿Es ~ un pasaporte para el viaje?
+verständlich nachvollziehbar eindeutig widersprüchlich unmissverständlich|Der Hinweis am Eingang ist ~.|El aviso de la entrada es ~.
+angemessen zumutbar unverhältnismässig|Ist der Preis für ein Zimmer ~?|¿Es ~ el precio de una habitación?
+erfolgreich|Unser erster Versuch war erfolgreich.|Nuestro primer intento tuvo éxito.
+unabhängig|Mit eigenem Geld bin ich unabhängig.|Con mi propio dinero soy independiente.
+gemeinsam|Wir kochen heute gemeinsam.|Hoy cocinamos juntos.
+ausschlaggebend wesentlich massgeblich|Der Preis war für mich ~.|Para mí el precio fue ~.
+erheblich|Der Schaden am Haus ist ~.|El daño de la casa es ~.
+nachhaltig zweckmässig vielseitig|Ist dieses Material ~?|¿Es ~ este material?
+unvermeidlich umstritten|Der Umzug war ~.|El traslado fue ~.
+stichhaltig schlüssig fundiert nuanciert kohärent konsistent plausibel triftig unwiderlegbar|Sein Argument klingt ~.|Su argumento parece ~.
+lückenhaft umfangreich|Der Bericht über den Unfall ist ~.|El informe del accidente es ~.
+ambivalent|Ich bin ambivalent: Ich möchte bleiben und gehen.|Tengo sentimientos encontrados. Quiero irme y quedarme.
+unabdingbar unerlässlich|Für die Arbeit im Team ist Vertrauen ~.|Para trabajar en equipo la confianza es ~.
+unumstösslich|Ist der Beschluss schon ~?|¿La decisión ya es definitiva?
+nachweisbar belastbar|Ist das Ergebnis der Studie ~?|¿Es ~ el resultado del estudio?
+zielführend vorausschauend|Der Plan für die nächsten Jahre ist ~.|El plan para los próximos años es ~.
+weitreichend|Die Änderungen im Gesetz sind ~.|Los cambios en la ley son ~.
+kontrafaktisch|Diese Annahme ist kontrafaktisch: Das Gegenteil ist passiert.|Esa suposición contradice los hechos. Pasó lo contrario.
+kontingent|Der Ausgang war kontingent. Es hätte anders kommen können.|El resultado no era seguro. Podría haber sido distinto.
+apodiktisch|Sein Urteil klingt apodiktisch. Er lässt keinen Zweifel zu.|Su opinión es tajante. No admite dudas.
+dichotom|Das Modell ist dichotom: Es gibt nur Ja oder Nein.|El modelo solo admite dos opciones opuestas, sí o no.
+disparat inkongruent|Die beiden Berichte sind ~.|Los dos informes son muy distintos.
+kommensurabel|Sind Geld und Zeit ~?|¿Se pueden comparar el tiempo y el dinero?
+intrinsisch|Sie lernt aus Neugier. Sie ist intrinsisch motiviert.|Estudia por curiosidad. La motivación nace de ella.
+extrinsisch|Er lernt für die Belohnung. Das motiviert ihn extrinsisch.|Estudia por el premio. Su motivación viene de fuera.
+immanent|Dieses Risiko ist dem System immanent.|Ese riesgo es propio del sistema.
+latent|Der Konflikt im Team ist noch ~.|El conflicto en el equipo sigue ~.
+prekär|Sein Job ist prekär. Er hat keinen festen Vertrag.|Su trabajo es inestable. No tiene contrato fijo.
+obsolet|Die neue App macht das Formular obsolet.|Con la nueva aplicación el formulario ya no hace falta.
+unverbrüchlich|Ihr Vertrauen in ihn ist unverbrüchlich.|Su confianza en él es inquebrantable.
+unhintergehbar|Für ihn ist diese Grenze unhintergehbar.|Para él ese límite no se puede ignorar.
+unveräusserlich|Dieses Recht ist unveräusserlich.|Este derecho no se puede ceder.
+unverhohlen|Sie zeigt ihre Freude unverhohlen.|Muestra su alegría sin disimulo.
+klein|Der Rucksack ist zu klein für den Laptop.|La mochila es demasiado pequeña para el portátil.
+warm|Der Tee ist noch warm.|El té aún está caliente.
+schwer|Der Koffer ist schwer. Hilfst du mir?|La maleta pesa mucho. ¿Me ayudas?
+leicht|Dieser Rucksack ist leicht.|Esta mochila pesa poco.
+neu|Mein Fahrrad ist neu.|Mi bicicleta es nueva.
+alt|Das Haus ist hundert Jahre alt.|La casa tiene cien años.
+bequem|Der Sitz im Zug ist bequem.|El asiento del tren es cómodo.
+schmutzig|Die Schuhe sind schmutzig.|Los zapatos están sucios.
+kaputt|Die Waschmaschine ist kaputt.|La lavadora está rota.
+wichtig|Pünktlichkeit ist hier wichtig.|Aquí es importante ser puntual.
+nötig|Ist ein Termin nötig?|¿Hace falta pedir cita?
+falsch|Die Adresse auf dem Brief ist falsch.|La dirección de la carta es incorrecta.
+zuverlässig|Auf Anna ist Verlass. Sie ist zuverlässig.|Puedo contar con Anna. Es de fiar.
+zuständig|Wer ist für den Antrag zuständig?|¿Quién se encarga de la solicitud?
+verbindlich|Ist meine Anmeldung verbindlich?|¿Me comprometo a asistir al inscribirme?
+ungültig|Der Pass ist seit gestern ungültig.|Desde ayer el pasaporte ya no es válido.
+deutlich|Bitte sprechen Sie langsam und deutlich.|Hable despacio y con claridad, por favor.
+zeitgemäss|Ist diese Regel noch zeitgemäss?|¿Sigue siendo adecuada esta norma hoy en día?
+differenziert|Sie sieht das Problem differenziert.|Ella ve el problema con todos sus matices.
+rechtsverbindlich|Ist die Zusage rechtsverbindlich?|¿La promesa tiene validez legal?
+weitsichtig|Es war weitsichtig, Geld zu sparen.|Fue previsor ahorrar dinero.
+grundlegend|Das Gesetz ändert sich grundlegend.|La ley cambia por completo.
+manifest|Nach dem Streit wurde der Konflikt manifest.|Tras la discusión, el conflicto se hizo evidente.
+virulent|Das Problem ist wieder virulent.|El problema vuelve a ser urgente.
+substanziell|Sein Beitrag zum Projekt war substanziell.|Su aportación al proyecto fue importante.
+unzweideutig|Sie hat unzweideutig Nein gesagt.|Dijo que no sin dejar lugar a dudas.
+inkommensurabel|Die Werte sind inkommensurabel. Sie haben keine gemeinsame Masseinheit.|Los valores no se pueden comparar porque no tienen una unidad común.
+Decke|Ich brauche die Decke fürs Bett.|Necesito la manta para la cama.
+Unterricht|Der Unterricht beginnt um acht.|La clase empieza a las ocho.
+Abfahrt|Die Abfahrt ist für acht Uhr geplant.|La salida está prevista para las ocho.
+Rückfahrt|Die Rückfahrt dauert eine Stunde.|El viaje de vuelta dura una hora.
+Bewegung|Bewegung an der frischen Luft tut gut.|Hacer ejercicio al aire libre sienta bien.
+Trockenheit|Durch die Trockenheit sterben die Pflanzen.|Las plantas mueren por la falta de agua.
+Wettbewerb|Für den Wettbewerb musst du dich anmelden.|Tienes que inscribirte en el concurso.
+Sachverhalt|Die Polizei klärt den Sachverhalt.|La policía aclara los hechos.
+Verpflegung|Ist die Verpflegung im Preis enthalten?|¿El precio incluye la comida?
+Prävention|Die Schule setzt auf Prävention gegen Gewalt.|La escuela apuesta por prevenir la violencia.
+Verfahrensdauer|Die lange Verfahrensdauer belastet die Familie.|La duración del proceso supone una carga para la familia.
+Langzeitfolge|Müdigkeit kann eine Langzeitfolge der Krankheit sein.|El cansancio puede ser una secuela de la enfermedad.
+Begleiterscheinung|Übelkeit ist eine mögliche Begleiterscheinung.|Las náuseas pueden aparecer como efecto secundario.
+Schnupfen|Mit Schnupfen bleibe ich heute zu Hause.|Hoy me quedo en casa porque tengo catarro.
+gesund|Nach einer Woche war ich wieder gesund.|Al cabo de una semana ya estaba bien.
+zufrieden|Ich bin mit der Wohnung zufrieden.|Estoy contento con el piso.
+geduldig|Die Lehrerin erklärt die Aufgabe geduldig.|La maestra explica la tarea con paciencia.
+höflich|Er fragt höflich nach dem Weg.|Pregunta con educación cómo llegar.
+enttäuscht|Der Zug fällt aus. Ich bin enttäuscht.|Han cancelado el tren. Estoy decepcionado.
+überrascht|Über das Geschenk war ich überrascht.|El regalo me sorprendió.
+besorgt|Mein Sohn ist spät dran. Ich bin besorgt.|Mi hijo tarda en llegar. Estoy preocupado.
+erleichtert|Als er anrief, war ich erleichtert.|Cuando llamó, sentí alivio.
+selbstständig|Sie arbeitet selbstständig als Fotografin.|Trabaja por cuenta propia como fotógrafa.
+aufgeschlossen|Unser Chef ist offen und aufgeschlossen für neue Ideen.|Nuestro jefe está abierto a nuevas ideas.
+voreingenommen|Der Richter kennt die Familie und wirkt voreingenommen.|El juez conoce a la familia y no parece imparcial.
+pflichtbewusst|Sie erledigt ihre Aufgaben pflichtbewusst.|Cumple sus tareas con responsabilidad.
+besonnen|Im Notfall handelt er besonnen.|En una emergencia actúa con calma.
+umsichtig|Sie fährt bei Schnee besonders umsichtig.|Cuando nieva conduce con mucho cuidado.
+unvoreingenommen|Die Richterin hört beide Seiten unvoreingenommen an.|La jueza escucha a las dos partes sin prejuicios.
+durchsetzungsfähig|Bei Verhandlungen ist sie durchsetzungsfähig.|Sabe defender su postura al negociar.
+einfühlsam|Der Arzt hört dem Kind einfühlsam zu.|El médico escucha al niño con empatía.
+gewissenhaft|Sie prüft jede Rechnung gewissenhaft.|Revisa cada factura con mucho cuidado.
+unbeirrbar|Trotz der Kritik verfolgt er sein Ziel unbeirrbar.|A pesar de las críticas sigue firme en su objetivo.
+unerschütterlich|Ihr Vertrauen bleibt trotz der Krise unerschütterlich.|A pesar de la crisis su confianza sigue intacta.
+beflissen|Er nickt beflissen, um dem Chef zu gefallen.|Asiente con entusiasmo para agradar al jefe.
+borniert|Er lehnt alles Neue ab. Das finde ich borniert.|Rechaza todo lo nuevo. Eso me parece de mente cerrada.
+Minute|Der Bus kommt in einer Minute.|El autobús llega en un minuto.
+Fähigkeit|Für diesen Job zählt die Fähigkeit, gut zuzuhören.|Para este trabajo importa la capacidad de escuchar.

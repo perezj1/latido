@@ -30,7 +30,8 @@ try{
  const catalog=await ctx.request.get(base+'/assets/'+vocabulary);
  assert.equal(catalog.status(),200);
  const js=await catalog.text();
- assert.equal((js.match(/s19-[a-f0-9]{14}/g)||[]).length,1800);
+ assert.equal((js.match(/w20-[a-f0-9]{14}/g)||[]).length,1404);
+ assert.ok(!js.includes('den Ertragsausfall ausgleichen')&&js.includes('Ertragsausfall'));
  assert.ok(js.includes('Abgeklärtheit')&&js.includes('serenidad'));
  const signed=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',serviceWorkers:'block'});
  await mockAccounts(signed,{authenticated:true,state:{v3:1,onb:1,pista:1,favs:['See'],perfil:{nombre:'Ana',nivel:'C2',dia:99,fondo:'oscuro'}}});

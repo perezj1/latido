@@ -6,13 +6,18 @@ a person adjective. Levels are editorial learning bands, not official word lists
 """
 from pathlib import Path
 from series19 import expand
+from words20 import activate
 import json, hashlib, unicodedata
 
 root=Path(__file__).resolve().parent.parent
 path=root/'src/data/palabras.json'
 data=json.loads(path.read_text(encoding='utf-8'))
 origin='diccio-ampliacion-2026'
-base=[p for p in data['palabras'] if p.get('origen') not in (origin,'serie19')]
+archive=root/'content/expresiones-ocultas.json'
+# Original seed expressions are stored outside the active catalog.
+if archive.exists():
+    data['palabras'].extend(json.loads(archive.read_text(encoding='utf8')))
+base=[p for p in data['palabras'] if p.get('origen') not in (origin,'serie19','serie20')]
 seen={unicodedata.normalize('NFC',p['palabra']).casefold().replace('ß','ss') for p in base}
 added=[]
 def cap(s):return s[:1].upper()+s[1:]
@@ -54,6 +59,8 @@ for line in (root/'content/vocabulario-a1-c2.txt').read_text(encoding='utf-8').s
     added.append({'id':'dc-'+hashlib.sha256((tipo+'|'+key).encode()).hexdigest()[:12],'tema':topic,'tipo':tipo,'palabra':word,'extra':extra,'ipa':'','es':es,'ejemplo':example,'ejemploEs':example_es,'nivel':level,'nota':'','origen':origin})
 data['palabras']=base+added
 expand(root, data['palabras'])
+activate(root, data['palabras'])
+data['_leeme']=data['_leeme'].replace('e expresión','i interjección')
 data['clasificacion']='Niveles editoriales orientativos para practicar vocabulario; no son listas oficiales ni certificación del MCER.'
 path.write_text(json.dumps(data,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
 topics_path=root/'src/data/temas.json';topics=json.loads(topics_path.read_text(encoding='utf-8'))
@@ -61,11 +68,13 @@ for level,name,color in [('A1','Principiante','tur'),('A2','Básico','sky'),('B1
     topic=next((t for t in topics['temas'] if t['id']==level),None)
     if topic is None:topic={'id':level};topics['temas'].append(topic)
     topic.update(titulo=level,descripcion=name,color=color,gratis=True,filtro='nivel '+level)
+topics['temas']=[t for t in topics['temas'] if t['id']!='expresiones']
 for section in topics['secciones']:
+    section['temas']=[t for t in section['temas'] if t!='expresiones']
     if 'A1' in section['temas']:section['temas']=['A1','A2','B1','B2','C1','C2']
 for topic in topics['temas']:
     if topic['id']=='helvetismos':
         topic['descripcion']='Palabras propias del alemán de Suiza'
     topic['palabras']=sum(1 for p in data['palabras'] if (p['nivel']==topic['id'] if topic['id'] in ['A1','A2','B1','B2','C1','C2'] else bool(p.get('enAlemania')) if topic['id']=='helvetismos' else p['tema']==topic['id']))
 topics_path.write_text(json.dumps(topics,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
-print('Total',len(data['palabras']),'añadidas',len(added),{n:sum(p['nivel']==n for p in data['palabras']) for n in ['A1','A2','B1','B2','C1','C2']})
+print('Total',len(data['palabras']),'sustituciones',sum(p.get('origen')=='serie20' for p in data['palabras']),{n:sum(p['nivel']==n for p in data['palabras']) for n in ['A1','A2','B1','B2','C1','C2']})

@@ -915,3 +915,13 @@ Para regenerar los JSON, ejecutar `python -B scripts/build-vocabulary.py` desde 
 ### Revisión del español de A1 a C2
 
 Revisadas las 3.089 entradas. Cambian 697 significados y 821 ejemplos en español. Se conservan los identificadores, los niveles y el contenido en alemán. Las traducciones que dependen de la combinación de verbo y sustantivo se editan en `content/expresiones-es.json` con la expresión alemana como clave. El generador aplica la misma traducción a la variante suiza y ajusta los pronombres de los ejemplos. Para comprobarlo, buscar «pérdida de ingresos» y abrir las fichas de «den Ertragsausfall ausgleichen» y «de Ertragsuusfall uusgliiche».
+
+## 20 · Solo palabras y ejemplos de uso
+
+El catálogo activo tiene 3.089 palabras distintas, 611 de ellas de suizo alemán. Se sustituyeron 1.404 expresiones por sustantivos de una sola palabra del mismo nivel y variedad lingüística. Se cambiaron 1.442 ejemplos alemanes de las tarjetas anteriores y se añadieron los ejemplos bilingües de las nuevas. Las palabras sueltas de saludo o cortesía siguen disponibles como interjecciones.
+
+`content/expresiones-ocultas.json` conserva las 1.404 entradas originales con sus identificadores y ejemplos. Está fuera del paquete de Vite. Para volver a ofrecerlas, incorporar el archivo al catálogo activo y volver a habilitar el tema en el menú. El progreso antiguo mantiene los identificadores. Las listas, búsquedas y contadores filtran las tarjetas ocultas. Las entradas personales con varias palabras quedan almacenadas y ocultas y el formulario pide una sola palabra.
+
+`scripts/build-vocabulary.py` utiliza `scripts/words20.py` y las fuentes `content/palabras20.txt`, `content/ejemplos20.txt` y `content/escenas20.txt`. En los ejemplos agrupados, `#` indica nominativo, `@` acusativo, `%` dativo y `~` forma sin artículo. La marca entre asteriscos mantiene el resaltado y la pregunta de hueco. Los ejemplos comparten estructuras por situación. La pronunciación escrita sigue siendo aproximada. Las formas regionales necesitan revisión por hablantes nativos. Los sustantivos nuevos sin plural documentado no participan en El plural.
+
+Se verificó la integridad de los datos anteriores y el reparto por nivel. Ejecutar `npm run lint`, `npm test`, `npm run build` y, con Vite en 5280, `node scripts/words20-browser.mjs`, `npm run test:route` y `npm run test:lema`. Esta última prueba también necesita la maqueta en 8000. Se comprobó la altura de todas las tarjetas abiertas a 375 × 667. La compilación avisa del tamaño del vocabulario, unos 159 kB comprimidos.

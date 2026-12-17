@@ -28,7 +28,7 @@ let nLogo=0;const SIMBOLO=()=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="
 // Temas. libre:1 = se puede usar sin Plus. c = color de su ilustración.
 const CATS=Object.fromEntries(TOPICS.temas.map(t=>[t.id,{t:t.titulo,d:t.descripcion,c:t.color,libre:t.gratis,v:t.id==='helvetismos'?(p=>p.alt?.startsWith('DE:')):LEVELS.includes(t.id)?(p=>p.niv===t.id):undefined}]));
 const SECCIONES=TOPICS.secciones.map((s,i)=>({t:s.titulo,cats:s.temas,ancha:i===0,tres:[1,3,4].includes(i)}));
-const TIPO={der:'masc.',die:'fem.',das:'neutro',v:'verbo',a:'adj.',e:'expresión',d:'adverbio'};
+const TIPO={der:'masc.',die:'fem.',das:'neutro',v:'verbo',a:'adj.',i:'interjección',e:'otra',d:'adverbio'};
 
 
 // Camino: un capítulo por tema, seis juegos cada uno (el último es el repaso).
@@ -278,12 +278,16 @@ const extra=p=>{if(esSust(p)){if(p.ex==='=')return'Solo se usa en plural';if(!p.
 const BAND_DE='<svg class="bde" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="7" fill="#1A1A1A"/><rect y="6.6" width="30" height="6.8" fill="#DD1F26"/><rect y="13.3" width="30" height="6.7" fill="#FFCE00"/></svg>';
 const studyWord=p=>`<span class="study">${renderTitle(p,S.aj.color)}<small lang="es">${esc(p.ipa||guide(p.w))}</small></span>`;
 const lemaHTML=p=>renderLema(p,S.aj.color);
-const palabrasDe=c=>c==='propias'?S.propias:PAL.filter(CATS[c]?.v||(p=>p.cat===c));
+// Keep hidden IDs in stored progress, but count and show only active cards.
+const visibles=ids=>ids.filter(id=>POR[id]);
+const vistasActivas=()=>S.hist.filter(([id])=>POR[id]);
+const propiasActivas=()=>S.propias.filter(p=>!/\s/.test(p.w));
+const palabrasDe=c=>c==='propias'?propiasActivas():PAL.filter(CATS[c]?.v||(p=>p.cat===c));
 const libre=c=>contentAvailable(CATS[c],S.plus);
 const ws=id=>S.w[id]||(S.w[id]={v:0,ok:0,ko:0,c:0});
 const NIV=Object.fromEntries(['A0',...LEVELS].map((n,i)=>[n,Math.max(0,i-1)]));
-function pool(){const s=new Set();Object.keys(CATS).forEach(c=>{if(libre(c))palabrasDe(c).forEach(p=>s.add(p))});S.propias.forEach(p=>s.add(p));let a=[...s];if(S.perfil.suizo==='no')a=a.filter(p=>p.cat!=='suizo');return levelPool(a,S.perfil.nivel)}
-function poolFeed(){const s=new Set();(S.seguir||[]).forEach(c=>{if(CATS[c]&&libre(c))palabrasDe(c).forEach(p=>s.add(p))});S.propias.forEach(p=>s.add(p));let a=[...s];if(S.perfil.suizo==='no')a=a.filter(p=>p.cat!=='suizo');a=levelPool(a,S.perfil.nivel);if(a.length<12)pool().forEach(p=>{if(!a.includes(p))a.push(p)});return a}
+function pool(){const s=new Set();Object.keys(CATS).forEach(c=>{if(libre(c))palabrasDe(c).forEach(p=>s.add(p))});propiasActivas().forEach(p=>s.add(p));let a=[...s];if(S.perfil.suizo==='no')a=a.filter(p=>p.cat!=='suizo');return levelPool(a,S.perfil.nivel)}
+function poolFeed(){const s=new Set();(S.seguir||[]).forEach(c=>{if(CATS[c]&&libre(c))palabrasDe(c).forEach(p=>s.add(p))});propiasActivas().forEach(p=>s.add(p));let a=[...s];if(S.perfil.suizo==='no')a=a.filter(p=>p.cat!=='suizo');a=levelPool(a,S.perfil.nivel);if(a.length<12)pool().forEach(p=>{if(!a.includes(p))a.push(p)});return a}
 const vistas=()=>Object.keys(S.w).filter(k=>S.w[k].v).length;
 const aprendidas=()=>Object.keys(S.w).filter(k=>S.w[k].c>=3).length;
 const fallos=()=>Object.keys(S.w).filter(k=>S.w[k].ko>S.w[k].ok&&POR[k]).map(k=>POR[k]);
@@ -409,7 +413,7 @@ function hStats(){
  abrirHoja(`<h3>Tu progreso</h3><p class="mut">Hoy llevas ${Math.min(S.dia.vistas.length,S.perfil.dia)} de ${S.perfil.dia} palabras</p>
  <div class="stats"><div><b>${ic('llama')}${racha()}</b><span>días de racha</span></div><div><b>${vistas()}</b><span>vistas</span></div><div><b>${aprendidas()}</b><span>aprendidas</span></div></div>
  ${semana()}
- <div class="stats" style="margin-top:0"><div><b>${pc}%</b><span>aciertos</span></div><div><b>${S.perfil.nivel}</b><span>tu nivel</span></div><div><b>${S.listas[0].ids.length}</b><span>guardadas</span></div></div>
+ <div class="stats" style="margin-top:0"><div><b>${pc}%</b><span>aciertos</span></div><div><b>${S.perfil.nivel}</b><span>tu nivel</span></div><div><b>${visibles(S.listas[0].ids).length}</b><span>guardadas</span></div></div>
  <div class="dos"><button class="btn sec" data-a="ajDia">Cambiar objetivo</button><button class="btn" data-a="cerrarHoja">Seguir</button></div>`);
 }
 function hDia(){abrirHoja(`<h3>Tu objetivo diario</h3><p class="mut" style="margin-bottom:16px">¿Cuántas palabras nuevas quieres ver cada día?</p>${[[3,'Tranquilo'],[5,'Normal'],[10,'En serio'],[15,'A tope']].map(([n,t])=>`<button class="opt" data-a="ajDiaN" data-v="${n}" aria-pressed="${S.perfil.dia===n}"><div>${n} palabras<small>${t}</small></div><span class="ck">${ic('check')}</span></button>`).join('')}`)}
@@ -425,7 +429,7 @@ function hInfo(id){
  hoja.dataset.tipo='info';hoja.dataset.id=id;
 }
 function hLista(id){
- abrirHoja(`<h3>Añadir a una lista</h3><p class="list-word" lang="de">${lemaHTML(POR[id])}</p><div style="margin-top:16px">${S.listas.map(l=>`<button class="opt" data-a="enLista" data-v="${esc(l.id+'|'+id)}" aria-pressed="${l.ids.includes(id)}"><div>${esc(nomLista(l))}<small>${l.ids.length} ${l.ids.length===1?'palabra':'palabras'}</small></div><span class="ck">${ic('check')}</span></button>`).join('')}</div>
+ abrirHoja(`<h3>Añadir a una lista</h3><p class="list-word" lang="de">${lemaHTML(POR[id])}</p><div style="margin-top:16px">${S.listas.map(l=>`<button class="opt" data-a="enLista" data-v="${esc(l.id+'|'+id)}" aria-pressed="${l.ids.includes(id)}"><div>${esc(nomLista(l))}<small>${visibles(l.ids).length} ${visibles(l.ids).length===1?'palabra':'palabras'}</small></div><span class="ck">${ic('check')}</span></button>`).join('')}</div>
  <form class="dos" data-f="nuevaLista" data-v="${esc(id)}" style="grid-template-columns:minmax(0,1fr) auto;margin-top:6px"><input class="inp" id="nl" placeholder="Nueva lista" maxlength="40" autocomplete="off" aria-label="Nombre de la nueva lista"><button class="btn peq">Crear</button></form>
  <button class="btn" data-a="cerrarHoja" style="margin-top:18px">Listo</button>`);
 }
@@ -488,8 +492,8 @@ function abrirBuscar(){
 }
 function pintaRes(q){
  const r=$('#res');if(!r)return;const t=norm(q.trim());
- if(!t){r.innerHTML=`<p class="mut">Prueba con «Wohnung», «tren» o «Grüezi».</p>${S.hist.slice(0,8).map(h=>POR[h[0]]).filter(Boolean).map(filaPal).join('')}`;return}
- const res=[...PAL,...S.propias].filter(p=>norm(p.w).includes(t)||norm(p.es).includes(t)).slice(0,50);
+ if(!t){r.innerHTML=`<p class="mut">Prueba con «Wohnung», «tren» o «Grüezi».</p>${vistasActivas().slice(0,8).map(h=>POR[h[0]]).filter(Boolean).map(filaPal).join('')}`;return}
+ const res=[...PAL,...propiasActivas()].filter(p=>norm(p.w).includes(t)||norm(p.es).includes(t)).slice(0,50);
  r.innerHTML=res.length?res.map(filaPal).join(''):`<div class="vacio">${il('significa','')}<p>No encontramos «${esc(q)}». Puedes crearla tú y quedará en tu mochila.</p><button class="btn peq" data-a="nuevaPal" style="margin:14px auto 0">${ic('mas')} Añadir palabra</button></div>`;
 }
 function listaHTML(ids,ilu,vacio,extraB=''){
@@ -499,12 +503,12 @@ function listaHTML(ids,ilu,vacio,extraB=''){
 function pantallaLista(t,ids,ilu,vacio,extraB=''){return abrir(`${tb(t)}<div class="cuerpo">${listaHTML(ids,ilu,vacio,extraB)}</div>`)}
 
 function abrirListas(){abrir(`${tb('Mis listas')}<div class="cuerpo" id="lls">${htmlListas()}</div>`)}
-function htmlListas(){return S.listas.filter(l=>l.id!=='repaso').map(l=>`<button class="card fila" data-a="lista" data-v="${esc(l.id)}" style="margin-bottom:14px">${il('listas')}<div><b>${esc(l.n)}</b><span>${l.ids.length} ${l.ids.length===1?'palabra':'palabras'}</span></div>${ic('sig','ch')}</button>`).join('')+`<form class="dos" data-f="nuevaLista" style="grid-template-columns:minmax(0,1fr) auto"><input class="inp" id="nl" placeholder="Nombre de la nueva lista" maxlength="40" autocomplete="off" aria-label="Nombre de la nueva lista"><button class="btn peq">Crear</button></form>`}
+function htmlListas(){return S.listas.filter(l=>l.id!=='repaso').map(l=>`<button class="card fila" data-a="lista" data-v="${esc(l.id)}" style="margin-bottom:14px">${il('listas')}<div><b>${esc(l.n)}</b><span>${visibles(l.ids).length} ${visibles(l.ids).length===1?'palabra':'palabras'}</span></div>${ic('sig','ch')}</button>`).join('')+`<form class="dos" data-f="nuevaLista" style="grid-template-columns:minmax(0,1fr) auto"><input class="inp" id="nl" placeholder="Nombre de la nueva lista" maxlength="40" autocomplete="off" aria-label="Nombre de la nueva lista"><button class="btn peq">Crear</button></form>`}
 function abrirLista(id){const l=S.listas.find(x=>x.id===id);if(!l)return;pantallaLista(nomLista(l),l.ids,'listas','Esta lista está vacía. Añade palabras desde la ficha de cada palabra.',l.id==='repaso'?'':`<button class="btn peq sec" data-a="borrarLista" data-v="${esc(l.id)}">${ic('papelera')} Borrar</button>`)}
-const abrirPropias=()=>pantallaLista('Mis palabras',S.propias.map(p=>p.id),'propias','Añade las palabras que oigas en el trabajo, en la calle o en clase.',`<button class="btn peq" data-a="nuevaPal">${ic('mas')} Añadir palabra</button>`);
+const abrirPropias=()=>pantallaLista('Mis palabras',propiasActivas().map(p=>p.id),'propias','Añade las palabras que oigas en el trabajo, en la calle o en clase.',`<button class="btn peq" data-a="nuevaPal">${ic('mas')} Añadir palabra</button>`);
 function htmlVistas(){
- const g={};S.hist.forEach(([id,t])=>{const d=fecha(new Date(t)),k=d===hoy()?'Hoy':d===ayer()?'Ayer':'Antes';(g[k]=g[k]||[]).push(id)});
- return S.hist.length?['Hoy','Ayer','Antes'].filter(k=>g[k]).map(k=>`<h2 class="etq">${k}</h2>${g[k].map(id=>POR[id]).filter(Boolean).map(filaPal).join('')}`).join(''):`<div class="vacio">${il('historial','')}<p>Las palabras que veas al deslizar aparecerán aquí.</p></div>`;
+ const g={};vistasActivas().forEach(([id,t])=>{const d=fecha(new Date(t)),k=d===hoy()?'Hoy':d===ayer()?'Ayer':'Antes';(g[k]=g[k]||[]).push(id)});
+ return vistasActivas().length?['Hoy','Ayer','Antes'].filter(k=>g[k]).map(k=>`<h2 class="etq">${k}</h2>${g[k].map(id=>POR[id]).filter(Boolean).map(filaPal).join('')}`).join(''):`<div class="vacio">${il('historial','')}<p>Las palabras que veas al deslizar aparecerán aquí.</p></div>`;
 }
 function abrirHist(){abrir(`${tb('Vistas')}<div class="cuerpo">${htmlVistas()}</div>`)}
 function abrirNueva(){
@@ -581,12 +585,12 @@ function vRutaB(){return vCamino(`<header class="cab"><h1>Tu ruta</h1><span clas
 // ===== Bolsillo: todo lo tuyo =====
 function vBolsillo(){
  const L=S.listas.find(x=>x.id==='repaso')||{ids:[]};
- const B=[['guardadas','Guardadas',L.ids.length,'mochila'],['listas','Listas',S.listas.length-1,'lista'],['mias','Creadas',S.propias.length,'lapiz'],['vistas','Vistas',S.hist.length,'ojo']];
+ const B=[['guardadas','Guardadas',visibles(L.ids).length,'mochila'],['listas','Listas',S.listas.length-1,'lista'],['mias','Creadas',propiasActivas().length,'lapiz'],['vistas','Vistas',vistasActivas().length,'ojo']];
  let c='';
  if(subB==='guardadas')c=listaHTML(L.ids,'tarjetas','Toca «Guardar» en una palabra y la tendrás aquí para repasarla.');
 
  else if(subB==='listas')c=`<p class="mut" style="margin:6px 2px 14px">Agrupa palabras a tu manera: «Trabajo», «Médico», «Examen»…</p><div id="lls">${htmlListas()}</div>`;
- else if(subB==='mias')c=listaHTML(S.propias.map(p=>p.id),'propias','Añade las palabras que oigas en el trabajo, en la calle o en clase.',`<button class="btn peq" data-a="nuevaPal">${ic('mas')} Añadir palabra</button>`);
+ else if(subB==='mias')c=listaHTML(propiasActivas().map(p=>p.id),'propias','Añade las palabras que oigas en el trabajo, en la calle o en clase.',`<button class="btn peq" data-a="nuevaPal">${ic('mas')} Añadir palabra</button>`);
  else c=htmlVistas();
  return `<div class="scr"><header class="cab consub"><h1>Tu mochila</h1><button class="rb" data-a="buscar" aria-label="Buscar palabras">${ic('lupa')}</button>
  <div class="pestas" role="tablist" aria-label="Apartados de tu mochila">${B.map(([k,t,n,i])=>`<button id="mochila-${k}" role="tab" aria-selected="${subB===k}" tabindex="${subB===k?0:-1}" aria-controls="mochila-panel" data-a="subB" data-v="${k}"><span class="pi">${ic(i)}${n?`<i>${n>99?'99+':n}</i>`:''}</span><span class="pt">${t}</span></button>`).join('')}</div></header>
@@ -609,7 +613,7 @@ function preguntar(){
  if(m==='escucha'&&!TTS)m='significa';
  let cand=Q.pool.filter(p=>apto(m,p));if(!cand.length){m='significa';cand=Q.pool}
  let p;
- cand=cand.filter(p=>p.tipo!=='d'); if(!cand.length)cand=PAL.filter(p=>p.tipo==='e'); if(Q.orden)p=Q.orden[Q.i];
+ cand=cand.filter(p=>p.tipo!=='d'); if(!cand.length)cand=PAL.filter(p=>p.tipo==='v'); if(Q.orden)p=Q.orden[Q.i];
  else{let lib=cand.filter(x=>!Q.usadas.includes(x.id));if(!lib.length){Q.usadas=Q.p?[Q.p.w.id]:[];lib=cand.filter(x=>!Q.usadas.includes(x.id));if(!lib.length)lib=cand}p=elegir(lib);Q.usadas.push(p.id)}
  const base=[...Q.pool,...PAL],q={modo:m,w:p,ops:[],ok:''};
  const tres=(bien,fn,fil)=>{const vis=new Set([norm(bien)]),out=[];for(const x of mezclar(base.filter(fil))){const t=fn(x);if(!t||vis.has(norm(t)))continue;vis.add(norm(t));out.push(t);if(out.length===2)break}return mezclar([bien,...out])};
@@ -925,7 +929,7 @@ const PASOS=[
  {k:'multi',id:'metas',t:'¿Para qué quieres el alemán?',s:'Elige todas las que quieras.',ops:[['trabajo','Para el trabajo'],['papeles','Para papeles y trámites'],['gente','Para hablar con vecinos y amigos'],['hijos','Por el colegio de mis hijos'],['examen','Para un examen oficial'],['gusto','Por interés personal']]},
  {k:'uno',id:'zona',t:'¿Dónde vives?',s:'Así sabemos qué palabras vas a oír.',ops:[['zh','Zúrich'],['be','Berna'],['bs','Basilea'],['lu','Lucerna y Suiza central'],['sg','San Galo y el este'],['ag','Argovia y Soleura'],['otra','Otra zona de Suiza'],['fuera','Todavía no vivo en Suiza']]},
  {k:'parte',t:'Personaliza la app',s:'Parte 2 de 3 · 4 pasos rápidos',il:'estilos'},
- {k:'uno',id:'nivel',t:'¿Qué tal tu alemán?',s:'Sin presión: luego puedes hacer el test.',ops:[['A0','Empiezo de cero','Nunca lo he estudiado'],['A1','Sé lo básico','Saludar, presentarme, los números'],['A2','Me defiendo','Tiendas, trámites, transporte'],['B1','Me comunico bien','Trabajo y conversaciones'],['B2','Intermedio alto','Argumentación y vocabulario más preciso'],['C1','Avanzado','Matices y lenguaje profesional'],['C2','Dominio','Precisión y expresiones idiomáticas']]},
+ {k:'uno',id:'nivel',t:'¿Qué tal tu alemán?',s:'Sin presión: luego puedes hacer el test.',ops:[['A0','Empiezo de cero','Nunca lo he estudiado'],['A1','Sé lo básico','Saludar, presentarme, los números'],['A2','Me defiendo','Tiendas, trámites, transporte'],['B1','Me comunico bien','Trabajo y conversaciones'],['B2','Intermedio alto','Argumentación y vocabulario más preciso'],['C1','Avanzado','Matices y lenguaje profesional'],['C2','Dominio','Precisión y matices de significado']]},
  {k:'uno',id:'dia',t:'¿Cuántas palabras al día?',s:'Es tu objetivo diario. Lo puedes cambiar cuando quieras.',ops:[[3,'3 palabras','Tranquilo'],[5,'5 palabras','Normal'],[10,'10 palabras','En serio'],[15,'15 palabras','A tope']]},
  {k:'temas',t:'¿Qué temas te interesan?',s:'Tu feed empezará por aquí.'},
  {k:'uno',id:'suizo',t:'¿Quieres entender también el suizo alemán?',s:'En la calle se habla dialecto. Te enseñamos lo justo para entenderlo.',ops:[['si','Sí, quiero entender el dialecto','Grüezi, Merci vielmal, Znüni…'],['no','Solo alemán estándar','Puedes activarlo más tarde']]},
@@ -1111,7 +1115,7 @@ const A={
  },
  explorar:()=>{cerrarHoja();abrirTemas()},
  subB:(v,b)=>{subB=v;pintar();if(b)document.querySelector(`.pestas [data-v="${CSS.escape(v)}"]`)?.focus({preventScroll:true})},
- enLista:(v,b)=>{const k=v.indexOf('|'),l=S.listas.find(x=>x.id===v.slice(0,k)),id=v.slice(k+1);if(!l)return;const on=!l.ids.includes(id);l.ids=on?[id,...l.ids]:l.ids.filter(x=>x!==id);guardar();b.setAttribute('aria-pressed',on);b.querySelector('small').textContent=l.ids.length+' palabras';if(l.id==='repaso')marcarGuardar(id,on)},
+ enLista:(v,b)=>{const k=v.indexOf('|'),l=S.listas.find(x=>x.id===v.slice(0,k)),id=v.slice(k+1);if(!l)return;const on=!l.ids.includes(id);l.ids=on?[id,...l.ids]:l.ids.filter(x=>x!==id);guardar();b.setAttribute('aria-pressed',on);b.querySelector('small').textContent=visibles(l.ids).length+' palabras';if(l.id==='repaso')marcarGuardar(id,on)},
  stats:()=>hStats(),
  ajDia:()=>hDia(),
  plus:()=>abrirPlus(),
@@ -1205,7 +1209,7 @@ const F={
   if(c)abrirRevisa(e);else iniciarSesion(e,'correo');
  },
  propia:f=>{
-  const g=s=>($(s,f).value||'').trim(),w=g('#pw'),es=g('#pe');if(!w||!es)return;
+  const g=s=>($(s,f).value||'').trim(),w=g('#pw'),es=g('#pe');if(!w||!es)return;if(/\s/.test(w)){aviso('Escribe una sola palabra en alemán.');return}
   const tipo=($('#tp [aria-pressed=true]',f)||{}).dataset?.v||'e';let ej=g('#pj');
   if(ej&&!ej.includes('*')){const k=ej.toLowerCase().indexOf(w.toLowerCase());if(k>=0)ej=ej.slice(0,k)+'*'+ej.slice(k,k+w.length)+'*'+ej.slice(k+w.length)}
   const p={id:'u'+Date.now(),cat:'propias',tipo,w,ex:g('#px'),ipa:'',es,ej,ejEs:g('#pjs'),niv:'',nota:'Palabra añadida por ti.',alt:''};
@@ -1261,7 +1265,7 @@ function pantallaCarga(){
 
 // ===== arranque =====
 function arranca(d){
- cargar(d);S.propias.forEach(p=>{POR[p.id]=p});
+ cargar(d);propiasActivas().forEach(p=>{POR[p.id]=p});
  aplicarTema();
  document.querySelectorAll('#barra .ico').forEach(s=>{s.innerHTML=ic(s.dataset.i)});
  voces();if(TTS)try{speechSynthesis.onvoiceschanged=voces}catch(e){}
@@ -1376,7 +1380,7 @@ const operation=async(fn,target)=>{
 };
 persistence.configure({getState:()=>S,onChange:value=>{
  const before=JSON.stringify([S.seguir,S.propias,S.perfil.fondo,S.perfil.nivel,S.aj.trad,S.aj.color]),account=S.cuenta,base=BASE();S={...base,...value,perfil:{...base.perfil,...value.perfil},aj:{...base.aj,...value.aj},cuenta:account};
- S.propias.forEach(p=>POR[p.id]=p);aplicarTema();voces();if(before!==JSON.stringify([S.seguir,S.propias,S.perfil.fondo,S.perfil.nivel,S.aj.trad,S.aj.color]))temasCambio=true;
+ propiasActivas().forEach(p=>POR[p.id]=p);aplicarTema();voces();if(before!==JSON.stringify([S.seguir,S.propias,S.perfil.fondo,S.perfil.nivel,S.aj.trad,S.aj.color]))temasCambio=true;
  if(!Q&&!O){refrescar();document.querySelectorAll('#feed [data-a=marcar]').forEach(b=>{const on=S.listas[0].ids.includes(b.dataset.v);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);const label=b.querySelector('span');if(label)label.textContent=on?'Guardada':'Guardar'})}
 },onStatus:message=>{const node=$('#sync-status');if(node)node.textContent=message}});
 const accounts=createAccounts({onStatus:aviso,onSignedOut:()=>{sessionUser=null;S.cuenta=null;persistence.logout();capa.innerHTML='';welcome();history.replaceState(null,'','/');},onSession:async(session,client)=>{
@@ -1520,7 +1524,7 @@ document.addEventListener('keydown',event=>{
  if(event.key==='Tab'&&activeLayer){const nodes=[...activeLayer.querySelectorAll('button:not(:disabled),input:not(:disabled),a[href],[tabindex="0"]')].filter(n=>!n.closest('[inert]')&&n.getClientRects().length);const first=nodes[0],last=nodes.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}}
 });
 // No account or tokens from the design are trusted or persisted as a real session.
-cargar({});S.cuenta=null;S.propias.forEach(p=>{POR[p.id]=p});aplicarTema();
+cargar({});S.cuenta=null;propiasActivas().forEach(p=>{POR[p.id]=p});aplicarTema();
 document.querySelectorAll('#barra .ico').forEach(s=>{s.innerHTML=ic(s.dataset.i)});
 voces();if(TTS)try{speechSynthesis.onvoiceschanged=voces}catch{}
 route();pantallaCarga();

@@ -127,3 +127,13 @@ html,body{overflow:hidden}
 .foscuro .pal .pcard.t2:has(.esquina)::before{border-color:rgba(255,255,255,.13)}
 .t2 .ipa,.t2 .nch{overflow-wrap:anywhere;max-width:calc(100% - 12px)}
 @media(max-height:620px){.pal .pcard.t2{overflow-y:auto}}
+
+/* Al abrir una frase en un móvil bajo, reservar espacio para leerla y cerrarla. */
+@media (max-height: 720px) {
+ .pal .t2:has(.ej:not([hidden])) .w{font-size:min(30px,calc(var(--fs)*var(--wk)));margin-block:0 2px}
+ .t2:has(.ej:not([hidden])) .w .art{margin-bottom:4px}
+ .t2:has(.ej:not([hidden])) :is(.nch,.def,.ej,.acc3){margin-top:6px}
+ .t2:has(.ej:not([hidden])) :is(.def,.ipa,.nch){line-height:1.25}
+ .t2:has(.ej:not([hidden])) .nch{font-size:13px}
+ .pal .t2:has(.ej:not([hidden])) .ej{min-height:50px}
+}
