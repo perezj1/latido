@@ -15,7 +15,7 @@ export function buildQuestion(mode,p,bank,random=Math.random){
  };
  if(mode==='articulo'){q.main=p.w;q.sub=p.es;q.de=1;q.art=1;q.ok=p.tipo;q.ops=['der','die','das'];}
  if(mode==='significa'){q.main=lema(p);q.de=1;q.ok=p.es;q.ops=options(q.ok,x=>x.es);}
- if(mode==='dice'){q.main=p.es;q.ok=lema(p);q.opsDe=1;q.ops=options(q.ok,lema);}
+ if(mode==='dice'){q.main=p.es;q.ok=lema(p);q.opsDe=1;q.ops=options(q.ok,lema,x=>same(x)&&normalize(x.es)!==normalize(p.es));}
  if(mode==='hueco'){q.frase=esc(p.ej).replace(/\*[^*]+\*/,'<span class="hueco"></span>');q.sub=p.ejEs;q.ok=form(p);q.opsDe=1;q.ops=options(q.ok,form);}
  if(mode==='escucha'){
   const heard=new Set([normalize(p.w)]);

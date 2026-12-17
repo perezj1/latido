@@ -73,7 +73,7 @@ img,svg{display:block;max-width:100%}
 .subtabs [aria-selected=true]{background:var(--card);color:var(--tx);box-shadow:var(--sh)}
 .camino .cab{margin:0}
 .pestas{flex-basis:100%;display:flex;gap:2px;margin-top:12px;padding:5px;border-radius:20px;background:var(--card);box-shadow:var(--sh)}
-.pestas button{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:9px 5px 8px;border-radius:15px;color:var(--mut);font-size:11.5px;font-weight:600;transition:background .2s,color .2s}
+.pestas button{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:9px 5px 8px;border-radius:15px;color:var(--mut);font-size:11.5px;font-weight:600;transition:background .2s,color .2s}
 .pestas .pi{position:relative;display:grid;place-items:center}
 .pestas .pi svg{width:22px;height:22px}
 .pestas i{position:absolute;top:-7px;right:-10px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--lat);color:#fff;font:700 10.5px/18px var(--ff);font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--card)}
@@ -165,9 +165,6 @@ img,svg{display:block;max-width:100%}
 .acc svg{width:24px;height:24px}
 .acc .mk{flex:1;width:auto;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font-weight:600;font-size:15px}
 .acc .mk.on{background:var(--grad);color:#fff}
-.acc .fav.on{color:var(--red)}
-.acc .fav.on svg{fill:currentColor}
-.foscuro .acc .fav.on{color:#FF8A8F}
 .chipdia{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--yel);color:#141824;font-size:13px;font-weight:700;margin-bottom:12px}
 .chipdia svg{width:16px;height:16px}
 .feedtop{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(16px + env(safe-area-inset-top)) 16px 0;pointer-events:none}

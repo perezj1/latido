@@ -26,8 +26,14 @@ try{
  assert.ok(runtimeText.includes('Oscuro')&&runtimeText.includes('Colores de Latido')&&!runtimeText.includes('Azul Latido'),'lista nueva de fondos publicada');
  assert.ok(runtimeText.includes('Seleccionar todos')&&runtimeText.includes('role="tablist"'),'selección masiva y pestañas de Mochila publicadas');
  assert.ok(runtimeText.includes('Nivel y dificultad')&&!runtimeText.includes('Voz masculina')&&!runtimeText.includes('Voz femenina'),'niveles y selección de pronunciación publicados');
+ const vocabulary=assets.find(file=>file.startsWith('vocabulario-')&&file.endsWith('.js'));
+ const catalog=await ctx.request.get(base+'/assets/'+vocabulary);
+ assert.equal(catalog.status(),200);
+ const js=await catalog.text();
+ assert.equal((js.match(/s19-[a-f0-9]{14}/g)||[]).length,1800);
+ assert.ok(js.includes('Abgeklärtheit')&&js.includes('serenidad'));
  const signed=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',serviceWorkers:'block'});
- await mockAccounts(signed,{authenticated:true,state:{v3:1,onb:1,pista:1,perfil:{nombre:'Ana',nivel:'C2',dia:99,fondo:'oscuro'}}});
+ await mockAccounts(signed,{authenticated:true,state:{v3:1,onb:1,pista:1,favs:['See'],perfil:{nombre:'Ana',nivel:'C2',dia:99,fondo:'oscuro'}}});
  const profile=await signed.newPage();await profile.goto(base+'/yo');await profile.locator('#barra').waitFor({state:'visible'});await profile.locator('#carga').waitFor({state:'detached'});
  assert.ok((await profile.locator('[data-a=eligeNivel]').innerText()).includes('C2'));
  await profile.locator('[data-a=eligeNivel]').click();assert.equal(await profile.locator('#hoja [data-a=ajNivel]').count(),6);
@@ -38,6 +44,11 @@ try{
  assert.equal(await profile.locator('meta[name=theme-color]').getAttribute('content'),'#1A2034');
  const nav=await profile.locator('#barra').boundingBox();
  assert.ok(nav.y+nav.height<=832);
+ await profile.locator('#feed .acc3').first().waitFor();
+ assert.equal(await profile.locator('#feed .acc3').first().locator('button').count(),3);
+ await profile.locator('#barra [data-v=bolsillo]').click();
+ assert.equal(await profile.locator('.pestas [role=tab]').count(),4);
+ await profile.locator('.lpal [data-v=See]').first().waitFor();
  await signed.close();
  assert.deepEqual(errors,[]);console.log('Producción diccio.latido.ch: HTTPS, acceso obligatorio, cabeceras, worker, iconos, banner publicado y vídeo con Range 206 correctos; sin crear cuentas de prueba.');
 }finally{await browser.close()}

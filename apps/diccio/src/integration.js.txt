@@ -104,7 +104,7 @@ const operation=async(fn,target)=>{
 persistence.configure({getState:()=>S,onChange:value=>{
  const before=JSON.stringify([S.seguir,S.propias,S.perfil.fondo,S.perfil.nivel,S.aj.trad,S.aj.color]),account=S.cuenta,base=BASE();S={...base,...value,perfil:{...base.perfil,...value.perfil},aj:{...base.aj,...value.aj},cuenta:account};
  S.propias.forEach(p=>POR[p.id]=p);aplicarTema();voces();if(before!==JSON.stringify([S.seguir,S.propias,S.perfil.fondo,S.perfil.nivel,S.aj.trad,S.aj.color]))temasCambio=true;
- if(!Q&&!O){refrescar();document.querySelectorAll('#feed [data-a=fav]').forEach(b=>{const on=S.favs.includes(b.dataset.v);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});document.querySelectorAll('#feed [data-a=marcar]').forEach(b=>{const on=S.listas[0].ids.includes(b.dataset.v);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);const label=b.querySelector('span');if(label)label.textContent=on?'En tu mochila':'Guardar'})}
+ if(!Q&&!O){refrescar();document.querySelectorAll('#feed [data-a=marcar]').forEach(b=>{const on=S.listas[0].ids.includes(b.dataset.v);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);const label=b.querySelector('span');if(label)label.textContent=on?'Guardada':'Guardar'})}
 },onStatus:message=>{const node=$('#sync-status');if(node)node.textContent=message}});
 const accounts=createAccounts({onStatus:aviso,onSignedOut:()=>{sessionUser=null;S.cuenta=null;persistence.logout();capa.innerHTML='';welcome();history.replaceState(null,'','/');},onSession:async(session,client)=>{
  const user=session.user;sessionUser=user;sessionReady=false;
@@ -150,7 +150,7 @@ function resetPassword(){capa.innerHTML='';abrir(`${banda}${tb('Nueva contraseñ
 // User-created words can be removed from their own details sheet.
 const referenceInfo=hInfo;
 hInfo=function(id){referenceInfo(id);if(S.propias.some(p=>p.id===id))hoja.querySelector('.panel')?.insertAdjacentHTML('beforeend',`<button class="btn sec" data-a="deleteWord" data-v="${esc(id)}" style="margin-top:12px">Eliminar esta palabra</button>`)};
-A.deleteWord=id=>confirmar('¿Eliminar esta palabra?','Se quitará de tus listas y de tu progreso.','Eliminar palabra',()=>{S.propias=S.propias.filter(p=>p.id!==id);S.favs=S.favs.filter(x=>x!==id);S.hist=S.hist.filter(h=>h[0]!==id);S.listas.forEach(l=>l.ids=l.ids.filter(x=>x!==id));delete S.w[id];delete POR[id];guardar();cerrarHoja();refrescar()});
+A.deleteWord=id=>confirmar('¿Eliminar esta palabra?','Se quitará de tus listas y de tu progreso.','Eliminar palabra',()=>{S.propias=S.propias.filter(p=>p.id!==id);S.hist=S.hist.filter(h=>h[0]!==id);S.listas.forEach(l=>l.ids=l.ids.filter(x=>x!==id));delete S.w[id];delete POR[id];guardar();cerrarHoja();refrescar()});
 const nativeOwn=F.propia,nativeList=F.nuevaLista;
 F.propia=form=>{const before=S.propias.length;nativeOwn(form);if(S.propias.length>before){const p=S.propias.at(-1),old=p.id;p.id='u'+crypto.randomUUID();delete POR[old];POR[p.id]=p;guardar();refrescar()}};
 F.nuevaLista=form=>{const before=S.listas.length;nativeList(form);if(S.listas.length>before){S.listas.at(-1).id='l'+crypto.randomUUID();guardar()}};

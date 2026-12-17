@@ -24,3 +24,6 @@ export function toggleExample(button){
  button.title=open?'Ocultar la frase':'Ver en una frase';
  button.setAttribute('aria-label',button.title);
 }
+
+export const esCH=p=>p.cat==='suizo'||p.cat==='helvetismos'||!!p.alt;
+export const altTxt=p=>p.alt.startsWith('DE:')?'En alemán se dice «'+p.alt.slice(3)+'»':p.alt.startsWith('STD:')?'En alemán estándar: «'+p.alt.slice(4)+'»':'';

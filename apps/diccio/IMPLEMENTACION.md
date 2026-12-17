@@ -884,3 +884,30 @@ DNS y certificado ya comprobados. Quedan las pruebas con una cuenta propia:
 recepción del correo de confirmación y recuperación, consentimiento de Google
 e instalación en Safari/Chrome físicos. No se crearon usuarios ni se enviaron
 correos de prueba en producción. No hace falta ninguna acción adicional de DNS.
+
+## 19 · Tarjeta, pronunciación y ampliación A1–C2
+
+Descubre reúne Escuchar, Frase y Guardar debajo del significado. El menú superior abre la ficha, las listas y la opción de compartir. La esquina roja identifica las entradas suizas y la bandera alemana acompaña el equivalente estándar. La ficha y la tarjeta comparten el estado de Guardar. Mochila abre Guardadas por defecto, también con enlaces antiguos. Al cargar o sincronizar se incorporan los identificadores de `favs` a `repaso` sin duplicados y se vacía la colección anterior. La sincronización conserva las bajas más recientes.
+
+El test, las opciones de vocabulario, las respuestas y las tarjetas de repaso usan una píldora para el artículo. Der, die, das lo oculta hasta responder. La lectura en grafía española es orientativa y se calcula en `src/guide.js`. El audio usa la palabra original sin anteponer el artículo. Las listas y la ficha mantienen el formato de diccionario.
+
+El catálogo pasa de 1.289 a 3.089 entradas. Cada nivel suma 200 en alemán estándar y 100 en dialecto. Hay 483 sustantivos nuevos y 1.317 expresiones, de las que 600 son variantes suizas con equivalente estándar. Se incluyen 379 plurales y se han modificado 269 significados previos. Los niveles son orientativos. Las formas dialectales pueden variar localmente y quedan pendientes de revisión por hablantes nativos.
+
+| Nivel | Entradas totales |
+| --- | ---: |
+| A1 | 561 |
+| A2 | 501 |
+| B1 | 503 |
+| B2 | 507 |
+| C1 | 507 |
+| C2 | 510 |
+
+Para regenerar los JSON, ejecutar `python -B scripts/build-vocabulary.py` desde `apps/diccio`. Las fuentes están en `content/serie19.txt`, `content/plurales19.json` y `content/significados.json`. El generador `scripts/series19.py` combina los sustantivos con sus verbos y produce ejemplos bilingües. Conserva los identificadores anteriores. Los cambios no requieren migraciones de Supabase.
+
+### Comprobación
+
+- Ejecutar `npm run lint`, `npm test` y `npm run build`. Vite avisa del tamaño del vocabulario, unos 138 kB comprimidos.
+- Con Vite en 5280 y la maqueta en 8000, ejecutar `npm run test:lema`, `npm run test:levels-voice` y `npm run test:route`. Revisar `output/diccio/19/index.html`. Las capturas se guardan localmente.
+- Comparar a 375 × 812, 375 × 667, 390 × 844 y 1280 × 900. Probar Guardar desde la ficha y la tarjeta y comprobar los cuatro apartados en Mochila. En Yo, abrir Nivel y dificultad y hacer la prueba de 24 preguntas.
+- Respecto a la referencia, la lectura sencilla sustituye a la transcripción IPA, se han abreviado significados y el historial de prueba tiene otro orden y recuento. Los ejemplos largos admiten desplazamiento interno en pantalla pequeña.
+- Tras publicar ejecutar `node scripts/production-smoke.mjs`. Se usan sesiones simuladas para comprobar la interfaz sin crear cuentas reales.

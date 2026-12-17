@@ -1,5 +1,6 @@
+import { guide } from './guide.js';
 import { createDiscoverBack } from './discover-back.js';
-import { esc, lema, renderLema, renderTitle, noun as esSust, spoken, titleSize, toggleExample } from './lema.js';
+import { esc, esCH, altTxt, lema, renderLema, renderTitle, noun as esSust, spoken, titleSize, toggleExample } from './lema.js';
 import { chooseNotification, formatTime, notificationSettings, notificationTimes } from './notifications.js';
 import { comparison, correctCount, obtenerReparto, recordCorrect } from './comparison.js';
 import { topo } from './topography.js';
@@ -29,8 +30,6 @@ const CATS=Object.fromEntries(TOPICS.temas.map(t=>[t.id,{t:t.titulo,d:t.descripc
 const SECCIONES=TOPICS.secciones.map((s,i)=>({t:s.titulo,cats:s.temas,ancha:i===0,tres:[1,3,4].includes(i)}));
 const TIPO={der:'masc.',die:'fem.',das:'neutro',v:'verbo',a:'adj.',e:'expresión',d:'adverbio'};
 
-// tema|tipo|palabra|plural o pasado|pronunciación|significado|ejemplo (*palabra*)|traducción|nivel|nota|alternativa (DE: en Alemania · STD: alemán estándar)
-const W=WORDS.palabras.map(p=>[p.tema,p.tipo,p.palabra,p.extra||'',p.ipa||'',p.es,p.ejemplo||'',p.ejemploEs||'',p.nivel,p.nota||'',p.enAlemania?'DE:'+p.enAlemania:p.estandar?'STD:'+p.estandar:''].join('|')).join('\n');
 
 // Camino: un capítulo por tema, seis juegos cada uno (el último es el repaso).
 const CAPITULOS=GAME.etapas.map(e=>({cat:e.tema,t:e.titulo,j:e.juegos}));
@@ -142,7 +141,7 @@ const IL={
  test:()=>o('<rect x="20" y="62" width="22" height="22"/>',PAPEL,COL.red)+o('<rect x="42" y="46" width="22" height="38"/>',COL.sky,COL.red)+o('<rect x="64" y="30" width="22" height="54"/>',PAPEL,COL.red)+o('<rect x="80" y="6" width="28" height="24" rx="6"/>',COL.yel)+tx(94,25,'?',18,TINTA,'Poppins,sans-serif'),
  trofeo:()=>ln('M38 30c-14 0-14 20 4 20M82 30c14 0 14 20-4 20',3)+o('<path d="M38 14h44v22a22 22 0 0 1-44 0z"/>',COL.yel,COL.red)+o('<rect x="54" y="58" width="12" height="12"/>',COL.yel)+o('<rect x="40" y="70" width="40" height="14" rx="3"/>',PAPEL,COL.red)+chispas(60,10),
  plus:()=>o(`<path d="${CORA}"/>`,COL.red,COL.yel)+o('<path d="M44 22 50 8l10 8 10-8 6 14z"/>',COL.yel)+chispas(100,38),
- favoritos:()=>o(`<path d="${CORA}" transform="translate(6 4) scale(.9)"/>`,COL.red),
+
  listas:()=>o('<rect x="30" y="12" width="56" height="74" rx="6"/>',COL.blu,COL.yel)+o('<rect x="40" y="22" width="36" height="18" rx="3"/>')+ln('M40 52h36M40 62h28')+o('<path d="M74 4h12v24l-6-5-6 5z"/>',COL.red),
  propias:()=>ln('M14 78c10-12 20 6 30-4s18 4 28-2',3)+o('<path d="M58 62 92 14l12 9-34 48-15 6z"/>',COL.yel,COL.red)+ln('M86 22l12 9'),
  fondos:()=>o('<rect x="34" y="6" width="52" height="88" rx="10"/>','#1F3A6B',COL.sky)+'<path d="M36 72 52 48l10 12 8-10 14 22v12H36z" fill="#F4EFE6"/>'+'<circle cx="72" cy="28" r="6" fill="#FFC531"/>'+ln('M52 14h16'),
@@ -270,13 +269,14 @@ function guardar(){ persistence.save(S); }
 
 
 // ===== palabras =====
-const PAL=WORDS.palabras.map(p=>({id:p.id,cat:p.tema,tipo:p.tipo,w:p.palabra,ex:p.extra||'',ipa:p.ipa||'',es:p.es,ej:p.ejemplo||'',ejEs:p.ejemploEs||'',niv:p.nivel,nota:p.nota||'',alt:p.enAlemania?'DE:'+p.enAlemania:p.estandar?'STD:'+p.estandar:''})); const POR=Object.fromEntries(PAL.map(p=>[p.id,p]));
+const PAL=WORDS.palabras.map(p=>({id:p.id,cat:p.tema,tipo:p.tipo,w:p.palabra,ex:p.extra||'',ipa:guide(p.palabra),es:p.es,ej:p.ejemplo||'',ejEs:p.ejemploEs||'',niv:p.nivel,nota:p.nota||'',alt:p.enAlemania?'DE:'+p.enAlemania:p.estandar?'STD:'+p.estandar:''})); const POR=Object.fromEntries(PAL.map(p=>[p.id,p]));
 const forma=p=>{const m=/\*([^*]+)\*/.exec(p.ej||'');return m?m[1]:p.w};
 const ejHTML=p=>esc(p.ej).replace(/\*([^*]+)\*/,'<b>$1</b>');
 const ejHueco=p=>esc(p.ej).replace(/\*([^*]+)\*/,'<span class="hueco"></span>');
 const tipoTxt=p=>esSust(p)&&p.ex==='='?'plural':TIPO[p.tipo]||'';
-const extra=p=>{if(esSust(p)){if(p.ex==='=')return'Solo se usa en plural';if(!p.ex||p.ex==='—')return'Sin plural';return'Plural: die '+p.ex}if(p.tipo==='v'&&p.ex)return'Pasado: '+p.ex;return''};
-const altTxt=p=>p.alt.startsWith('DE:')?'En Alemania se dice «'+p.alt.slice(3)+'»':p.alt.startsWith('STD:')?'En alemán estándar: «'+p.alt.slice(4)+'»':'';
+const extra=p=>{if(esSust(p)){if(p.ex==='=')return'Solo se usa en plural';if(!p.ex)return '';if(p.ex==='—')return'Sin plural';return'Plural: die '+p.ex}if(p.tipo==='v'&&p.ex)return'Pasado: '+p.ex;return''};
+const BAND_DE='<svg class="bde" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="7" fill="#1A1A1A"/><rect y="6.6" width="30" height="6.8" fill="#DD1F26"/><rect y="13.3" width="30" height="6.7" fill="#FFCE00"/></svg>';
+const studyWord=p=>`<span class="study">${renderTitle(p,S.aj.color)}<small lang="es">${esc(p.ipa||guide(p.w))}</small></span>`;
 const lemaHTML=p=>renderLema(p,S.aj.color);
 const palabrasDe=c=>c==='propias'?S.propias:PAL.filter(CATS[c]?.v||(p=>p.cat===c));
 const libre=c=>contentAvailable(CATS[c],S.plus);
@@ -342,19 +342,20 @@ function rellenar(){
 }
 function tarjeta(p,i){
  const fs=titleSize(p);
- const enRep=S.listas[0].ids.includes(p.id),fav=S.favs.includes(p.id),ex=extra(p);
- return `<section class="pal" data-i="${i}"><article class="pcard">
- ${i===0&&p===diaP?`<span class="chipdia">${ic('llama')} Palabra del día</span>`:''}
+ const enRep=S.listas[0].ids.includes(p.id),ex=extra(p);
+ return `<section class="pal" data-i="${i}"><article class="pcard t2">
+ ${esCH(p)?`<span class="esquina" role="img" aria-label="${p.cat==='suizo'?'Suizo alemán':'Palabra de Suiza'}" title="${p.cat==='suizo'?'Suizo alemán':'Palabra de Suiza'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6z" fill="#fff"/></svg></span>`:''}
+ <div class="t2-top"><span></span>${i===0&&p===diaP?`<span class="chipdia">${ic('llama')} Palabra del día</span>`:'<span></span>'}<button class="mas2 mas" data-a="mas" data-v="${esc(p.id)}" aria-label="Más: ficha, listas y compartir">${ic('mas3')}</button></div>
  <h2 class="w" lang="de" style="--fs:${fs}px">${renderTitle(p,S.aj.color)}</h2>
- <div class="wbtn"><button class="pron" data-a="decir" data-v="${esc(p.id)}" aria-label="Escuchar ${esc(spoken(p))}">${p.ipa?'['+esc(p.ipa)+']':'Escuchar'} ${ic('alt')}</button>${p.ej?`<button class="frase" data-a="frase" aria-expanded="false" aria-controls="ej-${i}" aria-label="Ver en una frase" title="Ver en una frase">${ic('comillas')}</button>`:''}</div>
+ ${p.ipa?`<p class="ipa" lang="es">[${esc(p.ipa)}]</p>`:''}
  <p class="def"><i>(${tipoTxt(p)})</i> ${esc(p.es)}</p>
  ${ex?`<p class="ext" lang="de">${esc(ex)}</p>`:''}
+ ${p.alt?`<span class="nch">${BAND_DE}${esc(altTxt(p))}</span>`:''}
  ${p.ej?`<p class="ej" id="ej-${i}" hidden><span lang="de">${ejHTML(p)}</span>${S.aj.trad&&p.ejEs?`<small>${esc(p.ejEs)}</small>`:''}</p>`:''}
- ${p.alt?`<span class="nch">${ic('cruz')}${esc(altTxt(p))}</span>`:''}
- <div class="acc">
-  <button class="mk ${enRep?'on':''}" data-a="marcar" data-v="${esc(p.id)}" aria-pressed="${enRep}">${ic('mochila')}<span>${enRep?'En tu mochila':'Guardar'}</span></button>
-  <button class="fav ${fav?'on':''}" data-a="fav" data-v="${esc(p.id)}" aria-pressed="${fav}" aria-label="Me gusta">${ic('corazon')}</button>
-  <button class="mas" data-a="mas" data-v="${esc(p.id)}" aria-label="Más: ficha, listas y compartir">${ic('mas3')}</button>
+ <div class="acc3">
+  <button class="pron" data-a="decir" data-v="${esc(p.id)}" aria-label="Escuchar ${esc(spoken(p))}">${ic('alt')}<span>Escuchar</span></button>
+  ${p.ej?`<button class="frase" data-a="frase" aria-expanded="false" aria-controls="ej-${i}" aria-label="Ver en una frase" title="Ver en una frase">${ic('comillas')}<span>Frase</span></button>`:''}
+  <button class="mk ${enRep?'on':''}" data-a="marcar" data-v="${esc(p.id)}" aria-pressed="${enRep}">${ic('mochila')}<span>${enRep?'Guardada':'Guardar'}</span></button>
  </div></article></section>`;
 }
 function vPalabras(){
@@ -408,19 +409,19 @@ function hStats(){
  abrirHoja(`<h3>Tu progreso</h3><p class="mut">Hoy llevas ${Math.min(S.dia.vistas.length,S.perfil.dia)} de ${S.perfil.dia} palabras</p>
  <div class="stats"><div><b>${ic('llama')}${racha()}</b><span>días de racha</span></div><div><b>${vistas()}</b><span>vistas</span></div><div><b>${aprendidas()}</b><span>aprendidas</span></div></div>
  ${semana()}
- <div class="stats" style="margin-top:0"><div><b>${pc}%</b><span>aciertos</span></div><div><b>${S.perfil.nivel}</b><span>tu nivel</span></div><div><b>${S.favs.length}</b><span>me gustan</span></div></div>
+ <div class="stats" style="margin-top:0"><div><b>${pc}%</b><span>aciertos</span></div><div><b>${S.perfil.nivel}</b><span>tu nivel</span></div><div><b>${S.listas[0].ids.length}</b><span>guardadas</span></div></div>
  <div class="dos"><button class="btn sec" data-a="ajDia">Cambiar objetivo</button><button class="btn" data-a="cerrarHoja">Seguir</button></div>`);
 }
 function hDia(){abrirHoja(`<h3>Tu objetivo diario</h3><p class="mut" style="margin-bottom:16px">¿Cuántas palabras nuevas quieres ver cada día?</p>${[[3,'Tranquilo'],[5,'Normal'],[10,'En serio'],[15,'A tope']].map(([n,t])=>`<button class="opt" data-a="ajDiaN" data-v="${n}" aria-pressed="${S.perfil.dia===n}"><div>${n} palabras<small>${t}</small></div><span class="ck">${ic('check')}</span></button>`).join('')}`)}
 function hInfo(id){
- const p=POR[id];if(!p)return;const C=CATS[p.cat],ex=extra(p),fav=S.favs.includes(id);
+ const p=POR[id];if(!p)return;const C=CATS[p.cat],ex=extra(p),saved=S.listas[0].ids.includes(id);
  abrirHoja(`<div style="display:flex;align-items:center;gap:12px"><div style="flex:1"><h3 lang="de"${p.w.length>=20?' class="long-word"':''}>${lemaHTML(p)}</h3><p class="mut">${p.ipa?'['+esc(p.ipa)+'] · ':''}${tipoTxt(p)}${p.niv?' · '+p.niv:''}${C?' · '+C.t:''}</p></div><button class="rb" data-a="decir" data-v="${esc(id)}" aria-label="Escuchar ${esc(spoken(p))}">${ic('alt')}</button></div>
  <h4>Significado</h4><p style="font-size:19px">${esc(p.es)}</p>
  ${ex?`<h4>${esSust(p)?'Plural':'Pasado'}</h4><p lang="de">${esc(ex.replace(/^(Plural|Pasado): /,''))}</p>`:''}
  ${p.ej?`<h4>Ejemplo</h4><p lang="de" style="font-size:17px">${ejHTML(p)}</p><p class="mut">${esc(p.ejEs)}</p>`:''}
  ${p.nota?`<div class="nota">${esc(p.nota)}</div>`:''}
- ${p.alt?`<div class="nota ch">${ic('cruz')}<span>${esc(altTxt(p))}</span></div>`:''}
- <div class="dos ficha-acc"><button class="btn sec" data-a="aLista" data-v="${esc(id)}">${ic('lista')} A una lista</button><button class="btn${fav?' sec':''}" data-a="fav" data-v="${esc(id)}" data-hoja="1" aria-pressed="${fav}">${ic('corazon')} ${fav?'Te gusta':'Me gusta'}</button></div>`);
+ ${p.alt?`<div class="nota ch">${BAND_DE}<span>${esc(altTxt(p))}</span></div>`:''}
+ <div class="dos ficha-acc"><button class="btn sec" data-a="aLista" data-v="${esc(id)}">${ic('lista')} A una lista</button><button class="btn${saved?' sec':''}" data-a="marcar" data-v="${esc(id)}" data-hoja="1" aria-pressed="${saved}">${ic('mochila')} <span>${saved?'Guardada':'Guardar'}</span></button></div>`);
  hoja.dataset.tipo='info';hoja.dataset.id=id;
 }
 function hLista(id){
@@ -432,7 +433,7 @@ function hMas(id){
  const p=POR[id];if(!p)return;
  abrirHoja(`<h3 lang="de"${p.w.length>=20?' class="long-word"':''}>${lemaHTML(p)}</h3><p class="mut">${esc(p.es)}</p><div class="grupo" style="margin-top:16px">
  <button class="aj" data-a="info" data-v="${esc(id)}">${ic('info')}<div><b>Ver la ficha</b><small>Plural, ejemplo y notas</small></div>${ic('sig')}</button>
- <button class="aj" data-a="decir" data-v="${esc(id)}">${ic('alt')}<div><b>Escuchar otra vez</b></div></button>
+
  <button class="aj" data-a="aLista" data-v="${esc(id)}">${ic('lista')}<div><b>Añadir a una lista</b></div>${ic('sig')}</button>
  <button class="aj" data-a="compartir" data-v="${esc(id)}">${ic('compartir')}<div><b>Copiar para compartir</b><small>Palabra, significado y ejemplo</small></div></button></div>`);
 }
@@ -451,8 +452,14 @@ function hTemas(){
  hoja.dataset.tipo='temas';
 }
 const nomLista=l=>l.id==='repaso'?'Guardadas':l.n;
-function marcarGuardar(id,on){marcarBotones(`.acc [data-a="marcar"][data-v="${CSS.escape(id)}"]`,on);document.querySelectorAll(`.acc [data-a="marcar"][data-v="${CSS.escape(id)}"] span`).forEach(s=>{s.textContent=on?'En tu mochila':'Guardar'});if(tab==='bolsillo')refrescar()}
-function marcarBotones(sel,on){document.querySelectorAll(sel).forEach(b=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+function marcarGuardar(id,on){
+ document.querySelectorAll(`[data-a="marcar"][data-v="${CSS.escape(id)}"]`).forEach(b=>{
+  b.setAttribute('aria-pressed',String(on));
+  b.classList.toggle(b.dataset.hoja?'sec':'on',on);
+  b.querySelector('span').textContent=on?'Guardada':'Guardar';
+ });
+ if(tab==='bolsillo')refrescar();
+}
 
 // ===== Temas =====
 const bannerPlus=()=>'';
@@ -490,7 +497,7 @@ function listaHTML(ids,ilu,vacio,extraB=''){
  return ps.length?`<div class="acciones"><button class="btn peq" data-a="tarjIds" data-v="${v}">${ic('cartas')} Repasar</button><button class="btn peq sec" data-a="jugarIds" data-v="${v}">${ic('play')} Jugar</button>${extraB}</div>${ps.map(filaPal).join('')}`:`<div class="vacio">${il(ilu,'')}<p>${vacio}</p>${extraB?`<div class="acciones" style="justify-content:center;margin-top:14px">${extraB}</div>`:''}</div>`;
 }
 function pantallaLista(t,ids,ilu,vacio,extraB=''){return abrir(`${tb(t)}<div class="cuerpo">${listaHTML(ids,ilu,vacio,extraB)}</div>`)}
-const abrirFavs=()=>pantallaLista('Me gustan',S.favs,'favoritos','Toca el corazón de las palabras que te gusten.');
+
 function abrirListas(){abrir(`${tb('Mis listas')}<div class="cuerpo" id="lls">${htmlListas()}</div>`)}
 function htmlListas(){return S.listas.filter(l=>l.id!=='repaso').map(l=>`<button class="card fila" data-a="lista" data-v="${esc(l.id)}" style="margin-bottom:14px">${il('listas')}<div><b>${esc(l.n)}</b><span>${l.ids.length} ${l.ids.length===1?'palabra':'palabras'}</span></div>${ic('sig','ch')}</button>`).join('')+`<form class="dos" data-f="nuevaLista" style="grid-template-columns:minmax(0,1fr) auto"><input class="inp" id="nl" placeholder="Nombre de la nueva lista" maxlength="40" autocomplete="off" aria-label="Nombre de la nueva lista"><button class="btn peq">Crear</button></form>`}
 function abrirLista(id){const l=S.listas.find(x=>x.id===id);if(!l)return;pantallaLista(nomLista(l),l.ids,'listas','Esta lista está vacía. Añade palabras desde la ficha de cada palabra.',l.id==='repaso'?'':`<button class="btn peq sec" data-a="borrarLista" data-v="${esc(l.id)}">${ic('papelera')} Borrar</button>`)}
@@ -574,10 +581,10 @@ function vRutaB(){return vCamino(`<header class="cab"><h1>Tu ruta</h1><span clas
 // ===== Bolsillo: todo lo tuyo =====
 function vBolsillo(){
  const L=S.listas.find(x=>x.id==='repaso')||{ids:[]};
- const B=[['guardadas','Guardadas',L.ids.length,'mochila'],['gustan','Me gustan',S.favs.length,'corazon'],['listas','Listas',S.listas.length-1,'lista'],['mias','Creadas',S.propias.length,'lapiz'],['vistas','Vistas',S.hist.length,'ojo']];
+ const B=[['guardadas','Guardadas',L.ids.length,'mochila'],['listas','Listas',S.listas.length-1,'lista'],['mias','Creadas',S.propias.length,'lapiz'],['vistas','Vistas',S.hist.length,'ojo']];
  let c='';
  if(subB==='guardadas')c=listaHTML(L.ids,'tarjetas','Toca «Guardar» en una palabra y la tendrás aquí para repasarla.');
- else if(subB==='gustan')c=listaHTML(S.favs,'favoritos','Toca el corazón de las palabras que te gusten.');
+
  else if(subB==='listas')c=`<p class="mut" style="margin:6px 2px 14px">Agrupa palabras a tu manera: «Trabajo», «Médico», «Examen»…</p><div id="lls">${htmlListas()}</div>`;
  else if(subB==='mias')c=listaHTML(S.propias.map(p=>p.id),'propias','Añade las palabras que oigas en el trabajo, en la calle o en clase.',`<button class="btn peq" data-a="nuevaPal">${ic('mas')} Añadir palabra</button>`);
  else c=htmlVistas();
@@ -641,12 +648,12 @@ function pintaQuiz(){
  let pr;
  if(q.modo==='escucha')pr=`<button class="rb" data-a="oir" aria-label="Escuchar otra vez">${ic('alt')}</button><span class="sub">Toca para escucharla otra vez</span>`;
  else if(q.frase)pr=`<p class="q frase" lang="de">${q.frase}</p>${S.aj.trad&&q.sub?`<span class="sub">${esc(q.sub)}</span>`:''}`;
- else pr=`<p class="q" ${q.de?'lang="de"':''}>${q.de&&!q.art?lemaHTML(q.w):esc(q.main)}</p>${q.sub?`<span class="sub">${esc(q.sub)}</span>`:''}`;
+ else pr=`<p class="q" ${q.de?'lang="de"':''}>${q.de?studyWord(q.art?{...q.w,tipo:null}:q.w):esc(q.main)}</p>${q.sub?`<span class="sub">${esc(q.sub)}</span>`:''}`;
  const dos=!q.art&&q.ops.length===4&&q.ops.every(o=>String(o).length<=18);
  el.innerHTML=`<div class="qtop"><button class="rb" data-a="cerrar" aria-label="Salir del juego">${ic('x')}</button><div class="pbar"><b style="width:${prog}%"></b></div>${tot?`<span class="cnt">${Math.min(Q.i+1,tot)}/${tot}</span>`:''}${der}</div>
  <span class="modo">${Q.test?'Test de nivel':M.t}</span>
  <div class="prompt">${pr}</div>
- <div class="ops ${q.art?'tres':dos?'dos':''}">${q.ops.map((o,k)=>`<button class="op ${q.art?o:''}" data-a="resp" data-v="${k}" ${q.opsDe||q.art?'lang="de"':''}>${q.lemmas?.has(o)?lemaHTML(q.lemmas.get(o)):esc(o)}</button>`).join('')}</div>`;
+ <div class="ops ${q.art?'tres':dos?'dos':''}">${q.ops.map((o,k)=>`<button class="op ${q.art?o:''}" data-a="resp" data-v="${k}" ${q.opsDe||q.art?'lang="de"':''}>${q.lemmas?.has(o)?studyWord(q.lemmas.get(o)):q.modo==='plural'&&o.startsWith('die ')?studyWord({tipo:'die',w:o.slice(4)}):esc(o)}</button>`).join('')}</div>`;
 }
 function responder(k){
  if(!Q||Q.resp||Q.fin)return;const q=Q.p,bien=q.ops[k]===q.ok;Q.resp=1;
@@ -663,7 +670,7 @@ function responder(k){
 function feedback(bien){
  const q=Q.p,p=q.w,el=$('#quiz');
  el.insertAdjacentHTML('beforeend',`<div class="fb ${bien?'':'mal'}" role="status"><div class="r"><i>${ic(bien?'check':'x')}</i>${bien?elegir(['¡Correcto!','¡Muy bien!','¡Eso es!','¡Genial!']):'Casi. La buena era esta:'}</div>
- <div class="pw" lang="de">${lemaHTML(p)}<button class="rb" data-a="decir" data-v="${esc(p.id)}" aria-label="Escuchar ${esc(spoken(p))}">${ic('alt')}</button></div>
+ <div class="pw" lang="de">${studyWord(p)}<button class="rb" data-a="decir" data-v="${esc(p.id)}" aria-label="Escuchar ${esc(spoken(p))}">${ic('alt')}</button></div>
  <p><b>Significa:</b> ${esc(p.es)}${q.modo==='plural'?` · <b>Plural:</b> <span lang="de">die ${esc(p.ex)}</span>`:''}${p.ej?`<br><span class="mut" lang="de">${ejHTML(p)}</span>`:''}</p>
  <button class="btn" data-a="sigQ">${terminada()?'Ver resultado':'Siguiente'}</button></div>`);
  const b=$('#quiz .fb .btn');if(b)b.focus({preventScroll:true});
@@ -915,7 +922,7 @@ const PASOS=[
  {k:'hola'},
  {k:'parte',t:'Cuéntanos un poco de ti',s:'Parte 1 de 3 · 3 pasos rápidos',il:'basicos'},
  {k:'nombre',t:'¿Cómo te llamas?',s:'Así te saludamos cada día.'},
- {k:'multi',id:'metas',t:'¿Para qué quieres el alemán?',s:'Elige todas las que quieras.',ops:[['trabajo','Para el trabajo'],['papeles','Para papeles y trámites'],['gente','Para hablar con vecinos y amigos'],['hijos','Por el colegio de mis hijos'],['examen','Para un examen oficial'],['gusto','Porque me gusta']]},
+ {k:'multi',id:'metas',t:'¿Para qué quieres el alemán?',s:'Elige todas las que quieras.',ops:[['trabajo','Para el trabajo'],['papeles','Para papeles y trámites'],['gente','Para hablar con vecinos y amigos'],['hijos','Por el colegio de mis hijos'],['examen','Para un examen oficial'],['gusto','Por interés personal']]},
  {k:'uno',id:'zona',t:'¿Dónde vives?',s:'Así sabemos qué palabras vas a oír.',ops:[['zh','Zúrich'],['be','Berna'],['bs','Basilea'],['lu','Lucerna y Suiza central'],['sg','San Galo y el este'],['ag','Argovia y Soleura'],['otra','Otra zona de Suiza'],['fuera','Todavía no vivo en Suiza']]},
  {k:'parte',t:'Personaliza la app',s:'Parte 2 de 3 · 4 pasos rápidos',il:'estilos'},
  {k:'uno',id:'nivel',t:'¿Qué tal tu alemán?',s:'Sin presión: luego puedes hacer el test.',ops:[['A0','Empiezo de cero','Nunca lo he estudiado'],['A1','Sé lo básico','Saludar, presentarme, los números'],['A2','Me defiendo','Tiendas, trámites, transporte'],['B1','Me comunico bien','Trabajo y conversaciones'],['B2','Intermedio alto','Argumentación y vocabulario más preciso'],['C1','Avanzado','Matices y lenguaje profesional'],['C2','Dominio','Precisión y expresiones idiomáticas']]},
@@ -1077,10 +1084,7 @@ const A={
  decir:v=>{const p=POR[v];if(p)decir(spoken(p))},
  oir:()=>{if(Q&&Q.p)decir(spoken(Q.p.w))},
  info:v=>hInfo(v),
- fav:(v,b)=>{const on=!S.favs.includes(v);S.favs=on?[v,...S.favs]:S.favs.filter(x=>x!==v);guardar();marcarBotones(`.acc [data-a="fav"][data-v="${CSS.escape(v)}"]`,on);aviso(on?'Añadida a «Me gustan»':'Quitada de «Me gustan»');if(b?.dataset.hoja){
-  b.setAttribute('aria-pressed',String(on));b.classList.toggle('sec',on);
-  b.lastChild.textContent=on?' Te gusta':' Me gusta';
- }if(tab==='bolsillo')refrescar()},
+
  marcar:v=>{const l=S.listas[0],on=!l.ids.includes(v);l.ids=on?[v,...l.ids]:l.ids.filter(x=>x!==v);guardar();marcarGuardar(v,on);aviso(on?'Guardada en tu mochila':'Quitada de tu mochila')},
  compartirApp:hCompartir,
  copiarApp:async()=>{
@@ -1122,7 +1126,7 @@ const A={
  tarjCat:v=>abrirTarjetas(palabrasDe(v),{titulo:CATS[v].t}),
  jugarIds:v=>{const p=ids(v);nuevaPartida({modo:'mezcla',pool:p,n:Math.min(10,Math.max(5,p.length)),vidas:3})},
  tarjIds:v=>abrirTarjetas(ids(v)),
- favs:()=>irBolsillo('gustan'),listas:()=>irBolsillo('listas'),lista:v=>abrirLista(v),propias:()=>irBolsillo('mias'),hist:()=>irBolsillo('vistas'),nuevaPal:()=>abrirNueva(),
+ listas:()=>irBolsillo('listas'),lista:v=>abrirLista(v),propias:()=>irBolsillo('mias'),hist:()=>irBolsillo('vistas'),nuevaPal:()=>abrirNueva(),
  borrarLista:v=>{const l=S.listas.find(x=>x.id===v);if(l)confirmar('¿Borrar «'+esc(l.n)+'»?','Las palabras no se borran, solo la lista.','Borrar',()=>{S.listas=S.listas.filter(x=>x.id!==v);guardar();cerrar();const c=$('#lls');if(c)c.innerHTML=htmlListas()})},
  tipoP:(v,b)=>document.querySelectorAll('#tp button').forEach(x=>x.setAttribute('aria-pressed',x===b)),
  tarjetas:()=>{const r=paraRepasar();abrirTarjetas(r.length?r:pool(),{titulo:r.length?'Para repasar':'Tarjetas'})},
@@ -1373,7 +1377,7 @@ const operation=async(fn,target)=>{
 persistence.configure({getState:()=>S,onChange:value=>{
  const before=JSON.stringify([S.seguir,S.propias,S.perfil.fondo,S.perfil.nivel,S.aj.trad,S.aj.color]),account=S.cuenta,base=BASE();S={...base,...value,perfil:{...base.perfil,...value.perfil},aj:{...base.aj,...value.aj},cuenta:account};
  S.propias.forEach(p=>POR[p.id]=p);aplicarTema();voces();if(before!==JSON.stringify([S.seguir,S.propias,S.perfil.fondo,S.perfil.nivel,S.aj.trad,S.aj.color]))temasCambio=true;
- if(!Q&&!O){refrescar();document.querySelectorAll('#feed [data-a=fav]').forEach(b=>{const on=S.favs.includes(b.dataset.v);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});document.querySelectorAll('#feed [data-a=marcar]').forEach(b=>{const on=S.listas[0].ids.includes(b.dataset.v);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);const label=b.querySelector('span');if(label)label.textContent=on?'En tu mochila':'Guardar'})}
+ if(!Q&&!O){refrescar();document.querySelectorAll('#feed [data-a=marcar]').forEach(b=>{const on=S.listas[0].ids.includes(b.dataset.v);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);const label=b.querySelector('span');if(label)label.textContent=on?'Guardada':'Guardar'})}
 },onStatus:message=>{const node=$('#sync-status');if(node)node.textContent=message}});
 const accounts=createAccounts({onStatus:aviso,onSignedOut:()=>{sessionUser=null;S.cuenta=null;persistence.logout();capa.innerHTML='';welcome();history.replaceState(null,'','/');},onSession:async(session,client)=>{
  const user=session.user;sessionUser=user;sessionReady=false;
@@ -1419,7 +1423,7 @@ function resetPassword(){capa.innerHTML='';abrir(`${banda}${tb('Nueva contraseñ
 // User-created words can be removed from their own details sheet.
 const referenceInfo=hInfo;
 hInfo=function(id){referenceInfo(id);if(S.propias.some(p=>p.id===id))hoja.querySelector('.panel')?.insertAdjacentHTML('beforeend',`<button class="btn sec" data-a="deleteWord" data-v="${esc(id)}" style="margin-top:12px">Eliminar esta palabra</button>`)};
-A.deleteWord=id=>confirmar('¿Eliminar esta palabra?','Se quitará de tus listas y de tu progreso.','Eliminar palabra',()=>{S.propias=S.propias.filter(p=>p.id!==id);S.favs=S.favs.filter(x=>x!==id);S.hist=S.hist.filter(h=>h[0]!==id);S.listas.forEach(l=>l.ids=l.ids.filter(x=>x!==id));delete S.w[id];delete POR[id];guardar();cerrarHoja();refrescar()});
+A.deleteWord=id=>confirmar('¿Eliminar esta palabra?','Se quitará de tus listas y de tu progreso.','Eliminar palabra',()=>{S.propias=S.propias.filter(p=>p.id!==id);S.hist=S.hist.filter(h=>h[0]!==id);S.listas.forEach(l=>l.ids=l.ids.filter(x=>x!==id));delete S.w[id];delete POR[id];guardar();cerrarHoja();refrescar()});
 const nativeOwn=F.propia,nativeList=F.nuevaLista;
 F.propia=form=>{const before=S.propias.length;nativeOwn(form);if(S.propias.length>before){const p=S.propias.at(-1),old=p.id;p.id='u'+crypto.randomUUID();delete POR[old];POR[p.id]=p;guardar();refrescar()}};
 F.nuevaLista=form=>{const before=S.listas.length;nativeList(form);if(S.listas.length>before){S.listas.at(-1).id='l'+crypto.randomUUID();guardar()}};

@@ -1,7 +1,29 @@
 import { migrateBackgrounds } from './backgrounds.js';
 import { migrateNotifications } from './notifications.js';
 export const normalize = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-const migrate = value => migrateNotifications(migrateBackgrounds(value));
+function migrate(value){
+ const state=migrateNotifications(migrateBackgrounds(value));
+ if(!state)return state;
+ const sets=state._sync?.sets||{};
+ const ids=new Set(state.favs||[]);
+ for(const [key,event] of Object.entries(sets)){
+  if(!key.startsWith('fav:'))continue;
+  const id=key.slice(4),target='list:repaso:'+id;
+  if(event.on){
+   ids.add(id);
+   if(!sets[target]||sets[target].at<event.at)sets[target]=event;
+  }else ids.delete(id);
+  delete sets[key];
+ }
+ if(ids.size){
+  const lists=state.listas||[];
+  const saved=lists.find(l=>l.id==='repaso')||{id:'repaso',n:'Para repasar',ids:[]};
+  saved.ids=union(saved.ids,[...ids]);
+  state.listas=[saved,...lists.filter(l=>l!==saved)];
+ }
+ state.favs=[];
+ return state;
+}
 const clone = value => migrate(JSON.parse(JSON.stringify(value)));
 const union = (a=[],b=[]) => [...new Set([...a,...b])];
 const maxMap = (a={},b={}) => Object.fromEntries(union(Object.keys(a),Object.keys(b)).map(k=>[k,Math.max(a[k]||0,b[k]||0)]));
@@ -13,7 +35,7 @@ export function mergeProgress(left={},right={}) {
   const deleted={ lists:maxMap(am.deleted?.lists,bm.deleted?.lists), words:maxMap(am.deleted?.words,bm.deleted?.words) };
   const clocks=maxMap(am.clocks,bm.clocks),events={...am.events,...bm.events};
   const choose=k=>(bm.clocks?.[k]||0)>(am.clocks?.[k]||0)?b[k]:a[k]??b[k];
-  const result={...b,...a,plus:a.plus===true||b.plus===true,perfil:choose('perfil'),aj:choose('aj'),seguir:choose('seguir'),favs:union(a.favs,b.favs),onb:Math.max(a.onb||0,b.onb||0),test:Math.max(a.test||0,b.test||0)};
+  const result={...b,...a,plus:a.plus===true||b.plus===true,perfil:choose('perfil'),aj:choose('aj'),seguir:choose('seguir'),favs:[],onb:Math.max(a.onb||0,b.onb||0),test:Math.max(a.test||0,b.test||0)};
   const draftClock=meta=>meta.clocks?._onboarding??meta.clocks?.perfil??0;
   const draft=draftClock(bm)>draftClock(am)?b._onboarding:a._onboarding;
   if(draft)result._onboarding=draft;
@@ -28,7 +50,6 @@ export function mergeProgress(left={},right={}) {
   result.listas=[lists.get('repaso'),...[...lists.values()].filter(l=>l.id!=='repaso')];
   const owned=new Map();for(const item of [...(b.propias||[]),...(a.propias||[])])if(!deleted.words[item.id])owned.set(item.id,item);
   result.propias=[...owned.values()];
-  result.favs=result.favs.filter(id=>!deleted.words[id]);
   for(const list of result.listas)list.ids=list.ids.filter(id=>!deleted.words[id]);
   const history=new Map();for(const h of [...(a.hist||[]),...(b.hist||[])]){const key=Array.isArray(h)?h[0]:typeof h==='string'?h:h.id;if(!deleted.words[key]){const old=history.get(key);history.set(key,!old||(h[1]||0)>(old[1]||0)?h:old)}}
   result.hist=[...history.values()].sort((x,y)=>(y[1]||0)-(x[1]||0)).slice(0,300);
@@ -52,7 +73,6 @@ export function mergeProgress(left={},right={}) {
   const sets={...am.sets};for(const [k,v]of Object.entries(bm.sets||{}))if(!sets[k]||v.at>sets[k].at||(v.at===sets[k].at&&!v.on))sets[k]=v;
   for(const [k,v]of Object.entries(sets)){
     const [kind,...parts]=k.split(':');
-    if(kind==='fav'){const id=parts.join(':');result.favs=v.on?union(result.favs,[id]):result.favs.filter(x=>x!==id)}
     if(kind==='list'){const list=result.listas.find(l=>l.id===parts[0]),id=parts.slice(1).join(':');if(list)list.ids=v.on?union(list.ids,[id]):list.ids.filter(x=>x!==id)}
   }
   result._sync={clocks,deleted,events,sets,resetAt:leftReset};delete result.cuenta;
@@ -72,7 +92,6 @@ export function createPersistence(storage=globalThis.localStorage) {
     for(const name of ['perfil','aj','seguir','_onboarding'])if(JSON.stringify(clean[name])!==JSON.stringify(snapshot?.[name]))meta.clocks[name]=Date.now();
     meta.sets||={};
     const membership=(prefix,before=[],after=[])=>{for(const id of union(before,after))if(before.includes(id)!==after.includes(id))meta.sets[prefix+id]={on:after.includes(id),at:Date.now()}};
-    membership('fav:',snapshot?.favs,clean.favs);
     for(const list of clean.listas||[])membership('list:'+list.id+':',snapshot?.listas?.find(l=>l.id===list.id)?.ids,list.ids);
     for(const [name,field] of [['lists','listas'],['words','propias']])for(const old of snapshot?.[field]||[])if(!(clean[field]||[]).some(x=>x.id===old.id)&&old.id!=='repaso')(meta.deleted[name]||={})[old.id]=Date.now();
     value._sync=meta;write(key(),clean);snapshot=clean;pending=true;schedule();

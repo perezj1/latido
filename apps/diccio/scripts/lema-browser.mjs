@@ -6,7 +6,7 @@ import {mockAccounts} from './mock-accounts.mjs';
 
 const dev=process.env.DICCIO_DEV_URL||'http://127.0.0.1:5280';
 const reference=process.env.DICCIO_REFERENCE_URL||'http://127.0.0.1:8000/disenos/diccio.html';
-const out=new URL('../output/diccio/18/',import.meta.url),gallery=[];
+const out=new URL('../output/diccio/19/',import.meta.url),gallery=[];
 await mkdir(out,{recursive:true});
 const fonts=await Promise.all([300,400,500,600,700,800].map(async weight=>{
  const data=await readFile(new URL(`../node_modules/@fontsource/poppins/files/poppins-latin-${weight}-normal.woff2`,import.meta.url));
@@ -25,8 +25,8 @@ async function seed(route){
  const response=await route.fetch();
  const body=(await response.text())
   .replace('function rellenar(){',`function rellenar(){
-   if(!cola.length){cola=['See','Aufenthaltsbewilligung','gehen'].map(w=>PAL.find(p=>p.w===w));
-    diaP=cola[0];cola.push({...cola[0],ej:''},...PAL.slice(0,8));return}`)
+   if(!cola.length){cola=['See','fein','Tram','Uf Widerluege'].map(w=>PAL.find(p=>p.w===w));
+    if(S.perfil.fondo==='alpes')cola.unshift(cola.splice(2,1)[0]);diaP=cola[0];cola.push({...cola[0],ej:''},...PAL.slice(0,8));return}`)
   .replace('function abrirTarjetas(ps,o={}){',"function abrirTarjetas(ps,o={}){ps=[POR.Lehrerin,POR.See,POR.gehen];o={orden:true,titulo:'Para repasar'};")
   .replace('function verPalabra(p){','function verPalabra(p){return;')
   .replace('function nuevaPartida(o){',"function nuevaPartida(o){o.orden=[POR.See,POR.See];")
@@ -39,7 +39,7 @@ async function run(browser,name,theme,width,height,fondo){
  try{
   const state={v3:1,onb:1,pista:1,perfil:{nombre:'Ana',nivel:'A1',dia:5,fondo,suizo:'si'},aj:{tema:theme,color:true,trad:true},
    dia:{f:new Date().toLocaleDateString('sv-SE'),vistas:['See','morgen','Brot','Schnee','Wochenende']},
-   favs:['Brot','Schnee'],listas:[{id:'repaso',n:'Para repasar',ids:['Brot']}],
+   favs:['Tram','danke','heute'],listas:[{id:'repaso',n:'Para repasar',ids:['See']}],
    hist:['See','morgen','Brot','Schnee','Wochenende','Arzt','Zug','Schlüssel','Aufenthaltsbewilligung','gehen','Termin','Lehrerin','Haus','Tag','Bus','Wasser','Milch','Kaffee','Tisch','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag','Frau','Mann','Kind'].map((w,i)=>[w,Date.now()-i*1000])};
   await mockAccounts(ctx,{authenticated:true,state});
   await ctx.route('https://fonts.googleapis.com/**',r=>r.fulfill({contentType:'text/css',body:fonts.join('\n')}));
@@ -63,29 +63,50 @@ async function run(browser,name,theme,width,height,fondo){
    await p.locator(sel).first().waitFor();
   });
   async function capture(key){
-   const id=`${name}-${theme}-${width}-${fondo}-${key}`;
+   const id=`${name}-${theme}-${width}x${height}-${fondo}-${key}`;
    await both(p=>p.screenshot({path:fileURLToPath(new URL(id+(p===app?'-app.png':'-diseno.png'),out))}));
    if(design)gallery.push(id);
   }
-  await section('/descubre','descubre','#feed .pal .wbtn');
-  for(const [index,expected] of ['See, der','Aufenthaltsbewilligung, die','gehen'].entries()){
+  await section('/descubre','descubre','#feed .pal .acc3');
+  const deck=fondo==='alpes'?['Tram, das','See, der','fein','Uf Widerluege']:['See, der','fein','Tram, das','Uf Widerluege'];
+  for(const [index,expected] of deck.entries()){
    const card='#feed .pal[data-i="'+index+'"]';
    if(index){
     await both(p=>p.locator(card).evaluate(n=>n.scrollIntoView({block:'start'})));
     await app.waitForFunction(sel=>!document.querySelector(sel+' article').inert,card);
    }
-   const button=app.locator(card+' .frase'),ej=app.locator(card+' .ej');
-   assert.equal(await app.locator(card+' h2').textContent(),['der See','die Aufenthaltsbewilligung','gehen'][index]);
-   if(index!==2)assert.equal(await app.locator(card+' .w .art').evaluate(n=>getComputedStyle(n).fontWeight),'600');
+   const button=app.locator(card+' [data-a=frase]'),ej=app.locator(card+' .ej');
+   assert.equal(await app.locator(card+' h2').textContent(),expected.split(', ').reverse().join(' '));
+   if(expected.includes(","))assert.equal(await app.locator(card+' .w .art').evaluate(n=>getComputedStyle(n).fontWeight),'600');
    else assert.equal(await app.locator(card+' .w .art').count(),0);
-   if(index===0)assert.equal(await app.locator(card+' .pron').getAttribute('aria-label'),'Escuchar See');
+   assert.equal(await app.locator(card+' .pron').getAttribute('aria-label'),'Escuchar '+expected.split(',')[0]);
+   assert.equal(await app.locator(card+' .esquina').count(),expected==='See, der'?0:1);
+   if(!index){
+    assert.equal(await app.locator(card+' .chipdia').count(),1);
+    const menu=app.locator(card+' .mas2');
+    await menu.focus();await app.keyboard.press('Enter');
+    assert.equal(await app.locator('#hoja .aj').count(),3);
+    await app.keyboard.press('Escape');
+    await menu.focus();await app.keyboard.press('Tab');
+    assert.ok(await app.locator(card+' .pron').evaluate(b=>b===document.activeElement));
+    await app.keyboard.press('Enter');
+    const save=app.locator(card+' .mk');
+    await save.focus();
+    for(const key of ['Enter','Space']){
+     await app.keyboard.press(key);
+     assert.equal(await save.getAttribute('aria-pressed'),String(key==='Space'));
+     assert.equal(await save.innerText(),key==='Space'?'Guardada':'Guardar');
+    }
+    await save.evaluate(b=>b.blur());
+    await app.locator('#aviso.on').waitFor({state:'hidden'});
+   }
    assert.equal(await button.getAttribute('aria-expanded'),'false');
    assert.equal(await button.getAttribute('aria-controls'),await ej.getAttribute('id'));
    assert.equal(await button.getAttribute('aria-label'),'Ver en una frase');
-   assert.equal((await button.boundingBox()).height,38);
+   assert.ok((await button.boundingBox()).height>=56);
    assert.ok(await ej.isHidden());
    await capture(index+'-cerrada');
-   await both(async p=>{await p.locator(card+' .pron').focus();await p.keyboard.press('Tab');await p.keyboard.press('Enter')});
+   await both(async p=>{await p.locator(card+' [data-a=decir]').focus();await p.keyboard.press('Tab');await p.keyboard.press('Enter')});
    assert.ok(await button.evaluate(b=>b===document.activeElement&&b.matches(':focus-visible')&&getComputedStyle(b).outlineStyle!=='none'));
    assert.equal(await button.getAttribute('aria-expanded'),'true');
    assert.equal(await button.getAttribute('aria-label'),'Ocultar la frase');
@@ -94,36 +115,38 @@ async function run(browser,name,theme,width,height,fondo){
    assert.equal(await ej.evaluate(n=>getComputedStyle(n).animationName),'none');
    const overflow=await app.locator(card+' article').evaluate(n=>[n.scrollWidth-n.clientWidth,n.scrollHeight-n.clientHeight]);
    assert.ok(overflow.every(v=>v<=1),expected+' '+overflow);
-   await both(p=>p.locator(card+' .frase').evaluate(n=>n.blur()));
+   await both(p=>p.locator(card+' [data-a=frase]').evaluate(n=>n.blur()));
    await capture(index+'-abierta');
-   await both(p=>p.locator(card+' .frase').focus());
+   await both(p=>p.locator(card+' [data-a=frase]').focus());
    await both(p=>p.keyboard.press('Space'));
    assert.equal(await button.getAttribute('aria-expanded'),'false');
    assert.ok(await ej.isHidden());
-   if(index===1&&fondo==='suave'){
-    await click(card+' .mas');await click('#hoja [data-a=info]');
+   if(expected==='fein'){
+    await click(card+' [data-a=mas]');await capture('menu');await click('#hoja [data-a=info]');
     assert.equal(await app.locator('#hoja h3').textContent(),expected);
     assert.ok(await app.locator('#hoja').getByText('Ejemplo',{exact:true}).isVisible());
     await capture('ficha');await both(p=>p.keyboard.press('Escape'));
    }
   }
-  assert.equal(await app.locator('#feed .pal[data-i="3"] .frase').count(),0);
+  assert.equal(await app.locator('#feed .pal[data-i="4"] [data-a=frase]').count(),0);
+  assert.equal(await app.locator('#feed .pal[data-i="4"] .acc3 button').count(),2);
+  await both(p=>p.locator('#feed .pal[data-i="4"]').evaluate(n=>n.scrollIntoView({block:'start'})));
+  await capture('sin-ejemplo');
   if(fondo==='suave'){
    await section('/mochila','mochila','[data-a=subB][data-v=vistas]');
+   await capture('guardadas');
    await click('[data-a=subB][data-v=vistas]');
    assert.equal(await app.locator('.lpal .lema').filter({hasText:'Aufenthaltsbewilligung, die'}).count(),1);
    assert.ok(await app.locator('.lpal .lema').evaluateAll(ns=>ns.every(n=>n.scrollWidth<=n.clientWidth+1)));
    await capture('vistas');
    await click('.lpal [data-a=info][data-v=See]');
    await capture('ficha-see');
-   const fav=app.locator('.ficha-acc [data-a=fav]');
+   const saved=app.locator('.ficha-acc [data-a=marcar]');
    assert.ok(await app.locator('.ficha-acc button').evaluateAll(bs=>bs.length===2&&bs.every(b=>b.scrollWidth<=b.clientWidth)));
-   for(const [step,pressed] of [false,true,false].entries()){
-    assert.equal(await fav.getAttribute('aria-pressed'),String(pressed));
-    assert.equal((await fav.textContent()).trim(),pressed?'Te gusta':'Me gusta');
-    if(pressed)assert.equal(await fav.locator('svg').evaluate(n=>getComputedStyle(n).fill),await fav.evaluate(n=>{const swatch=document.createElement('span');swatch.style.color='var(--die)';n.parentNode.append(swatch);const color=getComputedStyle(swatch).color;swatch.remove();return color}));
-    if(pressed)await app.screenshot({path:fileURLToPath(new URL(`${name}-${theme}-${width}-te-gusta.png`,out))});
-    if(step<2)await fav.press('Enter');
+   for(const [step,pressed] of [true,false,true].entries()){
+    assert.equal(await saved.getAttribute('aria-pressed'),String(pressed));
+    assert.equal((await saved.textContent()).trim(),pressed?'Guardada':'Guardar');
+    if(step<2)await saved.press('Enter');
    }
    await both(p=>p.keyboard.press('Escape'));
    await section('/juega','juega','[data-a=tarjetas]');
@@ -132,10 +155,10 @@ async function run(browser,name,theme,width,height,fondo){
    await app.locator('#aviso.on').waitFor({state:'hidden'});
    await capture('tarjetas');await click('#tarj .qtop button');
    await click('[data-a=modo][data-v=articulo]');
-   assert.equal(await app.locator('.prompt .q').textContent(),'See');
+   assert.equal(await app.locator('.prompt .study').textContent(),'Seesé');
    assert.equal(await app.locator('.prompt .art').count(),0);
    await click('#quiz .op.der');
-   assert.equal(await app.locator('.fb .lema').textContent(),'See, der');
+   assert.equal(await app.locator('.fb .study .art').textContent(),'der');
    await capture('respuesta');
   }
   await section('/yo/notificaciones','notificaciones','.bl-n');
@@ -153,7 +176,7 @@ async function run(browser,name,theme,width,height,fondo){
 for(const [name,engine] of Object.entries({chromium,webkit})){
  const browser=await engine.launch();
  try{
-  for(const [width,height] of name==='chromium'?[[375,812],[390,844],[1280,900]]:[[390,844]]){
+  for(const [width,height] of name==='chromium'?[[375,812],[375,667],[390,844],[1280,900]]:[[390,844]]){
    await Promise.all((name==='chromium'?['dia','noche']:['dia']).map(async theme=>{
     await Promise.all(['suave','alpes'].map(fondo=>run(browser,name,theme,width,height,fondo)));
    }));

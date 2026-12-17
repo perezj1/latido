@@ -20,7 +20,7 @@ test('Azul Latido local y el borrador de bienvenida pasan a Claro sin perder dat
 test('Azul Latido de la cuenta se normaliza al fusionar, también tras un reinicio',()=>{
  const remote={perfil:{fondo:'azul'},favs:['haus'],_sync:{clocks:{perfil:20}}};
  const merged=mergeProgress({perfil:{fondo:'nieve'},_sync:{clocks:{perfil:10}}},remote);
- assert.equal(merged.perfil.fondo,'suave');assert.deepEqual(merged.favs,['haus']);
+ assert.equal(merged.perfil.fondo,'suave');assert.deepEqual(merged.listas[0].ids,['haus']);
  assert.equal(mergeProgress({}, {...remote,_sync:{resetAt:30}}).perfil.fondo,'suave');
  assert.equal(remote.perfil.fondo,'azul');
  for(const {id}of backgrounds)assert.equal(normalizeBackground(id),id);

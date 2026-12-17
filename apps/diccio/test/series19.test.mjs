@@ -1,0 +1,59 @@
+import { esCH, altTxt } from '../src/lema.js';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { mergeProgress } from '../src/progress.js';
+import { LEVELS } from '../src/levels.js';
+import { guide } from '../src/guide.js';
+import { buildQuestion } from '../src/game-rules.js';
+
+const words=JSON.parse(readFileSync(new URL('../src/data/palabras.json',import.meta.url))).palabras;
+
+test('Cada nivel añade 200 entradas estándar y 100 en dialecto, con equivalente y ejemplo',()=>{
+ const seen=new Set(words.filter(w=>w.origen!=='serie19').map(w=>w.palabra.toLowerCase()));
+ for(const level of LEVELS){
+  const entries=words.filter(w=>w.origen==='serie19'&&w.nivel===level);
+  assert.equal(entries.length,300);
+  assert.equal(entries.filter(w=>w.tema==='suizo').length,100);
+  for(const w of entries){
+   const key=w.palabra.toLowerCase();
+   assert.ok(!seen.has(key),key);
+   seen.add(key);
+   assert.ok(w.ejemplo.includes('*'+w.palabra+'*')&&w.ejemploEs&&w.es);
+   if(w.tema==='suizo')assert.ok(entries.some(t=>t.palabra===w.estandar&&t.es===w.es));
+  }
+ }
+ assert.equal(words.find(w=>w.palabra==='Abgeklärtheit').es,'serenidad');
+});
+
+test('La guía de lectura usa grafía sencilla',()=>{
+ assert.equal(guide('See'),'sé');
+ assert.equal(guide('fein'),'fáin');
+ assert.equal(guide('Uf Widerluege'),'uf víder-luegue');
+ for(const w of words)assert.doesNotMatch(guide(w.palabra),/[ˈːəɛɪʊʃç]/);
+});
+
+test('El juego de traducir evita ofrecer la misma respuesta en dos variedades',()=>{
+ const bank=['das Radio hören','s’Radio lose','das Lied hören','das Buch lesen'].map((w,id)=>({w,id,tipo:'e',es:['escuchar la radio','escuchar la radio','escuchar la canción','leer el libro'][id]}));
+ assert.ok(!buildQuestion('dice',bank[0],bank).ops.includes(bank[1].w));
+});
+
+test('Guardadas une datos antiguos del móvil y la cuenta sin duplicar ni recuperar bajas posteriores',()=>{
+ const a={favs:['See','Tram'],listas:[{id:'repaso',ids:['See']}]};
+ const b={favs:['Tram','Brot'],_sync:{sets:{'fav:Tram':{on:true,at:10}}}};
+ const state=mergeProgress(a,b);
+ assert.deepEqual(state.favs,[]);
+ assert.deepEqual(state.listas[0].ids,['See','Tram','Brot']);
+ assert.deepEqual(mergeProgress(state,b).listas,state.listas);
+ const removed=mergeProgress(state,{_sync:{sets:{'list:repaso:Tram':{on:false,at:20}}}});
+ assert.deepEqual(mergeProgress(removed,b).listas[0].ids,['See','Brot']);
+});
+
+test('La esquina identifica dialecto, helvetismos y notas de alemán estándar',()=>{
+ assert.equal(esCH({cat:'suizo'}),true);
+ assert.equal(esCH({cat:'helvetismos'}),true);
+ assert.equal(esCH({cat:'comida',alt:'DE:lecker'}),true);
+ assert.equal(esCH({cat:'basicos'}),false);
+ assert.equal(altTxt({alt:'DE:lecker'}),'En alemán se dice «lecker»');
+ assert.equal(altTxt({alt:'STD:Hallo'}),'En alemán estándar: «Hallo»');
+});

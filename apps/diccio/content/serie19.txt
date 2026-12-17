@@ -1,0 +1,244 @@
+@A1
+comida kaufen chaufe comprar|rPfirsich Pfirsich el melocotón|eBirne Bire la pera|eMelone Melone el melón|eZitrone Zitrone el limón|eAnanas Ananas la piña
+comida essen ässe comer|sBrötchen Brötli el panecillo|eWurst Wurscht la salchicha|rKeks s:Guetzli la galleta|eBanane Banane el plátano|sEis e:Glace el helado
+comida trinken trinke beber|rApfelsaft Öpfelsaft el zumo de manzana|rKakao Kakao el cacao|eLimonade Limo la limonada|rEistee Istee el té frío|rOrangensaft Orangesaft el zumo de naranja
+comida schneiden schniide cortar|eGurke Gurke el pepino|eZwiebel Zwieble la cebolla|eTomate Tomate el tomate|rKuchen Chueche el pastel|eKartoffel r:Härdöpfel la patata
+vivienda spülen abwäsche lavar|eGabel Gable el tenedor|rLöffel Löffel la cuchara|sMesser Mässer el cuchillo|eTasse Tasse la taza|rTeller Täller el plato
+vivienda suchen sueche buscar|eSeife Seife el jabón|sHandtuch Tuech la toalla|eZahnbürste Zahnbürschte el cepillo de dientes|rKamm Chamm el peine|eBürste Bürschte el cepillo
+vivienda putzen putze limpiar|rSpiegel Spiegel el espejo|eBadewanne Badwanne la bañera|sWaschbecken Lavabo el lavabo|eDusche Duschi la ducha|rBoden Bode el suelo
+vivienda öffnen ufmache abrir|eSchublade Schublade el cajón|rSchrank Chaschte el armario|sGartentor Gartetor la verja del jardín|eHaustür Huustür la puerta de casa|sKüchenfenster Chuchifänschter la ventana de la cocina
+compras anziehen aalegge ponerse|rPullover Pulli el jersey|eBluse Bluese la blusa|sHemd Hemmli la camisa|rMantel Mantel el abrigo|eHose Hose el pantalón
+compras tragen träge llevar|rSchal Schal la bufanda|eMütze Chappe el gorro|rHut Huet el sombrero|sKleid Chleid el vestido|rRock Jupe la falda
+familia besuchen bsueche visitar|eTante Tante la tía|rOnkel Onkel el tío|eOma Grossmueter la abuela|rOpa Grossvater el abuelo|eCousine Cousine la prima
+familia anrufen aalüüte llamar_a|eSchwester Schwöschter la hermana|rBruder Brüeder el hermano|eTochter Tochter la hija|rSohn Sohn el hijo|eFreundin Fründin la amiga
+ocio zeichnen zeichne dibujar|rBaum Baum el árbol|eBlume Blueme la flor|eWolke Wulche la nube|rStern Stärn la estrella|rMond Mond la luna
+ocio sehen gseh ver|eKatze Chatz el gato|rHund Hund el perro|rVogel Vogel el pájaro|sPferd Ross el caballo|eKuh Chue la vaca
+ocio fotografieren fötele fotografiar|rFisch Fisch el pez|eEnte Änte el pato|sSchaf Schaaf la oveja|eZiege Geiss la cabra|sSchwein Säuli el cerdo
+basicos holen hole traer|rBleistift Bleistift el lápiz|sHeft Heft el cuaderno|rRadiergummi Gummi la goma de borrar|sLineal Lineal la regla|eSchere Schäär las tijeras
+basicos lesen läse leer|sMärchen Märli el cuento|ePostkarte Poschtcharte la postal|rSatz Satz la frase|rText Täxt el texto|sWort Wort la palabra
+basicos notieren notiere anotar|eZahl Zahl el número|eMinute Minute el minuto|eSekunde Sekunde el segundo|rPunkt Punkt el punto|rPreis Priis el precio
+transporte nehmen näh tomar|rNachtbus Nachtbus el autobús nocturno|rSchnellzug Schnellzug el tren rápido|sTaxi Taxi el taxi|eSeilbahn Seilbahn el teleférico|eFähre Fähri el ferri
+ocio hören lose escuchar|sLied Lied la canción|eMusik Musig la música|sRadio Radio la radio|eGeschichte Gschicht la historia|eStimme Stimm la voz
+@A2
+vivienda wechseln wächsle cambiar|eGlühbirne Glüehbirne la bombilla|eBatterie Batterie la pila|rVorhang Vorhang la cortina|sBettlaken Liintuech la sábana|rKissenbezug Chüssibezug la funda de almohada
+vivienda reparieren flicke reparar|eSteckdose Steckdose el enchufe|rWasserhahn Wasserhahne el grifo|eKlingel Glogge el timbre|sTürschloss Türschloss la cerradura|rStaubsauger Staubsuuger la aspiradora
+vivienda bestellen bstelle pedir|sBücherregal Büechergstell la estantería|rSessel Sessel el sillón|rTeppich Teppich la alfombra|eStehlampe Schtahlampe la lámpara de pie|rEsstisch Ässtisch la mesa de comedor
+vivienda ausräumen uusrume vaciar|rGeschirrspüler Gschirrspüeler el lavavajillas|sGefrierfach Gfrürfach el congelador|eKommode Kommode la cómoda|rKleiderschrank Chleiderchaschte el armario de ropa|sGartenhaus Gartehuus la caseta del jardín
+comida vorbereiten vorbereite preparar|sFrühstück Zmorge el desayuno|sAbendessen Znacht la cena|eVorspeise Vorspiis el entrante|sDessert Dessert el postre|sPicknick Picknick el pícnic
+comida würzen würze sazonar|sHähnchen Poulet el pollo|eSosse Sosse la salsa|sRindfleisch Rindfleisch la carne de vacuno|eGemüsesuppe Gmüessuppe la sopa de verduras|rBraten Brate el asado
+comida probieren probiere probar|rHonig Honig la miel|eMarmelade Confi la mermelada|rSchinken Schinke el jamón|rSenf Sänf la mostaza|sGebäck Gebäck la repostería
+compras umtauschen umtuusche cambiar|rTurnschuh Turnschue la zapatilla deportiva|rGürtel Gürtel el cinturón|rBadeanzug s:Badchleid el bañador|eSonnenbrille Sunnebrülle las gafas de sol|rRegenmantel Rägemantel el impermeable
+compras einpacken iipacke envolver|sGeschenk Gschänk el regalo|eKerze Chärze la vela|sSpielzeug Spielzüüg el juguete|rBlumenstrauss Bluemestruuss el ramo de flores|eVase Vase el jarrón
+transporte reservieren reserviere reservar|rFensterplatz Fänschterplatz el asiento de ventanilla|rParkplatz Parkplatz la plaza de aparcamiento|rMietwagen Mietwage el coche de alquiler|sDoppelzimmer Doppelzimmer la habitación doble|sEinzelzimmer Einzelzimmer la habitación individual
+transporte erreichen erreiche alcanzar|rAnschlusszug Aaschlusszug el tren de enlace|sReiseziel Reiseziil el destino|rGipfel Gipfel la cima|sDorf Dorf el pueblo|eGrenze Gränze la frontera
+transporte finden finde encontrar|rEingang Iigang la entrada|rAusgang Uusgang la salida|eUnterführung Underfüehrig el paso subterráneo|rWegweiser Wägwiiser la señal indicadora|sParkhaus Parkhuus el aparcamiento cubierto
+trabajo ausdrucken uusdrucke imprimir|rStundenplan Schtundeplan el horario escolar|eEinladung Iiladig la invitación|ePreisliste Priislischte la lista de precios|sFoto Foti la foto|rKalender Kaländer el calendario
+trabajo verschicken verschicke enviar|sPaket Päckli el paquete|eMitteilung Mitteilig el aviso|eBestellung Bschtellig el pedido|eAnfrage Aafrag la consulta|eAntwort Antwort la respuesta
+trabajo aufschreiben ufschriibe apuntar|eHausnummer Huusnummere el número de la casa|ePostleitzahl Poschtleitzahl el código postal|rVorname Vorname el nombre de pila|rNachname Nachname el apellido|sGeburtsdatum Geburtsdatum la fecha de nacimiento
+salud bewegen bewege mover|rDaumen Duume el pulgar|rZeigefinger Zeigfinger el índice|sHandgelenk Handglänk la muñeca|sKnie Chnüü la rodilla|rEllbogen Elleboge el codo
+salud waschen wäsche lavar|sGesicht Gsicht la cara|rHals Hals el cuello|rRücken Rugge la espalda|rBauch Buuch el vientre|sOhr Ohr la oreja
+familia abholen abhole recoger_a|rEnkel Änkel el nieto|eEnkelin Änkelin la nieta|eNichte Nichte la sobrina|rNeffe Neffe el sobrino|eNachbarin Nachberin la vecina
+ocio besichtigen aluege visitar|eBurg Burg el castillo medieval|sSchloss Schloss el palacio|sRathaus Rothuus el ayuntamiento|rTurm Turm la torre|eAltstadt Altschtadt el casco antiguo
+ocio planen plane planear|eGeburtstagsfeier Geburtstagsparty la fiesta de cumpleaños|rSpaziergang Spaziergang el paseo|eVelotour Velotour la excursión en bici|rWochenendausflug Wuchenendusflug la escapada de fin de semana|eRundreise Rundreis el viaje en circuito
+@B1
+papeles beantragen beantrage solicitar|rReisepass Reisepass el pasaporte|rStrafregisterauszug Strafregisteruuszug el certificado de antecedentes penales|eFristverlängerung Frischtverlängerig la prórroga|ePrämienverbilligung Prämieverbilligung la reducción de la prima|sVisum Visum el visado
+papeles vorlegen vorlege presentar|eGeburtsurkunde Geburtsurkund la partida de nacimiento|rMietnachweis Mietnachwiis el justificante de alquiler|rLohnausweis Lohnauswiis el certificado salarial|rKontoauszug Kontouuszug el extracto bancario|eWohnsitzbestätigung Wohnsitzbestätigung el certificado de residencia
+papeles erneuern erneuere renovar|rAusländerausweis Usländerauswiis el permiso de extranjería|eParkkarte Parkcharte la tarjeta de aparcamiento|eBewohnerparkkarte Bewohnerparkcharte la tarjeta de residente|sHalbtax Halbtax el abono de media tarifa|sGeneralabonnement Generalabo el abono general
+compras vergleichen vergliiche comparar|rStückpreis Stückpriis el precio unitario|sSonderangebot Sonderaagebot la oferta especial|rStromtarif Stromtarif la tarifa eléctrica|eLieferzeit Lieferziit el plazo de entrega|eProduktbeschreibung Produktbeschriibig la descripción del producto
+compras bezahlen zahle pagar|rZoll Zoll el arancel|eVersandgebühr Versandgebühr los gastos de envío|eAnzahlung Aazahlig el anticipo|rMitgliedsbeitrag Mitgliederbiitrag la cuota de socio|eMonatsrate Monetsrate la cuota mensual
+vivienda vereinbaren abmache acordar|eWohnungsübergabe Wohnigsübergab la entrega del piso|rEinzugstermin Iizugstermin la fecha de entrada|rBesichtigungstermin Bsichtigungstermin la cita para la visita|eRatenzahlung Ratezahlig el pago a plazos|rUmzugstermin Umzugstermin la fecha de mudanza
+vivienda melden mälde comunicar|rWasserschaden Wasserschade los daños por agua|rStromausfall Stromuusfall el corte de luz|rEinbruch Iibruch el robo en vivienda|rRohrbruch Rohrbruch la rotura de tubería|rHeizungsausfall Heizigsuusfall la avería de la calefacción
+vivienda entsorgen entsorge desechar|sAltpapier Altpapier el papel usado|sAltglas Altglas el vidrio usado|rSperrmüll Sperrguet los residuos voluminosos|rElektroschrott Elektroschrott la chatarra electrónica|rGrünabfall Grüenabfall los restos de poda
+trabajo ändern ändere modificar|rDienstplan Dienschtplan el cuadrante de turnos|eArbeitszeit Arbeitsziit la jornada laboral|sPensum Pensum el porcentaje de jornada|eLieferadresse Lieferadrässe la dirección de entrega|sPasswort Passwort la contraseña
+trabajo verschieben verschiebe aplazar|eTeamsitzung Teamsitzig la reunión del equipo|eSchulung Schuelig la formación|sVorstellungsgespräch Vorstelligsgspröch la entrevista de trabajo|rKursbeginn Kursbeginn el inicio del curso|eBesprechung Besprächig la reunión
+trabajo übernehmen übernäh asumir|eFrühschicht Früehschicht el turno de mañana|eSpätschicht Spaatschicht el turno de tarde|eNachtschicht Nachtschicht el turno de noche|eKursleitung Kursleitig la dirección del curso|eFerienvertretung Ferievertretig la suplencia de vacaciones
+trabajo verfassen schriibe redactar|sMotivationsschreiben Motivationsschriibe la carta de motivación|eStellenanzeige Stellenaazeig el anuncio de empleo|rProjektbericht Projektbricht el informe del proyecto|sSitzungsprotokoll Sitzigsprotokoll el acta de la reunión|eRückmeldung Rückmäldig la respuesta
+salud absagen absäge cancelar|rZahnarzttermin Zahnarzttermin la cita con el dentista|eVorsorgeuntersuchung Vorsorgeuntersuchig la revisión preventiva|eSprechstunde Sprechstund la consulta|eImpfung Impfig la vacunación|rKontrolltermin Kontrolltermin la cita de seguimiento
+salud messen mässe medir|rBlutdruck Bluetdruck la tensión arterial|rPuls Puls el pulso|rBlutzucker Bluetzucker la glucemia|eKörpertemperatur Körpertemperatur la temperatura corporal|rTaillenumfang Tailleumfang el contorno de cintura
+salud behandeln behandle tratar|eErkältung Erkältig el resfriado|eVerletzung Verletzig la lesión|eEntzündung Entzündig la inflamación|eAllergie Allergie la alergia|eVerbrennung Verbrennig la quemadura
+transporte überprüfen überprüefe comprobar|rReifendruck Reifedruck la presión de los neumáticos|rÖlstand Ölstand el nivel de aceite|eBremse Bräms el freno|eBeleuchtung Belüchtig la iluminación|rSicherheitsgurt Sicherheitsgurt el cinturón de seguridad
+transporte beachten beachte respetar|eUmleitung Umleitig el desvío|sFahrverbot Fahrverbot la prohibición de circular|eHöchstgeschwindigkeit Höchstgschwindigkeit la velocidad máxima|rVortritt Vortritt la prioridad de paso|rSicherheitsabstand Sicherheitsabschtand la distancia de seguridad
+familia organisieren organisiere organizar|rElternabend Eltereabig la reunión de padres|sKlassenlager Klasselager el campamento escolar|eSchulreise Schuelreis la excursión escolar|sSommerfest Summerfäscht la fiesta de verano|rFlohmarkt Flohmarkt el mercadillo
+ocio buchen bueche reservar|eStadtführung Stadtfüehrig la visita guiada urbana|rSprachkurs Sprachkurs el curso de idiomas|rTagesausflug Tagesuusflug la excursión de un día|eUnterkunft Unterkunft el alojamiento|eÜbernachtung Übernachtig la noche de alojamiento
+tiempo verfolgen verfolge seguir|rWetterbericht Wätterbricht el parte meteorológico|eGewitterfront Gwitterfront el frente de tormenta|eSchneefallgrenze Schneefallgränze la cota de nieve|eWetterentwicklung Wätterentwicklig la evolución del tiempo|rPegelstand Pegelschtand el nivel del agua
+@B2
+trabajo aushandeln uushandle negociar|rGesamtarbeitsvertrag Gesamtarbeitsvertrag el convenio colectivo|eLohnerhöhung Lohnerhöchig la subida salarial|eAbfindung Abfindig la indemnización por despido|eHomeoffice-Regelung Homeoffice-Reglig el acuerdo de teletrabajo|rStundenlohn Stundelohn el salario por hora
+trabajo einhalten iihalte cumplir|eKündigungsfrist Kündigungsfrischt el plazo de preaviso|rLiefertermin Liefertermin la fecha de entrega|eSchweigepflicht Schwiigepflicht el deber de secreto|eSicherheitsvorschrift Sicherheitsvorschrift la norma de seguridad|rVerhaltenskodex Verhaltenskodex el código de conducta
+trabajo auswerten uuswärte analizar|eUmfrage Umfrag la encuesta|rFragebogen Frageboge el cuestionario|eFehlerquote Fählerquote la tasa de errores|rJahresabschluss Jahresabschluss las cuentas anuales|eBilanz Bilanz el balance
+trabajo steigern steigere aumentar|rUmsatz Umsatz la facturación|eProduktivität Produktivität la productividad|eKundenzufriedenheit Chundezufriedeheit la satisfacción del cliente|rMarktanteil Marktanteil la cuota de mercado|eReichweite Riichwiiti el alcance
+trabajo senken sänke reducir|rAufwand Ufwand el esfuerzo|eAusfallquote Uusfallquote la tasa de fallos|rPersonalbedarf Personalbedarf la necesidad de personal|eArbeitsbelastung Arbeitsbelastig la carga laboral|rVerkaufspreis Verkaufspriis el precio de venta
+papeles anfechten aafächte impugnar|rSteuerbescheid Stüürbscheid la liquidación fiscal|sUrteil Urteil la sentencia|eKündigung Kündigung el despido|rBeschluss Beschluss la resolución|sWahlergebnis Wahlergäbnis el resultado electoral
+papeles einreichen iiriiche presentar|eEinsprache Iispraach la reclamación|rRekurs Rekurs el recurso|ePetition Petition la petición|sBaugesuch Baugsuech la solicitud de obra|rÄnderungsantrag Änderigsaatrag la propuesta de modificación
+papeles erteilen erteile conceder|eVollmacht Vollmacht el poder legal|eBaubewilligung Baubewilligung la licencia de obra|eGenehmigung Genehmigung la autorización|eAkkreditierung Akkreditierig la acreditación|rZuschlag Zueschlag la adjudicación
+papeles widerrufen widerruefe revocar|eEinwilligung Iiwilligung el consentimiento|eZustimmung Zuestimmig la aprobación|eZusage Zuesag la aceptación|eErmächtigung Ermächtigung la habilitación|eFreigabe Friigab el visto bueno
+compras berechnen berächne calcular|rMehrwertsteuersatz Mehrwertstüürsatz el tipo de IVA|rNettobetrag Nettobetrag el importe neto|rWechselkurs Wächselkurs el tipo de cambio|rRabatt Rabatt el descuento|eBearbeitungsgebühr Bearbeitigsgebühr la comisión de gestión
+vivienda prüfen prüefe revisar|eNebenkostenabrechnung Näbechoschteabrechnig la liquidación de gastos|sÜbergabeprotokoll Übergabeprotokoll el acta de entrega|eHausratversicherung Huusratversicherig el seguro de hogar|rMietzins Mietzins el alquiler|rGrundbuchauszug Grundbuechuuszug la nota registral
+vivienda fördern fördere fomentar|rWohnungsbau Wohnigsbau la construcción de viviendas|eWärmedämmung Wärmedämmig el aislamiento térmico|eSolarenergie Solarenergie la energía solar|rDenkmalschutz Denkmalschutz la protección del patrimonio|eBegrünung Begrüenig la revegetación
+tiempo verringern verringere reducir|rCO2-Ausstoss CO2-Uusstoss las emisiones de CO₂|eLuftverschmutzung Luftverschmutzig la contaminación del aire|rEnergieverbrauch Energieverbruuch el consumo energético|eLärmbelastung Lärmbelastig la contaminación acústica|rWasserverbrauch Wasserverbruuch el consumo de agua
+salud erkennen erkenne detectar|rEisenmangel Iisemangel el déficit de hierro|eUnverträglichkeit Unverträglichkeit la intolerancia|eInfektion Infektion la infección|eNebenwirkung Näbewirkig el efecto secundario|eFehlbildung Fehlbildig la malformación
+salud besprechen bespreche comentar|rLaborbefund Laborbefund el resultado de laboratorio|eDiagnose Diagnose el diagnóstico|eTherapieform Therapieform el tipo de terapia|rBehandlungsplan Behandligsplan el plan de tratamiento|eDosierung Dosierig la dosis
+emociones überwinden überwinde superar|eHemmung Hemmig la inhibición|ePrüfungsangst Prüefigsangscht el miedo a los exámenes|eEnttäuschung Enttüüschig la decepción|sMisstrauen Misstraue la desconfianza|rSelbstzweifel Sälbschtzwiifel la inseguridad personal
+emociones ausdrücken uusdrucke expresar|eWertschätzung Wertschätzig el aprecio|sMitgefühl Mitgfühl la compasión|eDankbarkeit Dankbarkeit la gratitud|sBedauern Beduure el pesar|eEmpörung Empörig la indignación
+familia stärken stärche reforzar|rZusammenhalt Zämehalt la cohesión|sSelbstvertrauen Sälbschtvertraue la confianza en uno mismo|eEigenständigkeit Eigenständigkeit la autonomía|sGemeinschaftsgefühl Gmeinschaftsgfühl el sentido de comunidad|eBindung Bindig el vínculo
+ocio begründen begründe justificar|eAuswahl Uuswahl la selección|rStandpunkt Standpunkt la postura|eBewertung Bewertig la valoración|eEmpfehlung Empfehlig la recomendación|eAblehnung Ablehnig el rechazo
+transporte ausbauen uusboue ampliar|sSchienennetz Schienenetz la red ferroviaria|rVeloweg Velowäg el carril bici|sVerkehrsnetz Verkehrsnetz la red de transporte|eBahnstrecke Bahnstrecki la línea ferroviaria|rAutobahnanschluss Autobahnaaschluss el acceso a la autopista
+@C1
+papeles gewährleisten gwährleischte garantizar|eRechtssicherheit Rächtssicherheit la seguridad jurídica|eGleichbehandlung Gliichbehandlig la igualdad de trato|eUnabhängigkeit Unabhängigkeit la independencia|eUnparteilichkeit Unparteilichkeit la imparcialidad|rRechtsschutz Rächtsschutz la protección jurídica
+papeles geltend_machen geltend_mache reclamar|rSchadenersatz Schadeersatz la indemnización por daños|rPflichtteil Pflichtteil la legítima|eRückerstattung Rückerschtattig el reembolso|rSteuerabzug Stüürabzug la deducción fiscal|rUnterhaltsanspruch Unterhaltsaaspruch la pensión alimenticia
+papeles aufheben ufhebe derogar|sSondergesetz Sondergsetz la ley especial|eVerordnung Verordnig el reglamento|eÜbergangsregelung Übergangsreglig la norma transitoria|sAusfuhrverbot Uusfuehrverbot la prohibición de exportar|eAusnahmebestimmung Uusnahmebestimmig la disposición excepcional
+papeles festlegen feschtlege fijar|rGeltungsbereich Gältigsberiich el ámbito de aplicación|eObergrenze Obergränze el límite máximo|rStichtag Stichtag la fecha de referencia|eBemessungsgrundlage Bemässigsgrundlag la base de cálculo|rSchwellenwert Schwällewert el umbral
+papeles einleiten iileite iniciar|sSchlichtungsverfahren Schlichtigsverfahre la conciliación|sKonkursverfahren Konkursverfahre el concurso de acreedores|eBetreibung Betriibig el cobro forzoso|sDisziplinarverfahren Disziplinarverfahre el expediente disciplinario|eStrafverfolgung Strafverfolgig la persecución penal
+trabajo beziffern beziffere cuantificar|rVerdienstausfall Verdienstausfall la pérdida de ingresos|rMehraufwand Mehruufwand el esfuerzo adicional|rKapitalbedarf Kapitalbedarf la necesidad de capital|eGewinnspanne Gwünnspanne el margen de beneficio|rWertverlust Wertverluscht la depreciación
+trabajo eindämmen iidämme contener|eTeuerung Tüürig la inflación|eKostenexplosion Choschteexplosion la escalada de costes|eKapitalflucht Kapitalflucht la fuga de capitales|rStellenabbau Stelleabbau el recorte de empleos|eAbwanderung Abwanderig el éxodo
+trabajo sichern sichere asegurar|eWettbewerbsfähigkeit Wettbewerbsfähigkeit la competitividad|eZahlungsfähigkeit Zahligsfähigkeit la solvencia|eLiquidität Liquidität la liquidez|eGrundversorgung Grundversorgig el abastecimiento básico|rWissenstransfer Wüssetransfer la transferencia de conocimientos
+trabajo abwägen abwäge sopesar|sKostenrisiko Choschterisiko el riesgo financiero|eErfolgsaussicht Erfolgsaussicht la probabilidad de éxito|rHandlungsspielraum Handlungsspielruum el margen de maniobra|eAlternative Alternative la alternativa|eTragbarkeit Tragbarkeit la viabilidad económica
+sustantivos entkräften entchräfte refutar|rEinwand Iiwand la objeción|sGegenargument Gägeargument el contraargumento|rVorwurf Vorwurf el reproche|eAnschuldigung Aaschuldigung la acusación|rVerdacht Verdacht la sospecha
+sustantivos untermauern untermuure respaldar|eArbeitshypothese Arbeitshypothese la hipótesis de trabajo|eThese These la tesis|eSchlussfolgerung Schlussfolgerig la conclusión|sArgument Argumänt el argumento|ePrognose Prognose el pronóstico
+sustantivos hinterfragen hinterfröge cuestionar|sLeitbild Leitbild el ideario|eGrundannahme Grundaanahm la premisa básica|sWeltbild Wältbild la visión del mundo|eDenkweise Dänkwiis la forma de pensar|sRollenbild Rollebild el modelo de conducta
+sustantivos darlegen darlege exponer|rSachverhalt Sachverhalt los hechos|eBeweislage Bewiislag las pruebas disponibles|rBeweggrund Beweggrund el motivo|eVorgehensweise Vorgehenswiis el procedimiento|eArgumentation Argumentation la argumentación
+familia bekämpfen bekämpfe combatir|eAusgrenzung Uusgränzig la exclusión|eBenachteiligung Benachteiligung la discriminación|eAltersarmut Altersarmuet la pobreza en la vejez|eVereinsamung Vereinsamig el aislamiento social|rAnalphabetismus Analphabetismus el analfabetismo
+familia abbauen abbaue reducir|sVorurteil Vorurteil el prejuicio|eHemmschwelle Hemmschwälle la barrera psicológica|eSprachbarriere Sprachbarriere la barrera lingüística|sMachtgefälle Machtgfäll el desequilibrio de poder|eUngleichheit Ungliichheit la desigualdad
+salud beurteilen beurteile evaluar|eArbeitsfähigkeit Arbeitsfähigkeit la capacidad laboral|sAnsteckungsrisiko Aasteckigsrisiko el riesgo de contagio|eWirksamkeit Wirksamkeit la eficacia|eVerträglichkeit Verträglichkeit la tolerabilidad|rKrankheitsverlauf Chrankheitsverlauf la evolución clínica
+tiempo untersuchen untersueche investigar|rGletscherschwund Gletscherschwund el retroceso glaciar|eBodenerosion Bodeerosion la erosión del suelo|sArtensterben Artestärbe la extinción de especies|eWasserknappheit Wasserchnappheit la escasez de agua|eErderwärmung Ärderwärmig el calentamiento global
+vivienda begrenzen begränze limitar|rFlächenverbrauch Flicheverbruuch el consumo de suelo|eBauhöhe Bauhöchi la altura de edificación|eBebauungsdichte Bebauigsdichti la densidad edificatoria|eBodenversiegelung Bodeversieglig la impermeabilización del suelo|rMietanstieg Mietaaschtiig la subida del alquiler
+ocio vermitteln vermittle transmitir|eKernaussage Chärnuussag el mensaje central|eBotschaft Botschaft el mensaje|rZeitgeist Ziitgeischt el espíritu de la época|sLebensgefühl Läbesgfühl la actitud vital|eGrundstimmung Grundstimmig el ambiente general
+emociones hervorrufen uuslöse provocar|eBestürzung Bestürzig la consternación|sUnbehagen Unbehage el malestar|eEntrüstung Entrüschtig la indignación|sErstaunen Erstuune el asombro|eRatlosigkeit Ratlosigkeit el desconcierto
+@C2
+papeles rügen rüege denunciar|rVerfahrensmangel Verfahrensmangel el defecto procesal|eRechtsverletzung Rächtsverletzig la vulneración de derechos|eBefangenheit Befangeheit la parcialidad|eRechtsverweigerung Rächtsverweigerig la denegación de justicia|eRechtsverzögerung Rächtsverzögerig la dilación judicial
+papeles nachweisen naawiise demostrar|eArglist Arglist el engaño doloso|rVorsatz Vorsatz el dolo|eFahrlässigkeit Fahrlässigkeit la negligencia|eTäuschungsabsicht Tüüschigsabsicht la intención de engañar|rKausalzusammenhang Kausalzämehang el nexo causal
+papeles bestreiten beschtriite impugnar|eKlagebefugnis Chlagebefugnis la legitimación activa|eZulässigkeit Zuelässigkeit la admisibilidad|eZurechenbarkeit Zuerechebarkeit la imputabilidad|eBeweiskraft Bewiischraft el valor probatorio|eGültigkeit Gültigkeit la validez
+papeles erwirken erwirke obtener|rVollstreckungsaufschub Vollstreckigsufschub el aplazamiento de la ejecución|eBegnadigung Begnadigung el indulto|eFristwiederherstellung Frischtwiederherstellig la restitución del plazo|eUnterlassungsverfügung Unterlassigsverfüegig la orden de cese|rStraferlass Straferlass la condonación de la pena
+papeles wahren wahre preservar|sAmtsgeheimnis Amtsgheimnis el secreto oficial|eVertraulichkeit Vertraulichkeit la confidencialidad|rBesitzstand Besitzstand los derechos adquiridos|eRechtsordnung Rächtsordnig el orden jurídico|eVerhältnismässigkeit Verhältnismässigkeit la proporcionalidad
+trabajo unterbinden unterbinde impedir|eVetternwirtschaft Vetterewirtschaft el nepotismo|ePreisabsprache Priisabsprach la concertación de precios|rAmtsmissbrauch Amtsmissbruuch el abuso de autoridad|eQuersubventionierung Quersubventionierig la subvención cruzada|eVorteilsnahme Vorteilsnahm la aceptación de prebendas
+trabajo aufdecken ufdecke destapar|eVeruntreuung Veruntröiig la malversación|eBilanzfälschung Bilanzfälschig la falsificación contable|eGeldwäscherei Gäldwäscherei el blanqueo de dinero|eSteuerhinterziehung Stüürhinterziehig la evasión fiscal|sScheingeschäft Schiigschäft la operación ficticia
+trabajo ausgleichen uusgliiche compensar|rKaufkraftverlust Chaufchraftverluscht la pérdida de poder adquisitivo|sHaushaltsdefizit Huushaltsdefizit el déficit presupuestario|eUnterdeckung Unterdeckig el déficit de cobertura|rErtragsausfall Ertragsuusfall la merma de ingresos|eVorsorgelücke Vorsorgelücke la laguna de cotización
+sustantivos aufzeigen ufzeige señalar|rZirkelschluss Zirkelschluss el razonamiento circular|rDenkfehler Dänkfähler el error de razonamiento|rWertungswiderspruch Wärtigswiderspruch la incoherencia valorativa|eBegründungslücke Begründigslücke la falta de justificación|rKategorienfehler Kategoriefähler el error de categoría
+sustantivos offenlegen offelege revelar|sEigeninteresse Eigeninterässe el interés propio|eVoreingenommenheit Voreignommeheit el sesgo|ePrämisse Prämisse la premisa|rInteressenkonflikt Interässekonflikt el conflicto de intereses|eZielsetzung Ziilsetzig el propósito
+sustantivos ergründen ergründe desentrañar|rHintersinn Hintersinn el sentido oculto|eMehrdeutigkeit Mehrdüütigkeit la ambigüedad|rBedeutungswandel Bedüütigswandel el cambio semántico|eDoppeldeutigkeit Doppeldüütigkeit el doble sentido|rWesenskern Wäsechärn la esencia
+sustantivos herausarbeiten useschaffe destacar|eFeinheit Fiinheit el matiz|eWechselwirkung Wächselwirkig la interacción|eGegensätzlichkeit Gägesätzlichkeit la oposición|eEigenart Eigenart la peculiaridad|rSinngehalt Sinngehalt el contenido semántico
+ocio entschlüsseln entschlüssle descifrar|eAnspielung Aaspielig la alusión|eBildsprache Bildsprach el lenguaje visual|eAllegorie Allegorie la alegoría|sSinnbild Sinnbild el símbolo|eChiffre Chiffre la clave simbólica
+ocio nachahmen naahme imitar|rSprachrhythmus Sprachrhythmus el ritmo del habla|rSingsang Singsang la cantinela|rSchreibstil Schriibstil el estilo literario|eSprechmelodie Sprechmelodie la entonación|rWortwitz Wortwitz el ingenio verbal
+ocio entschärfen entschärfe suavizar|ePolemik Polemik la polémica|eSpitze Spitze la pulla|rSeitenhieb Siitehiib la indirecta|eÜbertreibung Übertriibig la exageración|eZuspitzung Zuespitzig la agudización
+emociones verbergen verberge ocultar|rArgwohn Argwohn el recelo|eMissgunst Missgunscht la envidia|eVerbitterung Verbitterig la amargura|eZerknirschung Zerchnirschig el arrepentimiento|eBeklommenheit Beklommeheit la angustia
+emociones zügeln zügle contener|rÜbereifer Übereifer el exceso de celo|rTatendrang Tatedrang el afán de actuar|eUngeduld Ungeduld la impaciencia|eRedseligkeit Redsäligkeit la locuacidad|rÜbermut Übermuet la temeridad
+emociones ablegen ablege abandonar|eSelbstgefälligkeit Sälbschtgfälligkeit la complacencia|eVerschlossenheit Verschlosseheit el hermetismo|eSprunghaftigkeit Sprunghaftigkeit la inconstancia|eRechthaberei Rächthaberei la manía de tener razón|rDünkel Dünkel la arrogancia
+familia anprangern aaprangere denunciar|eWillkür Willkür la arbitrariedad|eHeuchelei Hüüchlerei la hipocresía|eDoppelmoral Doppelmoral la doble moral|eGünstlingswirtschaft Günschtlingswirtschaft el favoritismo|eSchikane Schikane el hostigamiento
+familia untergraben untergrabe socavar|eGlaubwürdigkeit Glaubwürdigkeit la credibilidad|eDeutungsmacht Düütigsmacht la autoridad interpretativa|eLegitimität Legitimität la legitimidad|sAnsehen Aasee el prestigio|sVertrauensverhältnis Vertrauensverhältnis la relación de confianza
+@alternativas
+Birne schälen pelar
+Banane teilen compartir
+Zwiebel braten freír
+Tomate waschen lavar
+Kartoffel kochen cocer
+Gabel benutzen usar
+Löffel nehmen coger
+Messer holen traer
+Tasse füllen llenar
+Teller abtrocknen secar
+Dusche benutzen usar
+Schrank schliessen cerrar
+Pullover ausziehen quitarse
+Hemd bügeln planchar
+Hose kaufen comprar
+Kleid anprobieren probarse
+Schwester besuchen visitar_a
+Bruder abholen recoger_a
+Tochter wecken despertar_a
+Sohn suchen buscar_a
+Freundin treffen ver_a
+Mond beobachten observar
+Fisch braten freír
+Minute abwarten esperar
+Musik ausschalten apagar
+Vorhang zuziehen correr
+Steckdose einbauen instalar
+Teppich saugen aspirar
+Geschirrspüler einschalten encender
+Frühstück auslassen saltarse
+Abendessen servieren servir
+Geschenk auspacken desenvolver
+Dorf verlassen salir_de
+Einladung annehmen aceptar
+Foto hochladen subir
+Paket abgeben entregar
+Bestellung stornieren cancelar
+Vorname buchstabieren deletrear
+Nachname angeben indicar
+Knie beugen doblar
+Hals strecken estirar
+Rücken massieren masajear
+Bauch einziehen meter
+Ohr schützen proteger
+Nachbarin begrüssen saludar_a
+Halbtax vorweisen mostrar
+Mitgliedsbeitrag erhöhen subir
+Wohnungsübergabe vorbereiten preparar
+Ratenzahlung anbieten ofrecer
+Sperrmüll abholen recoger
+Arbeitszeit erfassen registrar
+Vorstellungsgespräch vorbereiten preparar
+Rückmeldung abwarten esperar
+Sprechstunde besuchen acudir_a
+Impfung auffrischen renovar
+Blutdruck senken bajar
+Erkältung auskurieren curarse_de
+Verletzung kühlen enfriar
+Entzündung lindern aliviar
+Allergie feststellen detectar
+Umleitung ausschildern señalizar
+Elternabend verschieben aplazar
+Unterkunft wechseln cambiar
+Gesamtarbeitsvertrag unterzeichnen firmar
+Kündigungsfrist verkürzen acortar
+Schweigepflicht verletzen incumplir
+Arbeitsbelastung verteilen repartir
+Kündigung zurückziehen retirar
+Einsprache zurückziehen retirar
+Vollmacht beglaubigen autenticar
+Genehmigung einholen obtener
+Einwilligung einholen recabar
+Zustimmung verweigern denegar
+Wechselkurs festlegen fijar
+Rabatt gewähren conceder
+Übergabeprotokoll unterschreiben firmar
+Wärmedämmung verbessern mejorar
+Luftverschmutzung messen medir
+Nebenwirkung melden notificar
+Diagnose bestätigen confirmar
+Dosierung anpassen ajustar
+Enttäuschung verbergen ocultar
+Wertschätzung zeigen mostrar
+Selbstvertrauen aufbauen desarrollar
+Standpunkt vertreten defender
+Bewertung abgeben emitir
+Empfehlung aussprechen hacer
+Ablehnung akzeptieren aceptar
+Veloweg markieren señalizar
+Rechtssicherheit erhöhen reforzar
+Rückerstattung verweigern denegar
+Verordnung erlassen promulgar
+Geltungsbereich erweitern ampliar
+Wettbewerbsfähigkeit stärken reforzar
+Einwand erheben formular
+Schlussfolgerung ziehen sacar
+Argument widerlegen rebatir
+Sachverhalt klären aclarar
+Beweislage beurteilen evaluar
+Vorgehensweise abstimmen coordinar
+Benachteiligung vermeiden evitar
+Erderwärmung bremsen frenar
+Befangenheit feststellen constatar
+Gültigkeit verlängern prorrogar
+Vertraulichkeit zusichern garantizar
+Verhältnismässigkeit prüfen examinar
+Zirkelschluss vermeiden evitar
+Denkfehler korrigieren corregir
+Prämisse verwerfen descartar
+Mehrdeutigkeit auflösen resolver
+Bedeutungswandel nachzeichnen trazar
+Doppeldeutigkeit ausnutzen aprovechar
+Wechselwirkung untersuchen investigar
+Verbitterung überwinden superar
+Selbstgefälligkeit kritisieren criticar
+Willkür verhindern evitar
+Preis vergleichen comparar

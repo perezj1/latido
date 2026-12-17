@@ -1,4 +1,4 @@
-import {lema} from '../src/lema.js';
+import {noun} from '../src/lema.js';
 import {chromium,webkit} from '@playwright/test';
 import assert from 'node:assert/strict';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
@@ -31,13 +31,20 @@ for(const[name,engine]of [['chromium',chromium],['webkit',webkit]]){
     await page.locator('[data-a=eligeNivel]').click();assert.equal(await page.locator('#hoja [data-a=ajNivel]').count(),6);await shot('selector-'+level);
     await page.locator(`#hoja [data-v=${level}]`).click();await page.locator('#barra [data-v=descubre]').click();await page.locator('#feed article').first().waitFor();
     const seen=await page.locator('#feed [data-a=marcar]').evaluateAll(nodes=>nodes.map(n=>n.dataset.v));assert.ok(seen.length>=12);assert.ok(seen.every(id=>byId.get(id)?.nivel===level),level);
-    const bounds=await page.locator('#feed article').first().evaluate(article=>{const card=article.getBoundingClientRect(),save=article.querySelector('.acc').getBoundingClientRect();return{cardBottom:card.bottom,saveBottom:save.bottom}});
+    const bounds=await page.locator('#feed article').first().evaluate(article=>{const card=article.getBoundingClientRect(),save=article.querySelector('.acc3').getBoundingClientRect();return{cardBottom:card.bottom,saveBottom:save.bottom}});
     assert.ok(bounds.saveBottom<=bounds.cardBottom+1,`acciones cortadas ${level} ${width}: ${JSON.stringify(bounds)}`);await shot('descubre-'+level);
     await page.locator('#barra [data-v=yo]').click();
    }
    await page.locator('[data-a=eligeNivel]').click();await page.locator('#hoja [data-a=test]').click();await page.locator('#quiz .op').first().waitFor();
    for(let i=0;i<24;i++){
-    const main=norm(await page.locator('#quiz .prompt .q').innerText()),word=words.find(p=>norm(lema({tipo:p.tipo,w:p.palabra}))===main);
+    const study=page.locator('#quiz .prompt .study');
+    const main=norm(await study.evaluate(el=>[...el.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('')));
+    const word=words.find(p=>p.palabra===main);
+    assert.ok(await study.locator('small').isVisible());
+    if(noun(word)){
+     assert.equal(await study.locator('.art').textContent(),word.tipo);
+     if(i<4)await shot('prueba-articulo');
+    }
     assert.ok(word,main);const options=page.locator('#quiz .op'),labels=await options.allTextContents(),answer=labels.findIndex(label=>norm(label)===norm(word.es));assert.ok(answer>=0,main);
     await options.nth(answer).click();
     if(i<23)await page.waitForFunction(i=>document.querySelector('#quiz .cnt')?.textContent.replace(/\s/g,'').startsWith((i+2)+'/'),i);

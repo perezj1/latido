@@ -1,7 +1,11 @@
-import {lema} from '../src/lema.js';
+
 import{chromium,webkit}from'@playwright/test';import{readFile,mkdir}from'node:fs/promises';import{fileURLToPath}from'node:url';import assert from'node:assert/strict';
 const words=JSON.parse(await readFile(new URL('../src/data/palabras.json',import.meta.url),'utf8')).palabras;
-const full=p=>lema({tipo:p.tipo,w:p.palabra});
+const full=p=>['der','die','das'].includes(p.tipo)?p.tipo+' '+p.palabra:p.palabra;
+const label=node=>{
+ const copy=node.cloneNode(true);copy.querySelector('.study small')?.remove();
+ return copy.textContent.trim();
+};
 import{mockAccounts,uid}from'./mock-accounts.mjs';
 for(const[name,engine]of[['chromium',chromium],['webkit',webkit]]){
  const browser=await engine.launch();try{
@@ -14,14 +18,14 @@ for(const[name,engine]of[['chromium',chromium],['webkit',webkit]]){
    await page.locator(`[data-a=nodo][data-v="0|${node}"]`).first().click();
    for(let i=0;i<12&&await page.locator('#quiz .op').count();i++){
     const mode=await page.locator('#quiz .modo').innerText();if(mode==='Escucha y elige')await page.locator('#quiz [data-a=oir]').click();
-    const main=mode==='Escucha y elige'?await page.evaluate(()=>window.__testSpoken):await page.locator('#quiz .prompt .q').innerText(),sub=await page.locator('#quiz .prompt .sub').count()?await page.locator('#quiz .prompt .sub').textContent():'',options=await page.locator('#quiz .op').allTextContents();
+    const main=mode==='Escucha y elige'?await page.evaluate(()=>window.__testSpoken):await page.locator('#quiz .prompt .q').evaluate(label),sub=await page.locator('#quiz .prompt .sub').count()?await page.locator('#quiz .prompt .sub').textContent():'',options=await Promise.all((await page.locator('#quiz .op').all()).map(op=>op.evaluate(label)));
     let correct;
     if(mode==='¿Qué significa?')correct=words.find(p=>full(p)===main)?.es;
     else if(mode==='¿Cómo se dice?')correct=words.filter(p=>p.es===main).map(full).find(t=>options.includes(t));
     else if(mode==='Der, die, das')correct=words.find(p=>p.palabra===main)?.tipo;
     else if(mode==='El plural')correct='die '+words.find(p=>full(p)===main)?.extra;
     else if(mode==='Escucha y elige')correct=words.filter(p=>p.palabra===main).map(full).find(t=>options.includes(t));
-    else if(mode==='Rellena el hueco')correct=/\*([^*]+)\*/.exec(words.find(p=>p.ejemploEs===sub)?.ejemplo||'')?.[1];
+    else if(mode==='Rellena el hueco')correct=/\*([^*]+)\*/.exec(words.find(p=>p.ejemploEs===sub&&options.includes(/\*([^*]+)\*/.exec(p.ejemplo)?.[1]))?.ejemplo||'')?.[1];
     assert.ok(correct&&options.includes(correct),`Pregunta reconocible: ${mode} ${main}`);
     const counter=await page.locator('#quiz .cnt').innerText();
     await page.locator('#quiz .op').nth(options.indexOf(correct)).press('Enter');try{await page.locator('#quiz .fb').waitFor()}catch(error){console.log({name,node,i,mode,counter,active:await page.evaluate(()=>document.activeElement?.outerHTML),text:(await page.locator('body').innerText()).slice(-1300)});throw error}assert.ok(await page.locator('#quiz .op.ok').count());await page.locator('[data-a=sigQ]').click();
