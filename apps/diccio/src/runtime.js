@@ -1,3 +1,4 @@
+import { createDiscoverBack } from './discover-back.js';
 import { esc, lema, renderLema, noun as esSust, spoken as completa, titleSize, toggleExample } from './lema.js';
 import { chooseNotification, formatTime, notificationSettings, notificationTimes } from './notifications.js';
 import { comparison, correctCount, obtenerReparto, recordCorrect } from './comparison.js';
@@ -1221,7 +1222,7 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();const tabs=[...document.querySelectorAll('.pestas [role=tab]')],i=tabs.indexOf(e.target),next=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
   A.subB(tabs[next].dataset.v,e.target);return;
  }
- if(e.key==='Escape'){if(hoja.classList.contains('on'))return cerrarHoja();if(capa.lastElementChild)return cerrar()}
+ if(e.key==='Escape'&&(hoja.classList.contains('on')||capa.lastElementChild)){e.preventDefault();return hoja.classList.contains('on')?cerrarHoja():cerrar()}
  if(e.key==='Enter'&&e.target.id==='onbN'&&O&&e.target.value.trim()){e.preventDefault();return A.onbSig()}
  const enBoton=e.target.tagName==='BUTTON'||e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA';
  if(Q&&$('#quiz')&&!hoja.classList.contains('on')){if(/^[1-3]$/.test(e.key)&&!Q.resp){const b=document.querySelectorAll('#quiz .op')[+e.key-1];if(b)responder(+e.key-1)}else if(e.key==='Enter'&&!enBoton&&$('#quiz .fb'))A.sigQ()}
@@ -1267,7 +1268,7 @@ function arranca(d){
 let routing=false,accountReturn=sessionStorage.getItem('diccio:return')||'/descubre',sessionUser=null,sessionReady=false;
 // Only a session accepted by the account service can unlock the application.
 function welcome(){
- sessionReady=false;
+ discoverBack.stop();sessionReady=false;
  clearTimeout(tVista);pararQuiz();O=null;$('#onb')?.remove();cerrarHoja();
  $('#barra').hidden=true;app.classList.remove('enfeed','fclaro');
  vista.innerHTML=`<div id="welcome" class="onb centro"><div class="cue"><div class="splash"><h1 class="logo" aria-label="Diccio">${PALABRA}</h1><p class="de">de latido.ch</p><p class="lema">Tu alemán para la vida en Suiza, palabra a palabra.</p><div class="band"></div></div></div><div class="pie"><button class="btn" data-a="entrarCuenta">Entrar</button><button class="ac-link ya" data-a="crearCuenta">Crear cuenta</button><p class="peque">Una herramienta de latido.ch para la comunidad hispanohablante en Suiza</p></div></div>`;
@@ -1298,7 +1299,26 @@ verPalabra=function(word){
  [...document.querySelectorAll('#feed article')].forEach((node,index)=>{node.inert=index!==iVista;node.setAttribute('aria-hidden',String(index!==iVista))});
 };
 for(const [name,correct]of [['tarjSi',true],['tarjNo',false]]){const original=A[name];A[name]=()=>{if(T?.ps[T.i]){const p=T.ps[T.i];persistence.answer(p.id,correct);S.stats.r++;if(correct)S.stats.ok++;else ws(p.id).ko++;}original()};}
-function navigate(path,replace=false){path=path==='/'&&!sessionUser?'/':canonicalPath(path);if(location.pathname!==path)history[replace?'replaceState':'pushState'](null,'',path);route();}
+const discoverBack=createDiscoverBack({
+ warn:aviso,
+ closeLayer(){
+  if(hoja.classList.contains('on')){cerrarHoja();return true}
+  if(capa.lastElementChild){cerrar();return true}
+  if(O?.i>1){A.onbAtras();return true}
+  if($('#install-banner')){dismissInstallOffer();return true}
+  const expanded=$('#feed .pal[data-i="'+iVista+'"] .frase[aria-expanded=true]');
+  if(expanded){toggleExample(expanded);return true}
+  return false;
+ }
+});
+function navigate(path,replace=false){
+ path=path==='/'&&!sessionUser?'/':canonicalPath(path);
+ if(location.pathname!==path){
+  const fromSection=!replace&&path==='/descubre'&&sectionForPath(location.pathname);
+  history[replace?'replaceState':'pushState'](fromSection?{diccioBack:'internal'}:null,'',path);
+ }
+ route();
+}
 function route(){
  if(routing)return;routing=true;
  try{
@@ -1320,7 +1340,7 @@ function route(){
   if(access[path]){capa.innerHTML='';rutaAcceso(access[path]);return}
   if(path.startsWith('/auth/')){abrir(`${tb('Tu cuenta')}<div class="cuerpo"><p role="status">Comprobando tu acceso…</p><div class="skeleton"></div></div>`);return}
   capa.innerHTML='';vista.innerHTML=`<div class="cuerpo"><img src="/marca/diccio-logo.svg" alt="Diccio"><h1>No encontramos esta página</h1><p>Vuelve a tus palabras y sigue aprendiendo.</p><button class="btn" data-a="tab" data-v="descubre">Volver a Descubre</button></div>`;
- }finally{routing=false}
+ }finally{routing=false;discoverBack.sync(sessionReady&&!!sessionUser)}
 }
 const accountPath=(path)=>{if(!routing){if(!/^\/(entrar|crear-cuenta|revisa-tu-correo|recuperar-contrasena|con-latido|mi-cuenta|auth)/.test(location.pathname))accountReturn=location.pathname;sessionStorage.setItem('diccio:return',accountReturn);history.pushState(null,'',path)}};
 const originalEntry=abrirEntrar,originalEmail=abrirCorreo,originalReview=abrirRevisa,originalRecovery=abrirRecuperar,originalMine=abrirMiCuenta;
@@ -1464,7 +1484,7 @@ document.addEventListener('toggle',event=>{
  const details=event.target;if(!details.matches?.('.install-video')||!details.open)return;
  const video=details.querySelector('video');if(!video.getAttribute('src')){video.src=video.dataset.src;video.load()}
 },true);
-window.addEventListener('popstate',route);
+window.addEventListener('popstate',()=>{if(!discoverBack.consume())route()});
 window.addEventListener('online',()=>{document.querySelector('.offline')?.remove();persistence.flush()});
 window.addEventListener('offline',()=>{if(!document.querySelector('.offline'))app.insertAdjacentHTML('beforeend','<span class="offline" role="status">Sin conexión · progreso en este dispositivo</span>')});
 window.addEventListener('diccio:storage-error',()=>aviso('El dispositivo no permite guardar más datos. Descarga una copia desde Mi cuenta.'));

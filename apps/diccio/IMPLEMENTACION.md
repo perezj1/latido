@@ -852,6 +852,14 @@ Para repetir la comparación, iniciar `npm run dev` en 5280 y servir la referenc
 
 La publicación autorizada utiliza dos pasos independientes, el push a `origin/diccio` y el despliegue precompilado al proyecto Vercel `diccio`. El proyecto sigue sin integración automática con Git. La compilación verificada lleva la versión `2026-12-17T07:52:25.269Z`. No se modifica la rama principal ni se aplican cambios en Supabase.
 
+## Atrás en Descubre
+
+Si Descubre es la entrada a la app, Atrás cierra primero la hoja, la pantalla superpuesta o la frase visible. En la tarjeta sin nada abierto mantiene la palabra y muestra «Pulsa Atrás otra vez para salir» durante 2,3 segundos. Una segunda pulsación en ese plazo deja actuar al sistema. Al llegar desde otra pestaña se conserva el historial normal de navegación.
+
+El control está en `src/discover-back.js`, integrado en `src/runtime.js` y `src/integration.js.txt`. Se activa al restaurar la sesión. En Android aprovecha también las solicitudes de cierre nativas donde el navegador las ofrece. No fuerza el cierre de la aplicación.
+
+Para comprobarlo con `scripts/discover-back-browser.mjs`, compilar, iniciar la vista previa en 5281 y ejecutar `npm run test:discover-back`. Se simulan una cuenta y una página anterior en Chromium y WebKit. Probar también con el gesto físico de Android al abrir la PWA desde el icono.
+
 ## Pendiente del titular
 
 Autorizar, si procede, la parte B descrita en [NOTIFICACIONES.md](NOTIFICACIONES.md). La propuesta usa una cuenta con un dispositivo de envío activo, Web Push con claves propias, programación en Supabase y agregados por juego a partir de 50 personas.

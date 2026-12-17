@@ -21,6 +21,7 @@
     "test:route-share": "node scripts/route-share-browser.mjs",
     "test:notifications": "node scripts/notifications-browser.mjs",
     "test:lema": "node scripts/lema-browser.mjs",
+    "test:discover-back": "node scripts/discover-back-browser.mjs",
     "test:route-design": "node scripts/route-design-browser.mjs",
     "test:navigation": "node scripts/navigation-browser.mjs",
     "test:navigation:route": "node scripts/route-design-browser.mjs --navigation",
