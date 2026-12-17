@@ -27,7 +27,8 @@ async function seed(route){
   .replace('function rellenar(){',`function rellenar(){
    if(!cola.length){cola=['See','Aufenthaltsbewilligung','gehen'].map(w=>PAL.find(p=>p.w===w));
     diaP=cola[0];cola.push({...cola[0],ej:''},...PAL.slice(0,8));return}`)
-  .replace('function abrirTarjetas(ps,o={}){',"function abrirTarjetas(ps,o={}){ps=[POR.See];")
+  .replace('function abrirTarjetas(ps,o={}){',"function abrirTarjetas(ps,o={}){ps=[POR.Lehrerin,POR.See,POR.gehen];o={orden:true,titulo:'Para repasar'};")
+  .replace('function verPalabra(p){','function verPalabra(p){return;')
   .replace('function nuevaPartida(o){',"function nuevaPartida(o){o.orden=[POR.See,POR.See];")
   .replace(/function palNoti\([^)]*\)\{/,"$&return POR.Termin;");
  await route.fulfill({response,body});
@@ -36,8 +37,10 @@ async function run(browser,name,theme,width,height,fondo){
  const ctx=await browser.newContext({viewport:{width,height},reducedMotion:'reduce',serviceWorkers:'block'});
  const errors=[];
  try{
-  const state={v3:1,onb:1,pista:1,perfil:{nombre:'Ana',nivel:'A1',dia:15,fondo,suizo:'si'},aj:{tema:theme,color:true,trad:true},
-   hist:['See','Aufenthaltsbewilligung','gehen'].map((w,i)=>[w,Date.now()-i*1000])};
+  const state={v3:1,onb:1,pista:1,perfil:{nombre:'Ana',nivel:'A1',dia:5,fondo,suizo:'si'},aj:{tema:theme,color:true,trad:true},
+   dia:{f:new Date().toLocaleDateString('sv-SE'),vistas:['See','morgen','Brot','Schnee','Wochenende']},
+   favs:['Brot','Schnee'],listas:[{id:'repaso',n:'Para repasar',ids:['Brot']}],
+   hist:['See','morgen','Brot','Schnee','Wochenende','Arzt','Zug','Schlüssel','Aufenthaltsbewilligung','gehen','Termin','Lehrerin','Haus','Tag','Bus','Wasser','Milch','Kaffee','Tisch','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag','Frau','Mann','Kind'].map((w,i)=>[w,Date.now()-i*1000])};
   await mockAccounts(ctx,{authenticated:true,state});
   await ctx.route('https://fonts.googleapis.com/**',r=>r.fulfill({contentType:'text/css',body:fonts.join('\n')}));
   await ctx.addInitScript(({origin,state})=>{
@@ -72,8 +75,8 @@ async function run(browser,name,theme,width,height,fondo){
     await app.waitForFunction(sel=>!document.querySelector(sel+' article').inert,card);
    }
    const button=app.locator(card+' .frase'),ej=app.locator(card+' .ej');
-   assert.equal(await app.locator(card+' h2').textContent(),expected);
-   if(index!==2)assert.equal(await app.locator(card+' .w .art').evaluate(n=>getComputedStyle(n).fontWeight),'400');
+   assert.equal(await app.locator(card+' h2').textContent(),['der See','die Aufenthaltsbewilligung','gehen'][index]);
+   if(index!==2)assert.equal(await app.locator(card+' .w .art').evaluate(n=>getComputedStyle(n).fontWeight),'600');
    else assert.equal(await app.locator(card+' .w .art').count(),0);
    if(index===0)assert.equal(await app.locator(card+' .pron').getAttribute('aria-label'),'Escuchar der See');
    assert.equal(await button.getAttribute('aria-expanded'),'false');
@@ -91,7 +94,9 @@ async function run(browser,name,theme,width,height,fondo){
    assert.equal(await ej.evaluate(n=>getComputedStyle(n).animationName),'none');
    const overflow=await app.locator(card+' article').evaluate(n=>[n.scrollWidth-n.clientWidth,n.scrollHeight-n.clientHeight]);
    assert.ok(overflow.every(v=>v<=1),expected+' '+overflow);
+   await both(p=>p.locator(card+' .frase').evaluate(n=>n.blur()));
    await capture(index+'-abierta');
+   await both(p=>p.locator(card+' .frase').focus());
    await both(p=>p.keyboard.press('Space'));
    assert.equal(await button.getAttribute('aria-expanded'),'false');
    assert.ok(await ej.isHidden());
@@ -109,9 +114,22 @@ async function run(browser,name,theme,width,height,fondo){
    assert.equal(await app.locator('.lpal .lema').filter({hasText:'Aufenthaltsbewilligung, die'}).count(),1);
    assert.ok(await app.locator('.lpal .lema').evaluateAll(ns=>ns.every(n=>n.scrollWidth<=n.clientWidth+1)));
    await capture('vistas');
+   await click('.lpal [data-a=info][data-v=See]');
+   await capture('ficha-see');
+   const fav=app.locator('.ficha-acc [data-a=fav]');
+   assert.ok(await app.locator('.ficha-acc button').evaluateAll(bs=>bs.length===2&&bs.every(b=>b.scrollWidth<=b.clientWidth)));
+   for(const [step,pressed] of [false,true,false].entries()){
+    assert.equal(await fav.getAttribute('aria-pressed'),String(pressed));
+    assert.equal((await fav.textContent()).trim(),pressed?'Te gusta':'Me gusta');
+    if(pressed)assert.equal(await fav.locator('svg').evaluate(n=>getComputedStyle(n).fill),await fav.evaluate(n=>{const swatch=document.createElement('span');swatch.style.color='var(--die)';n.parentNode.append(swatch);const color=getComputedStyle(swatch).color;swatch.remove();return color}));
+    if(pressed)await app.screenshot({path:fileURLToPath(new URL(`${name}-${theme}-${width}-te-gusta.png`,out))});
+    if(step<2)await fav.press('Enter');
+   }
+   await both(p=>p.keyboard.press('Escape'));
    await section('/juega','juega','[data-a=tarjetas]');
    await click('[data-a=tarjetas]');
-   assert.equal(await app.locator('.flash .lema').textContent(),'See, der');
+   assert.equal(await app.locator('.flash .lado .w').first().textContent(),'die Lehrerin');
+   await app.locator('#aviso.on').waitFor({state:'hidden'});
    await capture('tarjetas');await click('#tarj .qtop button');
    await click('[data-a=modo][data-v=articulo]');
    assert.equal(await app.locator('.prompt .q').textContent(),'See');
@@ -135,10 +153,10 @@ async function run(browser,name,theme,width,height,fondo){
 for(const [name,engine] of Object.entries({chromium,webkit})){
  const browser=await engine.launch();
  try{
-  for(const [width,height] of name==='chromium'?[[375,667],[390,844],[1280,900]]:[[390,844]]){
-   for(const theme of name==='chromium'?['dia','noche']:['dia']){
+  for(const [width,height] of name==='chromium'?[[375,812],[390,844],[1280,900]]:[[390,844]]){
+   await Promise.all((name==='chromium'?['dia','noche']:['dia']).map(async theme=>{
     await Promise.all(['suave','alpes'].map(fondo=>run(browser,name,theme,width,height,fondo)));
-   }
+   }));
   }
  }finally{await browser.close()}
 }

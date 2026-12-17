@@ -28,7 +28,7 @@ html,body,#root,#root>div{height:100%;margin:0}#root{width:100%}button,a,input{t
 #app .fclaro .pcard .art.das{color:#08795D}
 #app .fclaro .pcard{--fm:#50596B}
 /* Denser glass on bright scenery keeps secondary text readable. */
-.foscuro .pcard{background:rgba(12,16,28,.72)}
+.foscuro:not(.fondo-alpes) .pcard{background:rgba(12,16,28,.72)}
 .fondo-lago .pcard{background:rgba(12,16,28,.82)}
 .foscuro .pista{background:rgba(12,16,28,.72);color:#fff}
 .foscuro .pista svg{color:#9DB4FF}
@@ -83,12 +83,13 @@ html,body{overflow:hidden}
 .wbtn .pron{position:relative;min-height:38px;max-width:100%;overflow-wrap:anywhere}
 .wbtn .pron svg{flex:none}
 .pcard .wbtn{max-width:100%}
-.pcard:has(.ej:not([hidden])){overflow-y:auto;scrollbar-width:thin}
+.pcard{overflow-y:auto;scrollbar-width:thin}
 .pcard>*{flex-shrink:0}
 .pcard .wbtn button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 .fclaro .wbtn button:focus-visible{outline-color:#173CA0}
 .foscuro .wbtn button:focus-visible{outline-color:white}
 .fb .pw .lema{min-width:0}
 .flash .lado .w{max-width:100%}
-.panel h3 .lema b{letter-spacing:-.04em}
+.panel h3.long-word .lema b{letter-spacing:-.04em}
 .panel h3 .lema{hyphens:auto}
+@media(max-width:359px){.ficha-acc .btn{padding:0 6px;gap:5px;font-size:14px}}

@@ -1,5 +1,5 @@
 import { createDiscoverBack } from './discover-back.js';
-import { esc, lema, renderLema, noun as esSust, spoken as completa, titleSize, toggleExample } from './lema.js';
+import { esc, lema, renderLema, renderTitle, noun as esSust, spoken as completa, titleSize, toggleExample } from './lema.js';
 import { chooseNotification, formatTime, notificationSettings, notificationTimes } from './notifications.js';
 import { comparison, correctCount, obtenerReparto, recordCorrect } from './comparison.js';
 import { topo } from './topography.js';
@@ -345,7 +345,7 @@ function tarjeta(p,i){
  const enRep=S.listas[0].ids.includes(p.id),fav=S.favs.includes(p.id),ex=extra(p);
  return `<section class="pal" data-i="${i}"><article class="pcard">
  ${i===0&&p===diaP?`<span class="chipdia">${ic('llama')} Palabra del día</span>`:''}
- <h2 class="w" lang="de" style="--fs:${fs}px">${lemaHTML(p)}</h2>
+ <h2 class="w" lang="de" style="--fs:${fs}px">${renderTitle(p,S.aj.color)}</h2>
  <div class="wbtn"><button class="pron" data-a="decir" data-v="${esc(p.id)}" aria-label="Escuchar ${esc(completa(p))}">${p.ipa?'['+esc(p.ipa)+']':'Escuchar'} ${ic('alt')}</button>${p.ej?`<button class="frase" data-a="frase" aria-expanded="false" aria-controls="ej-${i}" aria-label="Ver en una frase" title="Ver en una frase">${ic('comillas')}</button>`:''}</div>
  <p class="def"><i>(${tipoTxt(p)})</i> ${esc(p.es)}</p>
  ${ex?`<p class="ext" lang="de">${esc(ex)}</p>`:''}
@@ -414,13 +414,13 @@ function hStats(){
 function hDia(){abrirHoja(`<h3>Tu objetivo diario</h3><p class="mut" style="margin-bottom:16px">¿Cuántas palabras nuevas quieres ver cada día?</p>${[[3,'Tranquilo'],[5,'Normal'],[10,'En serio'],[15,'A tope']].map(([n,t])=>`<button class="opt" data-a="ajDiaN" data-v="${n}" aria-pressed="${S.perfil.dia===n}"><div>${n} palabras<small>${t}</small></div><span class="ck">${ic('check')}</span></button>`).join('')}`)}
 function hInfo(id){
  const p=POR[id];if(!p)return;const C=CATS[p.cat],ex=extra(p),fav=S.favs.includes(id);
- abrirHoja(`<div style="display:flex;align-items:center;gap:12px"><div style="flex:1"><h3 lang="de">${lemaHTML(p)}</h3><p class="mut">${p.ipa?'['+esc(p.ipa)+'] · ':''}${tipoTxt(p)}${p.niv?' · '+p.niv:''}${C?' · '+C.t:''}</p></div><button class="rb" data-a="decir" data-v="${esc(id)}" aria-label="Escuchar ${esc(completa(p))}">${ic('alt')}</button></div>
+ abrirHoja(`<div style="display:flex;align-items:center;gap:12px"><div style="flex:1"><h3 lang="de"${p.w.length>=20?' class="long-word"':''}>${lemaHTML(p)}</h3><p class="mut">${p.ipa?'['+esc(p.ipa)+'] · ':''}${tipoTxt(p)}${p.niv?' · '+p.niv:''}${C?' · '+C.t:''}</p></div><button class="rb" data-a="decir" data-v="${esc(id)}" aria-label="Escuchar ${esc(completa(p))}">${ic('alt')}</button></div>
  <h4>Significado</h4><p style="font-size:19px">${esc(p.es)}</p>
  ${ex?`<h4>${esSust(p)?'Plural':'Pasado'}</h4><p lang="de">${esc(ex.replace(/^(Plural|Pasado): /,''))}</p>`:''}
  ${p.ej?`<h4>Ejemplo</h4><p lang="de" style="font-size:17px">${ejHTML(p)}</p><p class="mut">${esc(p.ejEs)}</p>`:''}
  ${p.nota?`<div class="nota">${esc(p.nota)}</div>`:''}
  ${p.alt?`<div class="nota ch">${ic('cruz')}<span>${esc(altTxt(p))}</span></div>`:''}
- <div class="dos"><button class="btn sec" data-a="aLista" data-v="${esc(id)}">${ic('lista')} A una lista</button><button class="btn" data-a="fav" data-v="${esc(id)}" data-hoja="1">${ic('corazon')} ${fav?'Ya no me gusta':'Me gusta'}</button></div>`);
+ <div class="dos ficha-acc"><button class="btn sec" data-a="aLista" data-v="${esc(id)}">${ic('lista')} A una lista</button><button class="btn${fav?' sec':''}" data-a="fav" data-v="${esc(id)}" data-hoja="1" aria-pressed="${fav}">${ic('corazon')} ${fav?'Te gusta':'Me gusta'}</button></div>`);
  hoja.dataset.tipo='info';hoja.dataset.id=id;
 }
 function hLista(id){
@@ -430,7 +430,7 @@ function hLista(id){
 }
 function hMas(id){
  const p=POR[id];if(!p)return;
- abrirHoja(`<h3 lang="de">${lemaHTML(p)}</h3><p class="mut">${esc(p.es)}</p><div class="grupo" style="margin-top:16px">
+ abrirHoja(`<h3 lang="de"${p.w.length>=20?' class="long-word"':''}>${lemaHTML(p)}</h3><p class="mut">${esc(p.es)}</p><div class="grupo" style="margin-top:16px">
  <button class="aj" data-a="info" data-v="${esc(id)}">${ic('info')}<div><b>Ver la ficha</b><small>Plural, ejemplo y notas</small></div>${ic('sig')}</button>
  <button class="aj" data-a="decir" data-v="${esc(id)}">${ic('alt')}<div><b>Escuchar otra vez</b></div></button>
  <button class="aj" data-a="aLista" data-v="${esc(id)}">${ic('lista')}<div><b>Añadir a una lista</b></div>${ic('sig')}</button>
@@ -710,7 +710,7 @@ function pintaTarj(){
  el.innerHTML=`<div class="qtop"><button class="rb" data-a="cerrar" aria-label="Salir">${ic('x')}</button><div class="pbar"><b style="width:${T.i/T.ps.length*100}%"></b></div><span class="cnt">${T.i+1}/${T.ps.length}</span></div>
  <span class="modo">${esc(T.o.titulo||'Tarjetas')}</span>
  <div class="flash" style="--mc:var(--${(CATS[p.cat]||{}).c||'blu'})"><div class="cara" data-a="girar" role="button" tabindex="0" aria-label="Dar la vuelta a la tarjeta">
-  <div class="lado"><p class="w" lang="de">${lemaHTML(p)}</p>${p.ipa?`<small>[${esc(p.ipa)}]</small>`:''}<button class="rb" data-a="decir" data-v="${esc(p.id)}" aria-label="Escuchar ${esc(completa(p))}">${ic('alt')}</button><small>Toca la tarjeta para ver qué significa</small></div>
+  <div class="lado"><p class="w" lang="de">${renderTitle(p,S.aj.color)}</p>${p.ipa?`<small>[${esc(p.ipa)}]</small>`:''}<button class="rb" data-a="decir" data-v="${esc(p.id)}" aria-label="Escuchar ${esc(completa(p))}">${ic('alt')}</button><small>Toca la tarjeta para ver qué significa</small></div>
   <div class="lado atras"><p class="w" style="font-size:30px">${esc(p.es)}</p>${extra(p)?`<small lang="de">${esc(extra(p))}</small>`:''}${p.ej?`<p lang="de" style="margin:12px 0 0">${ejHTML(p)}</p><small>${esc(p.ejEs)}</small>`:''}</div></div></div>
  <div class="dos" style="margin-top:0"><button class="btn sec" data-a="tarjNo">Otra vez</button><button class="btn" data-a="tarjSi">Me la sé</button></div>`;
 }
@@ -948,7 +948,7 @@ function pintaOnb(){
  else if(P.k==='aviso'){const p=ONB_P||(ONB_P=palNoti(null,d));cue=`<div class="noti-demo">${notiHTML(p)}</div><div class="grupo"><button class="aj" role="switch" aria-checked="${!!d.aviso.npal}" data-a="onbSwPal"><div><b>Recibir palabras</b></div><span class="sw"></span></button>${d.aviso.npal?`<div class="aj apilado"><b>¿Cuántas al día?</b><div class="seg cuantas">${[1,2,3,4,5].map(n=>`<button data-a="onbPal" data-v="${n}" aria-pressed="${d.aviso.pal===n}" aria-label="${n} ${n===1?'palabra':'palabras'} al día">${n}</button>`).join('')}</div></div>`:''}</div><p class="peque" style="text-align:left">Llegan entre las ${esc(d.aviso.desde)} y las ${esc(d.aviso.hasta)}. Lo cambias cuando quieras en Yo › Notificaciones.</p>`}
  else if(P.k==='fondo')cue=`<div class="fondos">${FONDOS.map(f=>`<button class="fnd" data-a="onbFondo" data-v="${f.id}" aria-pressed="${d.fondo===f.id}">${escena(f.id)}<span>${f.t}</span></button>`).join('')}</div>`;
  else if(P.k==='cuenta'){ACC={modo:'crear',desde:'onb'};cue=`${botonesAcceso('crear')}<p class="ac-nota">${ic('escudo')}<span>¿Tienes cuenta en Latido? Úsala aquí.</span></p>`;btn='Ahora no'}
- else if(P.k==='listo'){const f=FONDOS.find(x=>x.id===d.fondo)||FONDOS[0];cue=`<div class="movil ${f.claro?'claro':''}"><div class="bgw">${escena(f.id)}</div><div class="pw" lang="de">${lemaHTML({w:'Wohnung',tipo:'die'})}<small>piso, vivienda</small></div><span class="mano">${ic('arriba')}</span></div><h1>${P.t}</h1><p class="sub">${P.s}</p>`;btn='Empezar a aprender'}
+ else if(P.k==='listo'){const f=FONDOS.find(x=>x.id===d.fondo)||FONDOS[0];cue=`<div class="movil ${f.claro?'claro':''}"><div class="bgw">${escena(f.id)}</div><div class="pw" lang="de">${renderTitle({w:'Wohnung',tipo:'die'},S.aj.color)}<small>piso, vivienda</small></div><span class="mano">${ic('arriba')}</span></div><h1>${P.t}</h1><p class="sub">${P.s}</p>`;btn='Empezar a aprender'}
  el.className='onb'+(centro?' centro':'');
  el.innerHTML=`${P.k==='hola'?'':`<div class="top"><button class="rb" data-a="onbAtras" aria-label="Atrás">${ic('atras')}</button><div class="prog"><b style="width:${O.i/(PASOS.length-1)*100}%"></b></div></div>`}
  ${centro?'':`<h1>${P.t}</h1>${P.s?`<p class="sub">${P.s}</p>`:''}`}<div class="cue">${cue}</div>
@@ -1077,7 +1077,10 @@ const A={
  decir:v=>{const p=POR[v];if(p)decir(completa(p))},
  oir:()=>{if(Q&&Q.p)decir(completa(Q.p.w))},
  info:v=>hInfo(v),
- fav:(v,b)=>{const on=!S.favs.includes(v);S.favs=on?[v,...S.favs]:S.favs.filter(x=>x!==v);guardar();marcarBotones(`.acc [data-a="fav"][data-v="${CSS.escape(v)}"]`,on);aviso(on?'Añadida a «Me gustan»':'Quitada de «Me gustan»');if(b&&b.dataset.hoja)hInfo(v);if(tab==='bolsillo')refrescar()},
+ fav:(v,b)=>{const on=!S.favs.includes(v);S.favs=on?[v,...S.favs]:S.favs.filter(x=>x!==v);guardar();marcarBotones(`.acc [data-a="fav"][data-v="${CSS.escape(v)}"]`,on);aviso(on?'Añadida a «Me gustan»':'Quitada de «Me gustan»');if(b?.dataset.hoja){
+  b.setAttribute('aria-pressed',String(on));b.classList.toggle('sec',on);
+  b.lastChild.textContent=on?' Te gusta':' Me gusta';
+ }if(tab==='bolsillo')refrescar()},
  marcar:v=>{const l=S.listas[0],on=!l.ids.includes(v);l.ids=on?[v,...l.ids]:l.ids.filter(x=>x!==v);guardar();marcarGuardar(v,on);aviso(on?'Guardada en tu mochila':'Quitada de tu mochila')},
  compartirApp:hCompartir,
  copiarApp:async()=>{

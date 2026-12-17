@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {lema,renderLema,spoken,titleSize,toggleExample} from '../src/lema.js';
+import {lema,renderLema,renderTitle,spoken,titleSize,toggleExample} from '../src/lema.js';
 import {buildQuestion} from '../src/game-rules.js';
 
 const see={w:'See',tipo:'der',es:'lago',id:1};
@@ -9,8 +9,8 @@ test('Los sustantivos se leen como en el diccionario y se pronuncian con artícu
  assert.equal(spoken(see),'der See');
  assert.match(renderLema(see),/<b>See,<\/b> <span class="art der">der<\/span>/);
  assert.match(renderLema(see,false),/class="art">der/);
- assert.equal(titleSize({w:'Regenbogen',tipo:'der'}),Math.floor(560/13));
- assert.equal(titleSize({w:'Aufenthaltsbewilligung',tipo:'die'}),24);
+ assert.equal(titleSize({w:'Regenbogen',tipo:'der'}),50);
+ assert.equal(titleSize({w:'Aufenthaltsbewilligung',tipo:'die'}),25);
 });
 test('Verbos, adjetivos y expresiones sin coma ni artículo, también en palabras creadas',()=>{
  for(const [w,tipo] of [['gehen','v'],['schön','a'],['Guten Tag!','e']]){
@@ -40,4 +40,12 @@ test('El juego de artículos no filtra el artículo en el enunciado',()=>{
   assert.equal(q.ok,'See, der');
   assert.deepEqual(q.ops.map(answer=>lema(q.lemmas.get(answer))),q.ops);
  }
+});
+
+test('El título separa la píldora y calcula el tamaño solo con la palabra',()=>{
+ assert.equal(renderTitle(see),'<span class="art der">der</span> See');
+ assert.equal(renderTitle(see,false),'<span class="art">der</span> See');
+ assert.equal(renderTitle({tipo:'v',w:'gehen'}),'gehen');
+ assert.equal(titleSize({tipo:'das',w:'Wochenende'}),50);
+ assert.equal(titleSize({tipo:'die',w:'a'.repeat(30)}),24);
 });

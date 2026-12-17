@@ -860,6 +860,18 @@ El control está en `src/discover-back.js`, integrado en `src/runtime.js` y `src
 
 Para comprobarlo con `scripts/discover-back-browser.mjs`, compilar, iniciar la vista previa en 5281 y ejecutar `npm run test:discover-back`. Se simulan una cuenta y una página anterior en Chromium y WebKit. Probar también con el gesto físico de Android al abrir la PWA desde el icono.
 
+## Revisión 18 · Artículo en píldora
+
+Esta revisión sustituye el formato anterior de los títulos grandes. En Descubre y en Tarjetas aparece el artículo en una píldora de 16 px sobre el sustantivo. En la vista previa final de la bienvenida mide 12 px. El tamaño del título de Descubre se calcula solo con la palabra. Los verbos, adjetivos y expresiones van sin píldora. En las líneas de texto se conserva «See, der» y el audio sigue pronunciando «der See».
+
+La ficha mantiene visibles las dos acciones en una línea. «Me gusta» alterna entre el botón azul y «Te gusta» con el corazón rojo, conserva el foco y comunica el estado con `aria-pressed`. En Alpes de noche se recuperó la transparencia del diseño. El aviso de prueba sigue mostrando solo el significado. La entrega Web Push sigue pendiente.
+
+Pasaron `npm run lint`, `npm test` (61 pruebas), `npm run build` y `npm run test:lema`. La prueba de navegador necesita el servidor de desarrollo en 5280 y el diseño en 8000. Compara Chromium a 375 × 812, 390 × 844 y 1280 × 900 en Día y Noche, y WebKit a 390 × 844 en Día. Incluye la palabra larga, un verbo, el teclado y los dos estados del corazón.
+
+[Las seis capturas](output/diccio/18/seis.html) siguen el orden de la referencia. La [galería](output/diccio/18/index.html) compara cada vista con el HTML. No se aprecia ninguna diferencia de composición relevante. La referencia es un montaje ampliado y las capturas se guardaron a tamaño nativo. Puede variar el suavizado del texto y de las transparencias. Se mantiene el ajuste de espaciado en títulos largos de la ficha para evitar cortes.
+
+Archivos modificados en esta revisión `src/lema.js`, `src/runtime.js`, `src/design.css`, `src/app.css`, `test/lema.test.mjs`, `scripts/lema-browser.mjs` y esta guía. El titular autorizó el commit, el push a `origin/diccio` y la publicación en `diccio.latido.ch` de la compilación `2026-12-17T10:28:46.349Z`.
+
 ## Pendiente del titular
 
 Autorizar, si procede, la parte B descrita en [NOTIFICACIONES.md](NOTIFICACIONES.md). La propuesta usa una cuenta con un dispositivo de envío activo, Web Push con claves propias, programación en Supabase y agregados por juego a partir de 50 personas.
