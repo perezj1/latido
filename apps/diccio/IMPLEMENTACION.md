@@ -946,3 +946,13 @@ Capturas locales en `output/diccio/20/` y `output/diccio/21/`. Chromium a 375 ×
 ## Publicación de 20 y 21 y activación posterior de Web Push
 
 El titular autorizó activar, hacer commit y push. Se activaron en Supabase `infra/002-push.sql` y `infra/supabase/functions/diccio-push/index.ts`. La clave de `src/push-key.js` es pública. `scripts/push-catalog.mjs` genera el módulo de la función a partir de las reglas y las palabras activas. Ver `NOTIFICACIONES.md`. Verificados el rechazo sin credenciales, los privilegios, la ejecución de Cron y el cifrado y firma de un aviso sintético sin entrega real.
+
+## 22 · Vocabulario y reparto de temas en toda la app
+
+Se añadieron 2.148 palabras al catálogo de 3.089. Las 5.237 entradas tienen ID propio. Se mantienen los identificadores anteriores y el archivo de expresiones ocultas. Las 102 combinaciones de 17 temas y seis niveles tienen contenido. El recuento de `content/recuento.csv` cuenta los filtros de gramática y helvetismos, que se solapan con los temas de uso. Solo Der, die, das llega a 321 por nivel. No se han duplicado entradas para igualar cantidades. La asignación de nivel es orientativa. Se han usado ejemplos y familias de palabras con estructuras compartidas, sin una revisión lingüística externa de todas las entradas.
+
+Para regenerar, ejecutar `python -B scripts/build-vocabulary.py`. Los datos nuevos están en `content/temas22.txt`, `content/familias22.txt` y `content/perfekt22.json`. El generador produce las palabras, los recuentos y los temas de `src/data`. Ejecutar `node scripts/push-catalog.mjs` y desplegar diccio-push según PRODUCCION.md para actualizar los avisos.
+
+Descubre, juegos y retos alternan los temas disponibles. En la Ruta los mazos se barajan en cada visita sin reiniciar las casillas. Las tarjetas y partidas por tema usan el nivel activo, salvo que se elija explícitamente otro nivel. El test sigue evaluando cuatro palabras de cada nivel de alemán estándar. En los repasos personales se mantienen los conjuntos elegidos. Los avisos favorecen temas distintos durante el día. Escucha evita dialecto y usa el ejercicio de significado si no hay voz. El plural requiere un plural registrado. Los verbos nuevos de alemán estándar incluyen su forma de pasado.
+
+Comprobaciones con `npm run lint`, `npm test`, `npm run build`, `node scripts/words20-browser.mjs` y `node scripts/topics22-browser.mjs` con Vite en el puerto 5280. Capturas en `output/diccio/22/`. Probado en Chromium y WebKit a 375 × 667, 390 × 844 y 1280 × 900 con cuentas simuladas.

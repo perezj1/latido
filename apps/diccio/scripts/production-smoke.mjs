@@ -31,6 +31,7 @@ try{
  assert.equal(catalog.status(),200);
  const js=await catalog.text();
  assert.equal((js.match(/w20-[a-f0-9]{14}/g)||[]).length,1404);
+ assert.equal((js.match(/t22-[a-f0-9]{14}/g)||[]).length,2148);
  assert.ok(!js.includes('den Ertragsausfall ausgleichen')&&js.includes('Ertragsausfall'));
  assert.ok(js.includes('Abgeklärtheit')&&js.includes('serenidad'));
  const signed=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',serviceWorkers:'block'});

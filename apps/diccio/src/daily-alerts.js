@@ -8,13 +8,13 @@ export function dueAlerts(words,state,date,day,sent){
  const now=formatTime(date.getHours()*60+date.getMinutes());
  const taken=new Set(Object.values(sent));
  const bank=words.filter(p=>p.niv===learningLevel(state.perfil.nivel)&&!taken.has(p.id));
- const alerts=[];
+ const alerts=[],recent=words.filter(p=>taken.has(p.id)).map(p=>p.cat);
  notificationTimes(settings).forEach((time,index)=>{
   const slot='word'+index;
   if(time!==now||sent[slot])return;
-  const word=chooseNotification(bank.filter(p=>!taken.has(p.id)),state);
+  const word=chooseNotification(bank.filter(p=>!taken.has(p.id)),state,null,Math.random,recent);
   if(!word)return;
-  taken.add(word.id);
+  taken.add(word.id);recent.push(word.cat);
   alerts.push({slot,id:word.id,title:lema(word),body:word.es});
  });
  if(settings.on&&settings.hora===now&&settings.dias.includes((date.getDay()+6)%7)&&!sent.reminder&&!state.dias?.includes(day)){

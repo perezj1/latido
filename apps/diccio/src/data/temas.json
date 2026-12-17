@@ -58,7 +58,7 @@
    "color": "sky",
    "gratis": true,
    "filtro": "tema = papeles",
-   "palabras": 305
+   "palabras": 351
   },
   {
    "id": "vivienda",
@@ -67,7 +67,7 @@
    "color": "blu",
    "gratis": false,
    "filtro": "tema = vivienda",
-   "palabras": 242
+   "palabras": 366
   },
   {
    "id": "trabajo",
@@ -76,7 +76,7 @@
    "color": "yel",
    "gratis": false,
    "filtro": "tema = trabajo",
-   "palabras": 321
+   "palabras": 426
   },
   {
    "id": "salud",
@@ -85,7 +85,7 @@
    "color": "red",
    "gratis": false,
    "filtro": "tema = salud",
-   "palabras": 189
+   "palabras": 275
   },
   {
    "id": "compras",
@@ -94,7 +94,7 @@
    "color": "yel",
    "gratis": false,
    "filtro": "tema = compras",
-   "palabras": 131
+   "palabras": 265
   },
   {
    "id": "transporte",
@@ -103,7 +103,7 @@
    "color": "blu",
    "gratis": false,
    "filtro": "tema = transporte",
-   "palabras": 118
+   "palabras": 237
   },
   {
    "id": "familia",
@@ -112,7 +112,7 @@
    "color": "tur",
    "gratis": false,
    "filtro": "tema = familia",
-   "palabras": 175
+   "palabras": 266
   },
   {
    "id": "basicos",
@@ -121,7 +121,7 @@
    "color": "sky",
    "gratis": true,
    "filtro": "tema = basicos",
-   "palabras": 91
+   "palabras": 264
   },
   {
    "id": "comida",
@@ -130,7 +130,7 @@
    "color": "red",
    "gratis": false,
    "filtro": "tema = comida",
-   "palabras": 123
+   "palabras": 358
   },
   {
    "id": "emociones",
@@ -139,7 +139,7 @@
    "color": "red",
    "gratis": false,
    "filtro": "tema = emociones",
-   "palabras": 137
+   "palabras": 213
   },
   {
    "id": "tiempo",
@@ -148,7 +148,7 @@
    "color": "sky",
    "gratis": false,
    "filtro": "tema = tiempo",
-   "palabras": 73
+   "palabras": 210
   },
   {
    "id": "ocio",
@@ -157,7 +157,7 @@
    "color": "tur",
    "gratis": false,
    "filtro": "tema = ocio",
-   "palabras": 171
+   "palabras": 281
   },
   {
    "id": "suizo",
@@ -166,7 +166,7 @@
    "color": "red",
    "gratis": true,
    "filtro": "tema = suizo",
-   "palabras": 611
+   "palabras": 712
   },
   {
    "id": "helvetismos",
@@ -175,7 +175,7 @@
    "color": "yel",
    "gratis": true,
    "filtro": "palabras con enAlemania",
-   "palabras": 14
+   "palabras": 143
   },
   {
    "id": "verbos",
@@ -183,8 +183,8 @@
    "descripcion": "Los que usas cada día",
    "color": "red",
    "gratis": false,
-   "filtro": "tema = verbos",
-   "palabras": 121
+   "filtro": "tema o gramática = verbos",
+   "palabras": 374
   },
   {
    "id": "sustantivos",
@@ -192,8 +192,8 @@
    "descripcion": "Sustantivos con truco",
    "color": "blu",
    "gratis": false,
-   "filtro": "tema = sustantivos",
-   "palabras": 151
+   "filtro": "tema o gramática = sustantivos",
+   "palabras": 1926
   },
   {
    "id": "adjetivos",
@@ -201,8 +201,8 @@
    "descripcion": "Para describir",
    "color": "tur",
    "gratis": false,
-   "filtro": "tema = adjetivos",
-   "palabras": 130
+   "filtro": "tema o gramática = adjetivos",
+   "palabras": 364
   },
   {
    "id": "A1",
@@ -211,7 +211,7 @@
    "color": "tur",
    "gratis": true,
    "filtro": "nivel A1",
-   "palabras": 561
+   "palabras": 886
   },
   {
    "id": "A2",
@@ -220,7 +220,7 @@
    "color": "sky",
    "gratis": true,
    "filtro": "nivel A2",
-   "palabras": 501
+   "palabras": 868
   },
   {
    "id": "B1",
@@ -229,7 +229,7 @@
    "color": "blu",
    "gratis": true,
    "filtro": "nivel B1",
-   "palabras": 503
+   "palabras": 874
   },
   {
    "id": "B2",
@@ -238,7 +238,7 @@
    "color": "yel",
    "gratis": true,
    "filtro": "nivel B2",
-   "palabras": 507
+   "palabras": 872
   },
   {
    "id": "C1",
@@ -247,7 +247,7 @@
    "color": "red",
    "gratis": true,
    "filtro": "nivel C1",
-   "palabras": 507
+   "palabras": 850
   },
   {
    "id": "C2",
@@ -256,7 +256,7 @@
    "color": "tur",
    "gratis": true,
    "filtro": "nivel C2",
-   "palabras": 510
+   "palabras": 887
   }
  ]
 }

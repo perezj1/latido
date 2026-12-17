@@ -17,7 +17,7 @@ archive=root/'content/expresiones-ocultas.json'
 # Original seed expressions are stored outside the active catalog.
 if archive.exists():
     data['palabras'].extend(json.loads(archive.read_text(encoding='utf8')))
-base=[p for p in data['palabras'] if p.get('origen') not in (origin,'serie19','serie20')]
+base=[p for p in data['palabras'] if p.get('origen') not in (origin,'serie19','serie20','temas22')]
 seen={unicodedata.normalize('NFC',p['palabra']).casefold().replace('ß','ss') for p in base}
 added=[]
 def cap(s):return s[:1].upper()+s[1:]
@@ -60,6 +60,8 @@ for line in (root/'content/vocabulario-a1-c2.txt').read_text(encoding='utf-8').s
 data['palabras']=base+added
 expand(root, data['palabras'])
 activate(root, data['palabras'])
+from topics22 import extend_topics
+extend_topics(root,data['palabras'])
 data['_leeme']=data['_leeme'].replace('e expresión','i interjección')
 data['clasificacion']='Niveles editoriales orientativos para practicar vocabulario; no son listas oficiales ni certificación del MCER.'
 path.write_text(json.dumps(data,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
@@ -73,8 +75,19 @@ for section in topics['secciones']:
     section['temas']=[t for t in section['temas'] if t!='expresiones']
     if 'A1' in section['temas']:section['temas']=['A1','A2','B1','B2','C1','C2']
 for topic in topics['temas']:
+    if topic['id'] in ('verbos','adjetivos','sustantivos'):
+        topic['filtro']='tema o gramática = '+topic['id']
     if topic['id']=='helvetismos':
         topic['descripcion']='Palabras propias del alemán de Suiza'
-    topic['palabras']=sum(1 for p in data['palabras'] if (p['nivel']==topic['id'] if topic['id'] in ['A1','A2','B1','B2','C1','C2'] else bool(p.get('enAlemania')) if topic['id']=='helvetismos' else p['tema']==topic['id']))
+    topic['palabras']=sum(1 for p in data['palabras'] if (p['nivel']==topic['id'] if topic['id'] in ['A1','A2','B1','B2','C1','C2'] else bool(p.get('enAlemania')) if topic['id']=='helvetismos' else topic['id'] in (p['tema'],p.get('gramatica'))))
 topics_path.write_text(json.dumps(topics,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
 print('Total',len(data['palabras']),'sustituciones',sum(p.get('origen')=='serie20' for p in data['palabras']),{n:sum(p['nivel']==n for p in data['palabras']) for n in ['A1','A2','B1','B2','C1','C2']})
+
+rows=['Tema,A1,A2,B1,B2,C1,C2,Total']
+for topic in topics['temas']:
+    key=topic['id']
+    if key in ('A1','A2','B1','B2','C1','C2'):continue
+    counts=[sum(1 for p in data['palabras'] if p['nivel']==level and (bool(p.get('enAlemania')) if key=='helvetismos' else key in (p['tema'],p.get('gramatica')))) for level in ('A1','A2','B1','B2','C1','C2')]
+    assert all(0<n<=321 for n in counts) and sum(counts)==topic['palabras'],(key,counts)
+    rows.append(','.join(['"'+topic['titulo']+'"',*map(str,counts),str(sum(counts))]))
+(root/'content/recuento.csv').write_text('\n'.join(rows)+'\n',encoding='utf8')

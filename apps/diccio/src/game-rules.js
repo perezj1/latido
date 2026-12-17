@@ -1,3 +1,4 @@
+import {alternateTopics} from './rotation.js';
 import { noun, lema, esc } from './lema.js';
 export { noun };
 import {assessVocabulary,LEVELS,learningLevel} from './levels.js';
@@ -16,7 +17,7 @@ export function buildQuestion(mode,p,bank,random=Math.random){
  if(mode==='articulo'){q.main=p.w;q.sub=p.es;q.de=1;q.art=1;q.ok=p.tipo;q.ops=['der','die','das'];}
  if(mode==='significa'){q.main=lema(p);q.de=1;q.ok=p.es;q.ops=options(q.ok,x=>x.es);}
  if(mode==='dice'){q.main=p.es;q.ok=lema(p);q.opsDe=1;q.ops=options(q.ok,lema,x=>same(x)&&normalize(x.es)!==normalize(p.es));}
- if(mode==='hueco'){q.frase=esc(p.ej).replace(/\*[^*]+\*/,'<span class="hueco"></span>');q.sub=p.ejEs;q.ok=form(p);q.opsDe=1;q.ops=options(q.ok,form);}
+ if(mode==='hueco'){q.frase=esc(p.ej).replace(/\*[^*]+\*/,'<span class="hueco"></span>');q.sub=p.ejEs;q.ok=form(p);q.opsDe=1;q.ops=options(q.ok,form,x=>same(x)&&normalize(x.es)!==normalize(p.es));}
  if(mode==='escucha'){
   const heard=new Set([normalize(p.w)]);
   q.ok=lema(p);q.opsDe=1;
@@ -34,14 +35,36 @@ export function buildQuestion(mode,p,bank,random=Math.random){
  return q.ops?.length===3&&new Set(q.ops.map(normalize)).size===3?q:null;
 }
 export function nextQuestion(game,bank,voice=true,random=Math.random){
- const combined=[...game.pool,...bank],pool=game.orden?[game.orden[game.i]]:shuffle(game.pool,random);
+ const combined=[...game.pool,...bank];
+ const pool=game.orden?[game.orden[game.i]]:shuffle(game.pool,random);
  const choices=game.modo==='mezcla'?shuffle(modes,random):[game.modo==='escucha'&&!voice?'significa':game.modo];
- for(const mode of choices){const candidates=pool.filter(p=>p&&eligible(mode,p,voice));const unused=candidates.filter(p=>!game.usadas.includes(p.id));for(const p of [...unused,...candidates.filter(p=>game.usadas.includes(p.id))]){const q=buildQuestion(mode,p,combined,random);if(q){game.usadas.push(p.id);return q}}}
+ const used=new Set(game.usadas),recent=new Set(game.usadas.slice(-24));
+ const previous=game.pool.filter(p=>recent.has(p.id));
+ // Exhaust playable new targets before recycling in long challenges.
+ for(const repeat of [false,true]){
+  for(const mode of choices){
+   const candidates=pool.filter(p=>p&&used.has(p.id)===repeat&&eligible(mode,p,voice));
+   for(const p of alternateTopics(candidates,previous,random)){
+    const q=buildQuestion(mode,p,combined,random);
+    if(q){game.usadas.push(p.id);return q}
+   }
+  }
+ }
  return null;
 }
 export function gameFinished(game){if(game.test)return game.i>=game.n;if(game.reto==='reloj')return game.seg<=0;if(game.reto==='racha')return !!game.fallo;return game.vidas<=0||game.i>=game.n}
 export const levelFromAnswers=assessVocabulary;
-export function buildLevelTest(bank,random=Math.random){return LEVELS.flatMap(level=>shuffle(bank.filter(p=>p.niv===level&&p.cat!=='suizo'&&buildQuestion('significa',p,bank,random)),random).slice(0,4))}
+export function buildLevelTest(bank,random=Math.random){
+ return LEVELS.flatMap(level=>{
+  const words=shuffle(bank.filter(p=>p.niv===level&&p.cat!=='suizo'),random);
+  const selected=[];
+  for(const p of alternateTopics(words,[],random)){
+   if(buildQuestion('significa',p,words,random))selected.push(p);
+   if(selected.length===4)break;
+  }
+  return selected;
+ });
+}
 export function wordAnswer(word,correct){return {...word,ok:(word.ok||0)+(correct?1:0),ko:(word.ko||0)+(correct?0:1),c:correct?Math.min(5,(word.c||0)+1):0}}
 
 // Keep a stable practice deck across the six nodes, including sparse topics.

@@ -1,3 +1,4 @@
+import {alternateTopics} from './rotation.js';
 import {alertsEnabled,deliverLocal,toggleAlerts,remotePush,disableAlerts} from './daily-alerts.js';
 import { guide } from './guide.js';
 import { createDiscoverBack } from './discover-back.js';
@@ -228,7 +229,7 @@ function guardar(){ persistence.save(S); }
 
 
 // ===== palabras =====
-const PAL=WORDS.palabras.map(p=>({id:p.id,cat:p.tema,tipo:p.tipo,w:p.palabra,ex:p.extra||'',ipa:guide(p.palabra),es:p.es,ej:p.ejemplo||'',ejEs:p.ejemploEs||'',niv:p.nivel,nota:p.nota||'',alt:p.enAlemania?'DE:'+p.enAlemania:p.estandar?'STD:'+p.estandar:''})); const POR=Object.fromEntries(PAL.map(p=>[p.id,p]));
+const PAL=WORDS.palabras.map(p=>({id:p.id,cat:p.tema,grammar:p.gramatica,tipo:p.tipo,w:p.palabra,ex:p.extra||'',ipa:guide(p.palabra),es:p.es,ej:p.ejemplo||'',ejEs:p.ejemploEs||'',niv:p.nivel,nota:p.nota||'',alt:p.enAlemania?'DE:'+p.enAlemania:p.estandar?'STD:'+p.estandar:''})); const POR=Object.fromEntries(PAL.map(p=>[p.id,p]));
 const forma=p=>{const m=/\*([^*]+)\*/.exec(p.ej||'');return m?m[1]:p.w};
 const ejHTML=p=>esc(p.ej).replace(/\*([^*]+)\*/,'<b>$1</b>');
 const ejHueco=p=>esc(p.ej).replace(/\*([^*]+)\*/,'<span class="hueco"></span>');
@@ -241,11 +242,14 @@ const lemaHTML=p=>renderLema(p,S.aj.color);
 const visibles=ids=>ids.filter(id=>POR[id]);
 const vistasActivas=()=>S.hist.filter(([id])=>POR[id]);
 const propiasActivas=()=>S.propias.filter(p=>!/\s/.test(p.w));
-const palabrasDe=c=>c==='propias'?propiasActivas():PAL.filter(CATS[c]?.v||(p=>p.cat===c));
+const palabrasDe=c=>c==='propias'?propiasActivas():PAL.filter(CATS[c]?.v||(p=>p.cat===c||p.grammar===c));
 const libre=c=>contentAvailable(CATS[c],S.plus);
 const ws=id=>S.w[id]||(S.w[id]={v:0,ok:0,ko:0,c:0});
-const NIV=Object.fromEntries(['A0',...LEVELS].map((n,i)=>[n,Math.max(0,i-1)]));
 function pool(){const s=new Set();Object.keys(CATS).forEach(c=>{if(libre(c))palabrasDe(c).forEach(p=>s.add(p))});propiasActivas().forEach(p=>s.add(p));let a=[...s];if(S.perfil.suizo==='no')a=a.filter(p=>p.cat!=='suizo');return levelPool(a,S.perfil.nivel)}
+function practiceWords(topic){
+ const words=palabrasDe(topic).filter(p=>S.perfil.suizo!=='no'||p.cat!=='suizo');
+ return LEVELS.includes(topic)?words:levelPool(words,S.perfil.nivel);
+}
 function poolFeed(){const s=new Set();(S.seguir||[]).forEach(c=>{if(CATS[c]&&libre(c))palabrasDe(c).forEach(p=>s.add(p))});propiasActivas().forEach(p=>s.add(p));let a=[...s];if(S.perfil.suizo==='no')a=a.filter(p=>p.cat!=='suizo');a=levelPool(a,S.perfil.nivel);if(a.length<12)pool().forEach(p=>{if(!a.includes(p))a.push(p)});return a}
 const vistas=()=>Object.keys(S.w).filter(k=>S.w[k].v).length;
 const aprendidas=()=>Object.keys(S.w).filter(k=>S.w[k].c>=3).length;
@@ -293,15 +297,16 @@ function aplicarTema(){app.classList.toggle('noche',S.aj.tema==='noche');app.cla
 
 // ===== Palabras: el feed =====
 let cola=[],iVista=-1,tVista=null,diaP=null;
-function palabraDelDia(base){const h=[...hoy()].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);const o=base.slice().sort((a,b)=>a.id<b.id?-1:1);return o[h%o.length]}
+function palabraDelDia(base){const h=[...hoy()].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);const topics=[...new Set(base.map(p=>p.cat))].sort();const o=base.filter(p=>p.cat===topics[h%topics.length]).sort((a,b)=>a.id<b.id?-1:1);return o[Math.floor(h/topics.length)%o.length]}
 function rellenar(){
  const base=poolFeed();if(!base.length)return;
- const nv=NIV[S.perfil.nivel]||0,dist=p=>Math.max(0,(NIV[p.niv]??0)-nv);
- const orden=mezclar(base).sort((a,b)=>((ws(a.id).v>0)-(ws(b.id).v>0))||(dist(a)-dist(b)));
  const rec=new Set(cola.slice(-10).map(p=>p.id));
+ const candidates=mezclar(base).filter(p=>base.length<=14||!rec.has(p.id));
+ candidates.sort((a,b)=>(!!S.w[a.id]?.v)-(!!S.w[b.id]?.v));
+ const orden=alternateTopics(candidates,cola.slice(-24));
  const primera=!cola.length;let n=0;
  for(const p of orden){if(n>=12)break;if(rec.has(p.id)&&base.length>14)continue;cola.push(p);rec.add(p.id);n++}
- if(primera){diaP=palabraDelDia(base);const k=cola.indexOf(diaP);if(k>0)cola.splice(k,1);if(k!==0)cola.unshift(diaP)}
+ if(primera){diaP=palabraDelDia(base);const k=cola.indexOf(diaP);if(k>0)cola.splice(k,1);else if(k<0){const same=cola.findIndex(p=>p.cat===diaP.cat);if(same>=0)cola.splice(same,1)}if(k!==0)cola.unshift(diaP)}
 }
 function tarjeta(p,i){
  const fs=titleSize(p);
@@ -428,7 +433,7 @@ function marcarGuardar(id,on){
 // ===== Temas =====
 const bannerPlus=()=>'';
 function tile(c,ancha){
- const C=CATS[c],n=palabrasDe(c).length,lk=!libre(c),nivel=/^[ABC][12]$/.test(c);
+ const C=CATS[c],n=practiceWords(c).length,lk=!libre(c),nivel=/^[ABC][12]$/.test(c);
  return `<button class="card tile ${ancha?'ancha':''}" data-a="cat" data-v="${c}">${ilCat(c)}${lk?`<span class="lock">${ic('candado')}</span>`:S.seguir.includes(c)?`<span class="sigo" title="En tus palabras">${ic('check')}</span>`:''}<b>${nivel?C.d:C.t}</b><small>${ancha?C.d:n+' palabras'}</small></button>`;
 }
 function abrirTemas(){
@@ -440,8 +445,8 @@ function abrirTemas(){
 const filaPal=p=>`<div class="lpal"><button style="flex:1;text-align:left" data-a="info" data-v="${esc(p.id)}"><b lang="de">${lemaHTML(p)}</b><span>${esc(p.es)}</span></button><button class="rb" data-a="decir" data-v="${esc(p.id)}" aria-label="Escuchar ${esc(spoken(p))}">${ic('alt')}</button></div>`;
 function botonSeguir(c){const s=S.seguir.includes(c);return `<button class="btn peq sec" data-a="seguirCat" data-v="${c}" aria-pressed="${s}">${s?ic('check')+' Siguiendo':ic('mas')+' Seguir'}</button>`}
 function abrirCat(c){
- const C=CATS[c],ps=palabrasDe(c),lk=!libre(c);
- abrir(`${tb(C.v&&/^[ABC][12]$/.test(c)?'Nivel '+C.t:C.t)}<div class="cuerpo"><div class="heroc">${ilCat(c)}<div><h1>${/^[ABC][12]$/.test(c)?C.d:C.t}</h1><p>${C.d} · ${ps.length} palabras</p></div></div>
+ const C=CATS[c],ps=practiceWords(c),lk=!libre(c);
+ abrir(`${tb(C.v&&/^[ABC][12]$/.test(c)?'Nivel '+C.t:C.t)}<div class="cuerpo"><div class="heroc">${ilCat(c)}<div><h1>${/^[ABC][12]$/.test(c)?C.d:C.t}</h1><p>${C.d} · ${LEVELS.includes(c)?c:learningLevel(S.perfil.nivel)} · ${ps.length} palabras</p></div></div>
  <div class="acciones">${lk?'':`<button class="btn peq" data-a="jugarCat" data-v="${c}">${ic('play')} Jugar</button><button class="btn peq sec" data-a="tarjCat" data-v="${c}">${ic('cartas')} Tarjetas</button>`}${C.v&&c!=='helvetismos'?'':botonSeguir(c)}</div>
  ${(lk?ps.slice(0,3):ps).map(filaPal).join('')}
  ${lk?`<div class="card candado">${il('plus','')}<h3 style="margin:0;font:700 22px var(--ff)">Este tema es de Plus</h3><p class="mut" style="margin:6px 0 16px">Desbloquea ${ps.length-3} palabras más y todos los temas.</p><button class="btn" data-a="plus">Ver Plus</button></div>`:''}</div>`);
@@ -516,7 +521,7 @@ function vCamino(cab){
  return h;
 }
 function jugarNodo(ci,i){
- const C=CAPITULOS[ci],m=C.j[i],ps=chapterWords(PAL,C.cat,S.perfil.nivel,ci);
+ const C=CAPITULOS[ci],m=C.j[i],ps=mezclar(chapterWords(PAL,C.cat,S.perfil.nivel,ci));
  if(m==='descubre')return abrirTarjetas(ps,{titulo:C.t,cap:[ci,i],orden:1});
  nuevaPartida({modo:m==='repaso'?'mezcla':m,pool:ps,n:m==='repaso'?10:8,vidas:3,cap:[ci,i]});
 }
@@ -673,7 +678,7 @@ function finTest(){
 let T=null;
 function abrirTarjetas(ps,o={}){
  ps=(ps||[]).filter(Boolean);if(!ps.length)return aviso('Todavía no hay palabras para repasar');
- T={ps:o.orden?ps.slice(0,20):mezclar(ps).slice(0,20),i:0,sabe:0,otra:[],o};
+ T={ps:o.orden?ps.slice(0,20):alternateTopics(mezclar(ps)).slice(0,20),i:0,sabe:0,otra:[],o};
  abrir('<div class="quiz" id="tarj"></div>','arriba');pintaTarj();
 }
 function pintaTarj(){
@@ -1121,8 +1126,8 @@ const A={
  seguir:()=>abrirSeguir(),
  cat:v=>abrirCat(v),
  seguirCat:(v,b)=>{if(!libre(v))return abrirPlus();const on=!S.seguir.includes(v);S.seguir=on?[...S.seguir,v]:S.seguir.filter(x=>x!==v);guardar();temasCambio=true;b.outerHTML=botonSeguir(v);aviso(on?'Saldrá en tus palabras':'Ya no sale en tus palabras')},
- jugarCat:v=>nuevaPartida({modo:'mezcla',pool:palabrasDe(v),n:10,vidas:3}),
- tarjCat:v=>abrirTarjetas(palabrasDe(v),{titulo:CATS[v].t}),
+ jugarCat:v=>nuevaPartida({modo:'mezcla',pool:practiceWords(v),n:10,vidas:3}),
+ tarjCat:v=>abrirTarjetas(practiceWords(v),{titulo:CATS[v].t}),
  jugarIds:v=>{const p=ids(v);nuevaPartida({modo:'mezcla',pool:p,n:Math.min(10,Math.max(5,p.length)),vidas:3})},
  tarjIds:v=>abrirTarjetas(ids(v)),
  listas:()=>irBolsillo('listas'),lista:v=>abrirLista(v),propias:()=>irBolsillo('mias'),hist:()=>irBolsillo('vistas'),nuevaPal:()=>abrirNueva(),

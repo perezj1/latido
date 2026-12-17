@@ -32,11 +32,11 @@ export function notificationTimes(settings) {
   });
 }
 
-export function chooseNotification(words,state,previousId,random=Math.random) {
+export function chooseNotification(words,state,previousId,random=Math.random,recentTopics=[]) {
   const {perfil={},w={}}=state;
   const topics=state.seguir ?? perfil.temas;
   const bank=words.filter(p=>perfil.suizo!=='no'||p.cat!=='suizo');
-  const followed=bank.filter(p=>!topics?.length||topics.includes(p.cat));
+  const followed=bank.filter(p=>!topics?.length||topics.includes(p.cat)||topics.includes(p.grammar)||topics.includes(p.niv)||((p.swiss||p.alt?.startsWith('DE:'))&&topics.includes('helvetismos')));
   const pool=followed.length?followed:bank;
   const kind=perfil.aviso?.que;
   const matches=pool.filter(p=>kind==='nuevas'?!w[p.id]?.v:kind==='repaso'?w[p.id]?.ko>0:true);
@@ -44,5 +44,10 @@ export function chooseNotification(words,state,previousId,random=Math.random) {
   const others=candidates.length>1?candidates.filter(p=>p.id!==previousId):candidates;
   const level=others.filter(p=>p.niv===perfil.nivel);
   const choices=level.length?level:others;
-  return choices[Math.floor(random()*choices.length)];
+  const allTopics=[...new Set(choices.map(p=>p.cat))];
+  const fresh=allTopics.filter(topic=>!recentTopics.includes(topic));
+  const topicsLeft=fresh.length?fresh:allTopics;
+  const topic=topicsLeft[Math.floor(random()*topicsLeft.length)];
+  const group=choices.filter(p=>p.cat===topic);
+  return group[Math.floor(random()*group.length)];
 }

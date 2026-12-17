@@ -1,0 +1,61 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {LEVELS} from '../src/levels.js';
+import {alternateTopics} from '../src/rotation.js';
+import {buildLevelTest,eligible,modes,nextQuestion} from '../src/game-rules.js';
+import {dueAlerts} from '../src/daily-alerts.js';
+
+const data=name=>JSON.parse(readFileSync(new URL('../src/data/'+name+'.json',import.meta.url)));
+const words=data('palabras').palabras.map(p=>({...p,w:p.palabra,niv:p.nivel,cat:p.tema,ex:p.extra,ej:p.ejemplo,ejEs:p.ejemploEs}));
+const topics=data('temas').temas.filter(t=>!LEVELS.includes(t.id));
+test('17 temas en seis niveles, con recuentos reales y sin expresiones',()=>{
+ assert.equal(topics.length,17);
+ assert.ok(words.filter(p=>p.origen==='temas22').length>=2100);
+ for(const {id,palabras} of topics){
+  const deck=words.filter(w=>id==='helvetismos'?w.enAlemania:w.tema===id||w.gramatica===id);
+  assert.equal(deck.length,palabras,id);
+  for(const level of LEVELS){
+   const n=deck.filter(w=>w.niv===level).length;
+   assert.ok(n>=1&&n<=321,id+level);
+   if(id==='sustantivos')assert.equal(n,321);
+  }
+ }
+ for(const word of words.filter(p=>p.origen==='temas22')){
+  assert.ok(word.ej.includes('*'+word.w+'*'),word.id);
+  assert.doesNotMatch(word.es+word.ejEs,/ de el | a el |[_#~@]/,word.id);
+  if(word.cat==='suizo')assert.ok(word.estandar);
+  else if(word.tipo==='v')assert.match(word.ex,/^(hat|ist) /);
+ }
+});
+test('la ronda distribuye temas independientemente del tamaño del banco',()=>{
+ const bank=[...Array(90).fill({cat:'a'}),...Array(8).fill({cat:'b'}),...Array(4).fill({cat:'c'})];
+ const chosen=alternateTopics(bank).slice(0,12);
+ for(const cat of ['a','b','c'])assert.equal(chosen.filter(p=>p.cat===cat).length,4);
+});
+test('los siete modos y los retos rotan objetivos aptos sin mezclar niveles',()=>{
+ for(const level of LEVELS){
+  const pool=words.filter(p=>p.niv===level&&p.origen==='temas22');
+  for(const modo of [...modes,'mezcla']){
+   const game={pool,modo,usadas:[]};
+   for(let i=0;i<15;i++){
+    const q=nextQuestion(game,words);
+    assert.ok(q&&eligible(q.modo,q.w)&&q.w.niv===level);
+    assert.equal(new Set(q.ops).size,3);
+    if(q.modo==='escucha')assert.notEqual(q.w.cat,'suizo');
+   }
+   assert.equal(new Set(game.usadas).size,15);
+  }
+ }
+});
+test('evaluación y avisos también se reparten por temas',()=>{
+ const test=buildLevelTest(words);
+ for(const nivel of LEVELS){
+  assert.equal(new Set(test.filter(p=>p.niv===nivel).map(p=>p.cat)).size,4);
+  const state={perfil:{nivel,suizo:'no',aviso:{on:false,pal:5,desde:'10:00',hasta:'10:00'}}};
+  const alerts=dueAlerts(words,state,new Date(2026,11,14,10),'2026-12-14',{});
+  const selected=alerts.map(a=>words.find(p=>p.id===a.id));
+  assert.equal(new Set(selected.map(p=>p.cat)).size,5);
+  assert.ok(selected.every(p=>p.niv===nivel&&p.cat!=='suizo'));
+ }
+});
