@@ -1,7 +1,7 @@
 import {alternateTopics,category,repeatedTopic} from './rotation.js';
 import { noun, lema, esc } from './lema.js';
 export { noun };
-import {assessVocabulary,practicePool} from './levels.js';
+import {LEVELS,assessVocabulary,practicePool} from './levels.js';
 export const modes=['significa','dice','articulo','hueco','escucha','plural'];
 export const normalize=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const form=p=>/\*([^*]+)\*/.exec(p.ej||'')?.[1]||p.w;
@@ -50,7 +50,13 @@ export function nextQuestion(game,bank,voice=true,random=Math.random){
   for(const repeat of [false,true]){
    for(const mode of choices){
     const candidates=group.filter(p=>p&&used.has(p.id)===repeat&&eligible(mode,p,voice));
-    for(const p of alternateTopics(candidates,previous,random)){
+    const ordered=alternateTopics(candidates,previous,random);
+    // Three practice turns favour the target level, the fourth revisits earlier vocabulary.
+    if(game.targetLevel){
+     const priority=p=>game.i%4===3?p.niv<game.targetLevel:p.niv===game.targetLevel;
+     ordered.sort((a,b)=>Number(priority(b))-Number(priority(a)));
+    }
+    for(const p of ordered){
      const q=buildQuestion(mode,p,combined,random);
      if(q){game.usadas.push(p.id);return q}
     }
@@ -62,8 +68,8 @@ export function nextQuestion(game,bank,voice=true,random=Math.random){
 export function gameFinished(game){if(game.test)return game.i>=game.n;if(game.reto==='reloj')return game.seg<=0;if(game.reto==='racha')return !!game.fallo;return game.vidas<=0||game.i>=game.n}
 export const levelFromAnswers=assessVocabulary;
 export function buildLevelTest(bank,random=Math.random){
- return [['A1'],['A2'],['B1','B2']].flatMap(levels=>{
-  const words=shuffle(bank.filter(p=>levels.includes(p.niv)&&p.cat!=='suizo'),random);
+ return LEVELS.flatMap(level=>{
+  const words=shuffle(bank.filter(p=>p.niv===level&&p.cat!=='suizo'),random);
   const selected=[];
   for(const p of alternateTopics(words,[],random)){
    if(buildQuestion('significa',p,words,random))selected.push(p);

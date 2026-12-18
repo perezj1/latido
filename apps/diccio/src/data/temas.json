@@ -58,7 +58,7 @@
    "color": "sky",
    "gratis": true,
    "filtro": "tema = papeles",
-   "palabras": 352
+   "palabras": 359
   },
   {
    "id": "vivienda",
@@ -67,7 +67,7 @@
    "color": "blu",
    "gratis": false,
    "filtro": "tema = vivienda",
-   "palabras": 367
+   "palabras": 370
   },
   {
    "id": "trabajo",
@@ -76,7 +76,7 @@
    "color": "yel",
    "gratis": false,
    "filtro": "tema = trabajo",
-   "palabras": 426
+   "palabras": 444
   },
   {
    "id": "salud",
@@ -85,7 +85,7 @@
    "color": "red",
    "gratis": false,
    "filtro": "tema = salud",
-   "palabras": 278
+   "palabras": 282
   },
   {
    "id": "compras",
@@ -94,7 +94,7 @@
    "color": "yel",
    "gratis": false,
    "filtro": "tema = compras",
-   "palabras": 266
+   "palabras": 269
   },
   {
    "id": "transporte",
@@ -103,7 +103,7 @@
    "color": "blu",
    "gratis": false,
    "filtro": "tema = transporte",
-   "palabras": 239
+   "palabras": 246
   },
   {
    "id": "familia",
@@ -112,7 +112,7 @@
    "color": "tur",
    "gratis": false,
    "filtro": "tema = familia",
-   "palabras": 267
+   "palabras": 271
   },
   {
    "id": "basicos",
@@ -121,7 +121,7 @@
    "color": "sky",
    "gratis": true,
    "filtro": "tema = basicos",
-   "palabras": 264
+   "palabras": 275
   },
   {
    "id": "comida",
@@ -139,7 +139,7 @@
    "color": "red",
    "gratis": false,
    "filtro": "tema = emociones",
-   "palabras": 213
+   "palabras": 215
   },
   {
    "id": "tiempo",
@@ -157,7 +157,7 @@
    "color": "tur",
    "gratis": false,
    "filtro": "tema = ocio",
-   "palabras": 281
+   "palabras": 282
   },
   {
    "id": "suizo",
@@ -184,7 +184,7 @@
    "color": "red",
    "gratis": false,
    "filtro": "tema o gramática = verbos",
-   "palabras": 374
+   "palabras": 398
   },
   {
    "id": "sustantivos",
@@ -202,7 +202,7 @@
    "color": "tur",
    "gratis": false,
    "filtro": "tema o gramática = adjetivos",
-   "palabras": 364
+   "palabras": 375
   },
   {
    "id": "A1",
@@ -211,7 +211,7 @@
    "color": "tur",
    "gratis": true,
    "filtro": "nivel A1",
-   "palabras": 889
+   "palabras": 1022
   },
   {
    "id": "A2",
@@ -220,7 +220,7 @@
    "color": "sky",
    "gratis": true,
    "filtro": "nivel A2",
-   "palabras": 870
+   "palabras": 832
   },
   {
    "id": "B1",
@@ -229,7 +229,7 @@
    "color": "blu",
    "gratis": true,
    "filtro": "nivel B1",
-   "palabras": 878
+   "palabras": 890
   },
   {
    "id": "B2",
@@ -238,7 +238,7 @@
    "color": "yel",
    "gratis": true,
    "filtro": "nivel B2",
-   "palabras": 872
+   "palabras": 853
   },
   {
    "id": "C1",
@@ -247,7 +247,7 @@
    "color": "red",
    "gratis": true,
    "filtro": "nivel C1",
-   "palabras": 850
+   "palabras": 876
   },
   {
    "id": "C2",
@@ -256,7 +256,7 @@
    "color": "tur",
    "gratis": true,
    "filtro": "nivel C2",
-   "palabras": 887
+   "palabras": 833
   }
  ]
 }

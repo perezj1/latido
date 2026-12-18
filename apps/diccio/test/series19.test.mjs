@@ -3,7 +3,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { mergeProgress } from '../src/progress.js';
-import { LEVELS } from '../src/levels.js';
 import { guide } from '../src/guide.js';
 import { buildQuestion } from '../src/game-rules.js';
 
@@ -12,7 +11,7 @@ const words=JSON.parse(readFileSync(new URL('../src/data/palabras.json',import.m
 const archive=JSON.parse(readFileSync(new URL('../content/expresiones-ocultas.json',import.meta.url)));
 test('El banco activo tiene una palabra por tarjeta y conserva niveles y variedades',()=>{
  const ids=new Set(words.map(w=>w.id));
- assert.equal(words.filter(w=>!['temas22','situaciones23'].includes(w.origen)).length,3089);
+ assert.equal(words.filter(w=>!['temas22','situaciones23','vida26'].includes(w.origen)).length,3089);
  assert.equal(new Set(words.map(w=>w.palabra.toLowerCase())).size,words.length);
  assert.equal(archive.length,1404);
  for(const p of archive)assert.ok(!ids.has(p.id)&&/\s/.test(p.palabra));
@@ -21,8 +20,8 @@ test('El banco activo tiene una palabra por tarjeta y conserva niveles y varieda
   assert.doesNotMatch(p.ejemplo+p.ejemploEs,/[~#@%]/);
   assert.ok(p.ejemploEs&&p.ejemplo);
  }
- for(const level of LEVELS)for(const dialect of [true,false]){
-  const matches=w=>w.nivel===level&&(w.tema==='suizo')===dialect;
+ for(const dialect of [true,false]){
+  const matches=w=>(w.tema==='suizo')===dialect;
   assert.equal(words.filter(w=>w.origen==='serie20'&&matches(w)).length,archive.filter(matches).length);
  }
 });

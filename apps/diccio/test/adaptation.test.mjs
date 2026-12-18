@@ -41,3 +41,15 @@ test('aviso de dificultad y nivel automático',()=>{
  assert.equal(struggling(words,w,'A2'),true);assert.equal(struggling(words,w,'A1'),false);
  assert.doesNotMatch(readFileSync('src/runtime.js','utf8'),/ajNivel|eligeNivel|guardarNivel|Guardar mi nivel/);
 });
+
+test('exámenes hasta C2 y colores acumulados',()=>{
+ const {examen}=JSON.parse(readFileSync('src/data/progreso.json','utf8'));
+ assert.deepEqual(examen.niveles,['A1','A2','B1','B2','C1','C2']);
+ const state=initial();
+ for(const level of examen.niveles){
+  passExam(state,level);
+  assert.equal(state.perfil.nivel,level);
+ }
+ assert.deepEqual(state.g.niv,examen.niveles);
+ assert.deepEqual(applyAssessment(initial(),'C2'),examen.niveles);
+});

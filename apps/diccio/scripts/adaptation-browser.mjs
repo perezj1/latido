@@ -21,7 +21,7 @@ for(const [width,height] of [[375,812],[390,844],[1280,900]]){
  for(const theme of ['dia','noche']){
   const shot=async name=>{
    await page.waitForTimeout(120);
-   await page.screenshot({path:`output/diccio/24/${width}-${theme}-${name}.png`});
+   await page.screenshot({path:`output/diccio/26/${width}-${theme}-${name}.png`});
   };
   for(const choice of ['A0','test']){
    await run(`FIESTAS=[];irTab('descubre');delete S._onboarding;S.g=gBase();S.w={};S.test=0;S.onb=0;S.aj.tema='${theme}';aplicarTema();abrirOnb()`);
@@ -37,7 +37,7 @@ for(const [width,height] of [[375,812],[390,844],[1280,900]]){
    assert.equal(await run('S.perfil.nivel'),'A0');
    assert.equal(await page.locator('#quiz').count(),choice==='test'?1:0);
   }
-  const answer=async count=>run(`for(let i=0;i<12;i++){const k=Q.p.ops.indexOf(Q.p.ok);responder(i<${count}?k:(k+1)%3);A.sigQ()}`);
+  const answer=async count=>run(`for(let i=0;i<24;i++){const k=Q.p.ops.indexOf(Q.p.ok);responder(i<${count}?k:(k+1)%3);A.sigQ()}`);
   const verifyLevel=async level=>{
    const check=await run(`(()=>{
     const n=nivJug(),game=gamePool('mezcla'),chapter=chapterWords(PAL,CAPITULOS[0].cat,n);
@@ -46,7 +46,7 @@ for(const [width,height] of [[375,812],[390,844],[1280,900]]){
    })()`);
    assert.deepEqual(check.slice(0,3),[level==='A0'?'A1':level,true,true]);
    assert.ok(check[3]>=7);
-   await page.screenshot({path:`output/diccio/25/${width}-${theme}-${level}.png`});
+   await page.screenshot({path:`output/diccio/26/${width}-${theme}-${level}.png`});
   };
   await answer(8);
   assert.equal(await run('S.perfil.nivel'),'A2');
@@ -71,6 +71,16 @@ for(const [width,height] of [[375,812],[390,844],[1280,900]]){
   await shot('juega');
   await run('A.test()');await answer(0);await run('FIESTAS=[];cerrar()');
   await verifyLevel('A0');
+  for(const [level,n] of [['B2',16],['C1',20],['C2',24]]){
+   await run('S.test=0;S.g=gBase();A.test()');
+   await answer(n);
+   assert.equal(await run('S.perfil.nivel'),level);
+   assert.equal(await run('S.g.niv.length'),n/4);
+   assert.equal(await page.locator('.assessment-result .aj').count(),6);
+   await shot('resultado-'+level);
+   await page.locator('[data-a=finQ]').click();
+   await run('FIESTAS=[];cerrarHoja()');await verifyLevel(level);
+  }
   assert.deepEqual(errors,[]);
  }
 }

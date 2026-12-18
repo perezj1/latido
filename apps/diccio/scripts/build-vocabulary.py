@@ -17,7 +17,7 @@ archive=root/'content/expresiones-ocultas.json'
 # Original seed expressions are stored outside the active catalog.
 if archive.exists():
     data['palabras'].extend(json.loads(archive.read_text(encoding='utf8')))
-base=[p for p in data['palabras'] if p.get('origen') not in (origin,'serie19','serie20','temas22','situaciones23')]
+base=[p for p in data['palabras'] if p.get('origen') not in (origin,'serie19','serie20','temas22','situaciones23','vida26')]
 seen={unicodedata.normalize('NFC',p['palabra']).casefold().replace('ß','ss') for p in base}
 added=[]
 def cap(s):return s[:1].upper()+s[1:]
@@ -76,6 +76,8 @@ situations=json.loads((root/'src/data/progreso.json').read_text('utf8'))['situac
 aliases={i:catalog[i.removeprefix('sich ').casefold()] for x in situations for i in x['palabras']}
 (root/'src/data/situation-ids.json').write_text(json.dumps(aliases,ensure_ascii=False,indent=1)+chr(10),'utf8')
 data['_leeme']=data['_leeme'].replace('e expresión','i interjección')
+from review26 import apply_review
+apply_review(root,data['palabras'])
 data['clasificacion']='Niveles editoriales orientativos para practicar vocabulario; no son listas oficiales ni certificación del MCER.'
 path.write_text(json.dumps(data,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
 topics_path=root/'src/data/temas.json';topics=json.loads(topics_path.read_text(encoding='utf-8'))

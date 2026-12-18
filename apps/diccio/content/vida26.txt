@@ -1,0 +1,66 @@
+@A1
+papeles|der|Familienstand|—|estado civil|Im Formular steht mein *Familienstand*.|En el formulario figura mi estado civil.
+papeles|das|Geburtsjahr|Geburtsjahre|año de nacimiento|Was ist dein *Geburtsjahr*?|¿En qué año naciste?
+trabajo|der|Anruf|Anrufe|llamada|Ich warte auf deinen *Anruf*.|Espero tu llamada.
+trabajo|die|Firma|Firmen|empresa|Unsere *Firma* ist in Basel.|Nuestra empresa está en Basilea.
+transporte|die|Ansage|Ansagen|anuncio por megafonía|Hörst du die *Ansage* im Zug?|¿Oyes el anuncio en el tren?
+transporte|die|Auskunft|Auskünfte|información|Am Bahnhof bekomme ich *Auskunft*.|En la estación me dan información.
+salud|der|Durst|—|sed|Ich habe *Durst*. Hast du Wasser?|Tengo sed. ¿Tienes agua?
+basicos|der|Anfang|Anfänge|principio|Der *Anfang* ist leicht.|El principio es fácil.
+transporte|v|abfahren|ist abgefahren|salir, partir|Wann soll der Bus *abfahren*?|¿Cuándo debe salir el autobús?
+transporte|v|ankommen|ist angekommen|llegar|Wann werden wir in Bern *ankommen*?|¿Cuándo llegaremos a Berna?
+familia|v|besuchen|hat besucht|visitar|Wir *besuchen* heute unsere Oma.|Hoy visitamos a nuestra abuela.
+vivienda|v|benutzen|hat benutzt|usar|Darf ich die Waschmaschine *benutzen*?|¿Puedo usar la lavadora?
+@A2
+salud|d|dringend||urgentemente|Ich brauche *dringend* einen Termin.|Necesito una cita urgente.
+transporte|v|verpassen|hat verpasst|perder, no llegar a tiempo|Wir dürfen den Zug nicht *verpassen*.|No podemos perder el tren.
+trabajo|v|berichten|hat berichtet|informar, contar|Wir *berichten* morgen über den Kurs.|Mañana contaremos cómo fue el curso.
+salud|das|Wartezimmer|Wartezimmer|sala de espera|Bitte warten Sie im *Wartezimmer*.|Espere en la sala de espera, por favor.
+trabajo|der|Empfang|Empfänge|recepción|Melden Sie sich bitte am *Empfang*.|Preséntese en recepción, por favor.
+trabajo|das|Bewerbungsgespräch|Bewerbungsgespräche|entrevista de trabajo|Morgen habe ich ein *Bewerbungsgespräch* in Luzern.|Mañana tengo una entrevista de trabajo en Lucerna.
+@B1
+compras|v|umtauschen|hat umgetauscht|cambiar un producto|Kann ich diese Schuhe noch *umtauschen*?|¿Todavía puedo cambiar estos zapatos?
+transporte|v|ausfallen|ist ausgefallen|cancelarse|Bei Schnee kann der Bus *ausfallen*.|Si nieva, pueden cancelar el autobús.
+familia|der|Respekt|—|respeto|Wir behandeln alle mit *Respekt*.|Tratamos a todos con respeto.
+basicos|der|Vorteil|Vorteile|ventaja|Die Nähe zum Bahnhof ist ein *Vorteil*.|La cercanía a la estación es una ventaja.
+basicos|der|Nachteil|Nachteile|desventaja|Der Lärm ist ein grosser *Nachteil*.|El ruido es una gran desventaja.
+ocio|d|umsonst||gratis|Kinder fahren hier *umsonst*.|Aquí los niños viajan gratis.
+trabajo|v|lösen|hat gelöst|resolver|Wie können wir das Problem *lösen*?|¿Cómo podemos resolver el problema?
+salud|v|entlassen|hat entlassen|dar de alta|Das Spital kann mich heute *entlassen*.|El hospital puede darme el alta hoy.
+familia|v|gelingen|ist gelungen|salir bien|Diesmal wird mir der Kuchen *gelingen*.|Esta vez el pastel me saldrá bien.
+trabajo|v|erfordern|hat erfordert|requerir|Diese Aufgaben *erfordern* viel Geduld.|Estas tareas requieren mucha paciencia.
+vivienda|v|hinweisen|hat hingewiesen|avisar, señalar|Ich möchte auf den Schaden *hinweisen*.|Quiero avisar de los daños.
+familia|v|nachholen|hat nachgeholt|recuperar algo pendiente|Ich kann die Prüfung nächste Woche *nachholen*.|Puedo recuperar el examen la semana que viene.
+@B2
+trabajo|die|Rückfrage|Rückfragen|consulta adicional|Ich habe eine *Rückfrage* zum Vertrag.|Tengo otra consulta sobre el contrato.
+papeles|der|Zuschuss|Zuschüsse|ayuda económica|Die Gemeinde zahlt einen *Zuschuss* zur Kinderbetreuung.|El municipio da una ayuda para el cuidado infantil.
+compras|v|mahnen|hat gemahnt|reclamar el pago|Die Firma muss säumige Kunden *mahnen*.|La empresa debe reclamar el pago a los clientes morosos.
+vivienda|v|aushandeln|hat ausgehandelt|negociar|Wir konnten einen günstigeren Mietzins *aushandeln*.|Pudimos negociar un alquiler más barato.
+trabajo|v|befürworten|hat befürwortet|estar a favor de|Viele Mitarbeitende *befürworten* flexible Arbeitszeiten.|Muchos empleados están a favor de los horarios flexibles.
+basicos|v|zugeben|hat zugegeben|admitir|Ich muss meinen Fehler *zugeben*.|Tengo que admitir mi error.
+basicos|a|anschaulich||claro y fácil de entender|Die Grafik erklärt die Kosten *anschaulich*.|El gráfico explica los costes con claridad.
+trabajo|a|absehbar||previsible|Das Ende der Bauarbeiten ist noch nicht *absehbar*.|Aún no se sabe cuándo terminarán las obras.
+papeles|v|beiliegen|hat beigelegen|ir adjunto|Dem Brief muss eine Kopie *beiliegen*.|La carta debe incluir una copia.
+transporte|v|ausweichen|ist ausgewichen|esquivar|Ich musste einem Velo *ausweichen*.|Tuve que esquivar una bicicleta.
+@C1
+compras|die|Kulanz|—|gesto de buena voluntad|Der Laden ersetzt das Gerät aus *Kulanz*.|La tienda cambia el aparato como gesto de buena voluntad.
+papeles|der|Aufschub|Aufschübe|prórroga|Für die Zahlung beantrage ich einen *Aufschub*.|Solicito una prórroga para pagar.
+papeles|v|anfechten|hat angefochten|impugnar|Sie kann den Entscheid innert dreissig Tagen *anfechten*.|Puede impugnar la decisión en un plazo de treinta días.
+trabajo|der|Spielraum|Spielräume|margen de maniobra|Beim Liefertermin haben wir kaum *Spielraum*.|Apenas tenemos margen para cambiar la fecha de entrega.
+trabajo|a|tragfähig||viable, sostenible|Der Vorschlag ist finanziell *tragfähig*.|La propuesta es viable económicamente.
+basicos|a|voreilig||precipitado|Wir sollten nicht *voreilig* urteilen.|No deberíamos juzgar precipitadamente.
+emociones|a|zwiespältig||contradictorio, ambivalente|Meine Gefühle zum Umzug sind *zwiespältig*.|La mudanza me provoca sentimientos encontrados.
+trabajo|a|akribisch||minucioso|Sie prüft jede Abrechnung *akribisch*.|Revisa cada liquidación minuciosamente.
+basicos|v|abschweifen|ist abgeschweift|desviarse del tema|Ich will nicht vom Thema *abschweifen*.|No quiero desviarme del tema.
+trabajo|v|beschwichtigen|hat beschwichtigt|calmar los ánimos|Die Leiterin versucht, die aufgebrachten Gäste zu *beschwichtigen*.|La encargada intenta calmar a los clientes enfadados.
+@C2
+basicos|a|lapidar||escueto, tajante|Die Antwort fiel *lapidar* aus: «Nein».|La respuesta fue tajante. «No».
+emociones|a|dünnhäutig||susceptible|Seit dem Streit reagiert er *dünnhäutig* auf Kritik.|Desde la discusión se toma las críticas muy a pecho.
+basicos|a|hintergründig||con doble sentido|Ihre Bemerkung war subtil und *hintergründig*.|Su comentario fue sutil y tenía doble sentido.
+basicos|d|unumwunden||sin rodeos|Sie gab den Irrtum *unumwunden* zu.|Admitió el error sin rodeos.
+trabajo|a|vertrackt||difícil de resolver|Die Lage ist *vertrackt*: Beide Seiten haben recht.|La situación es complicada porque ambas partes tienen razón.
+trabajo|a|haarspalterisch||excesivamente puntilloso|Diese Unterscheidung wirkt *haarspalterisch*.|Esa distinción parece demasiado puntillosa.
+trabajo|das|Fingerspitzengefühl|—|tacto, delicadeza|Das Gespräch verlangt viel *Fingerspitzengefühl*.|La conversación requiere mucho tacto.
+basicos|die|Spitzfindigkeit|Spitzfindigkeiten|argumento rebuscado|Mit dieser *Spitzfindigkeit* lenkt er vom Kernproblem ab.|Con ese argumento rebuscado desvía la atención del problema central.
+papeles|das|Augenmass|—|buen criterio, mesura|Die Behörde entschied mit *Augenmass*.|La autoridad decidió con buen criterio.
+trabajo|das|Zugeständnis|Zugeständnisse|concesión|Das spätere Lieferdatum war ein erhebliches *Zugeständnis*.|Aceptar una entrega más tarde fue una concesión importante.

@@ -1,0 +1,1171 @@
+{
+ "Abbildung": {
+  "nivel": "B1",
+  "pagina": 16
+ },
+ "Abfahrt": {
+  "nivel": "A1",
+  "pagina": 9
+ },
+ "Absender": {
+  "nivel": "A1",
+  "pagina": 9
+ },
+ "Absicht": {
+  "nivel": "B1",
+  "pagina": 16
+ },
+ "Alkoholkonzentration": {
+  "nivel": "C1"
+ },
+ "Angebot": {
+  "nivel": "A1",
+  "pagina": 9
+ },
+ "Ankunft": {
+  "nivel": "A1",
+  "pagina": 9
+ },
+ "Anmeldung": {
+  "nivel": "A1",
+  "pagina": 9
+ },
+ "Anschluss": {
+  "nivel": "A1",
+  "pagina": 10
+ },
+ "Ansehen": {
+  "nivel": "C1"
+ },
+ "Antwort": {
+  "nivel": "A1",
+  "pagina": 10
+ },
+ "Arbeitsplatz": {
+  "nivel": "A1",
+  "pagina": 10
+ },
+ "Aufgabe": {
+  "nivel": "A1",
+  "pagina": 10
+ },
+ "Aufzug": {
+  "nivel": "A1",
+  "pagina": 10
+ },
+ "Ausflug": {
+  "nivel": "A1",
+  "pagina": 10
+ },
+ "Ausgang": {
+  "nivel": "A1",
+  "pagina": 10
+ },
+ "Ausnahme": {
+  "nivel": "B1",
+  "pagina": 22
+ },
+ "Ausweis": {
+  "nivel": "A1",
+  "pagina": 10
+ },
+ "Autobahn": {
+  "nivel": "A1",
+  "pagina": 10
+ },
+ "Babyzimmer": {
+  "nivel": "A2"
+ },
+ "Bahnsteig": {
+  "nivel": "A1",
+  "pagina": 11
+ },
+ "Baustelle": {
+  "nivel": "A2",
+  "pagina": 10
+ },
+ "Bedingung": {
+  "nivel": "B1",
+  "pagina": 24
+ },
+ "Befangeheit": {
+  "nivel": "C1"
+ },
+ "Beispiel": {
+  "nivel": "A1",
+  "pagina": 11
+ },
+ "Bescheid": {
+  "nivel": "A2",
+  "pagina": 10
+ },
+ "Besetzung": {
+  "nivel": "B2"
+ },
+ "Bilanzfälschung": {
+  "nivel": "C1"
+ },
+ "Briefmarke": {
+  "nivel": "A1",
+  "pagina": 12
+ },
+ "Chef": {
+  "nivel": "A1",
+  "pagina": 12
+ },
+ "Chinderzimmer": {
+  "nivel": "A1"
+ },
+ "Croissant": {
+  "nivel": "A1"
+ },
+ "Datei": {
+  "nivel": "A2",
+  "pagina": 12
+ },
+ "Doppelzimmer": {
+  "nivel": "A1",
+  "pagina": 13
+ },
+ "Drucker": {
+  "nivel": "A1",
+  "pagina": 13
+ },
+ "Durchsage": {
+  "nivel": "A1",
+  "pagina": 13
+ },
+ "Dursag": {
+  "nivel": "A1"
+ },
+ "Duurräge": {
+  "nivel": "A2"
+ },
+ "Eibahnstrass": {
+  "nivel": "B1"
+ },
+ "Einbahnstrasse": {
+  "nivel": "B1",
+  "pagina": 33
+ },
+ "Einfluss": {
+  "nivel": "B1",
+  "pagina": 33
+ },
+ "Eingang": {
+  "nivel": "A1",
+  "pagina": 13
+ },
+ "Einladung": {
+  "nivel": "A1",
+  "pagina": 13
+ },
+ "Einzelzimmer": {
+  "nivel": "A1",
+  "pagina": 14
+ },
+ "Empfänger": {
+  "nivel": "A1",
+  "pagina": 14
+ },
+ "Fahrer": {
+  "nivel": "A1",
+  "pagina": 14
+ },
+ "Fehler": {
+  "nivel": "A1",
+  "pagina": 14
+ },
+ "Feuerversicherung": {
+  "nivel": "C1"
+ },
+ "Flohmarkt": {
+  "nivel": "A2",
+  "pagina": 15
+ },
+ "Fuchs": {
+  "nivel": "A2"
+ },
+ "Fähre": {
+  "nivel": "A2"
+ },
+ "Füehrig": {
+  "nivel": "A1"
+ },
+ "Führung": {
+  "nivel": "A1",
+  "pagina": 15
+ },
+ "Geburtstag": {
+  "nivel": "A1",
+  "pagina": 15
+ },
+ "Gelegenheit": {
+  "nivel": "B1",
+  "pagina": 44
+ },
+ "Gemüse": {
+  "nivel": "A1",
+  "pagina": 15
+ },
+ "Gepäck": {
+  "nivel": "A1",
+  "pagina": 16
+ },
+ "Geschenk": {
+  "nivel": "A1",
+  "pagina": 16
+ },
+ "Geschwindigkeitsüberschreitung": {
+  "nivel": "C1"
+ },
+ "Getränk": {
+  "nivel": "A1",
+  "pagina": 16
+ },
+ "Gewicht": {
+  "nivel": "A1",
+  "pagina": 16
+ },
+ "Gewitter": {
+  "nivel": "A2",
+  "pagina": 16
+ },
+ "Gewitterwarnung": {
+  "nivel": "B1"
+ },
+ "Gmües": {
+  "nivel": "A1"
+ },
+ "Grippe": {
+  "nivel": "A2",
+  "pagina": 16
+ },
+ "Gummi": {
+  "nivel": "A1"
+ },
+ "Heftli": {
+  "nivel": "A1"
+ },
+ "Herausforderung": {
+  "nivel": "B1",
+  "pagina": 49
+ },
+ "Hochzeit": {
+  "nivel": "A1",
+  "pagina": 17
+ },
+ "Hochzeitsbild": {
+  "nivel": "A2"
+ },
+ "Hähnchen": {
+  "nivel": "A1",
+  "pagina": 16
+ },
+ "Iibürgerig": {
+  "nivel": "B1"
+ },
+ "Infektion": {
+  "nivel": "B1",
+  "pagina": 51
+ },
+ "Jäggli": {
+  "nivel": "A1"
+ },
+ "Kameraführung": {
+  "nivel": "B2"
+ },
+ "Kassiererin": {
+  "nivel": "A2"
+ },
+ "Kindergarten": {
+  "nivel": "A1",
+  "pagina": 18
+ },
+ "Kiosk": {
+  "nivel": "A1",
+  "pagina": 18
+ },
+ "Kompromiss": {
+  "nivel": "B1",
+  "pagina": 56
+ },
+ "Kostenübernahme": {
+  "nivel": "C1"
+ },
+ "Kugelschreiber": {
+  "nivel": "A1",
+  "pagina": 19
+ },
+ "Kunde": {
+  "nivel": "A1",
+  "pagina": 19
+ },
+ "Lift": {
+  "nivel": "A1"
+ },
+ "Matura": {
+  "nivel": "B1",
+  "pagina": 62
+ },
+ "Meinung": {
+  "nivel": "A2",
+  "pagina": 20
+ },
+ "Mitarbeiter": {
+  "nivel": "A2",
+  "pagina": 21
+ },
+ "Mueter": {
+  "nivel": "A1"
+ },
+ "Mäppli": {
+  "nivel": "A1"
+ },
+ "Nachricht": {
+  "nivel": "A2",
+  "pagina": 21
+ },
+ "Niedergeschlagenheit": {
+  "nivel": "C1"
+ },
+ "Notiz": {
+  "nivel": "A2",
+  "pagina": 22
+ },
+ "Pass": {
+  "nivel": "A1",
+  "pagina": 21
+ },
+ "Passwort": {
+  "nivel": "A2",
+  "pagina": 23
+ },
+ "Pause": {
+  "nivel": "A1",
+  "pagina": 21
+ },
+ "Postleitzahl": {
+  "nivel": "A1",
+  "pagina": 21
+ },
+ "Praktikum": {
+  "nivel": "A1",
+  "pagina": 21
+ },
+ "Praxis": {
+  "nivel": "A1",
+  "pagina": 21
+ },
+ "Prüfung": {
+  "nivel": "A1",
+  "pagina": 21
+ },
+ "Radweg": {
+  "nivel": "B1"
+ },
+ "Reparatur": {
+  "nivel": "A1",
+  "pagina": 22
+ },
+ "Rezeption": {
+  "nivel": "A1",
+  "pagina": 22
+ },
+ "Schalter": {
+  "nivel": "A1",
+  "pagina": 22
+ },
+ "Schinken": {
+  "nivel": "A1",
+  "pagina": 22
+ },
+ "Schirm": {
+  "nivel": "A1"
+ },
+ "Schwimmbad": {
+  "nivel": "A1",
+  "pagina": 23
+ },
+ "Schäär": {
+  "nivel": "A1"
+ },
+ "Speisekarte": {
+  "nivel": "A1",
+  "pagina": 23
+ },
+ "Sportplatz": {
+  "nivel": "A2",
+  "pagina": 26
+ },
+ "Spott": {
+  "nivel": "C1"
+ },
+ "Standpunkt": {
+  "nivel": "B1",
+  "pagina": 82
+ },
+ "Stelle": {
+  "nivel": "A1",
+  "pagina": 23
+ },
+ "Stellvertretig": {
+  "nivel": "B1"
+ },
+ "Stellvertretung": {
+  "nivel": "B1"
+ },
+ "Stress": {
+  "nivel": "B1",
+  "pagina": 84
+ },
+ "Tatsache": {
+  "nivel": "B1",
+  "pagina": 86
+ },
+ "Therapie": {
+  "nivel": "B1",
+  "pagina": 86
+ },
+ "Trocknung": {
+  "nivel": "C1"
+ },
+ "Träppe": {
+  "nivel": "A1"
+ },
+ "Umfrage": {
+  "nivel": "B1",
+  "pagina": 89
+ },
+ "Underricht": {
+  "nivel": "A1"
+ },
+ "Unterkunft": {
+  "nivel": "A2",
+  "pagina": 28
+ },
+ "Unterricht": {
+  "nivel": "A1",
+  "pagina": 25
+ },
+ "Unterschrift": {
+  "nivel": "A1",
+  "pagina": 25
+ },
+ "Ursache": {
+  "nivel": "B1",
+  "pagina": 91
+ },
+ "Verdacht": {
+  "nivel": "B1",
+  "pagina": 92
+ },
+ "Verein": {
+  "nivel": "A1",
+  "pagina": 25
+ },
+ "Verkehrsverlagerung": {
+  "nivel": "C1"
+ },
+ "Vermieter": {
+  "nivel": "A1",
+  "pagina": 25
+ },
+ "Vertrag": {
+  "nivel": "A2",
+  "pagina": 29
+ },
+ "Vorschlag": {
+  "nivel": "A2",
+  "pagina": 29
+ },
+ "Vorschrift": {
+  "nivel": "B1",
+  "pagina": 95
+ },
+ "Vorwurf": {
+  "nivel": "B1",
+  "pagina": 95
+ },
+ "Weizen": {
+  "nivel": "B1"
+ },
+ "Wettbewerb": {
+  "nivel": "A2",
+  "pagina": 30
+ },
+ "Wind": {
+  "nivel": "A1",
+  "pagina": 26
+ },
+ "Zettel": {
+  "nivel": "A2"
+ },
+ "Zoll": {
+  "nivel": "A1",
+  "pagina": 26
+ },
+ "Zusammenhang": {
+  "nivel": "B1",
+  "pagina": 101
+ },
+ "aalüüte": {
+  "nivel": "A1"
+ },
+ "abholen": {
+  "nivel": "A1",
+  "pagina": 9
+ },
+ "abmache": {
+  "nivel": "A2"
+ },
+ "abrechne": {
+  "nivel": "B2"
+ },
+ "abschliesse": {
+  "nivel": "A2"
+ },
+ "abändern": {
+  "nivel": "C1"
+ },
+ "annehmen": {
+  "nivel": "B1",
+  "pagina": 18
+ },
+ "annähernd": {
+  "nivel": "B2"
+ },
+ "anscheinend": {
+  "nivel": "B2"
+ },
+ "antworte": {
+  "nivel": "A1"
+ },
+ "auch": {
+  "nivel": "A1",
+  "pagina": 10
+ },
+ "aufpassen": {
+  "nivel": "A2"
+ },
+ "augenscheinlich": {
+  "nivel": "C1"
+ },
+ "ausblenden": {
+  "nivel": "C1"
+ },
+ "ausfüllen": {
+  "nivel": "A1",
+  "pagina": 10
+ },
+ "ausnahmsweise": {
+  "nivel": "B2"
+ },
+ "ausserdem": {
+  "nivel": "A2",
+  "pagina": 9
+ },
+ "aussteigen": {
+  "nivel": "A1",
+  "pagina": 10
+ },
+ "begrenzt": {
+  "nivel": "B1",
+  "pagina": 24
+ },
+ "begränze": {
+  "nivel": "B2"
+ },
+ "begründe": {
+  "nivel": "A2"
+ },
+ "begründen": {
+  "nivel": "A2",
+  "pagina": 10
+ },
+ "bekommen": {
+  "nivel": "A1",
+  "pagina": 11
+ },
+ "bekräftigen": {
+  "nivel": "C1"
+ },
+ "beliebt": {
+  "nivel": "A2",
+  "pagina": 10
+ },
+ "berechtigt": {
+  "nivel": "C1"
+ },
+ "beschreiben": {
+  "nivel": "A2",
+  "pagina": 10
+ },
+ "beschäftigen": {
+  "nivel": "B1",
+  "pagina": 25
+ },
+ "besetzt": {
+  "nivel": "A1",
+  "pagina": 11
+ },
+ "besichtigen": {
+  "nivel": "A1",
+  "pagina": 11
+ },
+ "besprechen": {
+  "nivel": "B1",
+  "pagina": 26
+ },
+ "bespräche": {
+  "nivel": "B1"
+ },
+ "bestätigen": {
+  "nivel": "A2",
+  "pagina": 11
+ },
+ "betreuen": {
+  "nivel": "B1",
+  "pagina": 26
+ },
+ "beweisen": {
+  "nivel": "B1",
+  "pagina": 26
+ },
+ "breit": {
+  "nivel": "A1",
+  "pagina": 12
+ },
+ "dementsprechend": {
+  "nivel": "B2"
+ },
+ "deshalb": {
+  "nivel": "A2",
+  "pagina": 12
+ },
+ "deutlich": {
+  "nivel": "A2",
+  "pagina": 12
+ },
+ "dort": {
+  "nivel": "A1",
+  "pagina": 13
+ },
+ "draussen": {
+  "nivel": "A1",
+  "pagina": 13
+ },
+ "durchaus": {
+  "nivel": "B2"
+ },
+ "eigenmächtig": {
+  "nivel": "C1"
+ },
+ "eigenständig": {
+  "nivel": "B2"
+ },
+ "eindeutig": {
+  "nivel": "B1",
+  "pagina": 33
+ },
+ "einsteigen": {
+  "nivel": "A1",
+  "pagina": 14
+ },
+ "einstellen": {
+  "nivel": "B1",
+  "pagina": 34
+ },
+ "einzeln": {
+  "nivel": "B1",
+  "pagina": 35
+ },
+ "elegant": {
+  "nivel": "B1",
+  "pagina": 35
+ },
+ "entschuldigen": {
+  "nivel": "A1",
+  "pagina": 14
+ },
+ "ergänzen": {
+  "nivel": "B1",
+  "pagina": 36
+ },
+ "erkennen": {
+  "nivel": "B1",
+  "pagina": 37
+ },
+ "erklären": {
+  "nivel": "A1",
+  "pagina": 14
+ },
+ "erreichen": {
+  "nivel": "A2",
+  "pagina": 14
+ },
+ "fahrlässig": {
+  "nivel": "C1"
+ },
+ "festhalte": {
+  "nivel": "B1"
+ },
+ "fleissig": {
+  "nivel": "A2",
+  "pagina": 15
+ },
+ "flexibel": {
+  "nivel": "B1",
+  "pagina": 41
+ },
+ "folgerichtig": {
+  "nivel": "C1"
+ },
+ "frei": {
+  "nivel": "A1",
+  "pagina": 15
+ },
+ "freiwillig": {
+  "nivel": "A2",
+  "pagina": 15
+ },
+ "fördern": {
+  "nivel": "B1",
+  "pagina": 41
+ },
+ "gerade": {
+  "nivel": "A1",
+  "pagina": 16
+ },
+ "gfährlich": {
+  "nivel": "A2"
+ },
+ "grundsätzlich": {
+  "nivel": "B2"
+ },
+ "gründlich": {
+  "nivel": "B1",
+  "pagina": 47
+ },
+ "guet": {
+  "nivel": "A1"
+ },
+ "gültig": {
+  "nivel": "A1",
+  "pagina": 16
+ },
+ "günstig": {
+  "nivel": "A1",
+  "pagina": 16
+ },
+ "herunterladen": {
+  "nivel": "A2",
+  "pagina": 17
+ },
+ "hier": {
+  "nivel": "A1",
+  "pagina": 17
+ },
+ "hinten": {
+  "nivel": "A1",
+  "pagina": 17
+ },
+ "hälfe": {
+  "nivel": "A1"
+ },
+ "iichaufe": {
+  "nivel": "A1"
+ },
+ "immer": {
+  "nivel": "A1",
+  "pagina": 17
+ },
+ "integrieren": {
+  "nivel": "B1",
+  "pagina": 52
+ },
+ "interessant": {
+  "nivel": "A2",
+  "pagina": 18
+ },
+ "kaputt": {
+  "nivel": "A1",
+  "pagina": 18
+ },
+ "kompliziert": {
+  "nivel": "B1",
+  "pagina": 56
+ },
+ "kündigen": {
+  "nivel": "A2",
+  "pagina": 19
+ },
+ "langweilig": {
+  "nivel": "A2",
+  "pagina": 20
+ },
+ "latent": {
+  "nivel": "C1"
+ },
+ "leider": {
+  "nivel": "A1",
+  "pagina": 19
+ },
+ "leugne": {
+  "nivel": "B2"
+ },
+ "leugnen": {
+  "nivel": "B2"
+ },
+ "lustig": {
+  "nivel": "A1",
+  "pagina": 19
+ },
+ "mieten": {
+  "nivel": "A1",
+  "pagina": 20
+ },
+ "mitnehmen": {
+  "nivel": "A1",
+  "pagina": 20
+ },
+ "mittlerweile": {
+  "nivel": "B1",
+  "pagina": 64
+ },
+ "mutmasslich": {
+  "nivel": "C1"
+ },
+ "möglich": {
+  "nivel": "A1",
+  "pagina": 20
+ },
+ "möglicherweise": {
+  "nivel": "B2"
+ },
+ "nachrangig": {
+  "nivel": "C1"
+ },
+ "nachweislich": {
+  "nivel": "C1"
+ },
+ "nett": {
+  "nivel": "A2",
+  "pagina": 22
+ },
+ "nie": {
+  "nivel": "A1",
+  "pagina": 20
+ },
+ "noch": {
+  "nivel": "A1",
+  "pagina": 21
+ },
+ "nützlich": {
+  "nivel": "A2",
+  "pagina": 22
+ },
+ "oben": {
+  "nivel": "A1",
+  "pagina": 21
+ },
+ "offenkundig": {
+  "nivel": "C1"
+ },
+ "oft": {
+  "nivel": "A1",
+  "pagina": 21
+ },
+ "poschte": {
+  "nivel": "A1"
+ },
+ "praktisch": {
+  "nivel": "B1",
+  "pagina": 71
+ },
+ "prekär": {
+  "nivel": "C1"
+ },
+ "pünktlich": {
+  "nivel": "A1",
+  "pagina": 21
+ },
+ "rechtfertigen": {
+  "nivel": "C1"
+ },
+ "rechtzeitig": {
+  "nivel": "B1",
+  "pagina": 73
+ },
+ "reduzieren": {
+  "nivel": "B1",
+  "pagina": 73
+ },
+ "regenreich": {
+  "nivel": "A2"
+ },
+ "renovieren": {
+  "nivel": "A2",
+  "pagina": 24
+ },
+ "reparieren": {
+  "nivel": "A1",
+  "pagina": 22
+ },
+ "revidieren": {
+  "nivel": "C1"
+ },
+ "ruhig": {
+  "nivel": "A1",
+  "pagina": 22
+ },
+ "schlussendlich": {
+  "nivel": "C1"
+ },
+ "schriibe": {
+  "nivel": "A1"
+ },
+ "schwirig": {
+  "nivel": "A2"
+ },
+ "senke": {
+  "nivel": "B2"
+ },
+ "spannend": {
+  "nivel": "A2",
+  "pagina": 26
+ },
+ "speichern": {
+  "nivel": "A2",
+  "pagina": 26
+ },
+ "stillschweigend": {
+  "nivel": "C1"
+ },
+ "substanziell": {
+  "nivel": "C1"
+ },
+ "teilweise": {
+  "nivel": "B2"
+ },
+ "theoretisch": {
+  "nivel": "B2"
+ },
+ "triftig": {
+  "nivel": "C1"
+ },
+ "ufpasse": {
+  "nivel": "A2"
+ },
+ "ufruume": {
+  "nivel": "A1"
+ },
+ "ufschlüssle": {
+  "nivel": "B2"
+ },
+ "ufstah": {
+  "nivel": "A1"
+ },
+ "ufteile": {
+  "nivel": "B1"
+ },
+ "umziehen": {
+  "nivel": "A1",
+  "pagina": 24
+ },
+ "unauffällig": {
+  "nivel": "B2"
+ },
+ "unbegründet": {
+  "nivel": "C1"
+ },
+ "uneingeschränkt": {
+  "nivel": "C1"
+ },
+ "ungewöhnlich": {
+  "nivel": "B1",
+  "pagina": 90
+ },
+ "unmissverständlich": {
+  "nivel": "C1"
+ },
+ "unstrittig": {
+  "nivel": "C1"
+ },
+ "unten": {
+  "nivel": "A1",
+  "pagina": 25
+ },
+ "untergraben": {
+  "nivel": "C1"
+ },
+ "unterschreiben": {
+  "nivel": "A1",
+  "pagina": 25
+ },
+ "unterschätze": {
+  "nivel": "B2"
+ },
+ "unterschätzen": {
+  "nivel": "B2"
+ },
+ "unterstützen": {
+  "nivel": "B1",
+  "pagina": 91
+ },
+ "unweigerlich": {
+  "nivel": "C1"
+ },
+ "unwiderruflich": {
+  "nivel": "C1"
+ },
+ "usblände": {
+  "nivel": "C1"
+ },
+ "vergliiche": {
+  "nivel": "A2"
+ },
+ "vergrössern": {
+  "nivel": "B1",
+  "pagina": 92
+ },
+ "verhindern": {
+  "nivel": "B1",
+  "pagina": 92
+ },
+ "verhältnismässig": {
+  "nivel": "C1"
+ },
+ "verkaufen": {
+  "nivel": "A1",
+  "pagina": 25
+ },
+ "verkünden": {
+  "nivel": "C1"
+ },
+ "verlängern": {
+  "nivel": "B1",
+  "pagina": 92
+ },
+ "vermieten": {
+  "nivel": "A1",
+  "pagina": 25
+ },
+ "vernachlässige": {
+  "nivel": "C1"
+ },
+ "vernachlässigen": {
+  "nivel": "C1"
+ },
+ "vernünftig": {
+  "nivel": "B1",
+  "pagina": 93
+ },
+ "versehentlich": {
+  "nivel": "B2"
+ },
+ "vertagen": {
+  "nivel": "C1"
+ },
+ "verteile": {
+  "nivel": "B1"
+ },
+ "verteilen": {
+  "nivel": "B1",
+  "pagina": 94
+ },
+ "verwechseln": {
+  "nivel": "B1",
+  "pagina": 94
+ },
+ "vielleicht": {
+  "nivel": "A1",
+  "pagina": 25
+ },
+ "voraussichtlich": {
+  "nivel": "B1",
+  "pagina": 95
+ },
+ "vorsichtig": {
+  "nivel": "A2",
+  "pagina": 29
+ },
+ "vorstellen": {
+  "nivel": "A2",
+  "pagina": 29
+ },
+ "vorsätzlich": {
+  "nivel": "C1"
+ },
+ "wahrscheinlich": {
+  "nivel": "A2",
+  "pagina": 29
+ },
+ "wandern": {
+  "nivel": "A1",
+  "pagina": 25
+ },
+ "wechseln": {
+  "nivel": "A2",
+  "pagina": 30
+ },
+ "weiterhin": {
+  "nivel": "B2"
+ },
+ "weitgehend": {
+  "nivel": "C1"
+ },
+ "wichtig": {
+  "nivel": "A1",
+  "pagina": 26
+ },
+ "wiederholen": {
+  "nivel": "A1",
+  "pagina": 26
+ },
+ "wissentlich": {
+  "nivel": "C1"
+ },
+ "zuelose": {
+  "nivel": "A1"
+ },
+ "zufrieden": {
+  "nivel": "A1",
+  "pagina": 27
+ },
+ "zusätzlich": {
+  "nivel": "B1",
+  "pagina": 101
+ },
+ "zweifellos": {
+  "nivel": "B2"
+ },
+ "zügle": {
+  "nivel": "A1"
+ },
+ "Ärger": {
+  "nivel": "B1"
+ },
+ "überbewerten": {
+  "nivel": "C1"
+ },
+ "überbewärte": {
+  "nivel": "C1"
+ },
+ "übernäh": {
+  "nivel": "B1"
+ },
+ "überprüefe": {
+  "nivel": "B1"
+ },
+ "übersehen": {
+  "nivel": "B2"
+ },
+ "überweisen": {
+  "nivel": "A1",
+  "pagina": 24
+ },
+ "üblicherweise": {
+  "nivel": "B2"
+ }
+}

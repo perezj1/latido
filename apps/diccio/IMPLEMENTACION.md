@@ -993,3 +993,13 @@ Pruebas con Vite en 5280 mediante `node scripts/adaptation-browser.mjs` y `node 
 Ver FUENTES.md y los informes en output/diccio/25. El catálogo publicado se mantiene en 5.246 entradas. El paquete de vocabulario sigue ocupando 257,65 kB gzip. No hay incremento por datos ni cambio de carga. Las tandas editoriales quedan pendientes de revisión.
 
 `npm run palabras:validar` informa de los defectos del catálogo existente y devuelve un código de error mientras queden incidencias. Faltan 5.104 IPA, 1.863 plurales y 65 pasados. Tres ejemplos superan diez palabras y hay tres usos de eszett en dos notas y una variante alemana. No se han completado automáticamente. La guía de pronunciación visible sigue siendo la simplificada.
+
+## 26 · Revisión de A1 a C2
+
+La evaluación pasa a 24 preguntas de reconocimiento, cuatro por nivel. Se alcanza el último bloque consecutivo con al menos tres aciertos de cuatro. El primer resultado da los colores hasta ese nivel. Repetir actualiza el perfil y conserva los colores, que también se pueden obtener por examen hasta C2. Los exámenes usan los mismos criterios de diez preguntas, tres vidas y ocho aciertos. Se mantiene el tope de 200 palabras desde B1. En juegos generales, retos, Ruta y situaciones se intenta practicar el nivel actual en tres de cada cuatro turnos y repasar en el cuarto, respetando tipos, temas y palabras disponibles.
+
+Se conservaron los 5.246 identificadores y se añadieron 60 entradas. Cambiaron de nivel 325 palabras, entre ellas 52 de suizo alemán. Hay 1.022 en A1, 832 en A2, 890 en B1, 853 en B2, 876 en C1 y 833 en C2. Los recuentos por tema están en `content/recuento.csv`. La carga de vocabulario pasó de 257,65 a 303,04 kB gzip. El fichero descargable de atribución léxica queda fuera de la precarga del service worker.
+
+Para regenerar el banco ejecutar `python -B scripts/build-vocabulary.py` y `node scripts/push-catalog.mjs`. El generador aplica `scripts/review26.py` después del catálogo anterior y recalcula los temas gramaticales. Las fuentes y los criterios están en FUENTES.md. En `output/diccio/26/` quedan capturas, muestras de 40 entradas por nivel y el listado de cambios de nivel. Se comprobó el recorrido con cuentas simuladas en Chromium y WebKit.
+
+La validación estricta del catálogo histórico aún devuelve incidencias. Faltan 1.076 IPA de alemán estándar y 705 de dialecto. Quedan 629 plurales y 65 pasados dialectales por verificar. Las 60 nuevas fichas tienen IPA, ejemplo bilingüe y flexión cuando corresponde. La lectura simplificada de la interfaz sigue independiente del campo IPA. La revisión automática no reemplaza una revisión lingüística nativa.

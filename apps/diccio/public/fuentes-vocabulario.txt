@@ -1,0 +1,26 @@
+Diccio · Fuentes del vocabulario
+
+Niveles orientativos de práctica. La evaluación de Diccio no equivale a una certificación del Goethe-Institut. Las situaciones y los ejemplos son propios.
+
+Referencias de nivel
+https://www.goethe.de/pro/relaunch/prf/de/A1_SD1_Wortliste_02.pdf
+https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_A2_Wortliste.pdf
+https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_B1_Wortliste.pdf
+https://fide-info.ch/de/unterrichtshilfen/szenarien
+https://www.sem.admin.ch/de/faq-integration
+https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4
+https://www.goethe.de/de/spr/prf/ueb/pb2.html
+https://www.goethe.de/de/spr/prf/ueb/pc1.html
+https://www.goethe.de/de/spr/prf/ueb/pc2.html
+
+Transcripciones y plurales del recurso independiente lexikon26.json
+© Colaboradores de Wiktionary, devio-at, Open Dictionary Data y colaboradores de german-nouns.
+https://de.wiktionary.org/
+https://github.com/devio-at/german-ipa-dict
+https://github.com/open-dict-data/ipa-dict/blob/master/data/de.txt
+https://github.com/gambolputty/german-nouns/blob/main/german_nouns/nouns.csv
+
+El conjunto de formas adaptado se ofrece con licencia Creative Commons Atribución-CompartirIgual 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+Descarga del conjunto adaptado en https://diccio.latido.ch/lexikon26.json
+Se seleccionó una pronunciación por lema, se normalizó la escritura suiza y se formaron plurales de compuestos a partir del último sustantivo. Revisión del 18 de diciembre de 2026.

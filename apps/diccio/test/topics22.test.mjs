@@ -51,7 +51,7 @@ test('los siete modos y los retos rotan objetivos aptos sin mezclar niveles',()=
 test('evaluación y avisos también se reparten por temas',()=>{
  const test=buildLevelTest(words);
  for(const nivel of LEVELS){
-  if(nivel<='B1')assert.equal(new Set(test.filter(p=>nivel==='B1'?p.niv>='B1':p.niv===nivel).map(p=>p.cat)).size,4);
+  assert.equal(new Set(test.filter(p=>p.niv===nivel).map(p=>p.cat)).size,4);
   const state={perfil:{nivel,suizo:'no',aviso:{on:false,pal:5,desde:'10:00',hasta:'10:00'}}};
   const alerts=dueAlerts(words,state,new Date(2026,11,14,10),'2026-12-14',{});
   const selected=alerts.map(a=>words.find(p=>p.id===a.id));
@@ -91,4 +91,22 @@ test('un ejercicio sin otra categoría apta se mantiene jugable',()=>{
  const nouns=words.filter(p=>p.cat==='trabajo'&&p.niv==='A2'&&eligible('plural',p));
  const game={pool:[...nouns,...words.filter(p=>p.tipo==='v')],modo:'plural',usadas:[]};
  for(let i=0;i<10;i++)assert.equal(nextQuestion(game,words).w.cat,'trabajo');
+});
+
+test('una ronda de nivel avanzado prioriza ese nivel y deja turnos de repaso',()=>{
+ const state={pool:words.filter(p=>p.cat!=='suizo'),targetLevel:'C2',modo:'significa',usadas:[]};
+ for(let i=0;i<12;i++){
+  state.i=i;
+  const question=nextQuestion(state,words);
+  assert.equal(question.w.niv==='C2',i%4!==3);
+ }
+});
+test('la ampliación aporta ejemplos breves y pronunciación en los seis niveles',()=>{
+ const fresh=words.filter(p=>p.origen==='vida26');
+ assert.equal(fresh.length,60);
+ for(const level of LEVELS)assert.ok(fresh.some(p=>p.niv===level));
+ for(const p of fresh){
+  assert.ok(p.ipa&&p.ejEs&&p.ej.split(/\s+/).length<=10,p.w);
+  assert.match(p.ej,/\*[^*]+\*/);
+ }
 });

@@ -19,3 +19,15 @@ Comparé 635 formas simples reconocibles del índice alfabético de las páginas
 - 278 formas sin coincidencia automática. Propongo empezar por Familienstand y Geburtsjahr en trámites, Anruf y Firma en trabajo, Ansage y Auskunft en transporte y Durst en salud. Revisar primero si existe un equivalente local.
 
 El informe de discrepancias se guarda localmente en output/diccio/25/discrepancias-A1.csv. Ninguna ficha ha cambiado de nivel. No se han incorporado textos de ejemplo ni definiciones de las fuentes.
+
+## Actualización A1–C2 · 18 de diciembre de 2026
+
+Se compararon lemas de alemán estándar con los índices alfabéticos de Goethe A1, A2 y B1 enlazados arriba. La comparación normaliza la ortografía suiza y, para los nombres, exige el mismo artículo. Las páginas del primer cruce utilizado se guardan en `content/niveles26.json`. Las coincidencias son candidatas, ya que el sentido y el registro pueden cambiar. Por ejemplo, para «tragen» en el sentido de asumir costes se conservó la dificultad de ese uso. Se mantuvieron los identificadores del catálogo previo.
+
+Para los niveles superiores se consultaron el [volumen complementario del MCER, escala de amplitud léxica, p. 131](https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4) y los materiales oficiales de preparación de [B2](https://www.goethe.de/de/spr/prf/ueb/pb2.html), [C1](https://www.goethe.de/de/spr/prf/ueb/pc1.html) y [C2](https://www.goethe.de/de/spr/prf/ueb/pc2.html). B2 trabaja, entre otros usos, la argumentación y la negociación, C1 la precisión, la abstracción y el registro, y C2 los matices y connotaciones. Estos criterios orientan la clasificación editorial. No se atribuye al Goethe-Institut una lista cerrada de B2–C2, ni una clasificación del dialecto suizo. El test solo estima reconocimiento de vocabulario.
+
+### Formas lingüísticas
+
+El recurso independiente [lexikon26.json](https://diccio.latido.ch/lexikon26.json) distribuido con Diccio contiene transcripciones seleccionadas de [ipa-dict](https://github.com/open-dict-data/ipa-dict) vía [german-ipa-dict](https://github.com/devio-at/german-ipa-dict) y plurales a partir de [german-nouns](https://github.com/gambolputty/german-nouns), con datos de los colaboradores de [Wiktionary](https://de.wiktionary.org/). Se seleccionó una variante por palabra, se normalizó la escritura suiza y se usó el último sustantivo para algunos compuestos. Este recurso adaptado se distribuye bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Ver `public/fuentes-vocabulario.txt`. Las frases y las traducciones añadidas son propias.
+
+La raya en un sustantivo señala uso habitual en singular para el sentido aprendido. Las variedades dialectales pueden diferir en pronunciación y flexión. No se ha sustituido su pronunciación por la transcripción del equivalente alemán.

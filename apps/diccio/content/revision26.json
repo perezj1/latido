@@ -1,0 +1,671 @@
+{
+ "Altersarmut": {
+  "extra": "—"
+ },
+ "Altglas": {
+  "extra": "—"
+ },
+ "Ansehen": {
+  "extra": "—"
+ },
+ "Arbeitsort": {
+  "extra": "Arbeitsorte"
+ },
+ "Arbeitspensum": {
+  "extra": "Arbeitspensen"
+ },
+ "Arglist": {
+  "extra": "—"
+ },
+ "Argwohn": {
+  "extra": "—"
+ },
+ "Arm": {
+  "extra": "Arme"
+ },
+ "Atemnot": {
+  "extra": "—"
+ },
+ "Auslandsversand": {
+  "extra": "—"
+ },
+ "Badminton": {
+  "extra": "—"
+ },
+ "Baguette": {
+  "extra": "Baguettes"
+ },
+ "Basilikum": {
+  "extra": "—"
+ },
+ "Bedauern": {
+  "extra": "—"
+ },
+ "Beklommenheit": {
+  "extra": "—"
+ },
+ "Berufswahl": {
+  "extra": "—"
+ },
+ "Beschäftigungsgrad": {
+  "extra": "Beschäftigungsgrade"
+ },
+ "Bestürzung": {
+  "extra": "—"
+ },
+ "Beweislastumkehr": {
+  "extra": "Beweislastumkehren"
+ },
+ "Beweisnot": {
+  "extra": "—"
+ },
+ "Bikini": {
+  "extra": "Bikinis"
+ },
+ "Bilanzierung": {
+  "extra": "Bilanzierungen"
+ },
+ "Blutgerinnung": {
+  "extra": "Blutgerinnungen"
+ },
+ "Bon": {
+  "extra": "Bons"
+ },
+ "Briefkasten": {
+  "extra": "Briefkästen"
+ },
+ "Briefversand": {
+  "extra": "—"
+ },
+ "Broccoli": {
+  "extra": "—"
+ },
+ "Brokkoli": {
+  "extra": "—"
+ },
+ "Bär": {
+  "extra": "Bären"
+ },
+ "Dachform": {
+  "extra": "Dachformen"
+ },
+ "Dinkelmehl": {
+  "extra": "—"
+ },
+ "Direktversand": {
+  "extra": "—"
+ },
+ "Dom": {
+  "extra": "Dome"
+ },
+ "Doppelsinnigkeit": {
+  "extra": "—"
+ },
+ "Dringlichkeit": {
+  "extra": "—"
+ },
+ "Duschtür": {
+  "extra": "Duschtürn"
+ },
+ "Dünkel": {
+  "extra": "—"
+ },
+ "Echtheit": {
+  "extra": "—"
+ },
+ "Eifersucht": {
+  "extra": "—"
+ },
+ "Eigenmietwert": {
+  "extra": "Eigenmietwerte"
+ },
+ "Eigensinn": {
+  "extra": "—"
+ },
+ "Eigensucht": {
+  "extra": "—"
+ },
+ "Einarbeitungszeit": {
+  "extra": "Einarbeitungszeiten"
+ },
+ "Eis": {
+  "extra": "—"
+ },
+ "Eishockey": {
+  "extra": "—"
+ },
+ "Erstaunen": {
+  "extra": "—"
+ },
+ "Expressversand": {
+  "extra": "—"
+ },
+ "Fassungslosigkeit": {
+  "extra": "—"
+ },
+ "Ferienlohn": {
+  "extra": "Ferienlöhne"
+ },
+ "Finanzplan": {
+  "extra": "Finanzpläne"
+ },
+ "Frühlingszwiebel": {
+  "extra": "Frühlingszwiebeln"
+ },
+ "Gegenwind": {
+  "extra": "—"
+ },
+ "Gepäckwagen": {
+  "extra": "Gepäckwagen"
+ },
+ "Gereiztheit": {
+  "extra": "—"
+ },
+ "Gerichtsakte": {
+  "extra": "Gerichtsakten"
+ },
+ "Geschosszahl": {
+  "extra": "Geschosszahlen"
+ },
+ "Glatteis": {
+  "extra": "—"
+ },
+ "Glaubwürdigkeit": {
+  "extra": "—"
+ },
+ "Gletscherschwund": {
+  "extra": "—"
+ },
+ "Gluten": {
+  "extra": "—"
+ },
+ "Grapefruitsaft": {
+  "extra": "Grapefruitsäfte"
+ },
+ "Gratisversand": {
+  "extra": "—"
+ },
+ "Groll": {
+  "extra": "—"
+ },
+ "Hafermehl": {
+  "extra": "—"
+ },
+ "Hagel": {
+  "extra": "—"
+ },
+ "Handcreme": {
+  "extra": "Handcremes"
+ },
+ "Headset": {
+  "extra": "Headsets"
+ },
+ "Heiserkeit": {
+  "extra": "—"
+ },
+ "Herbe": {
+  "extra": "—"
+ },
+ "Herzrasen": {
+  "extra": "—"
+ },
+ "Hilflosigkeit": {
+  "extra": "—"
+ },
+ "Hintersinn": {
+  "extra": "—"
+ },
+ "Hirsch": {
+  "extra": "Hirsche"
+ },
+ "Hochmut": {
+  "extra": "—"
+ },
+ "Hypothekarzins": {
+  "extra": "Hypothekarzinse"
+ },
+ "Häme": {
+  "extra": "—"
+ },
+ "Jahreslohn": {
+  "extra": "Jahreslöhne"
+ },
+ "Kabis": {
+  "extra": "—"
+ },
+ "Kartoffelmehl": {
+  "extra": "—"
+ },
+ "Kehricht": {
+  "extra": "—"
+ },
+ "Kehrichtplan": {
+  "extra": "Kehrichtpläne"
+ },
+ "Kichererbsenmehl": {
+  "extra": "—"
+ },
+ "Kiefer": {
+  "extra": "Kiefer"
+ },
+ "Kleingeld": {
+  "extra": "—"
+ },
+ "Kletterkurs": {
+  "extra": "Kletterkurse"
+ },
+ "Knoblauch": {
+  "extra": "—"
+ },
+ "Koffein": {
+  "extra": "—"
+ },
+ "Kokosmehl": {
+  "extra": "—"
+ },
+ "Kokosmilch": {
+  "extra": "—"
+ },
+ "Kundenzufriedenheit": {
+  "extra": "—"
+ },
+ "Kälte": {
+  "extra": "—"
+ },
+ "Laktose": {
+  "extra": "—"
+ },
+ "Laptop": {
+  "extra": "Laptops"
+ },
+ "Lastwagen": {
+  "extra": "Lastwagen"
+ },
+ "Lauch": {
+  "extra": "—"
+ },
+ "Leere": {
+  "extra": "—"
+ },
+ "Legitimität": {
+  "extra": "—"
+ },
+ "Liquidität": {
+  "extra": "—"
+ },
+ "Lohneinstufung": {
+  "extra": "Lohneinstufungen"
+ },
+ "Luftdruck": {
+  "extra": "—"
+ },
+ "Mai": {
+  "extra": "—"
+ },
+ "Mandelmehl": {
+  "extra": "—"
+ },
+ "Mango": {
+  "extra": "Mangos"
+ },
+ "Mangosaft": {
+  "extra": "Mangosäfte"
+ },
+ "Medikamentenplan": {
+  "extra": "Medikamentenpläne"
+ },
+ "Mikroklima": {
+  "extra": "Mikroklimata"
+ },
+ "Milchschoggi": {
+  "extra": "—"
+ },
+ "Minigolf": {
+  "extra": "—"
+ },
+ "Missgunst": {
+  "extra": "—"
+ },
+ "Misstrauen": {
+  "extra": "—"
+ },
+ "Nachgeschmack": {
+  "extra": "—"
+ },
+ "Nachlasswert": {
+  "extra": "Nachlasswerte"
+ },
+ "Nasenspray": {
+  "extra": "Nasensprays"
+ },
+ "Neid": {
+  "extra": "—"
+ },
+ "Nervosität": {
+  "extra": "—"
+ },
+ "Neugier": {
+  "extra": "—"
+ },
+ "Niedergeschlagenheit": {
+  "extra": "—"
+ },
+ "Notwehr": {
+  "extra": "—"
+ },
+ "Nutzniessung": {
+  "extra": "—"
+ },
+ "Operationsrisiko": {
+  "extra": "Operationsrisiken"
+ },
+ "PIN": {
+  "extra": "PINs"
+ },
+ "Paketversand": {
+  "extra": "—"
+ },
+ "Paprika": {
+  "extra": "Paprikas"
+ },
+ "Pauschalisierung": {
+  "extra": "Pauschalisierungen"
+ },
+ "Pfadabhängigkeit": {
+  "ejemplo": "Frühere Entscheidungen schränken uns ein. Das nennt man *Pfadabhängigkeit*.",
+  "ejemploEs": "Las decisiones anteriores nos limitan. Eso es la dependencia de la trayectoria."
+ },
+ "Pflege": {
+  "extra": "—"
+ },
+ "Pizza": {
+  "extra": "Pizzen"
+ },
+ "Postversand": {
+  "extra": "—"
+ },
+ "Produktionsplan": {
+  "extra": "Produktionspläne"
+ },
+ "Produktivität": {
+  "extra": "—"
+ },
+ "Pudding": {
+  "extra": "Puddings"
+ },
+ "Quark": {
+  "extra": "—"
+ },
+ "Rachsucht": {
+  "extra": "—"
+ },
+ "Regionalzug": {
+  "extra": "Regionalzüge"
+ },
+ "Reh": {
+  "extra": "Rehe"
+ },
+ "Reifung": {
+  "extra": "Reifungen"
+ },
+ "Restwärme": {
+  "extra": "—"
+ },
+ "Reue": {
+  "extra": "—"
+ },
+ "Rindfleisch": {
+  "extra": "—"
+ },
+ "Rollladen": {
+  "extra": "Rollläden"
+ },
+ "Rosmarin": {
+  "extra": "—"
+ },
+ "Räucherung": {
+  "extra": "Räucherungn"
+ },
+ "Rückversand": {
+  "extra": "—"
+ },
+ "Rührung": {
+  "extra": "—"
+ },
+ "Sahne": {
+  "extra": "—"
+ },
+ "Satzbau": {
+  "extra": "—"
+ },
+ "Scham": {
+  "extra": "—"
+ },
+ "Schuldzins": {
+  "extra": "Schuldzinse"
+ },
+ "Schulwegplan": {
+  "extra": "Schulwegpläne"
+ },
+ "Schwermut": {
+  "extra": "—"
+ },
+ "Schwindel": {
+  "extra": "—"
+ },
+ "Sellerie": {
+  "extra": "—"
+ },
+ "Singsang": {
+  "extra": "—"
+ },
+ "Skepsis": {
+  "extra": "—"
+ },
+ "Soja": {
+  "extra": "—"
+ },
+ "Sojamehl": {
+  "extra": "—"
+ },
+ "Spott": {
+  "extra": "—"
+ },
+ "Sprunghaftigkeit": {
+  "extra": "—"
+ },
+ "Standardversand": {
+  "extra": "—"
+ },
+ "Starrsinn": {
+  "extra": "—"
+ },
+ "Stellenplan": {
+  "extra": "Stellenpläne"
+ },
+ "Streckenausbau": {
+  "extra": "—"
+ },
+ "Streckenauslastung": {
+  "extra": "Streckenauslastungen"
+ },
+ "Streik": {
+  "extra": "Streike"
+ },
+ "Säuerung": {
+  "extra": "Säuerungen"
+ },
+ "Teigruhe": {
+  "extra": "—"
+ },
+ "Tennis": {
+  "extra": "—"
+ },
+ "Tierpark": {
+  "extra": "Tierparke"
+ },
+ "Tischtennis": {
+  "extra": "—"
+ },
+ "Toast": {
+  "extra": "Toasts"
+ },
+ "Tomatenmark": {
+  "extra": "—"
+ },
+ "Tragbarkeit": {
+  "extra": "—"
+ },
+ "Tram": {
+  "enAlemania": "Strassenbahn"
+ },
+ "Trauer": {
+  "extra": "—"
+ },
+ "Umluft": {
+  "extra": "—"
+ },
+ "Umsatzziel": {
+  "extra": "Umsatzziele"
+ },
+ "Unbehagen": {
+  "extra": "—"
+ },
+ "Uneinsichtigkeit": {
+  "extra": "—"
+ },
+ "Ungeduld": {
+  "extra": "—"
+ },
+ "Unmut": {
+  "extra": "—"
+ },
+ "Unparteilichkeit": {
+  "extra": "—"
+ },
+ "Unversöhnlichkeit": {
+  "extra": "—"
+ },
+ "Vanille": {
+  "extra": "—"
+ },
+ "Verachtung": {
+  "extra": "—"
+ },
+ "Verbeiständung": {
+  "extra": "Verbeiständungen"
+ },
+ "Verdacht": {
+  "extra": "—"
+ },
+ "Vereinsamung": {
+  "extra": "—"
+ },
+ "Verfassungsmässigkeit": {
+  "extra": "—"
+ },
+ "Verkehrswert": {
+  "extra": "Verkehrswerte"
+ },
+ "Verschlossenheit": {
+  "extra": "—"
+ },
+ "Vertrauensschutz": {
+  "ejemplo": "Nach der Zusage beruft sie sich auf *Vertrauensschutz*.",
+  "ejemploEs": "Tras recibir la confirmación, invoca la protección de la confianza legítima."
+ },
+ "Vollmundigkeit": {
+  "extra": "—"
+ },
+ "WLAN": {
+  "extra": "WLANs"
+ },
+ "Weiterbildungskurs": {
+  "extra": "Weiterbildungskurse"
+ },
+ "Widersinn": {
+  "extra": "—"
+ },
+ "Wirksamkeit": {
+  "extra": "—"
+ },
+ "Wirz": {
+  "extra": "—"
+ },
+ "Wohlwollen": {
+  "extra": "—"
+ },
+ "Wohnungsbau": {
+  "extra": "—"
+ },
+ "Wollschal": {
+  "extra": "Wollschals"
+ },
+ "Wucher": {
+  "extra": "—"
+ },
+ "Wut": {
+  "extra": "—"
+ },
+ "Zahlungsart": {
+  "extra": "Zahlungsarten"
+ },
+ "Zeh": {
+  "extra": "Zehn"
+ },
+ "Zeitgeist": {
+  "extra": "—"
+ },
+ "Zerknirschung": {
+  "extra": "—"
+ },
+ "Zirkelschluss": {
+  "ejemplo": "Die These beweist sich selbst. Das ist ein *Zirkelschluss*.",
+  "ejemploEs": "Se intenta probar una afirmación con ella misma. Es un razonamiento circular."
+ },
+ "Zoo": {
+  "extra": "Zoos"
+ },
+ "Zulässigkeit": {
+  "extra": "—"
+ },
+ "Zurechenbarkeit": {
+  "extra": "—"
+ },
+ "Zusammenhalt": {
+  "extra": "—"
+ },
+ "gehen": {
+  "nota": "En Suiza se escribe «zu Fuss», con doble ese."
+ },
+ "haarspalterisch": {
+  "ipa": "ˈhaːɐ̯ˌʃpaltəʁɪʃ"
+ },
+ "hintergründig": {
+  "ipa": "ˈhɪntɐˌɡʁʏndɪç"
+ },
+ "wissen": {
+  "nota": "En Suiza se escribe «ich weiss», con doble ese."
+ },
+ "Ärger": {
+  "extra": "—"
+ },
+ "Öl": {
+  "extra": "Öle"
+ },
+ "Übelkeit": {
+  "extra": "—"
+ },
+ "Überdruss": {
+  "extra": "—"
+ },
+ "Übereifer": {
+  "extra": "—"
+ },
+ "Übermut": {
+  "extra": "—"
+ },
+ "Überschuldung": {
+  "extra": "—"
+ }
+}

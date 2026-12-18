@@ -28,7 +28,7 @@ for(const[name,engine]of [['chromium',chromium],['webkit',webkit]]){
    assert.equal(await page.locator('#hoja.on').count(),0);await shot('voz-automatica');
    await page.locator('#barra [data-v=yo]').click();assert.equal(await page.locator('[data-a=voz]').count(),0);await shot('yo-sin-selector');
    await page.locator('.scr .aj[data-a=test]').last().click();await page.locator('#quiz .op').first().waitFor();
-   for(let i=0;i<12;i++){
+   for(let i=0;i<24;i++){
     const study=page.locator('#quiz .prompt .study');
     const main=norm(await study.evaluate(el=>[...el.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('')));
     const word=words.find(p=>p.palabra===main);
@@ -39,13 +39,13 @@ for(const[name,engine]of [['chromium',chromium],['webkit',webkit]]){
     }
     assert.ok(word,main);const options=page.locator('#quiz .op'),labels=await options.allTextContents(),answer=labels.findIndex(label=>norm(label)===norm(word.es));assert.ok(answer>=0,main);
     await options.nth(answer).click();
-    if(i<11)await page.waitForFunction(i=>document.querySelector('#quiz .cnt')?.textContent.replace(/\s/g,'').startsWith((i+2)+'/'),i);
+    if(i<23)await page.waitForFunction(i=>document.querySelector('#quiz .cnt')?.textContent.replace(/\s/g,'').startsWith((i+2)+'/'),i);
    }
-   await page.getByRole('heading',{name:'Tu nivel: B1'}).waitFor();assert.equal(await page.locator('#quiz .grupo .aj').count(),3);await shot('resultado-b1');
+   await page.getByRole('heading',{name:'Tu nivel: C2'}).waitFor();assert.equal(await page.locator('#quiz .grupo .aj').count(),6);await shot('resultado-c2');
    await page.locator('[data-a=finQ]').click();await page.waitForTimeout(1500);
-   await page.reload();await ready(page);await page.locator('#barra [data-v=yo]').click();assert.ok((await page.locator('.scr .aj[data-a=test]').last().innerText()).includes('B1'));
-   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);await ctx.close();console.log(`${name}: A1–B1 y voces ${theme} ${width}`);
+   await page.reload();await ready(page);await page.locator('#barra [data-v=yo]').click();assert.ok((await page.locator('.scr .aj[data-a=test]').last().innerText()).includes('C2'));
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);await ctx.close();console.log(`${name}: A1–C2 y voces ${theme} ${width}`);
   }
-  await writeFile(new URL(name+'-resultado.json',out),JSON.stringify({ok:true,checks:['12 preguntas completas, resultado B1','voz alemana automatica sin modal','Yo sin selector','nivel tras recarga','390/375/1280 Día/Noche','acciones visibles']},null,2));
+  await writeFile(new URL(name+'-resultado.json',out),JSON.stringify({ok:true,checks:['24 preguntas completas, resultado C2','voz alemana automatica sin modal','Yo sin selector','nivel tras recarga','390/375/1280 Día/Noche','acciones visibles']},null,2));
  }finally{await browser.close()}
 }

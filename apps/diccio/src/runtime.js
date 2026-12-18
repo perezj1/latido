@@ -234,7 +234,7 @@ const forma=p=>{const m=/\*([^*]+)\*/.exec(p.ej||'');return m?m[1]:p.w};
 const ejHTML=p=>esc(p.ej).replace(/\*([^*]+)\*/,'<b>$1</b>');
 const ejHueco=p=>esc(p.ej).replace(/\*([^*]+)\*/,'<span class="hueco"></span>');
 const tipoTxt=p=>esSust(p)&&p.ex==='='?'plural':TIPO[p.tipo]||'';
-const extra=p=>{if(esSust(p)){if(p.ex==='=')return'Solo se usa en plural';if(!p.ex)return '';if(p.ex==='—')return'Sin plural';return'Plural: die '+p.ex}if(p.tipo==='v'&&p.ex)return'Pasado: '+p.ex;return''};
+const extra=p=>{if(esSust(p)){if(p.ex==='=')return'Solo se usa en plural';if(!p.ex)return '';if(p.ex==='—')return'Normalmente en singular';return'Plural: die '+p.ex}if(p.tipo==='v'&&p.ex)return'Pasado: '+p.ex;return''};
 const BAND_DE='<svg class="bde" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="7" fill="#1A1A1A"/><rect y="6.6" width="30" height="6.8" fill="#DD1F26"/><rect y="13.3" width="30" height="6.7" fill="#FFCE00"/></svg>';
 const studyWord=p=>`<span class="study">${renderTitle(p,S.aj.color)}<small lang="es">${esc(p.ipa||guide(p.w))}</small></span>`;
 const lemaHTML=p=>renderLema(p,S.aj.color);
@@ -534,7 +534,7 @@ function vCamino(cab){
 function jugarNodo(ci,i){
  const C=CAPITULOS[ci],m=C.j[i],ps=mezclar(chapterWords(PAL,C.cat,nivJug(),ci));
  if(m==='descubre')return abrirTarjetas(ps,{titulo:C.t,cap:[ci,i],orden:1});
- nuevaPartida({modo:m==='repaso'?'mezcla':m,pool:ps,n:m==='repaso'?10:8,vidas:3,cap:[ci,i]});
+ nuevaPartida({modo:m==='repaso'?'mezcla':m,pool:ps,targetLevel:nivJug(),n:m==='repaso'?10:8,vidas:3,cap:[ci,i]});
 }
 
 
@@ -551,7 +551,7 @@ function vJuegosB(){
  <div class="g2"><button class="card tile" data-a="tarjetas">${il('tarjetas')}<b>Tarjetas</b><small>${rep?rep+' por repasar':'Repasa a tu ritmo'}</small></button>
  <button class="card tile" data-a="fallos">${il('significa')}<b>Tus fallos</b><small>${fal?fal+(fal===1?' se te resiste':' se te resisten'):'Sin fallos todavía'}</small></button></div>
  <div class="grupo" style="margin-top:14px">${filaSitus()}<button class="aj" data-a="explorar">${il('basicos','mi')}<div><b>Juega con un tema</b><small>Vivienda, trabajo, salud…</small></div>${ic('sig')}</button>
- <button class="aj" data-a="test">${il('test','mi')}<div><b>${S.test?'Repetir el test de nivel':'Test de nivel'}</b><small>${S.test?'Tu nivel: '+P.nivel:'Marca tu nivel en dos minutos'}</small></div>${ic('sig')}</button></div></div>`;
+ <button class="aj" data-a="test">${il('test','mi')}<div><b>${S.test?'Repetir el test de nivel':'Test de nivel'}</b><small>${S.test?'Tu nivel: '+P.nivel:'24 preguntas de A1 a C2'}</small></div>${ic('sig')}</button></div></div>`;
 }
 function vRutaB(){return vCamino(`<header class="cab"><h1>Tu ruta</h1><span class="chip">${ic('llama')} ${racha()}</span></header>`)}
 
@@ -689,11 +689,11 @@ function aplicarNivel(n){
 }
 function finTest(){
  avisoEl.classList.remove('on');
- const r=Q.res,cuenta=(a,b)=>r.slice(a,b).filter(Boolean).length,a1=cuenta(0,4),a2=cuenta(4,8),b1=cuenta(8,12);
+ const r=Q.res,blocks=LEVELS.map((level,i)=>[level,r.slice(i*4,i*4+4).filter(Boolean).length]);
  const n=levelFromAnswers(r);
  Q.nivel=n;const ant=S.perfil.nivel,habia=S.test,mas=aplicarNivel(n);
- $('#quiz').innerHTML=`<div class="fin">${IL[n==='A0'?'A1':n]?il(n==='A0'?'test':n):il('test')}<h1>Tu nivel: ${n}</h1><p class="mut">${DESC_NIVEL[n]}</p>${(habia||ant!=='A0')&&ant!==n?`<p class="mut" style="margin-top:8px">Antes tenías ${esc(ant)}. Desde ahora, tus palabras, juegos y la Ruta son de ${nivJug()}.</p>`:''}${mas}
- <div class="grupo" style="text-align:left;margin-top:24px">${[['A1',a1],['A2',a2],['B1+',b1]].map(([t,c])=>`<div class="aj"><b style="width:44px">${t}</b><div><div class="pbar" style="margin:0"><b style="width:${c/4*100}%"></b></div></div><span class="mut">${c}/4</span></div>`).join('')}</div>
+ $('#quiz').innerHTML=`<div class="fin assessment-result">${IL[n==='A0'?'A1':n]?il(n==='A0'?'test':n):il('test')}<h1>Tu nivel: ${n}</h1><p class="mut">${DESC_NIVEL[n]}</p><p class="mut assessment-note">Estimación de vocabulario de Diccio, sin validez oficial.</p>${(habia||ant!=='A0')&&ant!==n?`<p class="mut" style="margin-top:8px">Antes tenías ${esc(ant)}. Desde ahora, tus palabras, juegos y la Ruta son de ${nivJug()}.</p>`:''}${mas}
+ <div class="grupo" style="text-align:left;margin-top:24px">${blocks.map(([t,c])=>`<div class="aj"><b style="width:44px">${t}</b><div><div class="pbar" style="margin:0"><b style="width:${c/4*100}%"></b></div></div><span class="mut">${c}/4</span></div>`).join('')}</div>
  <div style="margin-top:auto;display:grid;gap:12px"><button class="btn" data-a="finQ">${n==='A0'?'Empezar desde cero':'Empezar con '+n}</button><button class="btn sec" data-a="otra">Repetir el test</button></div></div>`;
 
 }
@@ -777,7 +777,7 @@ function htmlAjustes(){
  <h2 class="etq">Tus datos</h2><div class="grupo">
  <button class="aj" data-a="repetirOnb"><div><b>Ver otra vez la bienvenida</b></div>${ic('sig')}</button>
  <button class="aj peligro" data-a="borrar"><div><b>Borrar mi progreso</b><small>Tu progreso se guarda solo en este navegador</small></div></button></div>
- <div class="pie-latido"><img src="${CORAZON}" alt=""><span>Diccio es una herramienta de latido.ch<br>Diccio de latido.ch · 0.1</span></div>`;
+ <div class="pie-latido"><img src="${CORAZON}" alt=""><span>Diccio es una herramienta de latido.ch<br><a href="/fuentes-vocabulario.txt" target="_blank" rel="noopener">Fuentes del vocabulario</a></span></div>`;
 }
 function abrirEstilos(){abrir(`${tb('Estilos')}<div class="cuerpo" id="est">${htmlEstilos()}</div>`)}
 function htmlEstilos(){
@@ -955,7 +955,7 @@ const PASOS=[
  {k:'multi',id:'metas',t:'¿Para qué quieres el alemán?',s:'Elige todas las que quieras.',ops:[['trabajo','Para el trabajo'],['papeles','Para papeles y trámites'],['gente','Para hablar con vecinos y amigos'],['hijos','Por el colegio de mis hijos'],['examen','Para un examen oficial'],['gusto','Por interés personal']]},
  {k:'uno',id:'zona',t:'¿Dónde vives?',s:'Así sabemos qué palabras vas a oír.',ops:[['zh','Zúrich'],['be','Berna'],['bs','Basilea'],['lu','Lucerna y Suiza central'],['sg','San Galo y el este'],['ag','Argovia y Soleura'],['otra','Otra zona de Suiza'],['fuera','Todavía no vivo en Suiza']]},
  {k:'parte',t:'Personaliza la app',s:'Parte 2 de 3 · 4 pasos rápidos',il:'estilos'},
- {k:'uno',id:'inicioNivel',t:'¿Qué tal tu alemán?',s:'Tu nivel lo marca un test corto: así todo lo que ves es para ti.',ops:[['A0','Empiezo de cero','Nunca lo he estudiado'],['test','Ya sé algo de alemán','Al terminar, un test de 2 minutos marca tu nivel']]},
+ {k:'uno',id:'inicioNivel',t:'¿Qué tal tu alemán?',s:'Un test de vocabulario adapta Diccio a tu nivel.',ops:[['A0','Empiezo de cero','Nunca lo he estudiado'],['test','Ya sé algo de alemán','Al terminar, un test de 24 preguntas marca tu nivel']]},
  {k:'uno',id:'dia',t:'¿Cuántas palabras al día?',s:'Es tu objetivo diario. Lo puedes cambiar cuando quieras.',ops:[[3,'3 palabras','Tranquilo'],[5,'5 palabras','Normal'],[10,'10 palabras','En serio'],[15,'15 palabras','A tope']]},
  {k:'temas',t:'¿Qué temas te interesan?',s:'Tu feed empezará por aquí.'},
  {k:'uno',id:'suizo',t:'¿Quieres entender también el suizo alemán?',s:'En la calle se habla dialecto. Te enseñamos lo justo para entenderlo.',ops:[['si','Sí, quiero entender el dialecto','Grüezi, Merci vielmal, Znüni…'],['no','Solo alemán estándar','Puedes activarlo más tarde']]},
@@ -1172,7 +1172,7 @@ function htmlNivel(){
   t=act?'Nivel '+act:'Tu primer color: A1';
   if(k>=meta){p=`Ya sabes ${k} palabras de ${n}. Haz el examen y tu cursor gana el ${NIVNOM[n]}.`;btn=`<button class="btn" data-a="examen" data-v="${n}">Haz el examen de ${n}</button>`}
   else p=`Aprende ${meta} palabras de ${n} para hacer su examen. Llevas ${k}.`}
- else{t='Nivel '+act;p=act>'B1'?'Conservas los colores de tu evaluación anterior.':'Has completado los exámenes disponibles hasta B1.'}
+ else{t='Nivel '+act;p='Has conseguido los seis colores de tu cursor.'}
  return `<div class="card nivc"><div class="nv1">${fichaXL()}<div><small>Tu nivel</small><h3>${t}</h3><p>${p}</p></div></div>
  ${n?`<div class="pbar"><b style="width:${pc}%"></b></div>`:''}
  ${struggling(PAL,S.w,nivJug())?`<p class="nivaviso">Te están costando las palabras de ${nivJug()}. <button data-a="test">Repite el test de nivel</button></p>`:''}
@@ -1317,7 +1317,7 @@ const A={
  situ:v=>{cerrarHoja();abrirSitu(v)},
  misPaso:v=>{const[id,k]=v.split('|'),n=+k,m=S.g.mis[id]||0,s=SITU[id];if(n>m+1)return aviso('Haz primero el paso '+(n-1));
   if(n===1)abrirTarjetas(sitPalNivel(id),{titulo:s.t,mis:id,orden:1});
-  else if(n===2)nuevaPartida({modo:'mezcla',pool:sitPalNivel(id),n:10,vidas:3,mis:id,titulo:s.t});
+  else if(n===2)nuevaPartida({modo:'mezcla',pool:sitPalNivel(id),targetLevel:nivJug(),n:10,vidas:3,mis:id,titulo:s.t});
   else abrirDirias(id)},
  temaNo:()=>{S.g.temaNo=semanaClave();guardar();pintar();document.querySelector('.rapida')?.focus();aviso('Vale. La semana que viene te proponemos otro tema.')},
  dirResp:v=>dirResp(+v),
@@ -1385,7 +1385,7 @@ const A={
  seguir:()=>abrirSeguir(),
  cat:v=>abrirCat(v),
  seguirCat:(v,b)=>{if(!libre(v))return abrirPlus();const on=!S.seguir.includes(v);S.seguir=on?[...S.seguir,v]:S.seguir.filter(x=>x!==v);guardar();temasCambio=true;b.outerHTML=botonSeguir(v);aviso(on?'Saldrá en tus palabras':'Ya no sale en tus palabras')},
- jugarCat:v=>nuevaPartida({modo:'mezcla',pool:practiceWords(v),n:10,vidas:3}),
+ jugarCat:v=>nuevaPartida({modo:'mezcla',pool:practiceWords(v),targetLevel:nivJug(),n:10,vidas:3}),
  tarjCat:v=>abrirTarjetas(practiceWords(v),{titulo:CATS[v].t}),
  jugarIds:v=>{const p=ids(v);nuevaPartida({modo:'mezcla',pool:p,n:Math.min(10,Math.max(5,p.length)),vidas:3})},
  tarjIds:v=>abrirTarjetas(ids(v)),
@@ -1396,8 +1396,8 @@ const A={
  fallos:()=>{const f=fallos();if(!f.length)return aviso('Todavía no tienes fallos. ¡Sigue así!');nuevaPartida({modo:'mezcla',pool:f,n:Math.min(10,Math.max(5,f.length)),vidas:3})},
  test:()=>{cerrarHoja();abrirTest()},
 
- reto:v=>nuevaPartida({modo:'mezcla',pool:gamePool('mezcla',20),reto:v,n:v==='cero'?15:1e9,vidas:v==='cero'?1:3}),
- modo:v=>nuevaPartida({modo:v,pool:gamePool(v),n:10,vidas:3}),
+ reto:v=>nuevaPartida({modo:'mezcla',pool:gamePool('mezcla',20),targetLevel:nivJug(),reto:v,n:v==='cero'?15:1e9,vidas:v==='cero'?1:3}),
+ modo:v=>nuevaPartida({modo:v,pool:gamePool(v),targetLevel:nivJug(),n:10,vidas:3}),
  resp:v=>responder(+v),
  sigQ:()=>{const f=$('#quiz .fb');if(f)f.remove();siguiente()},
  otra:()=>{const c=Q?Q.cfg:null;cerrar();if(c)c.test?abrirTest(c.orden):nuevaPartida(c)},

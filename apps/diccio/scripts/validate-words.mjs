@@ -24,8 +24,8 @@ for(const p of words){
  if(['der','die','das'].includes(p.tipo)&&!p.extra)report('Plural pendiente',p);
  if(p.tipo==='v'&&!p.extra)report('Pasado pendiente',p);
 }
-mkdirSync('output/diccio/25',{recursive:true});
-writeFileSync('output/diccio/25/validacion.json',JSON.stringify(Object.fromEntries(issues),null,2));
+mkdirSync('output/diccio/26',{recursive:true});
+writeFileSync('output/diccio/26/validacion.json',JSON.stringify(Object.fromEntries(issues),null,2));
 console.log(words.length,'entradas');
 for(const [rule,list] of issues)console.log(rule,list.length);
 if(issues.size)process.exitCode=1;

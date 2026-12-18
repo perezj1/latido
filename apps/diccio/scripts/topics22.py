@@ -96,6 +96,9 @@ def extend_topics(root, words):
     counts=Counter((p['tema'],p['nivel']) for p in words)
     assert max(counts.values())<=321
 
+    assign_grammar(words)
+
+def assign_grammar(words):
     # Grammar is an additional filter. Keep each lemma's original topic and ID.
     grammar={'v':'verbos','a':'adjetivos','der':'sustantivos','die':'sustantivos','das':'sustantivos'}
     for level in LEVELS:

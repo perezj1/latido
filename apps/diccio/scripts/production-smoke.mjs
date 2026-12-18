@@ -25,7 +25,7 @@ try{
  assert.ok(runtimeText.includes('10 preguntas con modo aleatorio')&&runtimeText.includes('Tu mochila'),'nombres y navegación finales publicados');
  assert.ok(runtimeText.includes('Oscuro')&&runtimeText.includes('Barco al atardecer')&&!runtimeText.includes('Azul Latido'),'lista nueva de fondos publicada');
  assert.ok(runtimeText.includes('Seleccionar todos')&&runtimeText.includes('role="tablist"'),'selección masiva y pestañas de Mochila publicadas');
- assert.ok(runtimeText.includes('Marca tu nivel en dos minutos')&&!runtimeText.includes('ajNivel')&&!runtimeText.includes('Voz masculina')&&!runtimeText.includes('Voz femenina'),'niveles y selección de pronunciación publicados');
+ assert.ok(runtimeText.includes('24 preguntas de A1 a C2')&&!runtimeText.includes('ajNivel')&&!runtimeText.includes('Voz masculina')&&!runtimeText.includes('Voz femenina'),'niveles y selección de pronunciación publicados');
  const vocabulary=assets.find(file=>file.startsWith('vocabulario-')&&file.endsWith('.js'));
  const catalog=await ctx.request.get(base+'/assets/'+vocabulary);
  assert.equal(catalog.status(),200);
@@ -38,7 +38,7 @@ try{
  await mockAccounts(signed,{authenticated:true,state:{v3:1,onb:1,pista:1,favs:['See'],perfil:{nombre:'Ana',nivel:'C2',dia:99,fondo:'oscuro'}}});
  const profile=await signed.newPage();await profile.goto(base+'/yo');await profile.locator('#barra').waitFor({state:'visible'});await profile.locator('#carga').waitFor({state:'detached'});
  await profile.getByText('Nivel C2',{exact:true}).last().click();
- assert.equal(await profile.locator('#quiz .cnt').innerText(),'1/12');
+ assert.equal(await profile.locator('#quiz .cnt').innerText(),'1/24');
  await profile.locator('#quiz [data-a=cerrar]').click();
  await profile.locator('#barra [data-v=descubre]').click();
  assert.equal(await profile.locator('meta[name=theme-color]').getAttribute('content'),'#1A2034');

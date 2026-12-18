@@ -12,7 +12,7 @@ export default defineConfig({
     const version=hash.digest('hex').slice(0,16),source=await readFile(new URL('./public/sw.js',import.meta.url),'utf8');
     // The optional installation video streams only when opened; never precache it.
     await writeFile(new URL('version.json',root),JSON.stringify({version:buildId}));
-    await writeFile(new URL('sw.js',root),source.replaceAll('__VERSION__',version).replaceAll('__BUILD_ID__',buildId).replace('/*PRECACHE*/[]',JSON.stringify(['/',...files.filter(file=>!file.startsWith('/videos/'))])));
+    await writeFile(new URL('sw.js',root),source.replaceAll('__VERSION__',version).replaceAll('__BUILD_ID__',buildId).replace('/*PRECACHE*/[]',JSON.stringify(['/',...files.filter(file=>!file.startsWith('/videos/')&&file!=='/lexikon26.json')])));
   }}],
   css:{postcss:{plugins:[]}},build:{outDir:'dist',emptyOutDir:true,rollupOptions:{output:{manualChunks(id){if(id.replaceAll('\\','/').includes('/src/data/palabras.json'))return'vocabulario'}}}},
   server:{host:'127.0.0.1',port:5280,strictPort:true},preview:{host:'127.0.0.1',port:5281,strictPort:true}

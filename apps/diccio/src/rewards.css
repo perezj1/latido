@@ -163,3 +163,16 @@
 .sitl .sitm:focus-visible{outline-offset:-3px;border-radius:12px}
 .nivaviso{margin:14px 0 0;font-size:14px;line-height:1.45;color:var(--mut)}
 .nivaviso button{display:inline;padding:0;color:var(--latx);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+#quiz .assessment-result{overflow-y:auto;justify-content:flex-start;min-height:0;height:100%;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+#quiz .assessment-result>*{flex-shrink:0}
+#quiz .assessment-result>.il{height:86px;margin-top:0}
+#quiz .assessment-result .grupo{width:100%;margin-block:12px!important}
+#quiz .assessment-result .aj{padding-block:6px;min-height:35px}
+#quiz .assessment-result .assessment-note{font-size:13px;margin-top:6px}
+
+#quiz .assessment-result .grupo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}
+#quiz .assessment-result .grupo .aj{padding-inline:8px;gap:5px;font-size:14px}
+#quiz .assessment-result .grupo .aj>b{width:25px!important}
+#quiz .assessment-result .grupo .aj .mut{font-size:13px}
+@media(max-height:740px){#quiz .assessment-result>.il{height:58px}#quiz .assessment-result{padding-top:12px}}
