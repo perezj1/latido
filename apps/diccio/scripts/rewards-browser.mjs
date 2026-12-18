@@ -71,7 +71,7 @@ for(const [width,height] of [[375,812],[390,844],[375,667],[1280,900]]){
    if(phase==='4'){
     const act=a=>page.locator('[data-a='+a+']').first().press('Enter');
     await shot('selector',"S.perfil.fondo='suave';irTab('descubre')");
-    await act('spTemas');assert.match(await page.locator('#hoja').innerText(),/temas te interesan/);
+    await act('spMenu');assert.match(await page.locator('#hoja').innerText(),/temas te interesan/);
     await run('cerrarHoja()');await act('spSitu');await shot('situaciones');
     await page.locator('[data-a=sitElegir][data-v=entrevista]').press('Enter');
     assert.ok(await run("cola.every(p=>situationFeed('entrevista').includes(p)&&p.niv<='A2')"));
@@ -79,7 +79,7 @@ for(const [width,height] of [[375,812],[390,844],[375,667],[1280,900]]){
     await act('spTemas');assert.ok(await run("!S.g.sit&&!hoja.className&&document.activeElement.dataset.a==='spTemas'"));
     await act('spSitu');assert.ok(await run("S.g.sit==='entrevista'&&!hoja.className&&document.activeElement.dataset.a==='spSitu'"));
     await shot('oscuro',"S.perfil.fondo='valle';pintar()");
-    await act('spSitu');assert.equal(await page.locator('.sitl').count(),1);
+    await act('spMenu');assert.equal(await page.locator('.sitl').count(),1);
     await shot('semana',"irTab('juegos')");
     await act('temaNo');assert.equal(await page.locator('.temac').count(),0);
     await run("avisoEl.classList.remove('on')");

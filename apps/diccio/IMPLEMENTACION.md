@@ -1007,3 +1007,11 @@ La validación estricta del catálogo histórico aún devuelve incidencias. Falt
 ## 27 · Situaciones en Descubre
 
 Las ocho situaciones incorporan vocabulario relacionado del catálogo en `src/data/descubre-situaciones.json`. El selector muestra el nivel efectivo y el tamaño del grupo. Se usan las palabras de ese nivel y, si hay menos de ocho, se completa con repaso del nivel anterior. A0 practica con A1. El filtro se aplica al seleccionar, al volver a la última situación y al deslizar desde su ficha. Los pasos y las chuletas mantienen sus listas originales. Se probaron las 48 combinaciones del selector en Chromium con perfiles simulados.
+
+## 27 · Selector de palabras en Descubre
+
+Temas y Situaciones cambian de modo. Pulsar el activo conserva la vista. Sin situación previa, Situaciones abre la hoja para elegir la primera. Se reutilizan el recuento de temas y la última situación guardada. La media pastilla muestra la selección, abre la hoja activa y recupera el foco al cerrarla. Con cero temas o todos seleccionados indica «Todos los temas».
+
+Se verificaron `npm run lint`, `npm test` (110 pruebas) y `npm run build`. Con Vite en el puerto 5280, `node scripts/selector-browser.mjs` comprueba los cambios de selección, Tab, Enter, Espacio, el retorno del foco y la posición del selector y el anillo en Chromium y WebKit.
+
+Capturas en `output/diccio/27/` y recortes del prototipo en `referencia/`, a 375 × 812, 390 × 844, 375 × 667 y 1280 de ancho, en Día y Noche con Claro y Oscuro. El perfil de prueba B2 tiene palabras y progreso distintos del prototipo. No se apreciaron diferencias de diseño en el selector.

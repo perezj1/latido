@@ -23,7 +23,7 @@ import { photoStore, preparePhoto } from './photo.js';
 import { chapterWords, eligible } from './game-rules.js';
 import { observeTitles } from './fit.js';
 import { contentAvailable } from './features.js';
-import { topicSelection, toggleAllTopics } from './topic-selection.js';
+import { selectorLabel, topicSelection, toggleAllTopics } from './topic-selection.js';
 import WORDS from './data/palabras.json';
 import TOPICS from './data/temas.json';
 import GAME from './data/juego.json';
@@ -1259,9 +1259,11 @@ let segTS='temas';
 const spFoco=a=>{const b=document.querySelector(`.selpal [data-a=${a}]`);if(b)b.focus({preventScroll:true})};
 function selPalabras(){
  const sit=SITU[S.g.sit],ult=SITU[S.g.sitUlt];
- const t=`<button class="sp-b${sit?'':' on'}" data-a="spTemas" aria-pressed="${!sit}" aria-label="${sit?'Ver las palabras de tus temas':'Palabras de tus temas. Elegir temas'}">${ic('rejilla')}<span>Temas</span>${sit?'':ic('abajo')}</button>`;
- const s=`<button class="sp-b${sit?' on':''}" data-a="spSitu" aria-pressed="${!!sit}" aria-label="${sit?'Palabras de '+esc(sit.t)+'. Elegir otra situación':ult?'Ver las palabras de '+esc(ult.t):'Elegir una situación'}">${ic('pin')}<span>${esc(sit?sit.t:ult?ult.t:'Situación')}</span>${sit?ic('abajo'):''}</button>`;
- return `<div class="selpal" role="group" aria-label="Qué palabras ves">${t}${s}</div>`;
+ const t=`<button class="sp-b${sit?'':' on'}" data-a="spTemas" aria-pressed="${!sit}" aria-label="${sit?'Ver las palabras de tus temas':'Palabras de tus temas'}">${ic('rejilla')}<span>Temas</span></button>`;
+ const s=`<button class="sp-b${sit?' on':''}" data-a="spSitu" aria-pressed="${!!sit}" aria-label="${sit?'Palabras de '+esc(sit.t):ult?'Ver las palabras de '+esc(ult.t):'Elegir una situación'}">${ic('pin')}<span>Situaciones</span></button>`;
+ const info=selectorLabel(sit?.t,S.seguir,TEMAS_SEL());
+ const inf=`<button class="sp-info" data-a="spMenu" aria-label="${sit?'Situación: '+esc(sit.t)+'. Cambiar de situación':esc(info)+'. Elegir temas'}"><span>${esc(info)}</span>${ic('abajo')}</button>`;
+ return `<div class="selwrap"><div class="selpal" role="group" aria-label="Qué palabras ves">${t}${s}</div>${inf}</div>`;
 }
 function hSitu(){
  abrirHoja(`${segTemas()}<h3>¿En qué situación estás?</h3><p class="mut">Elige una y tus palabras saldrán solo de ahí. Cada una tiene su chuleta con las frases clave.</p>
@@ -1316,9 +1318,10 @@ function finDir(){
 }
 const A={
  verSitus:()=>{segTS='situ';hSitu()},
- spTemas:()=>{if(!S.g.sit){segTS='temas';return hTemas()}S.g.sitUlt=S.g.sit;S.g.sit='';guardar();pintar();spFoco('spTemas')},
- spSitu:()=>{if(S.g.sit){segTS='situ';return hSitu()}if(SITU[S.g.sitUlt]){S.g.sit=S.g.sitUlt;guardar();pintar();return spFoco('spSitu')}segTS='situ';hSitu()},
- sitElegir:v=>{S.g.sitUlt=S.g.sit=v;guardar();temasCambio=true;cerrarHoja();if(tab!=='descubre')A.tab('descubre');else spFoco('spSitu')},
+ spMenu:()=>{if(S.g.sit){segTS='situ';hSitu()}else{segTS='temas';hTemas()}},
+ spTemas:()=>{if(!S.g.sit)return;S.g.sitUlt=S.g.sit;S.g.sit='';guardar();pintar();spFoco('spTemas')},
+ spSitu:()=>{if(S.g.sit)return;if(SITU[S.g.sitUlt]){S.g.sit=S.g.sitUlt;guardar();pintar();return spFoco('spSitu')}segTS='situ';hSitu()},
+ sitElegir:v=>{S.g.sitUlt=S.g.sit=v;guardar();temasCambio=true;cerrarHoja();if(tab!=='descubre')A.tab('descubre');},
  sitSalir:()=>{if(S.g.sit)S.g.sitUlt=S.g.sit;S.g.sit='';guardar();temasCambio=true;segTS='temas';cerrarHoja();aviso('Vuelves a tus temas')},
  sitFeed:v=>{S.g.sitUlt=S.g.sit=v;guardar();temasCambio=true;if(tab==='descubre'){capa.innerHTML='';pintar()}else A.tab('descubre');spFoco('spSitu')},
  situ:v=>{cerrarHoja();abrirSitu(v)},
@@ -1790,7 +1793,10 @@ setInterval(()=>{if(!document.hidden)persistence.pull()},30000);
 let activeLayer=null,returnFocus=null;
 document.addEventListener('click',event=>{
  const button=event.target.closest('[data-a]');
- if(button&&!activeLayer&&app.contains(button))returnFocus=button;
+ if(button&&!activeLayer&&app.contains(button)){
+  const firstSituation=button.dataset.a==='spSitu'&&!S.g.sit&&!SITU[S.g.sitUlt];
+  returnFocus=firstSituation?vista.querySelector('[data-a=spMenu]'):button;
+ }
 },true);
 function restoreTrigger(){
  const d=returnFocus?.dataset;

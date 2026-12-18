@@ -240,7 +240,10 @@ setInterval(()=>{if(!document.hidden)persistence.pull()},30000);
 let activeLayer=null,returnFocus=null;
 document.addEventListener('click',event=>{
  const button=event.target.closest('[data-a]');
- if(button&&!activeLayer&&app.contains(button))returnFocus=button;
+ if(button&&!activeLayer&&app.contains(button)){
+  const firstSituation=button.dataset.a==='spSitu'&&!S.g.sit&&!SITU[S.g.sitUlt];
+  returnFocus=firstSituation?vista.querySelector('[data-a=spMenu]'):button;
+ }
 },true);
 function restoreTrigger(){
  const d=returnFocus?.dataset;

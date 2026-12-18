@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {topicSelection,toggleAllTopics} from '../src/topic-selection.js';
+import {selectorLabel,topicSelection,toggleAllTopics} from '../src/topic-selection.js';
 import {PAGO,contentAvailable} from '../src/features.js';
 import {mergeProgress} from '../src/progress.js';
 import {readFile} from 'node:fs/promises';
@@ -28,4 +28,15 @@ test('plus antiguo se conserva al fusionar dispositivos; no cambia el acceso gra
  assert.equal(mergeProgress({plus:true},{plus:false}).plus,true);
  assert.equal(mergeProgress({plus:false},{plus:false}).plus,false);
  assert.ok(contentAvailable({libre:false},false));assert.ok(contentAvailable({libre:false},true));
+});
+
+test('la media pastilla resume solo los temas disponibles o la situación elegida',()=>{
+ const ids=['a','b','c','d','e'];
+ const label=(selected,situation)=>selectorLabel(situation,selected,ids);
+ assert.equal(label([]),'Todos los temas');
+ assert.equal(label(ids),'Todos los temas');
+ assert.equal(label(['a','a','A1']),'1 tema');
+ assert.equal(label(ids.slice(1)),'4 temas');
+ assert.equal(label(ids,'Ir al médico'),'Ir al médico');
+ assert.equal(label([],'Entrevista de trabajo'),'Entrevista de trabajo');
 });
