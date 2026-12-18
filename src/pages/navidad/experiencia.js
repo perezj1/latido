@@ -213,9 +213,13 @@ function selectCanton(code, { scroll = false } = {}) {
     panel.focus({ preventScroll: true })
   })
 }
-listen(q, 'input', render)
-listen(qClear, 'click', () => { q.value = ''; render(); q.focus() })
-listen($('#empty-reset'), 'click', () => { q.value = ''; render(); q.focus() })
+function selectSearchResult() {
+  const matches = searchChristmasGroups(q.value)
+  selectCanton(q.value.trim() && matches.length === 1 ? matches[0].id : '')
+}
+listen(q, 'input', selectSearchResult)
+listen(qClear, 'click', () => { q.value = ''; selectSearchResult(); q.focus() })
+listen($('#empty-reset'), 'click', () => { q.value = ''; selectSearchResult(); q.focus() })
 listen(sel, 'change', () => selectCanton(sel.value))
 new IntersectionObserver(([e]) => { finderVisible = e.isIntersecting; dirty = true }, { threshold: .05 }).observe($('#cantones'))
 new IntersectionObserver(([e]) => { footVisible = e.isIntersecting; dirty = true }).observe($('.footer'))

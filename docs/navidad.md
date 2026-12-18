@@ -51,7 +51,10 @@ y `CHRISTMAS_WHATSAPP_LINKS` configura una única invitación por grupo:
 | Lucerna y centro | LU, NW, OW, SZ, UR, ZG |
 
 El selector muestra seis zonas; la búsqueda acepta sus nombres, los 26 cantones y
-sus ciudades. Al elegir una zona se destacan todos sus cantones en el mapa.
+sus ciudades. Si el texto corresponde a una sola zona, esta se selecciona
+automáticamente y aparece su enlace de WhatsApp. Una búsqueda vacía, ambigua o sin
+resultados quita la selección para evitar mostrar un grupo que no corresponda.
+Al elegir una zona se destacan todos sus cantones en el mapa.
 El panel del grupo solo aparece con una selección. Cualquier persona
 hispanohablante en Suiza puede participar, gratis y sin registro. Los créditos
 identifican la propuesta como «Una propuesta de aridondetoque (Road to Swiss),
