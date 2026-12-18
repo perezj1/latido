@@ -49,8 +49,19 @@ try{
  await profile.locator('#feed .acc3').first().waitFor();
  assert.equal(await profile.locator('#feed .acc3').first().locator('button').count(),3);
  await profile.locator('#barra [data-v=bolsillo]').click();
- assert.equal(await profile.locator('.pestas [role=tab]').count(),4);
+ assert.equal(await profile.locator('.pestas [role=tab]').count(),5);
  await profile.locator('.lpal [data-v=See]').first().waitFor();
+ await profile.locator('#mochila-chuletas').click();
+ assert.equal(await profile.locator('[data-a=chuleta]').count(),8);
+ await profile.locator('#barra [data-v=juegos]').click();
+ await profile.locator('.weeklyc').waitFor();
+ await profile.locator('#barra [data-v=descubre]').click();
+ await profile.locator('.selpal [data-a=spSitu]').click();
+ await profile.locator('[data-a=sitElegir][data-v=medico]').click();
+ assert.equal(await profile.locator('[data-a=spSitu]').getAttribute('aria-pressed'),'true');
+ await profile.locator('#barra [data-v=yo]').click();
+ await profile.locator('.medallasc').click();
+ assert.equal(await profile.locator('.medg .med').count(),13);
  await signed.close();
  assert.deepEqual(errors,[]);console.log('Producción diccio.latido.ch: HTTPS, acceso obligatorio, cabeceras, worker, iconos, banner publicado y vídeo con Range 206 correctos; sin crear cuentas de prueba.');
 }finally{await browser.close()}

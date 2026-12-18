@@ -12,7 +12,7 @@ const words=JSON.parse(readFileSync(new URL('../src/data/palabras.json',import.m
 const archive=JSON.parse(readFileSync(new URL('../content/expresiones-ocultas.json',import.meta.url)));
 test('El banco activo tiene una palabra por tarjeta y conserva niveles y variedades',()=>{
  const ids=new Set(words.map(w=>w.id));
- assert.equal(words.filter(w=>w.origen!=='temas22').length,3089);
+ assert.equal(words.filter(w=>!['temas22','situaciones23'].includes(w.origen)).length,3089);
  assert.equal(new Set(words.map(w=>w.palabra.toLowerCase())).size,words.length);
  assert.equal(archive.length,1404);
  for(const p of archive)assert.ok(!ids.has(p.id)&&/\s/.test(p.palabra));

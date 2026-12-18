@@ -1,3 +1,4 @@
+import {adaptLevel} from './rewards.js';
 const validTime = (value, fallback) => /^([01]\d|2[0-3]):[0-5]\d$/.test(value) ? value : fallback;
 const minutes = time => Number(time.slice(0,2))*60 + Number(time.slice(3));
 export const formatTime = m => [Math.floor(m/60),m%60].map(x=>String(x).padStart(2,'0')).join(':');
@@ -42,7 +43,7 @@ export function chooseNotification(words,state,previousId,random=Math.random,rec
   const matches=pool.filter(p=>kind==='nuevas'?!w[p.id]?.v:kind==='repaso'?w[p.id]?.ko>0:true);
   const candidates=matches.length?matches:pool;
   const others=candidates.length>1?candidates.filter(p=>p.id!==previousId):candidates;
-  const level=others.filter(p=>p.niv===perfil.nivel);
+  const level=others.filter(p=>p.niv===adaptLevel(perfil.nivel,state.g));
   const choices=level.length?level:others;
   const allTopics=[...new Set(choices.map(p=>p.cat))];
   const fresh=allTopics.filter(topic=>!recentTopics.includes(topic));

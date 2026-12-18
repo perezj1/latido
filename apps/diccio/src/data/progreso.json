@@ -1,0 +1,726 @@
+{
+ "_leeme": "Datos del juego de Diccio: estados de palabra, hitos, niveles, la Ruta como viaje por Suiza, medallas y situaciones. Los textos van tal cual en la app. Las reglas están explicadas en DICCIO.md, sección 12.",
+ "estados": [
+  {
+   "id": "nueva",
+   "nombre": "Nueva",
+   "plural": "nuevas",
+   "color": "#C3CAD8",
+   "ayuda": "Acierta en un juego para empezar a aprenderla.",
+   "regla": "nunca vista"
+  },
+  {
+   "id": "vista",
+   "nombre": "Vista",
+   "plural": "vistas",
+   "color": "#C3CAD8",
+   "ayuda": "Ya la has visto. Acierta en un juego para empezar a aprenderla.",
+   "regla": "vista en Descubre, sin aciertos"
+  },
+  {
+   "id": "aprendiendo",
+   "nombre": "La estás aprendiendo",
+   "plural": "aprendiendo",
+   "color": "#F9A719",
+   "ayuda": "Acierta 3 veces seguidas para saberla.",
+   "regla": "al menos un acierto"
+  },
+  {
+   "id": "sabes",
+   "nombre": "La sabes",
+   "plural": "sabidas",
+   "color": "#03AA98",
+   "ayuda": "Acierta en 3 días distintos y será tuya para siempre.",
+   "regla": "3 aciertos seguidos"
+  },
+  {
+   "id": "dominada",
+   "nombre": "Dominada",
+   "plural": "dominadas",
+   "color": "#4A76EF",
+   "ayuda": "Acertada en 3 días distintos. Ya es tuya.",
+   "regla": "3 aciertos seguidos y aciertos en 3 días distintos"
+  }
+ ],
+ "hitos": [
+  10,
+  25,
+  50,
+  100,
+  250,
+  500,
+  1000,
+  2000
+ ],
+ "niveles": [
+  {
+   "nivel": "A1",
+   "color": "#FA2F35",
+   "nombreColor": "rojo"
+  },
+  {
+   "nivel": "A2",
+   "color": "#F9A719",
+   "nombreColor": "amarillo"
+  },
+  {
+   "nivel": "B1",
+   "color": "#03AA98",
+   "nombreColor": "verde"
+  },
+  {
+   "nivel": "B2",
+   "color": "#24E2C9",
+   "nombreColor": "turquesa"
+  },
+  {
+   "nivel": "C1",
+   "color": "#24BFE2",
+   "nombreColor": "celeste"
+  },
+  {
+   "nivel": "C2",
+   "color": "#4A76EF",
+   "nombreColor": "azul"
+  }
+ ],
+ "examen": {
+  "niveles": [
+   "A1",
+   "A2",
+   "B1"
+  ],
+  "aparece": "cuando sabes el 80 % de las palabras de ese nivel",
+  "preguntas": 10,
+  "vidas": 3,
+  "aprobado": 8,
+  "juego": "aleatorio con palabras de ese nivel"
+ },
+ "ruta": {
+  "lugares": [
+   {
+    "etapa": 1,
+    "lugar": "Zúrich",
+    "dato": "La ciudad más grande de Suiza, a orillas de su lago.",
+    "fondo": "vapor",
+    "recorteY": 470
+   },
+   {
+    "etapa": 2,
+    "lugar": "Berna",
+    "dato": "La ciudad federal: aquí se reúne el Parlamento suizo.",
+    "fondo": "prado",
+    "recorteY": 440
+   },
+   {
+    "etapa": 3,
+    "lugar": "Lucerna",
+    "dato": "Su puente de madera, el Kapellbrücke, es del siglo XIV.",
+    "fondo": "montana",
+    "recorteY": 380
+   },
+   {
+    "etapa": 4,
+    "lugar": "Engelberg",
+    "dato": "De aquí sale el teleférico giratorio que sube al Titlis.",
+    "fondo": "teleferico",
+    "recorteY": 50
+   },
+   {
+    "etapa": 5,
+    "lugar": "Davos",
+    "dato": "Hace cien años era famoso por sus curas de aire de montaña.",
+    "fondo": "nevada",
+    "recorteY": 400
+   },
+   {
+    "etapa": 6,
+    "lugar": "Interlaken",
+    "dato": "Entre dos lagos y con parapentes en el cielo casi todo el año.",
+    "fondo": "parapente",
+    "recorteY": 40
+   },
+   {
+    "etapa": 7,
+    "lugar": "Filisur",
+    "dato": "Aquí está el viaducto de Landwasser, de 65 metros de alto.",
+    "fondo": "viaducto",
+    "recorteY": 60
+   },
+   {
+    "etapa": 8,
+    "lugar": "Zermatt",
+    "dato": "Un pueblo sin coches a los pies del Cervino.",
+    "fondo": "alpino",
+    "recorteY": 110
+   }
+  ],
+  "postalFinal": {
+   "lugar": "toda Suiza",
+   "dato": "Has recorrido Suiza de punta a punta.",
+   "fondo": "valle",
+   "recorteY": 450,
+   "regla": "las 8 postales"
+  },
+  "recorte": "la postal es el fondo de su lugar recortado: viewBox=\"0 recorteY 400 300\" sobre el dibujo de 400 × 860"
+ },
+ "fondosSiempreLibres": [
+  "Claro",
+  "Oscuro",
+  "Tu foto"
+ ],
+ "medallas": [
+  {
+   "id": "erste",
+   "nombre": "Erste Schritte",
+   "descripcion": "Juega tu primera partida.",
+   "icono": "chispa",
+   "color": "#FA2F35",
+   "regla": "partidas jugadas >= 1"
+  },
+  {
+   "id": "grueezi",
+   "nombre": "Grüezi",
+   "descripcion": "Aprende 5 palabras de suizo alemán.",
+   "icono": "chat",
+   "color": "#F9A719",
+   "regla": "palabras sabidas del tema «suizo» >= 5"
+  },
+  {
+   "id": "puenktlich",
+   "nombre": "Pünktlich",
+   "descripcion": "Juega antes de las 9 de la mañana en 7 días distintos.",
+   "icono": "reloj",
+   "color": "#03AA98",
+   "regla": "días distintos con una partida terminada antes de las 9:00 >= 7"
+  },
+  {
+   "id": "gipfel",
+   "nombre": "Gipfel",
+   "descripcion": "Completa una etapa de la Ruta sin fallar en el último juego.",
+   "icono": "cima",
+   "color": "#24BFE2",
+   "regla": "completar una etapa de la Ruta sin ningún fallo en su último juego"
+  },
+  {
+   "id": "zug",
+   "nombre": "Zugfahrer",
+   "descripcion": "Juega 10 partidas de Aleatorio.",
+   "icono": "tren",
+   "color": "#4A76EF",
+   "regla": "partidas de Aleatorio terminadas >= 10"
+  },
+  {
+   "id": "papeles",
+   "nombre": "Papeles en regla",
+   "descripcion": "Aprende todas las palabras de Papeles y Gemeinde.",
+   "icono": "escudo",
+   "color": "#24E2C9",
+   "regla": "todas las palabras del tema «papeles» sabidas"
+  },
+  {
+   "id": "ausdauer",
+   "nombre": "Ausdauer",
+   "descripcion": "Cumple tu objetivo 7 días seguidos.",
+   "icono": "llama",
+   "color": "#FA2F35",
+   "regla": "racha (días seguidos cumpliendo el objetivo) >= 7"
+  },
+  {
+   "id": "hundert",
+   "nombre": "Hundert",
+   "descripcion": "Aprende 100 palabras.",
+   "icono": "cartas",
+   "color": "#F9A719",
+   "regla": "palabras sabidas >= 100"
+  },
+  {
+   "id": "blitz",
+   "nombre": "Blitz",
+   "descripcion": "Acierta 15 en Contrarreloj.",
+   "icono": "rayo",
+   "color": "#03AA98",
+   "regla": "récord de Contrarreloj >= 15"
+  },
+  {
+   "id": "fehlerlos",
+   "nombre": "Fehlerlos",
+   "descripcion": "Supera el reto Cero fallos.",
+   "icono": "check",
+   "color": "#24BFE2",
+   "regla": "superar el reto Cero fallos"
+  },
+  {
+   "id": "wanderer",
+   "nombre": "Wanderer",
+   "descripcion": "Completa 4 etapas de la Ruta.",
+   "icono": "ruta",
+   "color": "#4A76EF",
+   "regla": "postales conseguidas >= 4"
+  },
+  {
+   "id": "mision",
+   "nombre": "Primera chuleta",
+   "descripcion": "Consigue tu primera chuleta.",
+   "icono": "nota",
+   "color": "#24E2C9",
+   "regla": "chuletas conseguidas >= 1"
+  },
+  {
+   "id": "sammler",
+   "nombre": "Sammler",
+   "descripcion": "Consigue las 8 postales de la Ruta.",
+   "icono": "imagen",
+   "color": "#FA2F35",
+   "regla": "las 8 postales de la Ruta"
+  }
+ ],
+ "situaciones": [
+  {
+   "id": "piso",
+   "titulo": "Buscar piso",
+   "descripcion": "Anuncios, visitas, fianza y contrato",
+   "ilustracion": "vivienda",
+   "color": "blu",
+   "nivel": "A2",
+   "palabras": [
+    "Wohnung",
+    "Zimmer",
+    "Miete",
+    "Nebenkosten",
+    "Kaution",
+    "Vermieter",
+    "Besichtigung",
+    "Betreibungsauszug",
+    "Mietvertrag",
+    "Hauswart",
+    "Waschküche",
+    "Schlüssel",
+    "umziehen"
+   ],
+   "frases": [
+    {
+     "de": "Ist die Wohnung noch frei?",
+     "es": "¿El piso sigue libre?",
+     "momento": "Llamas por un anuncio y quieres saber si el piso sigue disponible."
+    },
+    {
+     "de": "Wann kann ich die Wohnung besichtigen?",
+     "es": "¿Cuándo puedo ver el piso?",
+     "momento": "Quieres quedar para ver el piso."
+    },
+    {
+     "de": "Sind die Nebenkosten inbegriffen?",
+     "es": "¿Los gastos están incluidos?",
+     "momento": "Quieres saber si el precio ya incluye los gastos."
+    },
+    {
+     "de": "Wie hoch ist die Kaution?",
+     "es": "¿De cuánto es la fianza?",
+     "momento": "Preguntas cuánto tienes que dejar de fianza."
+    },
+    {
+     "de": "Ich bringe den Betreibungsauszug mit.",
+     "es": "Traigo el certificado de deudas.",
+     "momento": "Te piden papeles y dices que llevas el certificado de deudas."
+    },
+    {
+     "de": "Ab wann ist die Wohnung frei?",
+     "es": "¿Desde cuándo está libre el piso?",
+     "momento": "Quieres saber a partir de qué día puedes entrar a vivir."
+    }
+   ]
+  },
+  {
+   "id": "medico",
+   "titulo": "Ir al médico",
+   "descripcion": "Pedir cita, explicar qué te pasa y la farmacia",
+   "ilustracion": "salud",
+   "color": "red",
+   "nivel": "A1",
+   "palabras": [
+    "Arzt",
+    "Hausärztin",
+    "Praxis",
+    "Termin",
+    "Schmerz",
+    "wehtun",
+    "Fieber",
+    "krank",
+    "erkältet",
+    "Rezept",
+    "Tablette",
+    "Apotheke",
+    "Arztzeugnis",
+    "Notfall",
+    "Krankenkasse"
+   ],
+   "frases": [
+    {
+     "de": "Ich möchte einen Termin abmachen.",
+     "es": "Quiero pedir una cita.",
+     "momento": "Llamas a la consulta para pedir cita."
+    },
+    {
+     "de": "Ich habe seit drei Tagen Fieber.",
+     "es": "Tengo fiebre desde hace tres días.",
+     "momento": "Explicas desde cuándo tienes fiebre."
+    },
+    {
+     "de": "Mir tut der Hals weh.",
+     "es": "Me duele la garganta.",
+     "momento": "Le dices a la médica qué te duele."
+    },
+    {
+     "de": "Brauche ich dafür ein Rezept?",
+     "es": "¿Necesito receta para esto?",
+     "momento": "En la farmacia preguntas si el medicamento necesita receta."
+    },
+    {
+     "de": "Können Sie mir ein Arztzeugnis geben?",
+     "es": "¿Me puede dar un certificado médico?",
+     "momento": "Necesitas un papel para el trabajo."
+    },
+    {
+     "de": "Wie oft muss ich die Tabletten nehmen?",
+     "es": "¿Cada cuánto tengo que tomar las pastillas?",
+     "momento": "Preguntas cómo tomar el medicamento."
+    }
+   ]
+  },
+  {
+   "id": "entrevista",
+   "titulo": "Entrevista de trabajo",
+   "descripcion": "Presentarte, tu experiencia y las condiciones",
+   "ilustracion": "trabajo",
+   "color": "yel",
+   "nivel": "B1",
+   "palabras": [
+    "Stelle",
+    "Lebenslauf",
+    "Vorstellungsgespräch",
+    "Arbeit",
+    "Pensum",
+    "Lohn",
+    "Arbeitsvertrag",
+    "Probezeit",
+    "Ferien",
+    "Chef"
+   ],
+   "frases": [
+    {
+     "de": "Ich habe mich auf die Stelle beworben.",
+     "es": "Me he presentado a la oferta.",
+     "momento": "Al llegar, explicas por qué vienes."
+    },
+    {
+     "de": "Ich habe zwei Jahre Erfahrung.",
+     "es": "Tengo dos años de experiencia.",
+     "momento": "Te preguntan por tu experiencia."
+    },
+    {
+     "de": "Ich kann ab nächstem Monat anfangen.",
+     "es": "Puedo empezar el mes que viene.",
+     "momento": "Te preguntan cuándo podrías empezar."
+    },
+    {
+     "de": "Wie hoch ist das Pensum?",
+     "es": "¿De qué porcentaje es la jornada?",
+     "momento": "Quieres saber si el puesto es a jornada completa."
+    },
+    {
+     "de": "Wie lange dauert die Probezeit?",
+     "es": "¿Cuánto dura el periodo de prueba?",
+     "momento": "Preguntas por el periodo de prueba."
+    },
+    {
+     "de": "Wann bekomme ich eine Antwort?",
+     "es": "¿Cuándo tendré una respuesta?",
+     "momento": "Al final, quieres saber cuándo te dirán algo."
+    }
+   ]
+  },
+  {
+   "id": "jefe",
+   "titulo": "Hablar con el jefe",
+   "descripcion": "Vacaciones, horas extra, sueldo y bajas",
+   "ilustracion": "expresiones",
+   "color": "tur",
+   "nivel": "B1",
+   "palabras": [
+    "Chef",
+    "Sitzung",
+    "Überstunde",
+    "Ferien",
+    "Feierabend",
+    "Lohn",
+    "Kündigung",
+    "Arbeitsvertrag",
+    "krank",
+    "Termin"
+   ],
+   "frases": [
+    {
+     "de": "Hätten Sie kurz Zeit?",
+     "es": "¿Tiene un momento?",
+     "momento": "Quieres hablar un momento con tu jefe."
+    },
+    {
+     "de": "Ich möchte im August Ferien nehmen.",
+     "es": "Quiero coger vacaciones en agosto.",
+     "momento": "Pides vacaciones."
+    },
+    {
+     "de": "Ich bin heute krank und komme nicht.",
+     "es": "Hoy estoy enfermo y no voy.",
+     "momento": "Avisas de que estás enfermo."
+    },
+    {
+     "de": "Ich habe diese Woche viele Überstunden gemacht.",
+     "es": "Esta semana he hecho muchas horas extra.",
+     "momento": "Explicas que has trabajado de más."
+    },
+    {
+     "de": "Ich möchte über meinen Lohn sprechen.",
+     "es": "Quiero hablar de mi sueldo.",
+     "momento": "Quieres pedir una subida de sueldo."
+    },
+    {
+     "de": "Können wir das in der Sitzung besprechen?",
+     "es": "¿Lo hablamos en la reunión?",
+     "momento": "Propones hablar el tema en la reunión."
+    }
+   ]
+  },
+  {
+   "id": "gemeinde",
+   "titulo": "En la Gemeinde",
+   "descripcion": "Registrarte, formularios, permisos y tasas",
+   "ilustracion": "papeles",
+   "color": "sky",
+   "nivel": "A2",
+   "palabras": [
+    "Gemeinde",
+    "sich anmelden",
+    "Ausweis",
+    "Aufenthaltsbewilligung",
+    "Formular",
+    "unterschreiben",
+    "Schalter",
+    "Wohnsitz",
+    "Gebühr",
+    "Termin",
+    "Krankenkasse",
+    "Steuererklärung"
+   ],
+   "frases": [
+    {
+     "de": "Ich möchte mich anmelden.",
+     "es": "Quiero registrarme.",
+     "momento": "Acabas de llegar al pueblo y vas a registrarte."
+    },
+    {
+     "de": "Welche Dokumente brauche ich?",
+     "es": "¿Qué documentos necesito?",
+     "momento": "Preguntas qué tienes que traer."
+    },
+    {
+     "de": "Wo muss ich unterschreiben?",
+     "es": "¿Dónde tengo que firmar?",
+     "momento": "Te dan un formulario y no sabes dónde firmar."
+    },
+    {
+     "de": "Wie lange dauert die Bewilligung?",
+     "es": "¿Cuánto tarda el permiso?",
+     "momento": "Quieres saber cuándo tendrás el permiso."
+    },
+    {
+     "de": "Können Sie das bitte langsam wiederholen?",
+     "es": "¿Puede repetirlo despacio, por favor?",
+     "momento": "No has entendido lo que te han dicho."
+    },
+    {
+     "de": "Wie viel kostet die Gebühr?",
+     "es": "¿Cuánto cuesta la tasa?",
+     "momento": "Preguntas cuánto tienes que pagar."
+    }
+   ]
+  },
+  {
+   "id": "super",
+   "titulo": "En el súper",
+   "descripcion": "Buscar cosas, ofertas y pagar",
+   "ilustracion": "compras",
+   "color": "yel",
+   "nivel": "A1",
+   "palabras": [
+    "einkaufen",
+    "Aktion",
+    "Kasse",
+    "bezahlen",
+    "Quittung",
+    "Sack",
+    "Portemonnaie",
+    "Rappen",
+    "teuer",
+    "günstig"
+   ],
+   "frases": [
+    {
+     "de": "Wo finde ich die Milch?",
+     "es": "¿Dónde está la leche?",
+     "momento": "No encuentras la leche."
+    },
+    {
+     "de": "Ist das in Aktion?",
+     "es": "¿Esto está de oferta?",
+     "momento": "Quieres saber si algo está rebajado."
+    },
+    {
+     "de": "Kann ich mit Karte bezahlen?",
+     "es": "¿Puedo pagar con tarjeta?",
+     "momento": "En la caja, quieres pagar con tarjeta."
+    },
+    {
+     "de": "Ich brauche keinen Sack, danke.",
+     "es": "No necesito bolsa, gracias.",
+     "momento": "Te ofrecen una bolsa y no la quieres."
+    },
+    {
+     "de": "Kann ich die Quittung haben?",
+     "es": "¿Me da el ticket?",
+     "momento": "Quieres el ticket de la compra."
+    },
+    {
+     "de": "Haben Sie das auch günstiger?",
+     "es": "¿Lo tienen más barato?",
+     "momento": "Buscas algo más económico."
+    }
+   ]
+  },
+  {
+   "id": "tren",
+   "titulo": "En el tren",
+   "descripcion": "Billetes, vías, transbordos y retrasos",
+   "ilustracion": "transporte",
+   "color": "blu",
+   "nivel": "A1",
+   "palabras": [
+    "Zug",
+    "Billett",
+    "retour",
+    "Halbtax",
+    "Abo",
+    "Gleis",
+    "Perron",
+    "umsteigen",
+    "Anschluss",
+    "Verspätung",
+    "Haltestelle",
+    "Tram"
+   ],
+   "frases": [
+    {
+     "de": "Ein Billett nach Bern, bitte.",
+     "es": "Un billete a Berna, por favor.",
+     "momento": "En la taquilla, pides un billete a Berna."
+    },
+    {
+     "de": "Retour, bitte.",
+     "es": "Ida y vuelta, por favor.",
+     "momento": "Te preguntan si quieres solo ida y quieres ida y vuelta."
+    },
+    {
+     "de": "Von welchem Gleis fährt der Zug?",
+     "es": "¿De qué vía sale el tren?",
+     "momento": "No sabes de qué vía sale tu tren."
+    },
+    {
+     "de": "Muss ich umsteigen?",
+     "es": "¿Tengo que hacer transbordo?",
+     "momento": "Quieres saber si el tren es directo."
+    },
+    {
+     "de": "Ich habe ein Halbtax.",
+     "es": "Tengo el abono de medio precio.",
+     "momento": "El revisor te pide el billete y tienes el Halbtax."
+    },
+    {
+     "de": "Hat der Zug Verspätung?",
+     "es": "¿El tren lleva retraso?",
+     "momento": "Tu tren no llega y preguntas si va con retraso."
+    }
+   ]
+  },
+  {
+   "id": "colegio",
+   "titulo": "En el colegio",
+   "descripcion": "Avisar, reuniones, deberes y notas",
+   "ilustracion": "familia",
+   "color": "tur",
+   "nivel": "A2",
+   "palabras": [
+    "Kind",
+    "Klasse",
+    "Lehrperson",
+    "Lehrerin",
+    "Hausaufgabe",
+    "Zeugnis",
+    "Elternabend",
+    "Kindergarten",
+    "Kita",
+    "Familie"
+   ],
+   "frases": [
+    {
+     "de": "Mein Sohn ist heute krank.",
+     "es": "Mi hijo está enfermo hoy.",
+     "momento": "Avisas al colegio de que tu hijo no irá."
+    },
+    {
+     "de": "Wann ist der Elternabend?",
+     "es": "¿Cuándo es la reunión de padres?",
+     "momento": "Quieres saber la fecha de la reunión."
+    },
+    {
+     "de": "Wie geht es meiner Tochter in der Schule?",
+     "es": "¿Cómo le va a mi hija en el colegio?",
+     "momento": "Preguntas a la maestra por tu hija."
+    },
+    {
+     "de": "Hat er heute Hausaufgaben?",
+     "es": "¿Tiene deberes hoy?",
+     "momento": "Quieres saber si tu hijo tiene deberes."
+    },
+    {
+     "de": "Ich verstehe den Brief nicht.",
+     "es": "No entiendo la carta.",
+     "momento": "Te han mandado una carta del colegio y no la entiendes."
+    },
+    {
+     "de": "Können wir einen Termin abmachen?",
+     "es": "¿Podemos quedar para hablar?",
+     "momento": "Quieres una cita con la maestra."
+    }
+   ]
+  }
+ ],
+ "iconos": {
+  "pin": "<path d=\"M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.4\"/>",
+  "nota": "<path d=\"M6.5 3.5h8.5l4 4v12a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5V5a1.5 1.5 0 0 1 1.5-1.5z\"/><path d=\"M14.5 3.5V8H19\"/><path d=\"M8.5 12h7M8.5 15.5h5\"/>",
+  "cima": "<path d=\"M3 19.5l6.5-11 3.8 6.2 2.4-3.4 5.3 8.2z\"/><path d=\"M7.6 11.8l1.9 1.4 1.8-1.4\"/>",
+  "tren": "<rect x=\"6\" y=\"3.5\" width=\"12\" height=\"13\" rx=\"3\"/><path d=\"M6 10h12\"/><path d=\"M9 13.4h.01M15 13.4h.01\"/><path d=\"M8.5 20.5l1.6-4M15.5 20.5l-1.6-4\"/>",
+  "rayo": "<path d=\"M13 2.8L5 13.5h6l-1 7.7 8-10.7h-6z\"/>",
+  "chispa": "<path d=\"M11 3.5l2 5.6 5.6 2-5.6 2-2 5.6-2-5.6-5.6-2 5.6-2z\"/><path d=\"M18.5 15.5v5M16 18h5\"/>",
+  "chat": "<path d=\"M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z\"/>",
+  "reloj": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3.5 2\"/>",
+  "escudo": "<path d=\"M12 3.5 5 6v5.5c0 4.3 2.9 7.6 7 9 4.1-1.4 7-4.7 7-9V6z\"/><path d=\"m9 12 2.2 2.2L15.5 10\"/>",
+  "llama": "<path d=\"M12 3c.8 3.6 5.5 5.6 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.6 1.6-3.8 2-6.3 1.6 1 2.6 2.2 3 3.8 1.2-2.2 1-5 .5-8z\"/>",
+  "cartas": "<rect x=\"4\" y=\"7\" width=\"12\" height=\"14\" rx=\"2\"/><path d=\"M8 3.5h10a2 2 0 0 1 2 2V17\"/>",
+  "check": "<path d=\"m5 12.5 4.5 4.5L19 7.5\"/>",
+  "ruta": "<circle cx=\"5.5\" cy=\"18.5\" r=\"2.2\"/><path d=\"M7.7 18.5h7.8a3.1 3.1 0 0 0 0-6.2h-7a3.1 3.1 0 0 1 0-6.2H14\"/><path d=\"M17.5 3v8\"/><path d=\"M17.5 3.4h4l-1.3 1.8 1.3 1.8h-4\"/>",
+  "imagen": "<rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"3\"/><circle cx=\"9\" cy=\"10\" r=\"1.8\"/><path d=\"M20.5 15.5l-4.6-4.6L7 19.5\"/>",
+  "x": "<path d=\"M6 6l12 12M18 6 6 18\"/>",
+  "candado": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2.5\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/>"
+ }
+}

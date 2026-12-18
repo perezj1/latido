@@ -1,3 +1,4 @@
+import {correctDays,mergeRewards} from './rewards.js';
 import { migrateBackgrounds } from './backgrounds.js';
 import { migrateNotifications } from './notifications.js';
 export const normalize = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -53,6 +54,7 @@ export function mergeProgress(left={},right={}) {
   for(const list of result.listas)list.ids=list.ids.filter(id=>!deleted.words[id]);
   const history=new Map();for(const h of [...(a.hist||[]),...(b.hist||[])]){const key=Array.isArray(h)?h[0]:typeof h==='string'?h:h.id;if(!deleted.words[key]){const old=history.get(key);history.set(key,!old||(h[1]||0)>(old[1]||0)?h:old)}}
   result.hist=[...history.values()].sort((x,y)=>(y[1]||0)-(x[1]||0)).slice(0,300);
+  if(a.g||b.g)result.g=mergeRewards(a.g,b.g,choose('g'));
   result.w={};
   for(const id of union(Object.keys(a.w||{}),Object.keys(b.w||{}))){
     if(deleted.words[id])continue;
@@ -60,6 +62,7 @@ export function mergeProgress(left={},right={}) {
     const ok=answers.filter(e=>e.ok).length,ko=answers.length-ok;
     let streak=Math.max(aw.c||0,bw.c||0);if(answers.length){streak=0;for(let i=answers.length-1;i>=0&&answers[i].ok;i--)streak++}
     result.w[id]={v:Math.max(aw.v||0,bw.v||0),ok:Math.max(aw.ok||0,bw.ok||0,ok),ko:Math.max(aw.ko||0,bw.ko||0,ko),c:Math.min(5,streak)};
+    if(aw.d||bw.d)result.w[id].d=correctDays(aw.d,bw.d);
     if(aw.am||bw.am)result.w[id].am={...aw.am,...bw.am};
   }
   const day=[a.dia?.f,b.dia?.f].filter(Boolean).sort().at(-1)||'';
@@ -89,7 +92,7 @@ export function createPersistence(storage=globalThis.localStorage) {
     state=value;const clean=clone(value);delete clean.cuenta;
     clean._sync=clean._sync||{clocks:{},deleted:{lists:{},words:{}},events:{}};
     const meta=clean._sync;meta.clocks||={};meta.deleted||={lists:{},words:{}};meta.events||={};
-    for(const name of ['perfil','aj','seguir','_onboarding'])if(JSON.stringify(clean[name])!==JSON.stringify(snapshot?.[name]))meta.clocks[name]=Date.now();
+    for(const name of ['perfil','aj','seguir','g','_onboarding'])if(JSON.stringify(clean[name])!==JSON.stringify(snapshot?.[name]))meta.clocks[name]=Date.now();
     meta.sets||={};
     const membership=(prefix,before=[],after=[])=>{for(const id of union(before,after))if(before.includes(id)!==after.includes(id))meta.sets[prefix+id]={on:after.includes(id),at:Date.now()}};
     for(const list of clean.listas||[])membership('list:'+list.id+':',snapshot?.listas?.find(l=>l.id===list.id)?.ids,list.ids);

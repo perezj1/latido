@@ -1,3 +1,4 @@
+import {adaptLevel} from './rewards.js';
 import {applicationServerKey} from './push-key.js';
 import {notificationSettings,notificationTimes,chooseNotification,formatTime} from './notifications.js';
 import {lema} from './lema.js';
@@ -7,7 +8,7 @@ export function dueAlerts(words,state,date,day,sent){
  const settings=notificationSettings(state.perfil.aviso);
  const now=formatTime(date.getHours()*60+date.getMinutes());
  const taken=new Set(Object.values(sent));
- const bank=words.filter(p=>p.niv===learningLevel(state.perfil.nivel)&&!taken.has(p.id));
+ const bank=words.filter(p=>p.niv===learningLevel(adaptLevel(state.perfil.nivel,state.g))&&!taken.has(p.id));
  const alerts=[],recent=words.filter(p=>taken.has(p.id)).map(p=>p.cat);
  notificationTimes(settings).forEach((time,index)=>{
   const slot='word'+index;

@@ -17,7 +17,7 @@ archive=root/'content/expresiones-ocultas.json'
 # Original seed expressions are stored outside the active catalog.
 if archive.exists():
     data['palabras'].extend(json.loads(archive.read_text(encoding='utf8')))
-base=[p for p in data['palabras'] if p.get('origen') not in (origin,'serie19','serie20','temas22')]
+base=[p for p in data['palabras'] if p.get('origen') not in (origin,'serie19','serie20','temas22','situaciones23')]
 seen={unicodedata.normalize('NFC',p['palabra']).casefold().replace('ß','ss') for p in base}
 added=[]
 def cap(s):return s[:1].upper()+s[1:]
@@ -62,6 +62,19 @@ expand(root, data['palabras'])
 activate(root, data['palabras'])
 from topics22 import extend_topics
 extend_topics(root,data['palabras'])
+
+# Keep established IDs for progress, including the single-word form of sich anmelden.
+catalog={p['palabra'].casefold():p['id'] for p in data['palabras']}
+source=json.loads((root/'content/23/palabras.json').read_text('utf8'))['palabras']
+for p in source[-25:]:
+    key=p['palabra'].casefold()
+    if key in catalog: continue
+    if key=='retour': p['tipo']='d'
+    data['palabras'].append(dict(p,origen='situaciones23'))
+    catalog[key]=p['id']
+situations=json.loads((root/'src/data/progreso.json').read_text('utf8'))['situaciones']
+aliases={i:catalog[i.removeprefix('sich ').casefold()] for x in situations for i in x['palabras']}
+(root/'src/data/situation-ids.json').write_text(json.dumps(aliases,ensure_ascii=False,indent=1)+chr(10),'utf8')
 data['_leeme']=data['_leeme'].replace('e expresión','i interjección')
 data['clasificacion']='Niveles editoriales orientativos para practicar vocabulario; no son listas oficiales ni certificación del MCER.'
 path.write_text(json.dumps(data,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')

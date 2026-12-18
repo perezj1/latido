@@ -1,3 +1,8 @@
+import IDS from './data/situation-ids.json';
+import {isoWeek,weeklyTopic,situationWords,optionCount} from './rewards.js';
+import './rewards.css';
+import G from './data/progreso.json';
+import {wordState,correctDays,examGoal,adaptLevel,unlocked,earnMedals} from './rewards.js';
 import {alternateTopics,feedBatch} from './rotation.js';
 import {alertsEnabled,deliverLocal,toggleAlerts,remotePush,disableAlerts} from './daily-alerts.js';
 import { guide } from './guide.js';
@@ -170,12 +175,7 @@ const ilCat=(cat)=>il(IL[cat]?cat:'basicos');
 medirIL();
 
 // Sello de capítulo completado: borde perforado, anillo con la banda multicolor
-function sello(cat){
- const cols=['#FFC531','#FF5A5F','#3D7BFF','#2CC4F4','#1ED8BE','#12A8A0'];
- const L=2*Math.PI*78, seg=L/6;
- const aros=cols.map((c,i)=>`<circle cx="100" cy="100" r="78" fill="none" stroke="${c}" stroke-width="10" stroke-dasharray="${seg.toFixed(2)} ${(L-seg).toFixed(2)}" stroke-dashoffset="${(-i*seg).toFixed(2)}" transform="rotate(-90 100 100)"/>`).join('');
- return `<svg class="sello" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="94" fill="#F4EFE6" stroke="${TINTA}" stroke-width="3"/><circle cx="100" cy="100" r="94" fill="none" stroke="var(--card)" stroke-width="9" stroke-dasharray="0 11.8" stroke-linecap="round"/>${aros}<circle cx="100" cy="100" r="68" fill="#FFFFFF" stroke="${TINTA}" stroke-width="3"/><g transform="translate(46 50) scale(.9)">${(IL[cat]||IL.trofeo)()}</g></svg>`;
-}
+
 
 const ESCENAS={
  suave(u,K=['#E6EDFF','#EEF3FF','#E3E9F6','#D7DFF0'],op=.2){let s=`<defs><linearGradient id="s${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${K[0]}"/><stop offset="1" stop-color="${K[1]}"/></linearGradient><filter id="b${u}" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="38"/></filter></defs><rect width="400" height="860" fill="url(#s${u})"/>`;
@@ -213,7 +213,7 @@ const app=$('#app'),vista=$('#vista'),capa=$('#capa'),hoja=$('#hoja'),avisoEl=$(
 
 // ===== estado (solo en este navegador) =====
 const CLAVE='diccio-latido-v1';
-const BASE=()=>({v3:1,onb:0,pista:0,plus:false,test:0,cuenta:null,
+const BASE=()=>({g:gBase(),v3:1,onb:0,pista:0,plus:false,test:0,cuenta:null,
  perfil:{nombre:'',metas:[],zona:'',nivel:'A1',dia:5,temas:['basicos','papeles'],suizo:'si',fondo:'suave',aviso:notificationSettings()},
  aj:{tema:'dia',estilo:'moderno',trad:true,color:true,auto:false,vel:.9},
  seguir:['basicos','papeles','suizo','helvetismos'],
@@ -223,7 +223,7 @@ let S=BASE();
 function cargar(d){ d=persistence.load(d);
  let x=d&&typeof d==='object'&&!Array.isArray(d)?d:null;
  if(!x){try{x=JSON.parse(localStorage.getItem(CLAVE)||'null')}catch(e){}}
- if(x){const b=BASE();S=Object.assign(b,x);S.perfil=Object.assign(BASE().perfil,x.perfil||{});S.aj=Object.assign(BASE().aj,x.aj||{});if(!x.v3){S.v3=1;S.aj.tema='dia';S.aj.estilo='moderno'}}
+ if(x){const b=BASE();S=Object.assign(b,x);S.g={...gBase(),...x.g};S.perfil=Object.assign(BASE().perfil,x.perfil||{});S.aj=Object.assign(BASE().aj,x.aj||{});if(!x.v3){S.v3=1;S.aj.tema='dia';S.aj.estilo='moderno'}}
 }
 function guardar(){ persistence.save(S); }
 
@@ -245,12 +245,12 @@ const propiasActivas=()=>S.propias.filter(p=>!/\s/.test(p.w));
 const palabrasDe=c=>c==='propias'?propiasActivas():PAL.filter(CATS[c]?.v||(p=>p.cat===c||p.grammar===c));
 const libre=c=>contentAvailable(CATS[c],S.plus);
 const ws=id=>S.w[id]||(S.w[id]={v:0,ok:0,ko:0,c:0});
-function pool(){const s=new Set();Object.keys(CATS).forEach(c=>{if(libre(c))palabrasDe(c).forEach(p=>s.add(p))});propiasActivas().forEach(p=>s.add(p));let a=[...s];if(S.perfil.suizo==='no')a=a.filter(p=>p.cat!=='suizo');return levelPool(a,S.perfil.nivel)}
+function pool(){const s=new Set();Object.keys(CATS).forEach(c=>{if(libre(c))palabrasDe(c).forEach(p=>s.add(p))});propiasActivas().forEach(p=>s.add(p));let a=[...s];if(S.perfil.suizo==='no')a=a.filter(p=>p.cat!=='suizo');return levelPool(a,nivJug())}
 function practiceWords(topic){
  const words=palabrasDe(topic).filter(p=>S.perfil.suizo!=='no'||p.cat!=='suizo');
- return LEVELS.includes(topic)?words:levelPool(words,S.perfil.nivel);
+ return LEVELS.includes(topic)?words:levelPool(words,nivJug());
 }
-function poolFeed(){const s=new Set();(S.seguir||[]).forEach(c=>{if(CATS[c]&&libre(c))palabrasDe(c).forEach(p=>s.add(p))});propiasActivas().forEach(p=>s.add(p));let a=[...s];if(S.perfil.suizo==='no')a=a.filter(p=>p.cat!=='suizo');a=levelPool(a,S.perfil.nivel);if(a.length<12)pool().forEach(p=>{if(!a.includes(p))a.push(p)});return a}
+function poolFeed(bySituation=true){if(bySituation&&SITU[S.g.sit])return sitPalabras(S.g.sit);const s=new Set();(S.seguir||[]).forEach(c=>{if(CATS[c]&&libre(c))palabrasDe(c).forEach(p=>s.add(p))});propiasActivas().forEach(p=>s.add(p));let a=[...s];if(S.perfil.suizo==='no')a=a.filter(p=>p.cat!=='suizo');a=levelPool(a,nivJug());if(a.length<12)pool().forEach(p=>{if(!a.includes(p))a.push(p)});return a}
 const vistas=()=>Object.keys(S.w).filter(k=>S.w[k].v).length;
 const aprendidas=()=>Object.keys(S.w).filter(k=>S.w[k].c>=3).length;
 const fallos=()=>Object.keys(S.w).filter(k=>S.w[k].ko>S.w[k].ok&&POR[k]).map(k=>POR[k]);
@@ -270,9 +270,9 @@ function elegirNivel(){abrirHoja(`<div class="level-list"><h3>Nivel y dificultad
 let tAviso;
 function aviso(t){avisoEl.textContent=t;avisoEl.classList.add('on');clearTimeout(tAviso);tAviso=setTimeout(()=>avisoEl.classList.remove('on'),2300)}
 function abrirHoja(html,centro){hoja.innerHTML=`<div class="velo" data-a="cerrarHoja"></div><div class="panel">${centro?'':'<div class="asa"></div>'}${html}</div>`;hoja.className='on'+(centro?' centro':'');hoja.dataset.tipo=''}
-function cerrarHoja(){const t=hoja.dataset.tipo;hoja.className='';hoja.innerHTML='';hoja.dataset.tipo='';if(t==='temas'&&temasCambio)refrescar()}
+function cerrarHoja(){queueMicrotask(fiestas);const t=hoja.dataset.tipo;hoja.className='';hoja.innerHTML='';hoja.dataset.tipo='';if(t==='temas'&&temasCambio)refrescar()}
 function abrir(html,cls=''){const d=document.createElement('section');d.className='pant '+cls;d.innerHTML=html;capa.appendChild(d);return d}
-function cerrar(){const u=capa.lastElementChild;if(!u)return;if(u._alCerrar)u._alCerrar();u.remove();refrescar()}
+function cerrar(){const u=capa.lastElementChild;if(!u)return;if(u._alCerrar)u._alCerrar();u.remove();refSitu();refrescar();queueMicrotask(fiestas)}
 const tb=(t,der)=>`<header class="tb"><button class="rb" data-a="cerrar" aria-label="Volver">${ic('atras')}</button><h2>${t}</h2>${der||'<span class="hueco"></span>'}</header>`;
 let alConfirmar=null;
 function confirmar(t,d,b,fn){alConfirmar=fn;abrirHoja(`<h3>${t}</h3><p class="mut" style="margin-top:8px">${d}</p><div class="dos"><button class="btn sec" data-a="cerrarHoja">Cancelar</button><button class="btn" style="background:var(--ko)" data-a="si">${b}</button></div>`,true)}
@@ -293,13 +293,13 @@ function pintar(){
  if(MONTAR[tab])MONTAR[tab]();
 }
 function refrescar(){if(tab==='descubre'){if(temasCambio){temasCambio=false;pintar()}else actMeta();return}const sc=vista.querySelector('.scr');const y=sc?sc.scrollTop:0;pintar();const s2=vista.querySelector('.scr');if(s2)s2.scrollTop=y}
-function aplicarTema(){app.classList.toggle('noche',S.aj.tema==='noche');app.classList.toggle('clasico',S.aj.estilo==='clasico');app.classList.toggle('mano',S.aj.estilo==='mano');syncStatusBar(app)}
+function aplicarTema(){app.classList.toggle('quieto',!!S.aj.quieto);app.classList.toggle('noche',S.aj.tema==='noche');app.classList.toggle('clasico',S.aj.estilo==='clasico');app.classList.toggle('mano',S.aj.estilo==='mano');syncStatusBar(app)}
 
 // ===== Palabras: el feed =====
 let cola=[],iVista=-1,tVista=null,diaP=null;
 function palabraDelDia(base){const h=[...hoy()].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);const topics=[...new Set(base.map(p=>p.cat))].sort();const o=base.filter(p=>p.cat===topics[h%topics.length]).sort((a,b)=>a.id<b.id?-1:1);return o[Math.floor(h/topics.length)%o.length]}
 function gamePool(mode){
- const selected=poolFeed();
+ const selected=poolFeed(false);
  const playable=mode==='escucha'&&!vozDE?'significa':mode;
  return selected.some(p=>eligible(playable,p,!!vozDE))?selected:pool();
 }
@@ -334,7 +334,7 @@ function vPalabras(){
  <div id="fondo">${escena(f.id)}</div>
  <div class="feed" id="feed" tabindex="-1">${cola.map(tarjeta).join('')}</div>
  <div class="feedtop">
-  <button class="temachip" data-a="temasFeed" aria-label="Elegir los temas de tus palabras">${ic('rejilla')}<span>Temas</span>${ic('abajo')}</button>
+  ${selPalabras()}
   ${anillo(1)}
  </div>
  ${S.pista?'':`<button class="pista" data-a="sigPal">${ic('arriba')}Desliza hacia arriba</button>`}</div>`;
@@ -352,7 +352,7 @@ function montarPalabras(){
 function enPalabra(i){ if(document.hidden)return;
  if(i===iVista)return;iVista=i;clearTimeout(tVista);const p=cola[i];if(!p)return;
  tVista=setTimeout(()=>verPalabra(p),700);
- if(S.aj.auto&&i>0)decir(spoken(p));
+
  if(i>=cola.length-4){const fe=$('#feed'),ini=cola.length;rellenar();fe.insertAdjacentHTML('beforeend',cola.slice(ini).map((q,k)=>tarjeta(q,ini+k)).join(''))}
 }
 function hoyReset(){if(S.dia.f!==hoy())S.dia={f:hoy(),vistas:[]}}
@@ -379,14 +379,14 @@ function hStats(){
  abrirHoja(`<h3>Tu progreso</h3><p class="mut">Hoy llevas ${Math.min(S.dia.vistas.length,S.perfil.dia)} de ${S.perfil.dia} palabras</p>
  <div class="stats"><div><b>${ic('llama')}${racha()}</b><span>días de racha</span></div><div><b>${vistas()}</b><span>vistas</span></div><div><b>${aprendidas()}</b><span>aprendidas</span></div></div>
  ${semana()}
- <div class="stats" style="margin-top:0"><div><b>${pc}%</b><span>aciertos</span></div><div><b>${S.perfil.nivel}</b><span>tu nivel</span></div><div><b>${visibles(S.listas[0].ids).length}</b><span>guardadas</span></div></div>
+ <div class="stats" style="margin-top:0"><div><b>${pc}%</b><span>aciertos</span></div><div><b>${nivJug()}</b><span>tu nivel</span></div><div><b>${visibles(S.listas[0].ids).length}</b><span>guardadas</span></div></div>
  <div class="dos"><button class="btn sec" data-a="ajDia">Cambiar objetivo</button><button class="btn" data-a="cerrarHoja">Seguir</button></div>`);
 }
 function hDia(){abrirHoja(`<h3>Tu objetivo diario</h3><p class="mut" style="margin-bottom:16px">¿Cuántas palabras nuevas quieres ver cada día?</p>${[[3,'Tranquilo'],[5,'Normal'],[10,'En serio'],[15,'A tope']].map(([n,t])=>`<button class="opt" data-a="ajDiaN" data-v="${n}" aria-pressed="${S.perfil.dia===n}"><div>${n} palabras<small>${t}</small></div><span class="ck">${ic('check')}</span></button>`).join('')}`)}
 function hInfo(id){
  const p=POR[id];if(!p)return;const C=CATS[p.cat],ex=extra(p),saved=S.listas[0].ids.includes(id);
  abrirHoja(`<div style="display:flex;align-items:center;gap:12px"><div style="flex:1"><h3 lang="de"${p.w.length>=20?' class="long-word"':''}>${lemaHTML(p)}</h3><p class="mut">${p.ipa?'['+esc(p.ipa)+'] · ':''}${tipoTxt(p)}${p.niv?' · '+p.niv:''}${C?' · '+C.t:''}</p></div><button class="rb" data-a="decir" data-v="${esc(id)}" aria-label="Escuchar ${esc(spoken(p))}">${ic('alt')}</button></div>
- <h4>Significado</h4><p style="font-size:19px">${esc(p.es)}</p>
+ ${estadoChip(id)}<h4>Significado</h4><p style="font-size:19px">${esc(p.es)}</p>
  ${ex?`<h4>${esSust(p)?'Plural':'Pasado'}</h4><p lang="de">${esc(ex.replace(/^(Plural|Pasado): /,''))}</p>`:''}
  ${p.ej?`<h4>Ejemplo</h4><p lang="de" style="font-size:17px">${ejHTML(p)}</p><p class="mut">${esc(p.ejEs)}</p>`:''}
  ${p.nota?`<div class="nota">${esc(p.nota)}</div>`:''}
@@ -447,7 +447,7 @@ const filaPal=p=>`<div class="lpal"><button style="flex:1;text-align:left" data-
 function botonSeguir(c){const s=S.seguir.includes(c);return `<button class="btn peq sec" data-a="seguirCat" data-v="${c}" aria-pressed="${s}">${s?ic('check')+' Siguiendo':ic('mas')+' Seguir'}</button>`}
 function abrirCat(c){
  const C=CATS[c],ps=practiceWords(c),lk=!libre(c);
- abrir(`${tb(C.v&&/^[ABC][12]$/.test(c)?'Nivel '+C.t:C.t)}<div class="cuerpo"><div class="heroc">${ilCat(c)}<div><h1>${/^[ABC][12]$/.test(c)?C.d:C.t}</h1><p>${C.d} · ${LEVELS.includes(c)?c:learningLevel(S.perfil.nivel)} · ${ps.length} palabras</p></div></div>
+ abrir(`${tb(C.v&&/^[ABC][12]$/.test(c)?'Nivel '+C.t:C.t)}<div class="cuerpo"><div class="heroc">${ilCat(c)}<div><h1>${/^[ABC][12]$/.test(c)?C.d:C.t}</h1><p>${C.d} · ${LEVELS.includes(c)?c:learningLevel(nivJug())} · ${ps.length} palabras</p></div></div>
  <div class="acciones">${lk?'':`<button class="btn peq" data-a="jugarCat" data-v="${c}">${ic('play')} Jugar</button><button class="btn peq sec" data-a="tarjCat" data-v="${c}">${ic('cartas')} Tarjetas</button>`}${C.v&&c!=='helvetismos'?'':botonSeguir(c)}</div>
  ${(lk?ps.slice(0,3):ps).map(filaPal).join('')}
  ${lk?`<div class="card candado">${il('plus','')}<h3 style="margin:0;font:700 22px var(--ff)">Este tema es de Plus</h3><p class="mut" style="margin:6px 0 16px">Desbloquea ${ps.length-3} palabras más y todos los temas.</p><button class="btn" data-a="plus">Ver Plus</button></div>`:''}</div>`);
@@ -494,14 +494,14 @@ const GLIFO={descubre:()=>ic('cartas'),significa:()=>'<b class="gl">?</b>',dice:
 const capAbierto=ci=>ci===0||(S.camino[ci-1]||0)>=CAPITULOS[ci-1].j.length;
 function actual(){for(let ci=0;ci<CAPITULOS.length;ci++){const h=S.camino[ci]||0;if(h<CAPITULOS[ci].j.length)return capAbierto(ci)?[ci,h]:null}return null}
 function inicialJugador(){return playerInitial(S.perfil.nombre,S.cuenta?.correo)}
-const ficha=lado=>`<span class="ficha ${lado}" aria-hidden="true"><b>${esc(inicialJugador())}</b><i></i></span>`;
+const ficha=lado=>`<span class="ficha ${lado}" aria-hidden="true"><b>${esc(inicialJugador())}</b><i style="background:${gradCursor()}"></i></span>`;
 const PASO=124;
 function vCamino(cab){
  let h='<div class="camino" id="cam">'+cab;
  CAPITULOS.forEach((C,ci)=>{
   const hechos=S.camino[ci]||0,ab=capAbierto(ci),N=C.j.length,H=N*PASO+20;
   const xs=C.j.map((_,i)=>Math.round(Math.sin((ci*N+i)*.95)*78)),pts=xs.map((x,i)=>`${170+x},${i*PASO+41}`);
-  h+=`<div class="cap-h"><small>Etapa ${ci+1}</small><h2>${C.t}</h2>${!ab?`<span class="chip">${ic('candado')} Termina la etapa ${ci}</span>`:hechos>=N?`<span class="chip">${ic('check')} Completada</span>`:`<span class="cap-p" style="--cc:var(--${CATS[C.cat].c})"><i><b style="width:${Math.round(hechos/N*100)}%"></b></i>${hechos} de ${N}</span>`}</div>`;
+  h+=`<div class="cap-h"><small>Etapa ${ci+1} ·${ic("pin")}${LUGARES[ci].n}</small><h2>${C.t}</h2>${!ab?`<span class="chip">${ic('candado')} Termina la etapa ${ci}</span>`:hechos>=N?`<span class="chip">${ic('check')} Postal conseguida</span>`:`<span class="cap-p" style="--cc:var(--${CATS[C.cat].c})"><i><b style="width:${Math.round(hechos/N*100)}%"></b></i>${hechos} de ${N}</span>`}</div>`;
   h+=`<div class="ruta" style="height:${H}px;--cc:var(--${CATS[C.cat].c})"><div class="mapa">${topo(ci,H)}</div><svg class="linea" viewBox="0 0 340 ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts.join(' ')}" fill="none" stroke="var(--ruta)" stroke-width="7" stroke-dasharray="1 15" stroke-linecap="round"/>${ab&&hechos>0?`<polyline points="${pts.slice(0,Math.min(hechos,N-1)+1).join(' ')}" fill="none" stroke="var(--cc)" stroke-width="7" stroke-dasharray="1 15" stroke-linecap="round"/>`:''}</svg>`;
   // Reserve room for the third label and the fourth player's marker on tight bends.
   const left=xs[2]+xs[3]>0,side=left?1:-1;
@@ -512,30 +512,27 @@ function vCamino(cab){
    const beforePlayer=ab&&hechos===i+1&&!tr;
    const tight=beforePlayer&&Math.abs(xs[i]-xs[i+1])<(i===0?62:46);
    const caption=tight?(i===N-2?(xs[i+1]>xs[i]?'shift-left':'shift-right'):'close'):'';
-   h+=`<div class="nodo ${est} ${tr?'trofeo':''}" style="left:${170+xs[i]}px;top:${i*PASO+(tr?2:8)}px;--ficha-left:${playerSide(xs,i)==='der'?(tr?74:58):-22}px">${est==='ahora'?ficha(playerSide(xs,i)):''}<button class="disco" data-a="nodo" data-v="${ci}|${i}" aria-label="${esc(MODOS[m].t)}${est==='cerrado'?', bloqueado':est==='hecho'?', hecho':est==='ahora'?', te toca':''}">${GLIFO[m]()}${est==='hecho'?`<span class="hecho-m">${ic('check')}</span>`:''}</button><span class="nom ${caption}" aria-hidden="true">${esc(MODOS[m].t)}</span></div>`});
+   h+=`<div class="nodo ${est} ${tr?'trofeo':''}" style="left:${170+xs[i]}px;top:${i*PASO+(tr?2:8)}px;--ficha-left:${playerSide(xs,i)==='der'?(tr?74:58):-22}px">${est==='ahora'?ficha(playerSide(xs,i)):''}<button class="disco" data-a="nodo" data-v="${ci}|${i}" aria-label="${esc(tr?"Postal de "+LUGARES[ci].n:MODOS[m].t)}${est==='cerrado'?', bloqueado':est==='hecho'?', hecho':est==='ahora'?', te toca':''}">${GLIFO[m]()}${est==='hecho'?`<span class="hecho-m">${ic('check')}</span>`:''}</button><span class="nom ${caption}" aria-hidden="true">${esc(tr?"Postal de "+LUGARES[ci].n:MODOS[m].t)}</span></div>`});
   h+='</div>';
  });
  h+='</div>';
  const a=actual();
- if(a){const[ci,i]=a,m=CAPITULOS[ci].j[i];h+=`<div class="siguiente"><div><small>Etapa ${ci+1} · Juego ${i+1}</small><b>${MODOS[m].t}</b><span>${MODOS[m].d}</span></div><button class="btn peq" data-a="nodo" data-v="${ci}|${i}">Jugar</button></div>`}
+ if(a){const[ci,i]=a,m=CAPITULOS[ci].j[i];h+=`<div class="siguiente"><div><small>Etapa ${ci+1} · Juego ${i+1}</small><b>${i===CAPITULOS[ci].j.length-1?"Postal de "+LUGARES[ci].n:MODOS[m].t}</b><span>${MODOS[m].d}</span></div><button class="btn peq" data-a="nodo" data-v="${ci}|${i}">Jugar</button></div>`}
  else h+=`<div class="siguiente"><div><small>Ruta completada</small><b>¡Enhorabuena!</b><span>Repite cualquier juego cuando quieras.</span></div></div>`;
  return h;
 }
 function jugarNodo(ci,i){
- const C=CAPITULOS[ci],m=C.j[i],ps=mezclar(chapterWords(PAL,C.cat,S.perfil.nivel,ci));
+ const C=CAPITULOS[ci],m=C.j[i],ps=mezclar(chapterWords(PAL,C.cat,nivJug(),ci));
  if(m==='descubre')return abrirTarjetas(ps,{titulo:C.t,cap:[ci,i],orden:1});
  nuevaPartida({modo:m==='repaso'?'mezcla':m,pool:ps,n:m==='repaso'?10:8,vidas:3,cap:[ci,i]});
 }
-function capCompleto(ci){
- const C=CAPITULOS[ci],sig=CAPITULOS[ci+1];
- abrirHoja(`${sello(C.cat)}<p class="mut" style="font-weight:600;font-size:14px">Etapa ${ci+1} completada</p><h3 style="margin-top:4px">${C.t}</h3><p class="mut" style="margin-top:8px">${chapterWords(PAL,C.cat,S.perfil.nivel,ci).length} palabras nuevas en tu mochila.${sig?' Lo siguiente: '+sig.t+'.':''}</p><button class="btn" data-a="cerrarHoja" style="margin-top:20px">Continuar</button>`,true);
-}
+
 
 // ===== Navegación versión B =====
 const JUEGOS6=['significa','dice','articulo','hueco','escucha','plural'],RETO_C={reloj:'60 segundos',racha:'Hasta el primer fallo',cero:'15 sin fallar'};
 function vJuegosB(){
  const P=S.perfil,rep=paraRepasar().length,fal=fallos().length;
- return `<div class="scr juegosV"><header class="cab"><h1>Juega</h1><span class="chip">${ic('llama')} ${racha()}</span></header>
+ return `<div class="scr juegosV"><header class="cab"><h1>Juega</h1><span class="chip">${ic('llama')} ${racha()}</span></header>${htmlWeekly()}
  <button class="card rapida" data-a="modo" data-v="mezcla"><div><small>Partida rápida</small><b>Aleatorio</b><span>10 preguntas con modo aleatorio</span></div><span class="play">${ic('play')}</span></button>
  <div class="juegosB">${JUEGOS6.map(m=>`<button class="jb" data-a="modo" data-v="${m}" style="--c:var(--${m==='plural'?'sky':MODOS[m].c})">${il(MODOS[m].il)}<b>${MODOS[m].t}</b><small>${MODOS[m].d}</small></button>`).join('')}</div>
  <h2 class="etq">Retos</h2>
@@ -543,7 +540,7 @@ function vJuegosB(){
  <h2 class="etq">Practica</h2>
  <div class="g2"><button class="card tile" data-a="tarjetas">${il('tarjetas')}<b>Tarjetas</b><small>${rep?rep+' por repasar':'Repasa a tu ritmo'}</small></button>
  <button class="card tile" data-a="fallos">${il('significa')}<b>Tus fallos</b><small>${fal?fal+(fal===1?' se te resiste':' se te resisten'):'Sin fallos todavía'}</small></button></div>
- <div class="grupo" style="margin-top:14px"><button class="aj" data-a="explorar">${il('basicos','mi')}<div><b>Juega con un tema</b><small>Vivienda, trabajo, salud…</small></div>${ic('sig')}</button>
+ <div class="grupo" style="margin-top:14px">${filaSitus()}<button class="aj" data-a="explorar">${il('basicos','mi')}<div><b>Juega con un tema</b><small>Vivienda, trabajo, salud…</small></div>${ic('sig')}</button>
  <button class="aj" data-a="test">${il('test','mi')}<div><b>${S.test?'Repetir el test de nivel':'Test de nivel'}</b><small>${S.test?'Tu nivel: '+P.nivel:'24 preguntas de A1 a C2'}</small></div>${ic('sig')}</button></div></div>`;
 }
 function vRutaB(){return vCamino(`<header class="cab"><h1>Tu ruta</h1><span class="chip">${ic('llama')} ${racha()}</span></header>`)}
@@ -551,10 +548,11 @@ function vRutaB(){return vCamino(`<header class="cab"><h1>Tu ruta</h1><span clas
 // ===== Bolsillo: todo lo tuyo =====
 function vBolsillo(){
  const L=S.listas.find(x=>x.id==='repaso')||{ids:[]};
- const B=[['guardadas','Guardadas',visibles(L.ids).length,'mochila'],['listas','Listas',S.listas.length-1,'lista'],['mias','Creadas',propiasActivas().length,'lapiz'],['vistas','Vistas',vistasActivas().length,'ojo']];
+ const B=[['guardadas','Guardadas',visibles(L.ids).length,'mochila'],['chuletas','Chuletas',chuletas().length,'nota'],['listas','Listas',S.listas.length-1,'lista'],['mias','Creadas',propiasActivas().length,'lapiz'],['vistas','Vistas',vistasActivas().length,'ojo']];
  let c='';
  if(subB==='guardadas')c=listaHTML(L.ids,'tarjetas','Toca «Guardar» en una palabra y la tendrás aquí para repasarla.');
 
+ else if(subB==='chuletas')c=htmlChuletas();
  else if(subB==='listas')c=`<p class="mut" style="margin:6px 2px 14px">Agrupa palabras a tu manera: «Trabajo», «Médico», «Examen»…</p><div id="lls">${htmlListas()}</div>`;
  else if(subB==='mias')c=listaHTML(propiasActivas().map(p=>p.id),'propias','Añade las palabras que oigas en el trabajo, en la calle o en clase.',`<button class="btn peq" data-a="nuevaPal">${ic('mas')} Añadir palabra</button>`);
  else c=htmlVistas();
@@ -605,7 +603,7 @@ function pararQuiz(){pronunciation.cancel();if(Q&&Q.tim)clearInterval(Q.tim);cle
 const fmtSeg=s=>Math.floor(s/60)+':'+f2(Math.max(0,s)%60);
 function tic(){if(!Q)return;Q.seg--;const s=$('#seg');if(s)s.lastChild.textContent=' '+fmtSeg(Q.seg);const b=$('#quiz .pbar b');if(b)b.style.width=(Q.seg/60*100)+'%';if(Q.seg<=0){clearInterval(Q.tim);fin()}}
 function terminada(){if(Q.test)return Q.i>=Q.n;if(Q.vidas<=0)return true;if(Q.reto==='reloj')return Q.seg<=0;if(Q.reto==='racha')return!!Q.fallo;return Q.i>=Q.n}
-function siguiente(){if(!Q)return;if(terminada())return fin();Q.p=preguntar();Q.resp=0;pintaQuiz();if(Q.p.modo==='escucha')setTimeout(()=>Q&&decir(spoken(Q.p.w)),300)}
+function siguiente(){if(!Q)return;if(terminada())return fin();Q.p=preguntar();Q.resp=0;pintaQuiz();if(Q.p.modo==='escucha'){const current=Q.p;setTimeout(()=>{if(Q?.p===current&&!Q.resp&&$('#quiz'))decir(spoken(current.w))},300)}}
 function vidasHTML(){return Array.from({length:Q.max},(_,k)=>ic('corazon',k<Q.vidas?'v':'x')).join('')}
 function pintaQuiz(){
  const q=Q.p,el=$('#quiz');if(!el)return;const M=MODOS[q.modo];
@@ -621,7 +619,7 @@ function pintaQuiz(){
  else pr=`<p class="q" ${q.de?'lang="de"':''}>${q.de?studyWord(q.art?{...q.w,tipo:null}:q.w):esc(q.main)}</p>${q.sub?`<span class="sub">${esc(q.sub)}</span>`:''}`;
  const dos=!q.art&&q.ops.length===4&&q.ops.every(o=>String(o).length<=18);
  el.innerHTML=`<div class="qtop"><button class="rb" data-a="cerrar" aria-label="Salir del juego">${ic('x')}</button><div class="pbar"><b style="width:${prog}%"></b></div>${tot?`<span class="cnt">${Math.min(Q.i+1,tot)}/${tot}</span>`:''}${der}</div>
- <span class="modo">${Q.test?'Test de nivel':M.t}</span>
+ <span class="modo">${Q.titulo||(Q.test?'Test de nivel':M.t)}</span>
  <div class="prompt">${pr}</div>
  <div class="ops ${q.art?'tres':dos?'dos':''}">${q.ops.map((o,k)=>`<button class="op ${q.art?o:''}" data-a="resp" data-v="${k}" ${q.opsDe||q.art?'lang="de"':''}>${q.lemmas?.has(o)?studyWord(q.lemmas.get(o)):q.modo==='plural'&&o.startsWith('die ')?studyWord({tipo:'die',w:o.slice(4)}):esc(o)}</button>`).join('')}</div>`;
 }
@@ -630,7 +628,7 @@ function responder(k){
  document.querySelectorAll('#quiz .op').forEach((b,j)=>{if(q.ops[j]===q.ok){b.classList.add('ok');b.insertAdjacentHTML('afterbegin',ic('check'))}else if(j===k){b.classList.add('ko');b.insertAdjacentHTML('afterbegin',ic('x'))}else b.classList.add('off')});
  const h=$('#quiz .hueco');if(h){h.textContent=q.ok;h.style.borderBottomColor='var(--ok)'}
  const w=ws(q.w.id);S.stats.r++;Q.res.push(bien);
- if(bien){Q.ok++;S.stats.ok++;w.ok++;recordCorrect(w,q);w.c=Math.min(5,w.c+1)}
+ if(bien){Q.ok++;S.stats.ok++;w.ok++;w.d=correctDays(w.d,[hoy()]);recordCorrect(w,q);w.c=Math.min(5,w.c+1)}
  else{w.ko++;w.c=0;Q.fallos.push(q.w.id);if(Q.reto==='racha')Q.fallo=1;else if(Q.reto!=='reloj'&&!Q.test)Q.vidas--}
  persistence.answer(q.w.id,bien); guardar();Q.i++;
  const v=$('#quiz .vidas');if(v)v.innerHTML=vidasHTML();
@@ -647,19 +645,21 @@ function feedback(bien){
 }
 function fin(){
  if(!Q||Q.fin)return;Q.fin=1;clearInterval(Q.tim);const el=$('#quiz');if(!el)return;
- if(Q.test)return finTest();
+ if(Q.test){juegoFin(false);return finTest()}
  const tot=Q.res.length,pc=tot?Math.round(Q.ok/tot*100):0,sin=Q.vidas<=0;
  let tit=pc===100&&tot?'¡Perfecto!':pc>=70?'¡Muy bien!':'¡Buen trabajo!',sub=Q.cap?'Juego completado':'Has terminado la ronda',ilu='trofeo';
  if(Q.reto){const prev=S.records[Q.reto]||0;if(Q.ok>prev){S.records[Q.reto]=Q.ok;sub='¡Nuevo récord!'}else sub=RETOS[Q.reto].t+': '+Q.ok+(Q.ok===1?' acierto':' aciertos');ilu=RETOS[Q.reto].il}
  if(sin&&!Q.reto){tit='Te has quedado sin vidas';sub='No pasa nada: cada fallo es una palabra que ya conoces un poco más.';ilu='cero'}else if(Q.reto&&(sin||Q.fallo))tit='Fin del reto';
- let capFin='';
- if(Q.cap&&!sin){const[ci,i]=Q.cap;if((S.camino[ci]||0)<=i){S.camino[ci]=i+1;if(i+1>=CAPITULOS[ci].j.length)capFin=ci}}
- guardar();
+
+ if(Q.cap&&!sin){const[ci,i]=Q.cap;if((S.camino[ci]||0)<=i){S.camino[ci]=i+1;if(i+1>=CAPITULOS[ci].j.length)postal(ci)}}
+ const special=juegoFin(sin);
+ if(special)({tit,sub,ilu}=special);
+ const replay=!special&&(sin||!Q.cap);
  const fall=[...new Set(Q.fallos)].map(id=>POR[id]).filter(Boolean);
  el.innerHTML=`<div class="fin">${il(ilu)}<h1>${tit}</h1><p class="mut">${sub}</p>
  <div class="cifras"><div><b>${Q.ok}</b><span>aciertos</span></div><div><b>${pc}%</b><span>precisión</span></div><div><b>${Q.reto?(S.records[Q.reto]||0):racha()}</b><span>${Q.reto?'récord':'días de racha'}</span></div></div>
  ${fall.length?`<div class="fallos"><h2 class="etq" style="margin-top:0">Para repasar</h2>${fall.map(filaPal).join('')}</div>`:''}
- <div style="margin-top:auto;display:grid;gap:12px">${sin||!Q.cap?`<button class="btn" data-a="otra">${sin?'Reintentar':'Otra ronda'}</button>`:''}<button class="btn ${sin||!Q.cap?'sec':''}" data-a="finQ" data-v="${capFin}">${Q.cap&&!sin?'Continuar':'Terminar'}</button></div></div>`;
+ <div style="margin-top:auto;display:grid;gap:12px">${replay?`<button class="btn" data-a="otra">${sin?'Reintentar':'Otra ronda'}</button>`:''}<button class="btn ${replay?'sec':''}" data-a="finQ">${Q.cap&&!sin?'Continuar':'Terminar'}</button></div></div>`;
 }
 const DESC_NIVEL=LEVEL_DESCRIPTIONS;
 function abrirTest(){
@@ -692,10 +692,11 @@ function pintaTarj(){
  <div class="dos" style="margin-top:0"><button class="btn sec" data-a="tarjNo">Otra vez</button><button class="btn" data-a="tarjSi">Me la sé</button></div>`;
 }
 function finTarj(){
- let capFin='';if(T.o.cap){const[ci,i]=T.o.cap;if((S.camino[ci]||0)<=i){S.camino[ci]=i+1;if(i+1>=CAPITULOS[ci].j.length)capFin=ci}}guardar();
+ if(T.o.mis)pasoMis(T.o.mis,1);
+ if(T.o.cap){const[ci,i]=T.o.cap;if((S.camino[ci]||0)<=i){S.camino[ci]=i+1;if(i+1>=CAPITULOS[ci].j.length)postal(ci)}}revisar();
  $('#tarj').innerHTML=`<div class="fin">${il('tarjetas')}<h1>¡Mazo terminado!</h1><p class="mut">${T.o.cap?'Ya conoces las palabras de esta etapa.':'Has repasado '+T.ps.length+' palabras.'}</p>
  <div class="cifras"><div><b>${T.sabe}</b><span>me las sé</span></div><div><b>${T.otra.length}</b><span>otra vez</span></div><div><b>${aprendidas()}</b><span>aprendidas</span></div></div>
- <div style="margin-top:auto;display:grid;gap:12px">${T.otra.length?`<button class="btn" data-a="tarjOtra">Repasar las ${T.otra.length} que faltan</button>`:''}<button class="btn ${T.otra.length?'sec':''}" data-a="finQ" data-v="${capFin}">${T.o.cap?'Continuar':'Terminar'}</button></div></div>`;
+ <div style="margin-top:auto;display:grid;gap:12px">${T.otra.length?`<button class="btn" data-a="tarjOtra">Repasar las ${T.otra.length} que faltan</button>`:''}<button class="btn ${T.otra.length?'sec':''}" data-a="finQ">${T.o.cap?'Continuar':'Terminar'}</button></div></div>`;
 }
 
 // ===== Perfil y ajustes =====
@@ -710,12 +711,12 @@ function hCompartir(){
  ${typeof navigator.share==='function'?`<button class="comp-b" data-a="compartirMas"><i>${ic('mas3')}</i><span>Más</span></button>`:''}</div>`);
 }
 function vYo(){
- const P=S.perfil,nom=P.nombre||'',tot=S.stats.r,pc=tot?Math.round(S.stats.ok/tot*100):0,r=racha();
+ const P=S.perfil,nom=P.nombre||'',r=racha();
  const fila=(i,t,d,a)=>`<button class="aj" data-a="${a}">${il(i,'mi')}<div><b>${t}</b>${d?`<small>${d}</small>`:''}</div>${ic('sig')}</button>`;
  return `<div class="scr"><header class="cab"><h1>${nom?'Hola, '+esc(nom):'Tu espacio'}</h1><button class="rb" data-a="compartirApp" aria-label="Compartir Diccio">${ic('compartir')}</button><button class="rb" data-a="ajustes" aria-label="Ajustes">${ic('ajustes')}</button></header>
  ${S.cuenta?'':`<div class="card cuentac"><div><b>Guarda tu progreso</b><span>Con una cuenta no pierdes tus palabras ni tu racha, y las tienes en todos tus dispositivos.</span></div><div class="dos"><button class="btn lat" data-a="crearCuenta">Crear cuenta</button><button class="btn sec" data-a="entrarCuenta">Entrar</button></div></div>`}
  <div class="card hoyc"><div class="fila1"><div><small>Tu semana</small><b>${ic('llama')} ${r} ${r===1?'día seguido':'días seguidos'}</b></div>${anillo()}</div>${semana()}</div>
- <div class="stats"><div><b>${vistas()}</b><span>vistas</span></div><div><b>${aprendidas()}</b><span>aprendidas</span></div><div><b>${pc}%</b><span>aciertos</span></div></div>
+ ${htmlSabes()}${htmlNivel()}${htmlMedallas()}${htmlPostales()}
  <h2 class="etq">Tú y los demás</h2><div class="card cmp" id="cmp">${htmlCompara()}</div>
  <h2 class="etq">Tu alemán</h2><div class="grupo">
  ${fila('test','Nivel '+P.nivel,LEVEL_NAMES[P.nivel]||'Principiante','eligeNivel')}
@@ -744,7 +745,7 @@ function htmlAjustes(){
  <button class="aj" role="switch" aria-checked="${P.suizo!=='no'}" data-a="swSuizo"><div><b>Suizo alemán</b><small>Incluye palabras en dialecto</small></div><span class="sw"></span></button>
  ${sw('trad','Traducir los ejemplos','Muestra cada frase también en español')}
  ${sw('color','Artículos en color','der en azul, die en rojo, das en verde')}
- ${sw('auto','Pronunciar al deslizar','Oyes cada palabra al llegar a ella')}
+
  <div class="aj apilado"><b>Velocidad de la voz</b><div class="seg">${[[.75,'Lenta'],[.9,'Normal'],[1.05,'Rápida']].map(([v,t])=>`<button data-a="ajVel" data-v="${v}" aria-pressed="${J.vel==v}">${t}</button>`).join('')}</div></div></div>
  <h2 class="etq">Apariencia</h2><div class="grupo">
  <button class="aj" data-a="estilos"><div><b>Tema y letra</b><small>${J.tema==='dia'?'Día':'Noche'} · ${(ESTILOS.find(e=>e.id===J.estilo)||ESTILOS[0]).t}</small></div>${ic('sig')}</button>
@@ -764,7 +765,8 @@ function htmlEstilos(){
 function abrirFondos(){abrir(`${tb('Fondos')}<div class="cuerpo"><p class="mut" style="margin-top:0">El paisaje que ves detrás de cada palabra. Si eliges una foto tuya, se queda solo en este dispositivo.</p><div class="fondos" id="fds">${htmlFondos()}</div></div>`)}
 function htmlFondos(onb=false){
  const selected=background((onb?O.d:S.perfil).fondo).id;
- return FONDOS.map(f=>{
+ return FONDOS.filter(f=>!onb||unlocked(f.id,G.ruta,()=>false)).map(f=>{
+  if(!onb&&!unlocked(f.id,G.ruta,postalHecha,selected))return fndBloq(f);
   if(f.id==='foto'&&!photo)return `<button class="fnd fnd-foto" data-a="fotoElegir"><span class="ff-in">${ic('imagen')}<b>Tu foto</b><small>Elige una de tu galería</small></span></button>`;
   const tile=`<button class="fnd" data-a="${onb?'onbFondo':'fondo'}" data-v="${f.id}" aria-pressed="${selected===f.id}">${escena(f.id)}${f.anim?'<i class="animb">Animado</i>':''}<span>${f.t}</span></button>`;
   return f.id==='foto'?`<div class="fndw">${tile}<button class="fpill" data-a="fotoElegir">${ic('imagen')}Cambiar</button><button class="fqui" data-a="fotoQuitar" aria-label="Quitar tu foto">${ic('x')}</button></div>`:tile;
@@ -891,7 +893,7 @@ function htmlCompara(){
  <div class="histo" role="img" aria-label="${n} ${n===1?'palabra acertada':'palabras acertadas'}. La media es ${media}.${n?` Superas al ${pc} % de quienes juegan.`:''}">
  <div class="barras">${d.map((x,i)=>`<i${i===b&&n?' class="tu"':''} style="height:${alto(i)}%"></i>`).join('')}</div>
  <span class="media" style="left:${(media/M*100).toFixed(1)}%"></span>
- ${n?`<span class="yo" style="left:${((b+.5)/B*100).toFixed(1)}%;bottom:${Math.round(alto(b)/100*92)+8}px"><span class="mini-ficha"><b>${esc(inicialJugador())}</b><i></i></span></span>`:''}</div>
+ ${n?`<span class="yo" style="left:${((b+.5)/B*100).toFixed(1)}%;bottom:${Math.round(alto(b)/100*92)+8}px"><span class="mini-ficha"><b>${esc(inicialJugador())}</b><i style="background:${gradCursor()}"></i></span></span>`:''}</div>
  <div class="ejes"><span>0</span><em style="--mean:${(media/M*100).toFixed(1)}%">Media · ${media}</em><span>${M}</span></div>
  <p class="peque" style="text-align:left;margin-top:12px">Comparado con ${personas} personas que juegan en Diccio. Solo se usan totales: nadie ve tu nombre.</p>`}
 
@@ -1079,7 +1081,239 @@ function rutaAcceso(t){if(RUTAS_ACCESO[t])RUTAS_ACCESO[t]()}
 
 // ===== acciones =====
 const ids=v=>String(v).split('\u001f').map(id=>POR[id]).filter(Boolean);
+Object.assign(ICO,G.iconos);
+const EST=Object.fromEntries(G.estados.map(e=>[e.id,{t:e.nombre,p:e.plural,c:e.color,h:e.ayuda}]));
+const estado=id=>wordState(S.w[id]);
+const HITOS=G.hitos,NIV6=G.niveles.map(x=>x.nivel);
+const NIVCOL=Object.fromEntries(G.niveles.map(x=>[x.nivel,x.color]));
+const NIVNOM=Object.fromEntries(G.niveles.map(x=>[x.nivel,x.nombreColor]));
+function nivJug(){return adaptLevel(S.perfil.nivel,S.g)}
+const sabesDe=ps=>ps.filter(p=>((S.w[p.id]||{}).c||0)>=3).length;
+const sabesN=()=>Object.keys(S.w).filter(k=>POR[k]&&S.w[k].c>=3).length;
+function contarEstados(){const c={vista:0,aprendiendo:0,sabes:0,dominada:0};Object.keys(S.w).forEach(k=>{if(!POR[k])return;const e=estado(k);if(e in c)c[e]++});return c}
+function estadoChip(id){const e=estado(id),E=EST[e];return `<div class="estado-w"><span class="estado" style="--ec:${E.c}"><i></i>${E.t}</span><small>${E.h}</small></div>`}
+const palNivel=n=>PAL.filter(p=>p.niv===n);
+const nivSig=()=>G.examen.niveles.find(n=>!S.g.niv.includes(n))||'';
+const nivActual=()=>NIV6.filter(n=>S.g.niv.includes(n)).pop()||'';
+function gradCursor(){return 'linear-gradient(180deg,'+NIV6.map((n,i)=>`${S.g.niv.includes(n)?NIVCOL[n]:'#D5DAE4'} ${(i*100/6).toFixed(2)}% ${((i+1)*100/6).toFixed(2)}%`).join(',')+')'}
+const fichaXL=()=>`<span class="ficha fija xl" aria-hidden="true"><b>${esc(inicialJugador())}</b><i style="background:${gradCursor()}"></i></span>`;
+function gBase(){return{niv:[],med:{},mis:{},hito:0,partidas:0,alea:0,manana:[],sit:'',sitUlt:'',gipfel:0,cero:0,finPost:0}}
+let FIESTAS=[];
+function fiesta(o,primero){primero?FIESTAS.unshift(o):FIESTAS.push(o)}
+function fiestas(){
+ if(!FIESTAS.length||hoja.className)return;
+ if(capa.querySelector('#quiz,#tarj,#dir'))return;
+ const o=FIESTAS.shift();abrirHoja(htmlFiesta(o),true);hoja.dataset.tipo='fiesta';
+}
+function htmlFiesta(o){
+ const seguir=`<button class="btn" data-a="fiestaSig" style="margin-top:20px">Continuar</button>`;
+ if(o.k==='hito'){const sig=HITOS.find(h=>h>o.n);return `<div class="f-num">${o.n}</div><p class="f-k">Nueva meta</p><h3>¡Ya sabes ${o.n} palabras!</h3><p class="mut">${sig?'La próxima meta: '+sig+' palabras.':'Eres de las personas que más palabras saben.'}</p>${seguir}`}
+ if(o.k==='postal'||o.k==='postalFin'){const fin=o.k==='postalFin',L=fin?POSTAL_FIN:LUGARES[o.ci],F=FONDOS.find(f=>f.id===L.f);
+  return `${postalHTML(fin?'fin':o.ci)}<p class="f-k" style="margin-top:16px">${fin?'Ruta completada':'Etapa '+(o.ci+1)+' completada · postal nueva'}</p><h3>${fin?'Has recorrido toda Suiza':'Grüsse aus '+esc(L.n)}</h3><p class="mut">${esc(L.d)}</p><p class="f-fondo">${ic('imagen')}<span>Fondo nuevo: <b>${F?F.t:''}</b></span></p><div class="dos" style="margin-top:16px"><button class="btn sec" data-a="fiestaSig">Continuar</button><button class="btn" data-a="postalUsar" data-v="${L.f}">Usar de fondo</button></div>`}
+ if(o.k==='medalla'){const m=MEDALLAS.find(x=>x.id===o.id);return `<div class="f-clavo">${clavoSVG(m,1)}</div><p class="f-k">Nueva medalla</p><h3>${m.t}</h3><p class="mut">${m.d}</p>${seguir}`}
+ if(o.k==='chuleta'){const s=SITU[o.id];return `<div class="f-chu" style="--mc:var(--${s.c})">${il(s.il)}<span>${ic('nota')}</span></div><p class="f-k">Chuleta nueva</p><h3>Chuleta: ${esc(s.t)}</h3><p class="mut">Las ${s.f.length} frases clave para ese momento, con su audio, ya están en tu mochila.</p><div class="dos" style="margin-top:16px"><button class="btn sec" data-a="fiestaSig">Continuar</button><button class="btn" data-a="chuleta" data-v="${o.id}">Ver chuleta</button></div>`}
+ if(o.k==='nivel')return `<div class="f-ficha">${fichaXL()}</div><p class="f-k">Nivel nuevo</p><h3>¡${o.n} conseguido!</h3><p class="mut">Tu cursor gana el ${NIVNOM[o.n]}. Cada nivel pinta un color más.</p>${seguir}`;
+ return seguir;
+}
+function revisar(mudo){
+ const g=S.g,n=sabesN(),h=HITOS.filter(x=>x<=n).pop()||0;
+ if(h>(g.hito||0)){g.hito=h;if(!mudo)fiesta({k:'hito',n:h})}
+ const ps=palabrasDe('papeles');
+ const earned=earnMedals(g,{swiss:sabesDe(palabrasDe('suizo')),documents:ps.length,knownDocuments:sabesDe(ps),
+  streak:racha(),known:n,record:S.records.reloj,cards:postalesN()},hoy());
+ if(!mudo)earned.forEach(id=>fiesta({k:'medalla',id}));
+ guardar();
+}
+function juegoFin(sin){
+ const g=S.g;g.partidas++;
+ if(new Date().getHours()<9&&!g.manana.includes(hoy()))g.manana.push(hoy());
+ if(Q.modo==='mezcla'&&!Q.test&&!Q.cap&&!Q.reto&&!Q.mis&&!Q.examen)g.alea++;
+ if(Q.reto==='cero'&&!sin&&Q.ok>=15)g.cero=1;
+ if(Q.cap&&!sin&&Q.cap[1]===CAPITULOS[Q.cap[0]].j.length-1&&!Q.fallos.length)g.gipfel=1;
+ let o=null;
+ if(Q.mis){const ok=!sin&&Q.ok>=8;if(ok)pasoMis(Q.mis,2);o=ok?{tit:'¡Paso 2 hecho!',sub:'Solo te queda «¿Qué dirías?» para ganar la chuleta.',ilu:'trofeo'}:{tit:'Casi',sub:'Necesitas 8 aciertos de 10. Inténtalo otra vez.',ilu:'cero'}}
+ if(Q.examen){const ok=!sin&&Q.ok>=8;if(ok&&!g.niv.includes(Q.examen)){g.niv.push(Q.examen);fiesta({k:'nivel',n:Q.examen},1)}o=ok?{tit:'¡'+Q.examen+' conseguido!',sub:'Tu cursor gana el '+NIVNOM[Q.examen]+'.',ilu:'trofeo'}:{tit:'Esta vez no',sub:'Necesitas 8 aciertos de 10. Repasa un poco y vuelve a intentarlo.',ilu:'cero'}}
+ revisar();return o;
+}
+function htmlSabes(){
+ const c=contarEstados(),n=c.sabes+c.dominada,sig=HITOS.find(h=>h>n),tot=c.vista+c.aprendiendo+c.sabes+c.dominada;
+ const seg=[['dominada',c.dominada],['sabes',c.sabes],['aprendiendo',c.aprendiendo],['vista',c.vista]];
+ return `<button class="card sabesc" data-a="estados"><small>Tu vocabulario</small><div class="sbn"><span>Sabes</span><b>${n}</b><span>${n===1?'palabra':'palabras'}</span></div>
+ <div class="sbbar">${tot?seg.filter(x=>x[1]).map(([k,v])=>`<i style="flex:${v};background:${EST[k].c}"></i>`).join(''):''}</div>
+ <div class="sbley">${seg.map(([k,v])=>`<span><i style="background:${EST[k].c}"></i>${v} ${EST[k].p}</span>`).join('')}</div>
+ ${sig?`<div class="sbmeta">${ic('cima')}<span>Próxima meta: <b>${sig} palabras</b> · te ${sig-n===1?'falta 1':'faltan '+(sig-n)}</span></div>`:''}</button>`;
+}
+function htmlNivel(){
+ const n=nivSig(),act=nivActual();let t,p,btn='',pc=100;
+ if(n){const ps=palNivel(n),k=sabesDe(ps),meta=examGoal(ps.length);pc=Math.min(100,Math.round(k/meta*100));
+  t=act?'Nivel '+act:'Tu primer color: A1';
+  if(k>=meta){p=`Ya sabes ${k} palabras de ${n}. Haz el examen y tu cursor gana el ${NIVNOM[n]}.`;btn=`<button class="btn" data-a="examen" data-v="${n}">Haz el examen de ${n}</button>`}
+  else p=`Aprende ${meta} palabras de ${n} para hacer su examen. Llevas ${k}.`}
+ else{t='Nivel '+act;p='Has llegado a B1. B2, C1 y C2 llegarán con más palabras.'}
+ return `<div class="card nivc"><div class="nv1">${fichaXL()}<div><small>Tu nivel</small><h3>${t}</h3><p>${p}</p></div></div>
+ ${n?`<div class="pbar"><b style="width:${pc}%"></b></div>`:''}
+ <div class="nivs" aria-label="Colores de tu cursor">${NIV6.map(x=>{const on=S.g.niv.includes(x);return `<span class="${on?'on':''}"><i style="${on?'background:'+NIVCOL[x]:''}"></i>${x}</span>`}).join('')}</div>${btn}</div>`;
+}
+function hEstados(){
+ abrirHoja(`<h3>Cómo aprendes una palabra</h3><p class="mut">Cada palabra pasa por cuatro estados. «Sabes» cuenta las que ya sabes y las dominadas.</p>
+ <div class="grupo">${['vista','aprendiendo','sabes','dominada'].map(k=>`<div class="aj"><span class="estado" style="--ec:${EST[k].c}"><i></i>${EST[k].t}</span><div><small>${EST[k].h}</small></div></div>`).join('')}</div>
+ <p class="mut" style="font-size:13.5px">Si fallas una palabra, vuelve a «La estás aprendiendo». Así repasas justo las que se te resisten.</p><button class="btn" data-a="cerrarHoja">Entendido</button>`);
+}
+const place=l=>({n:l.lugar,f:l.fondo,y:l.recorteY,d:l.dato});
+const LUGARES=G.ruta.lugares.map(place),POSTAL_FIN=place(G.ruta.postalFinal);
+const postalHecha=ci=>(S.camino[ci]||0)>=CAPITULOS[ci].j.length;
+const postalesN=()=>CAPITULOS.filter((_,ci)=>postalHecha(ci)).length;
+function fndBloq(f){const ci=LUGARES.findIndex(L=>L.f===f.id),txt=ci>=0?'Etapa '+(ci+1)+' · '+LUGARES[ci].n:'Termina la Ruta';
+ return `<button class="fnd bloq" data-a="fondoBloq" data-v="${f.id}" aria-label="${esc(f.t)}, bloqueado: ${esc(txt)}">${escena(f.id)}<span class="lock">${ic('candado')}</span><i class="fnd-lugar">${ic('pin')}${esc(txt)}</i><span>${f.t}</span></button>`}
+function postalHTML(ci,mini){
+ const L=ci==='fin'?POSTAL_FIN:LUGARES[ci],ok=ci==='fin'?postalesN()>=LUGARES.length:postalHecha(ci);
+ if(!ok)return `<div class="postal cerrada${mini?' pmini':''}"><div class="po-img">${ic('candado')}<span>${ci==='fin'?'Termina la Ruta':'Etapa '+(ci+1)}</span></div><div class="po-pie">${esc(L.n)}</div></div>`;
+ const img=`<svg viewBox="0 ${L.y} 400 300" aria-hidden="true"><image href="/fondos/${L.f}.svg" width="400" height="860"/></svg>`;
+ return `<div class="postal${mini?' pmini':''}"><div class="po-img">${img}<span class="po-tit"><small>Grüsse aus</small><b>${esc(ci==='fin'?'der Schweiz':L.n)}</b></span><span class="po-sello" aria-hidden="true"><svg viewBox="0 0 20 20"><rect width="20" height="20" fill="#E5262F"/><path d="M8.2 4h3.6v4.2H16v3.6h-4.2V16H8.2v-4.2H4V8.2h4.2z" fill="#fff"/></svg></span></div>${mini?`<div class="po-pie">${esc(L.n)}</div>`:''}</div>`;
+}
+function postal(ci){fiesta({k:'postal',ci},1);if(postalesN()>=LUGARES.length&&!S.g.finPost){S.g.finPost=1;FIESTAS.splice(1,0,{k:'postalFin'})}}
+function htmlPostales(){
+ return `<h2 class="etq etq-n">Tus postales <span>${postalesN()} de ${LUGARES.length}</span></h2><div class="posts">${LUGARES.map((L,ci)=>`<button data-a="postal" data-v="${ci}" aria-label="${postalHecha(ci)?'Postal de '+esc(L.n):'Postal bloqueada: termina la etapa '+(ci+1)}">${postalHTML(ci,1)}</button>`).join('')}<button data-a="postal" data-v="fin" aria-label="${postalesN()===8?'Postal final':'Postal final bloqueada: termina toda la Ruta'}" >${postalHTML('fin',1)}</button></div>`;
+}
+const MEDALLAS=G.medallas.map(m=>({id:m.id,t:m.nombre,d:m.descripcion,c:m.color,i:m.icono}));
+function clavoSVG(m,on){return `<svg class="clavo-s" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19.5" fill="${on?m.c:'none'}" stroke="${on?'rgba(20,25,40,.2)':'var(--clavoff)'}" stroke-width="2.2"${on?'':' stroke-dasharray="4.2 3.4"'}/>${on?'<circle cx="22" cy="22" r="15.2" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.6"/><path d="M9 15.5a15 15 0 0 1 11-9" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2.4" stroke-linecap="round"/>':''}<g transform="translate(13 13) scale(.75)" fill="none" stroke="${on?'#fff':'var(--clavoff)'}" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">${ICO[m.i]||''}</g></svg>`}
+function htmlMedallas(){
+ const g=S.g.med,n=MEDALLAS.filter(m=>g[m.id]).length,N=MEDALLAS.length;
+ return `<button class="card medallasc" data-a="medallas" aria-label="Tus medallas: ${n} de ${N}"><div class="bc1"><div><small>Tus medallas</small><b>${n} de ${N} conseguidas</b></div>${ic('sig')}</div>
+ <div class="medr" aria-hidden="true">${MEDALLAS.map(m=>`<span class="${g[m.id]?'on':''}">${clavoSVG(m,!!g[m.id])}</span>`).join('')}</div></button>`;
+}
+function abrirMedallas(){
+ const g=S.g.med;
+ abrirHoja(`<h3>Tus medallas</h3><p class="mut">Cada medalla es un logro: jugar cada día, completar la Ruta, conseguir chuletas…</p>
+ <div class="medg">${MEDALLAS.map(m=>`<button class="med${g[m.id]?' on':''}" data-a="medalla" data-v="${m.id}">${clavoSVG(m,!!g[m.id])}<b>${m.t}</b><small>${g[m.id]?'Conseguida':esc(m.d)}</small></button>`).join('')}</div>`);
+}
+function hMedalla(id){
+ const m=MEDALLAS.find(x=>x.id===id),f=S.g.med[id];if(!m)return;
+ abrirHoja(`<div class="f-clavo">${clavoSVG(m,!!f)}</div><p class="f-k">${f?'Conseguida el '+fechaTxt(f):'Todavía no la tienes'}</p><h3>${m.t}</h3><p class="mut">${m.d}</p><button class="btn${f?'':' sec'}" data-a="medallas" style="margin-top:20px">Ver todas</button>`,true);
+}
+function fechaTxt(f){const[a,m,d]=f.split('-').map(Number);return d+' de '+['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][m-1]+' de '+a}
+const SITU=Object.fromEntries(G.situaciones.map(x=>[x.id,{
+ t:x.titulo,d:x.descripcion,il:x.ilustracion,c:x.color,n:x.nivel,
+ p:x.palabras.map(i=>IDS[i]),f:x.frases.map(f=>[f.de,f.es,f.momento])
+}]));
+const semanaClave=()=>isoWeek();
+function temaSemana(){
+ const key=semanaClave(),id=weeklyTopic(G.situaciones,nivJug(),S.g,key);
+ if(S.g.week?.key!==key){S.g.week={key,id};guardar()}
+ return id;
+}
+const sitPalNivel=id=>situationWords(sitPalabras(id),nivJug());
+const sitPalabras=id=>(SITU[id]?SITU[id].p:[]).map(x=>POR[x]).filter(Boolean);
+const nivIdx=n=>Math.max(0,NIV6.indexOf(n==='A0'?'A1':n));
+const chuletas=()=>Object.keys(SITU).filter(id=>(S.g.mis[id]||0)>=3);
+function pasoMis(id,k){const m=S.g.mis;if((m[id]||0)>=k)return;m[id]=k;if(k===3)fiesta({k:'chuleta',id},1);guardar()}
+function refSitu(){
+ for(const d of capa.querySelectorAll('[data-situ]')){
+  const y=d.querySelector('.cuerpo')?.scrollTop||0;
+  d.innerHTML=htmlSitu(d.dataset.situ);
+  d.querySelector('.cuerpo').scrollTop=y;
+ }
+}
+function htmlWeekly(){
+ if(S.g.temaNo===semanaClave())return '';
+ const id=temaSemana();if(!id)return '';const s=SITU[id],m=S.g.mis[id]||0;
+ return `<div class="temac"><button class="card weeklyc" data-a="situ" data-v="${id}" style="--mc:var(--${s.c})"><div><small>${ic('nota')} Tema de la semana</small><b>${esc(s.t)}</b><span>${m>=3?'Chuleta conseguida':m?m+' de 3 pasos · sigue cuando quieras':'Para tu nivel '+nivJug()+'. Consigue tu chuleta.'}</span>${m&&m<3?`<span class="mbar">${[0,1,2].map(k=>`<i class="${k<m?'on':''}"></i>`).join('')}</span>`:''}</div>${il(s.il)}</button><button class="mc-x" data-a="temaNo" aria-label="Ahora no: ocultar el tema de esta semana" title="Ahora no">${ic('x')}</button></div>`;
+}
+const filaSitus=()=>`<button class="aj" data-a="verSitus">${il('expresiones','mi')}<div><b>Situaciones de la vida real</b><small>Buscar piso, ir al médico, el tren…</small></div>${ic('sig')}</button>`;
+// cada parte del selector abre su propia hoja: la de temas solo avisa si ahora ves una situación
+function segTemas(){return `${S.g.sit&&SITU[S.g.sit]&&segTS==='temas'?`<div class="sit-on">${ic('pin')}<span>Ahora ves las palabras de <b>${esc(SITU[S.g.sit].t)}</b></span><button data-a="sitSalir">Volver a tus temas</button></div>`:''}`}
+let segTS='temas';
+// ---- selector de Descubre: tus temas o una situación, a un toque ----
+// al cambiar, el foco vuelve al mismo botón (el lector dice el estado nuevo); sin aviso: el selector ya cambia a la vista
+const spFoco=a=>{const b=document.querySelector(`.selpal [data-a=${a}]`);if(b)b.focus({preventScroll:true})};
+function selPalabras(){
+ const sit=SITU[S.g.sit],ult=SITU[S.g.sitUlt];
+ const t=`<button class="sp-b${sit?'':' on'}" data-a="spTemas" aria-pressed="${!sit}" aria-label="${sit?'Ver las palabras de tus temas':'Palabras de tus temas. Elegir temas'}">${ic('rejilla')}<span>Temas</span>${sit?'':ic('abajo')}</button>`;
+ const s=`<button class="sp-b${sit?' on':''}" data-a="spSitu" aria-pressed="${!!sit}" aria-label="${sit?'Palabras de '+esc(sit.t)+'. Elegir otra situación':ult?'Ver las palabras de '+esc(ult.t):'Elegir una situación'}">${ic('pin')}<span>${esc(sit?sit.t:ult?ult.t:'Situación')}</span>${sit?ic('abajo'):''}</button>`;
+ return `<div class="selpal" role="group" aria-label="Qué palabras ves">${t}${s}</div>`;
+}
+function hSitu(){
+ abrirHoja(`${segTemas()}<h3>¿En qué situación estás?</h3><p class="mut">Elige una y tus palabras saldrán solo de ahí. Cada una tiene su chuleta con las frases clave.</p>
+ <div class="grupo sitl">${Object.keys(SITU).map(id=>{const s=SITU[id],m=S.g.mis[id]||0,on=S.g.sit===id;return `<div class="aj sitf${on?' on':''}"><button class="sitm" data-a="sitElegir" data-v="${id}" aria-pressed="${on}">${il(s.il,'mi')}<div><b>${esc(s.t)}</b><small>${s.n} · ${sitPalabras(id).length} palabras · ${m>=3?'chuleta conseguida':m?m+' de 3 pasos':'chuleta en 3 pasos'}</small></div>${on?ic('check','sit-ck'):''}</button><button class="sit-mis" data-a="situ" data-v="${id}">Chuleta</button></div>`}).join('')}</div>
+ ${S.g.sit?`<button class="btn sec" data-a="sitSalir" style="margin-top:14px">Volver a tus temas</button>`:`<button class="btn" data-a="cerrarHoja" style="margin-top:14px">Listo</button>`}`);
+ hoja.dataset.tipo='temas';
+}
+function htmlSitu(id){
+ const s=SITU[id],m=S.g.mis[id]||0,ps=sitPalabras(id),pn=sitPalNivel(id),resto=ps.filter(p=>!pn.includes(p)),sem=temaSemana()===id,nj=nivJug(),dif=nivIdx(s.n)>nivIdx(nj);
+ const P=[['Conoce las palabras','Tarjetas con las '+pn.length+' palabras de tu nivel'],['Juega con ellas','10 preguntas · acierta 8'],['¿Qué dirías?',s.f.length+' momentos reales · acierta 5'+(nivIdx(nj)?'':' · 2 opciones')]];
+ return `${tb(s.t)}<div class="cuerpo"><div class="heroc">${il(s.il)}<div><h1>${esc(s.t)}</h1><p>${esc(s.d)}</p></div></div>
+ ${sem?`<span class="chip misw">${ic('nota')} Tema de esta semana</span>`:''}${dif?`<p class="mut sit-niv">Es de nivel ${s.n} y tú vas por ${nj}. Puedes probarla igual: empiezas por las palabras más fáciles.</p>`:''}
+ <h2 class="etq">La chuleta, en 3 pasos</h2><div class="grupo">${P.map(([t,d],k)=>{const est=k<m?'hecho':k===m?'ahora':'cerrado';return `<button class="aj paso ${est}" data-a="misPaso" data-v="${id}|${k+1}"><span class="pn">${k<m?ic('check'):k+1}</span><div><b>${t}</b><small>${d}</small></div>${est==='cerrado'?ic('candado'):ic('sig')}</button>`}).join('')}</div>
+ ${m>=3?`<button class="btn" data-a="chuleta" data-v="${id}">${ic('nota')} Ver tu chuleta</button>`:`<div class="premio">${ic('nota')}<span><b>Premio:</b> la chuleta con las ${s.f.length} frases clave para ese momento, con su audio.</span></div>`}
+ <button class="btn sec" data-a="sitFeed" data-v="${id}" style="margin-top:12px">${ic('chispa')} Deslizar estas palabras</button>
+ <h2 class="etq">Para tu nivel · ${pn.length} palabras</h2>${pn.map(filaPal).join('')}${resto.length?`<h2 class="etq">Para más adelante · ${resto.length}</h2>${resto.map(filaPal).join('')}`:''}</div>`;
+}
+function abrirSitu(id){const d=abrir(htmlSitu(id));d.dataset.situ=id}
+function abrirChuleta(id){
+ const s=SITU[id],ok=(S.g.mis[id]||0)>=3,ps=sitPalabras(id);
+ abrir(`${tb('Chuleta')}<div class="cuerpo"><div class="chu-cab" style="--mc:var(--${s.c})">${il(s.il)}<div><small>${ic('nota')} Chuleta</small><h1>${esc(s.t)}</h1><p>${ok?'Las frases clave para ese momento. Toca para escucharlas.':'La consigues en 3 pasos, cuando quieras.'}</p></div></div>
+ ${ok?'':`<button class="btn" data-a="situ" data-v="${id}" style="margin-bottom:6px">Ver los pasos</button>`}
+ <h2 class="etq">Frases clave</h2><div class="grupo">${s.f.map((f,k)=>ok?`<div class="chu-f"><div><b lang="de">${esc(f[0])}</b><span>${esc(f[1])}</span></div><button class="rb" data-a="oirF" data-v="${id}|${k}" aria-label="Escuchar">${ic('alt')}</button></div>`:`<div class="chu-f borrosa" aria-hidden="true"><div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div></div>`).join('')}</div>
+ ${ok?`<h2 class="etq">Palabras clave</h2>${ps.map(filaPal).join('')}`:''}</div>`);
+}
+function htmlChuletas(){
+ const ids=Object.keys(SITU).sort((a,b)=>((S.g.mis[b]||0)>=3)-((S.g.mis[a]||0)>=3));
+ return `<p class="mut" style="margin:6px 2px 14px">Cada situación tiene su chuleta con las frases clave para ese momento. La consigues en 3 pasos, cuando quieras.</p><div class="grupo">${ids.map(id=>{const s=SITU[id],m=S.g.mis[id]||0,ok=m>=3;return `<button class="aj" data-a="chuleta" data-v="${id}">${il(s.il,'mi')}<div><b>${esc(s.t)}</b><small>${ok?s.f.length+' frases clave':m+' de 3 pasos'}</small></div>${ok?ic('sig'):ic('candado')}</button>`}).join('')}</div>`;
+}
+// ---- «¿Qué dirías?»: paso 3 de cada situación ----
+let DQ=null;
+function abrirDirias(id){DQ={id,i:0,ok:0,o:mezclar(SITU[id].f.map((_,k)=>k))};abrir('<div class="quiz" id="dir"></div>','arriba');pintaDir()}
+function pintaDir(){
+ const el=$('#dir');if(!el||!DQ)return;const s=SITU[DQ.id];if(DQ.i>=DQ.o.length)return finDir();
+ const k=DQ.o[DQ.i],f=s.f[k];DQ.ops=mezclar([k,...mezclar(s.f.map((_,j)=>j).filter(j=>j!==k)).slice(0,optionCount(nivJug())-1)]);DQ.resp=0;
+ el.innerHTML=`<div class="qtop"><button class="rb" data-a="cerrar" aria-label="Salir">${ic('x')}</button><div class="pbar"><b style="width:${DQ.i/DQ.o.length*100}%"></b></div><span class="cnt">${DQ.i+1}/${DQ.o.length}</span></div>
+ <span class="modo">¿Qué dirías? · ${esc(s.t)}</span>
+ <div class="prompt"><p class="q dq">${esc(f[2])}</p></div>
+ <div class="ops">${DQ.ops.map((j,n)=>`<button class="op" data-a="dirResp" data-v="${n}" lang="de">${esc(s.f[j][0])}</button>`).join('')}</div>`;
+}
+function dirResp(n){
+ if(!DQ||DQ.resp)return;DQ.resp=1;const k=DQ.o[DQ.i],bien=DQ.ops[n]===k,f=SITU[DQ.id].f[k];if(bien)DQ.ok++;
+ document.querySelectorAll('#dir .op').forEach((b,j)=>{if(DQ.ops[j]===k){b.classList.add('ok');b.insertAdjacentHTML('afterbegin',ic('check'))}else if(j===n){b.classList.add('ko');b.insertAdjacentHTML('afterbegin',ic('x'))}else b.classList.add('off')});
+ $('#dir').insertAdjacentHTML('beforeend',`<div class="fb ${bien?'':'mal'}" role="status"><div class="r"><i>${ic(bien?'check':'x')}</i>${bien?elegir(['¡Eso es!','¡Perfecto!','¡Así se dice!']):'Casi. Lo natural sería:'}</div><div class="pw" lang="de"><span>${esc(f[0])}</span><button class="rb" data-a="oirF" data-v="${DQ.id}|${k}" aria-label="Escuchar">${ic('alt')}</button></div><p>${esc(f[1])}</p><button class="btn" data-a="dirSig">${DQ.i+1>=DQ.o.length?'Ver resultado':'Siguiente'}</button></div>`);
+ const b=$('#dir .fb .btn');if(b)b.focus({preventScroll:true});
+}
+function finDir(){
+ const s=SITU[DQ.id],ok=DQ.ok>=5;if(ok)pasoMis(DQ.id,3);revisar();
+ $('#dir').innerHTML=`<div class="fin">${il(ok?'trofeo':s.il)}<h1>${ok?'¡Chuleta conseguida!':'Casi'}</h1><p class="mut">${ok?'La chuleta de «'+esc(s.t)+'» ya está en tu mochila.':'Necesitas 5 de 6. Las frases son siempre las mismas: vuelve a intentarlo.'}</p>
+ <div class="cifras"><div><b>${DQ.ok}</b><span>aciertos</span></div><div><b>${DQ.o.length}</b><span>momentos</span></div><div><b>${chuletas().length}</b><span>${chuletas().length===1?'chuleta':'chuletas'}</span></div></div>
+ <div style="margin-top:auto;display:grid;gap:12px">${ok?'':`<button class="btn" data-a="dirOtra" data-v="${DQ.id}">Reintentar</button>`}<button class="btn ${ok?'':'sec'}" data-a="finQ" data-v="">Terminar</button></div></div>`;
+}
 const A={
+ verSitus:()=>{segTS='situ';hSitu()},
+ spTemas:()=>{if(!S.g.sit){segTS='temas';return hTemas()}S.g.sitUlt=S.g.sit;S.g.sit='';guardar();pintar();spFoco('spTemas')},
+ spSitu:()=>{if(S.g.sit){segTS='situ';return hSitu()}if(SITU[S.g.sitUlt]){S.g.sit=S.g.sitUlt;guardar();pintar();return spFoco('spSitu')}segTS='situ';hSitu()},
+ sitElegir:v=>{S.g.sitUlt=S.g.sit=v;guardar();temasCambio=true;cerrarHoja();if(tab!=='descubre')A.tab('descubre');else spFoco('spSitu')},
+ sitSalir:()=>{if(S.g.sit)S.g.sitUlt=S.g.sit;S.g.sit='';guardar();temasCambio=true;segTS='temas';cerrarHoja();aviso('Vuelves a tus temas')},
+ sitFeed:v=>{S.g.sitUlt=S.g.sit=v;guardar();temasCambio=true;if(tab==='descubre'){capa.innerHTML='';pintar()}else A.tab('descubre');spFoco('spSitu')},
+ situ:v=>{cerrarHoja();abrirSitu(v)},
+ misPaso:v=>{const[id,k]=v.split('|'),n=+k,m=S.g.mis[id]||0,s=SITU[id];if(n>m+1)return aviso('Haz primero el paso '+(n-1));
+  if(n===1)abrirTarjetas(sitPalNivel(id),{titulo:s.t,mis:id,orden:1});
+  else if(n===2)nuevaPartida({modo:'mezcla',pool:sitPalNivel(id),n:10,vidas:3,mis:id,titulo:s.t});
+  else abrirDirias(id)},
+ temaNo:()=>{S.g.temaNo=semanaClave();guardar();pintar();document.querySelector('.rapida')?.focus();aviso('Vale. La semana que viene te proponemos otro tema.')},
+ dirResp:v=>dirResp(+v),
+ dirSig:()=>{if(DQ){DQ.i++;pintaDir()}},
+ dirOtra:v=>{cerrar();abrirDirias(v)},
+ oirF:v=>{const[id,k]=v.split('|');if(SITU[id])decir(SITU[id].f[+k][0])},
+ chuleta:v=>{cerrarHoja();abrirChuleta(v)},
+
+ medallas:()=>abrirMedallas(),
+ medalla:v=>hMedalla(v),
+
+ postalUsar:v=>{S.perfil.fondo=v;guardar();cerrarHoja();aviso('Fondo cambiado');if(tab==='descubre')pintar();},
+ postal:v=>{const fin=v==='fin',ci=fin?'fin':+v,ok=fin?postalesN()>=LUGARES.length:postalHecha(ci);if(!ok)return aviso(fin?'Termina toda la Ruta para conseguirla':'Termina la etapa '+(ci+1)+' de la Ruta para conseguirla');const L=fin?POSTAL_FIN:LUGARES[ci],F=FONDOS.find(f=>f.id===L.f);
+  abrirHoja(`<div class="postal-hoja">${postalHTML(ci)}<h3 style="margin-top:16px">${fin?'Has recorrido toda Suiza':'Grüsse aus '+esc(L.n)}</h3><p class="mut">${esc(L.d)}</p><p class="f-fondo">${ic('imagen')}<span>Fondo: <b>${F?F.t:''}</b></span></p><div class="dos" style="margin-top:16px"><button class="btn sec" data-a="cerrarHoja">Cerrar</button><button class="btn" data-a="postalUsar" data-v="${L.f}" ${S.perfil.fondo===L.f?'disabled':''}>${S.perfil.fondo===L.f?'Es tu fondo':'Usar de fondo'}</button></div></div>`,true)},
+ fondoBloq:v=>{const ci=LUGARES.findIndex(L=>L.f===v);aviso(ci>=0?'Termina la etapa '+(ci+1)+' de la Ruta para conseguir la postal de '+LUGARES[ci].n:'Termina toda la Ruta para conseguir este fondo')},
+
+ fiestaSig:()=>cerrarHoja(),
+ estados:()=>hEstados(),
+ examen:v=>v===nivSig()&&sabesDe(palNivel(v))>=examGoal(palNivel(v).length)&&nuevaPartida({modo:'mezcla',pool:palNivel(v),n:10,vidas:3,examen:v,titulo:'Examen de '+v}),
+
  tab:v=>navigate(sectionPath(v)),
  cerrar:()=>cerrar(),
  sigPal:()=>{const fe=$('#feed');if(fe)fe.scrollBy({top:fe.clientHeight,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},
@@ -1105,7 +1339,7 @@ const A={
  compartir:v=>{const p=POR[v];if(!p)return;cerrarHoja();const t=`${lema(p)}: ${p.es}${p.ej?'\n«'+p.ej.replace(/\*/g,'')+'»':''}\nAprendida con Diccio de latido.ch`;try{navigator.clipboard.writeText(t).then(()=>aviso('Copiada para compartir'),()=>aviso('No se pudo copiar'))}catch(e){aviso('No se pudo copiar')}},
  aLista:v=>hLista(v),
  mas:v=>hMas(v),
- temasFeed:()=>hTemas(),
+
  chipTema:(v,b)=>{const on=!S.seguir.includes(v);S.seguir=on?[...S.seguir,v]:S.seguir.filter(x=>x!==v);guardar();temasCambio=true;b.setAttribute('aria-pressed',on);refTodos()},
  todos:v=>{const[ids,selected]=selTodos(v),summary=topicSelection(selected,ids),next=toggleAllTopics(selected,ids);
   if(v==='onb'){O.d.temas=next;pintaOnb();S._onboarding=structuredClone(O);S.perfil={...S.perfil,...O.d};guardar();document.querySelector('#onb [data-a=todos]')?.focus({preventScroll:true});return}
@@ -1143,18 +1377,18 @@ const A={
  resp:v=>responder(+v),
  sigQ:()=>{const f=$('#quiz .fb');if(f)f.remove();siguiente()},
  otra:()=>{const c=Q?Q.cfg:null;cerrar();if(c)c.test?abrirTest():nuevaPartida(c)},
- finQ:v=>{cerrar();if(v!==''&&v!=null)setTimeout(()=>capCompleto(+v),280)},
+ finQ:()=>cerrar(),
  girar:()=>{const c=$('#tarj .cara');if(c)c.classList.toggle('vuelta')},
- tarjSi:()=>{if(!T)return;const p=T.ps[T.i];if(!p)return;const w=ws(p.id);w.c=Math.min(5,w.c+1);w.ok++;T.sabe++;T.i++;guardar();pintaTarj()},
+ tarjSi:()=>{if(!T)return;const p=T.ps[T.i];if(!p)return;const w=ws(p.id);w.c=Math.min(5,w.c+1);w.ok++;w.d=correctDays(w.d,[hoy()]);T.sabe++;T.i++;guardar();pintaTarj()},
  tarjNo:()=>{if(!T)return;const p=T.ps[T.i];if(!p)return;const w=ws(p.id);w.c=0;T.otra.push(p);T.i++;guardar();pintaTarj()},
  tarjOtra:()=>{const r=T.otra,o=T.o;cerrar();abrirTarjetas(r,{titulo:o.titulo})},
  nodo:v=>{const[ci,i]=v.split('|').map(Number),h=S.camino[ci]||0;if(!capAbierto(ci))return aviso('Termina primero la etapa '+ci);if(i>h)return aviso('Termina primero el juego anterior');jugarNodo(ci,i)},
  ajustes:()=>abrirAjustes(),estilos:()=>abrirEstilos(),fondos:()=>abrirFondos(),avisos:()=>navigate('/yo/notificaciones'),instalar:()=>abrirInstalar(),
- sw:v=>{S.aj[v]=!S.aj[v];if(v==='quieto'){const el=$('#fondo');if(el)el.innerHTML=escena(S.perfil.fondo)}guardar();repAj()},
+ sw:v=>{S.aj[v]=!S.aj[v];if(v==='quieto'){aplicarTema();const el=$('#fondo');if(el)el.innerHTML=escena(S.perfil.fondo)}guardar();repAj()},
  swSuizo:()=>{S.perfil.suizo=S.perfil.suizo==='no'?'si':'no';guardar();repAj()},
  ajNivel:v=>{if(!['A0',...LEVELS].includes(v))return;S.perfil.nivel=v;guardar();temasCambio=true;repAj();if(hoja.dataset.tipo==='nivel'){cerrarHoja();aviso('Nivel '+v+' guardado')}refrescar()},
  ajDiaN:v=>{S.perfil.dia=+v;guardar();repAj();if(hoja.classList.contains('on')){cerrarHoja();aviso('Objetivo: '+v+' palabras al día')}actMeta()},
- ajVel:v=>{S.aj.vel=+v;guardar();repAj();decir('Guten Tag')},
+ ajVel:v=>{S.aj.vel=+v;guardar();repAj()},
  tema:v=>{S.aj.tema=v;guardar();aplicarTema();const e=$('#est');if(e)e.innerHTML=htmlEstilos();repAj()},
  estilo:v=>{S.aj.estilo=v;guardar();aplicarTema();const e=$('#est');if(e)e.innerHTML=htmlEstilos();repAj()},
  fotoElegir:choosePhoto,fotoQuitar:removePhoto,
@@ -1387,8 +1621,8 @@ const operation=async(fn,target)=>{
  finally{layer?.removeAttribute('aria-busy');buttons.forEach(b=>b.disabled=false)}
 };
 persistence.configure({getState:()=>S,onChange:value=>{
- const before=JSON.stringify([S.seguir,S.propias,S.perfil.fondo,S.perfil.nivel,S.aj.trad,S.aj.color]),account=S.cuenta,base=BASE();S={...base,...value,perfil:{...base.perfil,...value.perfil},aj:{...base.aj,...value.aj},cuenta:account};
- propiasActivas().forEach(p=>POR[p.id]=p);aplicarTema();voces();if(before!==JSON.stringify([S.seguir,S.propias,S.perfil.fondo,S.perfil.nivel,S.aj.trad,S.aj.color]))temasCambio=true;
+ const before=JSON.stringify([S.seguir,S.propias,S.perfil.fondo,nivJug(),S.g.sit,S.aj.trad,S.aj.color]),account=S.cuenta,base=BASE();S={...base,...value,g:{...base.g,...value.g},perfil:{...base.perfil,...value.perfil},aj:{...base.aj,...value.aj},cuenta:account};
+ propiasActivas().forEach(p=>POR[p.id]=p);aplicarTema();voces();if(before!==JSON.stringify([S.seguir,S.propias,S.perfil.fondo,nivJug(),S.g.sit,S.aj.trad,S.aj.color]))temasCambio=true;
  if(!Q&&!O){refrescar();document.querySelectorAll('#feed [data-a=marcar]').forEach(b=>{const on=S.listas[0].ids.includes(b.dataset.v);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);const label=b.querySelector('span');if(label)label.textContent=on?'Guardada':'Guardar'})}
 },onStatus:message=>{const node=$('#sync-status');if(node)node.textContent=message}});
 let requestedWord=new URLSearchParams(location.search).get('palabra');
@@ -1399,7 +1633,7 @@ function checkAlerts(){
 }
 setInterval(checkAlerts,20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAlerts()});
-const accounts=createAccounts({onStatus:aviso,onSignedOut:()=>{setPhoto(null);sessionUser=null;S.cuenta=null;persistence.logout();capa.innerHTML='';welcome();history.replaceState(null,'','/');},onSession:async(session,client)=>{
+const accounts=createAccounts({onStatus:aviso,onSignedOut:()=>{FIESTAS=[];setPhoto(null);sessionUser=null;S.cuenta=null;persistence.logout();capa.innerHTML='';welcome();history.replaceState(null,'','/');},onSession:async(session,client)=>{
  const user=session.user,changed=user.id!==sessionUser?.id;sessionUser=user;sessionReady=false;
  if(changed){setPhoto(null);const stored=await photoStore(user.id).catch(()=>null);if(sessionUser?.id!==user.id)return;setPhoto(stored)}
  const identity={correo:user.email,formas:[...new Set((user.identities||[]).map(i=>i.provider==='email'?'correo':i.provider))],desde:(user.created_at||new Date().toISOString()).slice(0,10)};
@@ -1523,17 +1757,27 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeo
 window.addEventListener('focus',()=>{persistence.flush();persistence.pull()});
 setInterval(()=>{if(!document.hidden)persistence.pull()},30000);
 let activeLayer=null,returnFocus=null;
+document.addEventListener('click',event=>{
+ const button=event.target.closest('[data-a]');
+ if(button&&!activeLayer&&app.contains(button))returnFocus=button;
+},true);
+function restoreTrigger(){
+ const d=returnFocus?.dataset;
+ const same=d&&[...vista.querySelectorAll('[data-a]')].find(b=>b.dataset.a===d.a&&b.dataset.v===d.v);
+ const target=returnFocus?.isConnected?returnFocus:same||$('#barra [aria-current=page]');
+ target?.focus({preventScroll:true});
+}
 new MutationObserver(()=>{
  renderInstallOffer();
  syncStatusBar(app);
  const top=hoja.classList.contains('on')?hoja:capa.lastElementChild||$('#onb');
- const hideNav=!sessionUser||!sessionReady||!!O||!!$('#quiz,#tarj')||location.pathname==='/mi-cuenta'||!!capa.querySelector('.acceso');
+ const hideNav=!sessionUser||!sessionReady||!!O||!!$('#quiz,#tarj,#dir')||location.pathname==='/mi-cuenta'||!!capa.querySelector('.acceso');
  if($('#barra').hidden!==hideNav)$('#barra').hidden=hideNav;
  vista.inert=!!top;$('#barra').inert=!!top;
  [...capa.children].forEach(node=>node.inert=!!top&&node!==top);
- if(top===activeLayer)return;
- if(top){returnFocus=document.activeElement;top.setAttribute('role','dialog');top.setAttribute('aria-modal','true');top.setAttribute('aria-label',top.querySelector('h1,h2,h3')?.textContent||'Diccio');const focus=top.querySelector('input,button,a[href],[tabindex="0"]');focus?.focus({preventScroll:true});}
- else {if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});if(tab==='descubre'){iVista=-1;enPalabra(Math.round(($('#feed')?.scrollTop||0)/($('#feed')?.clientHeight||1)))}}
+ if(top===activeLayer&&(!top||top.contains(document.activeElement)))return;
+ if(top){top.setAttribute('role','dialog');top.setAttribute('aria-modal','true');top.setAttribute('aria-label',top.querySelector('h1,h2,h3')?.textContent||'Diccio');const focus=top.querySelector('input,button,a[href],[tabindex="0"]');focus?.focus({preventScroll:true});}
+ else {restoreTrigger();if(tab==='descubre'){iVista=-1;enPalabra(Math.round(($('#feed')?.scrollTop||0)/($('#feed')?.clientHeight||1)))}}
  activeLayer=top;
 }).observe(app,{childList:true,subtree:true});
 document.addEventListener('keydown',event=>{

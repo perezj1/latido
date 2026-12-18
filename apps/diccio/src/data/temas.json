@@ -58,7 +58,7 @@
    "color": "sky",
    "gratis": true,
    "filtro": "tema = papeles",
-   "palabras": 351
+   "palabras": 352
   },
   {
    "id": "vivienda",
@@ -67,7 +67,7 @@
    "color": "blu",
    "gratis": false,
    "filtro": "tema = vivienda",
-   "palabras": 366
+   "palabras": 367
   },
   {
    "id": "trabajo",
@@ -85,7 +85,7 @@
    "color": "red",
    "gratis": false,
    "filtro": "tema = salud",
-   "palabras": 275
+   "palabras": 278
   },
   {
    "id": "compras",
@@ -94,7 +94,7 @@
    "color": "yel",
    "gratis": false,
    "filtro": "tema = compras",
-   "palabras": 265
+   "palabras": 266
   },
   {
    "id": "transporte",
@@ -103,7 +103,7 @@
    "color": "blu",
    "gratis": false,
    "filtro": "tema = transporte",
-   "palabras": 237
+   "palabras": 239
   },
   {
    "id": "familia",
@@ -112,7 +112,7 @@
    "color": "tur",
    "gratis": false,
    "filtro": "tema = familia",
-   "palabras": 266
+   "palabras": 267
   },
   {
    "id": "basicos",
@@ -175,7 +175,7 @@
    "color": "yel",
    "gratis": true,
    "filtro": "palabras con enAlemania",
-   "palabras": 143
+   "palabras": 145
   },
   {
    "id": "verbos",
@@ -211,7 +211,7 @@
    "color": "tur",
    "gratis": true,
    "filtro": "nivel A1",
-   "palabras": 886
+   "palabras": 889
   },
   {
    "id": "A2",
@@ -220,7 +220,7 @@
    "color": "sky",
    "gratis": true,
    "filtro": "nivel A2",
-   "palabras": 868
+   "palabras": 870
   },
   {
    "id": "B1",
@@ -229,7 +229,7 @@
    "color": "blu",
    "gratis": true,
    "filtro": "nivel B1",
-   "palabras": 874
+   "palabras": 878
   },
   {
    "id": "B2",
