@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {lema,renderLema,renderTitle,spoken,titleSize,toggleExample} from '../src/lema.js';
+import {singleWord,lema,renderLema,renderTitle,spoken,titleSize,toggleExample} from '../src/lema.js';
 import {buildQuestion} from '../src/game-rules.js';
 
 const see={w:'See',tipo:'der',es:'lago',id:1};
@@ -43,9 +43,11 @@ test('El juego de artículos no filtra el artículo en el enunciado',()=>{
 });
 
 test('El título separa la píldora y calcula el tamaño solo con la palabra',()=>{
- assert.equal(renderTitle(see),'<span class="art der">der</span> See');
- assert.equal(renderTitle(see,false),'<span class="art">der</span> See');
- assert.equal(renderTitle({tipo:'v',w:'gehen'}),'gehen');
+ assert.equal(renderTitle(see),'<span class="art der">der</span> <span class="word-line">See</span>');
+ assert.equal(renderTitle(see,false),'<span class="art">der</span> <span class="word-line">See</span>');
+ assert.equal(renderTitle({tipo:'v',w:'gehen'}),'<span class="word-line">gehen</span>');
+ assert.equal(singleWord('una frase'),'una frase');
+ assert.equal(singleWord('organizar'),'<span class="word-line">organizar</span>');
  assert.equal(titleSize({tipo:'das',w:'Wochenende'}),50);
  assert.equal(titleSize({tipo:'die',w:'a'.repeat(30)}),24);
 });

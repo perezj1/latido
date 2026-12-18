@@ -87,9 +87,7 @@ html,body{overflow:hidden}
 .fclaro .wbtn button:focus-visible{outline-color:#173CA0}
 .foscuro .wbtn button:focus-visible{outline-color:white}
 .fb .pw .lema{min-width:0}
-.flash .lado .w{max-width:100%}
 .panel h3.long-word .lema b{letter-spacing:-.04em}
-.panel h3 .lema{hyphens:auto}
 @media(max-width:359px){.ficha-acc .btn{padding:0 6px;gap:5px;font-size:14px}}
 
 .pal .t2{padding:12px 12px 16px}
@@ -171,3 +169,9 @@ html,body{overflow:hidden}
  #app .pal .t2:has(.ej:not([hidden])){overflow-y:auto}
  #app .pal .t2 .ej:not([hidden]){min-height:60px}
 }
+
+/* Keep vocabulary on one line without changing article or pronunciation size. */
+.word-line,span.lema{display:block;width:100%;min-width:0;white-space:nowrap;hyphens:none;overflow-wrap:normal}
+.flash .lado .w,.prompt .q:not(.frase),.op .study{width:100%;min-width:0}
+.fb .pw .study,.ops .op{min-width:0}
+.flash .lado small,.panel h3[lang=de]+.mut{overflow-wrap:anywhere;max-width:100%}

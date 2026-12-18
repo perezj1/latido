@@ -9,7 +9,7 @@ import {alternateTopics,discoveryOrder} from './rotation.js';
 import {alertsEnabled,deliverLocal,toggleAlerts,remotePush,disableAlerts} from './daily-alerts.js';
 import { guide } from './guide.js';
 import { createDiscoverBack } from './discover-back.js';
-import { esc, esCH, altTxt, lema, renderLema, renderTitle, noun as esSust, spoken, titleSize, toggleExample } from './lema.js';
+import { wordLine, singleWord, esc, esCH, altTxt, lema, renderLema, renderTitle, noun as esSust, spoken, titleSize, toggleExample } from './lema.js';
 import { chooseNotification, formatTime, notificationSettings, notificationTimes } from './notifications.js';
 import { comparison, correctCount, obtenerReparto, recordCorrect } from './comparison.js';
 import { topo } from './topography.js';
@@ -212,6 +212,7 @@ const ayer=()=>{const d=new Date();d.setDate(d.getDate()-1);return fecha(d)};
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const TTS='speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
 const app=$('#app'),vista=$('#vista'),capa=$('#capa'),hoja=$('#hoja'),avisoEl=$('#aviso');
+observeTitles(app);
 
 // ===== estado (solo en este navegador) =====
 const CLAVE='diccio-latido-v1';
@@ -352,7 +353,7 @@ function vPalabras(){
  ${S.pista?'':`<button class="pista" data-a="sigPal">${ic('arriba')}Desliza hacia arriba</button>`}</div>`;
 }
 function montarPalabras(){
- observeTitles($('#feed'));
+
  const fe=$('#feed');let t=null;
  fe.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>enPalabra(Math.round(fe.scrollTop/fe.clientHeight)),120);if(!S.pista&&fe.scrollTop>40){S.pista=1;guardar();const p=$('.pista');if(p)p.remove()}},{passive:true});
  let y0=null;
@@ -397,7 +398,7 @@ function hStats(){
 function hDia(){abrirHoja(`<h3>Tu objetivo diario</h3><p class="mut" style="margin-bottom:16px">¿Cuántas palabras nuevas quieres ver cada día?</p>${[[3,'Tranquilo'],[5,'Normal'],[10,'En serio'],[15,'A tope']].map(([n,t])=>`<button class="opt" data-a="ajDiaN" data-v="${n}" aria-pressed="${S.perfil.dia===n}"><div>${n} palabras<small>${t}</small></div><span class="ck">${ic('check')}</span></button>`).join('')}`)}
 function hInfo(id){
  const p=POR[id];if(!p)return;const C=CATS[p.cat],ex=extra(p),saved=S.listas[0].ids.includes(id);
- abrirHoja(`<div style="display:flex;align-items:center;gap:12px"><div style="flex:1"><h3 lang="de"${p.w.length>=20?' class="long-word"':''}>${lemaHTML(p)}</h3><p class="mut">${p.ipa?'['+esc(p.ipa)+'] · ':''}${tipoTxt(p)}${p.niv?' · '+p.niv:''}${C?' · '+C.t:''}</p></div><button class="rb" data-a="decir" data-v="${esc(id)}" aria-label="Escuchar ${esc(spoken(p))}">${ic('alt')}</button></div>
+ abrirHoja(`<div style="display:flex;align-items:center;gap:12px"><div style="flex:1;min-width:0"><h3 lang="de"${p.w.length>=20?' class="long-word"':''}>${lemaHTML(p)}</h3><p class="mut">${p.ipa?'['+esc(p.ipa)+'] · ':''}${tipoTxt(p)}${p.niv?' · '+p.niv:''}${C?' · '+C.t:''}</p></div><button class="rb" data-a="decir" data-v="${esc(id)}" aria-label="Escuchar ${esc(spoken(p))}">${ic('alt')}</button></div>
  ${estadoChip(id)}<h4>Significado</h4><p style="font-size:19px">${esc(p.es)}</p>
  ${ex?`<h4>${esSust(p)?'Plural':'Pasado'}</h4><p lang="de">${esc(ex.replace(/^(Plural|Pasado): /,''))}</p>`:''}
  ${p.ej?`<h4>Ejemplo</h4><p lang="de" style="font-size:17px">${ejHTML(p)}</p><p class="mut">${esc(p.ejEs)}</p>`:''}
@@ -628,12 +629,12 @@ function pintaQuiz(){
  let pr;
  if(q.modo==='escucha')pr=`<button class="rb" data-a="oir" aria-label="Escuchar otra vez">${ic('alt')}</button><span class="sub">Toca para escucharla otra vez</span>`;
  else if(q.frase)pr=`<p class="q frase" lang="de">${q.frase}</p>${S.aj.trad&&q.sub?`<span class="sub">${esc(q.sub)}</span>`:''}`;
- else pr=`<p class="q" ${q.de?'lang="de"':''}>${q.de?studyWord(q.art?{...q.w,tipo:null}:q.w):esc(q.main)}</p>${q.sub?`<span class="sub">${esc(q.sub)}</span>`:''}`;
+ else pr=`<p class="q" ${q.de?'lang="de"':''}>${q.de?studyWord(q.art?{...q.w,tipo:null}:q.w):singleWord(q.main)}</p>${q.sub?`<span class="sub">${esc(q.sub)}</span>`:''}`;
  const dos=!q.art&&q.ops.length===4&&q.ops.every(o=>String(o).length<=18);
  el.innerHTML=`<div class="qtop"><button class="rb" data-a="cerrar" aria-label="Salir del juego">${ic('x')}</button><div class="pbar"><b style="width:${prog}%"></b></div>${tot?`<span class="cnt">${Math.min(Q.i+1,tot)}/${tot}</span>`:''}${der}</div>
  <span class="modo">${Q.titulo||(Q.test?'Test de nivel':M.t)}</span>
  <div class="prompt">${pr}</div>
- <div class="ops ${q.art?'tres':dos?'dos':''}">${q.ops.map((o,k)=>`<button class="op ${q.art?o:''}" data-a="resp" data-v="${k}" ${q.opsDe||q.art?'lang="de"':''}>${q.lemmas?.has(o)?studyWord(q.lemmas.get(o)):q.modo==='plural'&&o.startsWith('die ')?studyWord({tipo:'die',w:o.slice(4)}):esc(o)}</button>`).join('')}</div>`;
+ <div class="ops ${q.art?'tres':dos?'dos':''}">${q.ops.map((o,k)=>`<button class="op ${q.art?o:''}" data-a="resp" data-v="${k}" ${q.opsDe||q.art?'lang="de"':''}>${q.lemmas?.has(o)?studyWord(q.lemmas.get(o)):q.modo==='plural'&&o.startsWith('die ')?studyWord({tipo:'die',w:o.slice(4)}):singleWord(o)}</button>`).join('')}</div>`;
 }
 function responder(k){
  if(!Q||Q.resp||Q.fin)return;const q=Q.p,bien=q.ops[k]===q.ok;Q.resp=1;
@@ -644,7 +645,10 @@ function responder(k){
  else{w.ko++;w.c=0;Q.fallos.push(q.w.id);if(Q.reto==='racha')Q.fallo=1;else if(Q.reto!=='reloj'&&!Q.test)Q.vidas--}
  persistence.answer(q.w.id,bien); guardar();Q.i++;
  const v=$('#quiz .vidas');if(v)v.innerHTML=vidasHTML();
- if(Q.reto==='reloj'||Q.test||(Q.reto==='racha'&&bien)){aviso(bien?'Correcto: '+q.ok:'La respuesta era: '+q.ok); const game=Q;setTimeout(()=>{if(Q===game&&!game.fin)siguiente()},bien?450:900);return}
+ if(Q.reto==='reloj'||Q.test||(Q.reto==='racha'&&bien)){const label=bien?'Correcto: ':'La respuesta era: ';
+  aviso(label+q.ok);
+  if(q.opsDe||!/\s/.test(q.ok))avisoEl.innerHTML=label+wordLine(q.ok);
+  const game=Q;setTimeout(()=>{if(Q===game&&!game.fin)siguiente()},bien?450:900);return}
  feedback(bien);
 }
 function feedback(bien){
@@ -713,7 +717,7 @@ function pintaTarj(){
  <span class="modo">${esc(T.o.titulo||'Tarjetas')}</span>
  <div class="flash" style="--mc:var(--${(CATS[p.cat]||{}).c||'blu'})"><div class="cara" data-a="girar" role="button" tabindex="0" aria-label="Dar la vuelta a la tarjeta">
   <div class="lado"><p class="w" lang="de">${renderTitle(p,S.aj.color)}</p>${p.ipa?`<small>[${esc(p.ipa)}]</small>`:''}<button class="rb" data-a="decir" data-v="${esc(p.id)}" aria-label="Escuchar ${esc(spoken(p))}">${ic('alt')}</button><small>Toca la tarjeta para ver qué significa</small></div>
-  <div class="lado atras"><p class="w" style="font-size:30px">${esc(p.es)}</p>${extra(p)?`<small lang="de">${esc(extra(p))}</small>`:''}${p.ej?`<p lang="de" style="margin:12px 0 0">${ejHTML(p)}</p><small>${esc(p.ejEs)}</small>`:''}</div></div></div>
+  <div class="lado atras"><p class="w" style="font-size:30px">${singleWord(p.es)}</p>${extra(p)?`<small lang="de">${esc(extra(p))}</small>`:''}${p.ej?`<p lang="de" style="margin:12px 0 0">${ejHTML(p)}</p><small>${esc(p.ejEs)}</small>`:''}</div></div></div>
  <div class="dos" style="margin-top:0"><button class="btn sec" data-a="tarjNo">Otra vez</button><button class="btn" data-a="tarjSi">Me la sé</button></div>`;
 }
 function finTarj(){
@@ -832,7 +836,7 @@ const DIAS_ES=['domingo','lunes','martes','miércoles','jueves','viernes','sába
 function palNoti(previousId,profile){
  return chooseNotification(PAL,profile?{perfil:profile,w:S.w}:S,previousId);
 }
-const notiHTML=p=>`<div class="noti"><span class="noti-ic"><img src="/marca/diccio-icono.svg" alt=""></span><div><small><b>Diccio</b> · ahora</small><strong lang="de">${esc(lema(p))}</strong><span>${esc(p.es)}</span></div></div>`;
+const notiHTML=p=>`<div class="noti"><span class="noti-ic"><img src="/marca/diccio-icono.svg" alt=""></span><div><small><b>Diccio</b> · ahora</small><strong lang="de">${wordLine(lema(p))}</strong><span>${esc(p.es)}</span></div></div>`;
 let NOTI_P=null,ONB_P=null;
 function htmlBloqueo(){const f=background(S.perfil.fondo),d=new Date(),p=NOTI_P||(NOTI_P=palNoti());
  return `<div class="bloqueo ${f.claro?'claro':''}" aria-label="Así se verá en tu móvil"><div class="bgw">${escena(f.id)}</div><div class="bl-h" aria-hidden="true"><b>${formatTime(d.getHours()*60+d.getMinutes())}</b><span>${DIAS_ES[d.getDay()]} ${d.getDate()} de ${MESES_ES[d.getMonth()]}</span></div><button class="bl-n" data-a="otraNoti" aria-label="Ejemplo: ${esc(lema(p))}, ${esc(p.es)}. Toca para ver otra palabra">${notiHTML(p)}</button></div>`}

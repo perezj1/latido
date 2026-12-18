@@ -5,9 +5,12 @@ export const titleSize=p=>Math.max(24,Math.min(50,Math.floor(560/Math.max(p.w.le
 
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+export const wordLine=text=>`<span class="word-line">${esc(text)}</span>`;
+export const singleWord=text=>/\s/.test(text)?esc(text):wordLine(text);
+
 export function renderTitle(p,color=true){
  const pill=noun(p)?`<span class="art${color?' '+p.tipo:''}">${p.tipo}</span> `:'';
- return pill+esc(p.w);
+ return pill+wordLine(p.w);
 }
 
 export function renderLema(p,color=true){
