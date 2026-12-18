@@ -74,7 +74,7 @@ for(const [width,height] of [[375,812],[390,844],[375,667],[1280,900]]){
     await act('spTemas');assert.match(await page.locator('#hoja').innerText(),/temas te interesan/);
     await run('cerrarHoja()');await act('spSitu');await shot('situaciones');
     await page.locator('[data-a=sitElegir][data-v=entrevista]').press('Enter');
-    assert.ok(await run("cola.every(p=>sitPalabras('entrevista').includes(p))"));
+    assert.ok(await run("cola.every(p=>situationFeed('entrevista').includes(p)&&p.niv<='A2')"));
     await shot('largo');
     await act('spTemas');assert.ok(await run("!S.g.sit&&!hoja.className&&document.activeElement.dataset.a==='spTemas'"));
     await act('spSitu');assert.ok(await run("S.g.sit==='entrevista'&&!hoja.className&&document.activeElement.dataset.a==='spSitu'"));

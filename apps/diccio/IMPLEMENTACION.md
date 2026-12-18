@@ -1003,3 +1003,7 @@ Se conservaron los 5.246 identificadores y se añadieron 60 entradas. Cambiaron 
 Para regenerar el banco ejecutar `python -B scripts/build-vocabulary.py` y `node scripts/push-catalog.mjs`. El generador aplica `scripts/review26.py` después del catálogo anterior y recalcula los temas gramaticales. Las fuentes y los criterios están en FUENTES.md. En `output/diccio/26/` quedan capturas, muestras de 40 entradas por nivel y el listado de cambios de nivel. Se comprobó el recorrido con cuentas simuladas en Chromium y WebKit.
 
 La validación estricta del catálogo histórico aún devuelve incidencias. Faltan 1.076 IPA de alemán estándar y 705 de dialecto. Quedan 629 plurales y 65 pasados dialectales por verificar. Las 60 nuevas fichas tienen IPA, ejemplo bilingüe y flexión cuando corresponde. La lectura simplificada de la interfaz sigue independiente del campo IPA. La revisión automática no reemplaza una revisión lingüística nativa.
+
+## 27 · Situaciones en Descubre
+
+Las ocho situaciones incorporan vocabulario relacionado del catálogo en `src/data/descubre-situaciones.json`. El selector muestra el nivel efectivo y el tamaño del grupo. Se usan las palabras de ese nivel y, si hay menos de ocho, se completa con repaso del nivel anterior. A0 practica con A1. El filtro se aplica al seleccionar, al volver a la última situación y al deslizar desde su ficha. Los pasos y las chuletas mantienen sus listas originales. Se probaron las 48 combinaciones del selector en Chromium con perfiles simulados.

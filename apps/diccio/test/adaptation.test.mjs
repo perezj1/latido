@@ -53,3 +53,23 @@ test('exámenes hasta C2 y colores acumulados',()=>{
  assert.deepEqual(state.g.niv,examen.niveles);
  assert.deepEqual(applyAssessment(initial(),'C2'),examen.niveles);
 });
+
+import {LEVELS,discoverySituation} from '../src/levels.js';
+test('Descubre limita las ocho situaciones al nivel efectivo, sin alterar las chuletas',()=>{
+ const load=name=>JSON.parse(readFileSync('src/data/'+name+'.json','utf8'));
+ const extras=load('descubre-situaciones'),ids=load('situation-ids');
+ const catalog=load('palabras').palabras.map(p=>({...p,niv:p.nivel}));
+ for(const situation of load('progreso').situaciones){
+  const words=[...situation.palabras.map(key=>catalog.find(p=>p.id===ids[key])),
+   ...extras[situation.id].map(word=>catalog.find(p=>p.palabra===word))];
+  assert.ok(words.every(Boolean));
+  assert.equal(new Set(words).size,words.length);
+  for(const level of LEVELS){
+   const deck=discoverySituation(words,level);
+   assert.ok(deck.length>=8&&deck.every(p=>p.niv<=level),situation.id+level);
+   assert.ok(deck.filter(p=>p.niv===level).length>deck.length/2);
+  }
+  assert.deepEqual(discoverySituation(words,'A0'),discoverySituation(words,'A1'));
+  assert.deepEqual(discoverySituation(words,adaptLevel('A2',{exams:['C1']})),discoverySituation(words,'C1'));
+ }
+});

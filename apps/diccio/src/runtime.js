@@ -1,3 +1,5 @@
+import situationExtras from './data/descubre-situaciones.json';
+import {discoverySituation} from './levels.js';
 import IDS from './data/situation-ids.json';
 import {isoWeek,weeklyTopic,situationWords,optionCount} from './rewards.js';
 import './rewards.css';
@@ -250,7 +252,7 @@ function practiceWords(topic){
  const words=palabrasDe(topic).filter(p=>S.perfil.suizo!=='no'||p.cat!=='suizo');
  return LEVELS.includes(topic)?words:practicePool(words,nivJug(),10);
 }
-function poolFeed(bySituation=true){if(bySituation&&SITU[S.g.sit])return sitPalabras(S.g.sit);const s=new Set();(S.seguir||[]).forEach(c=>{if(CATS[c]&&libre(c))palabrasDe(c).forEach(p=>s.add(p))});propiasActivas().forEach(p=>s.add(p));let a=[...s];if(S.perfil.suizo==='no')a=a.filter(p=>p.cat!=='suizo');if(a.length<12)pool().forEach(p=>{if(!a.includes(p))a.push(p)});return a}
+function poolFeed(bySituation=true){if(bySituation&&SITU[S.g.sit])return situationFeed(S.g.sit);const s=new Set();(S.seguir||[]).forEach(c=>{if(CATS[c]&&libre(c))palabrasDe(c).forEach(p=>s.add(p))});propiasActivas().forEach(p=>s.add(p));let a=[...s];if(S.perfil.suizo==='no')a=a.filter(p=>p.cat!=='suizo');if(a.length<12)pool().forEach(p=>{if(!a.includes(p))a.push(p)});return a}
 const vistas=()=>Object.keys(S.w).filter(k=>S.w[k].v).length;
 const aprendidas=()=>Object.keys(S.w).filter(k=>S.w[k].c>=3).length;
 const fallos=()=>Object.keys(S.w).filter(k=>S.w[k].ko>S.w[k].ok&&POR[k]).map(k=>POR[k]);
@@ -1226,6 +1228,11 @@ function temaSemana(){
  if(S.g.week?.key!==key){S.g.week={key,id};guardar()}
  return id;
 }
+const byLemma=new Map(PAL.map(p=>[p.w,p]));
+const discoveryDecks=Object.fromEntries(Object.entries(SITU).map(([id,situation])=>[
+ id,[...situation.p.map(key=>POR[key]),...situationExtras[id].map(word=>byLemma.get(word))].filter(Boolean)
+]));
+const situationFeed=id=>discoverySituation(discoveryDecks[id],nivJug(),S.w);
 const sitPalNivel=id=>situationWords(sitPalabras(id),nivJug());
 const sitPalabras=id=>(SITU[id]?SITU[id].p:[]).map(x=>POR[x]).filter(Boolean);
 const nivIdx=n=>Math.max(0,NIV6.indexOf(n==='A0'?'A1':n));
@@ -1258,7 +1265,7 @@ function selPalabras(){
 }
 function hSitu(){
  abrirHoja(`${segTemas()}<h3>¿En qué situación estás?</h3><p class="mut">Elige una y tus palabras saldrán solo de ahí. Cada una tiene su chuleta con las frases clave.</p>
- <div class="grupo sitl">${Object.keys(SITU).map(id=>{const s=SITU[id],m=S.g.mis[id]||0,on=S.g.sit===id;return `<div class="aj sitf${on?' on':''}"><button class="sitm" data-a="sitElegir" data-v="${id}" aria-pressed="${on}">${il(s.il,'mi')}<div><b>${esc(s.t)}</b><small>${s.n} · ${sitPalabras(id).length} palabras · ${m>=3?'chuleta conseguida':m?m+' de 3 pasos':'chuleta en 3 pasos'}</small></div>${on?ic('check','sit-ck'):''}</button><button class="sit-mis" data-a="situ" data-v="${id}">Chuleta</button></div>`}).join('')}</div>
+ <div class="grupo sitl">${Object.keys(SITU).map(id=>{const s=SITU[id],m=S.g.mis[id]||0,on=S.g.sit===id;return `<div class="aj sitf${on?' on':''}"><button class="sitm" data-a="sitElegir" data-v="${id}" aria-pressed="${on}">${il(s.il,'mi')}<div><b>${esc(s.t)}</b><small>${nivJug()} · ${situationFeed(id).length} palabras · ${m>=3?'chuleta conseguida':m?m+' de 3 pasos':'chuleta en 3 pasos'}</small></div>${on?ic('check','sit-ck'):''}</button><button class="sit-mis" data-a="situ" data-v="${id}">Chuleta</button></div>`}).join('')}</div>
  ${S.g.sit?`<button class="btn sec" data-a="sitSalir" style="margin-top:14px">Volver a tus temas</button>`:`<button class="btn" data-a="cerrarHoja" style="margin-top:14px">Listo</button>`}`);
  hoja.dataset.tipo='temas';
 }

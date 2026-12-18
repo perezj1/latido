@@ -18,3 +18,13 @@ export function struggling(words,progress,level){
  for(const p of words)if(p.niv===level){ok+=progress[p.id]?.ok||0;ko+=progress[p.id]?.ko||0}
  return ok+ko>=20&&ko>ok;
 }
+
+// The swipe deck is independent of the fixed exercises and phrase sheets.
+export function discoverySituation(words,level,progress={}){
+ const target=learningLevel(level);
+ const eligible=practicePool(words,target,0);
+ const current=eligible.filter(p=>p.niv===target);
+ const review=eligible.filter(p=>p.niv<target).sort((a,b)=>
+  b.niv.localeCompare(a.niv)||(progress[a.id]?.v||0)-(progress[b.id]?.v||0));
+ return current.concat(review.slice(0,Math.max(0,8-current.length)));
+}
