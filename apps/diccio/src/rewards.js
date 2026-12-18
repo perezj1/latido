@@ -1,16 +1,49 @@
+import {practicePool,LEVELS,learningLevel} from './levels.js';
 export function wordState(w){
  if(w?.c>=3)return new Set(w.d).size>=3?'dominada':'sabes';
  return w?.ok?'aprendiendo':w?.v?'vista':'nueva';
 }
 export const correctDays=(a=[],b=[])=>[...new Set([...a,...b])].sort().slice(-5);
-export const examGoal=n=>Math.ceil(n*.8);
-export const adaptLevel=(profile,g)=>[profile==='A0'||!profile?'A1':profile,...(g?.niv||[])].sort().at(-1);
+export const examGoal=(n,level='A1')=>Math.min(Math.ceil(n*.8),{A1:100,A2:150,B1:200}[level]||200);
+export function examWords(words,w){
+ const seen=words.filter(p=>w[p.id]?.v);
+ return seen.length>=10?seen:words;
+}
+// Before release 24, every earned band came from an exam.
+export function migrateLevel(state){
+ const g=state.g;
+ if(g.exams)return;
+ g.exams=[...g.niv];
+ if(state.test)awardBands(g,state.perfil.nivel);
+}
+function awardBands(g,level){
+ const added=LEVELS.filter(n=>n<=level&&!g.niv.includes(n));
+ g.niv.push(...added);
+ return added;
+}
+export function applyAssessment(state,level){
+ migrateLevel(state);
+ const earned=state.test?[]:awardBands(state.g,level);
+ state.test=1;
+ state.perfil.nivel=level;
+ return earned;
+}
+export function passExam(state,level){
+ migrateLevel(state);
+ const g=state.g;
+ if(!g.exams.includes(level))g.exams.push(level);
+ awardBands(g,level);
+ if(level>state.perfil.nivel)state.perfil.nivel=level;
+}
+
+export const adaptLevel=(profile,g)=>[learningLevel(profile),...(g?.exams??g?.niv??[])].sort().at(-1);
 export function mergeRewards(a={},b={},latest={}){
  const g={...latest,niv:[...new Set([...a.niv||[],...b.niv||[]])].sort(),
   manana:[...new Set([...a.manana||[],...b.manana||[]])].sort(),med:{...a.med},mis:{...a.mis}};
  for(const [id,date] of Object.entries(b.med||{}))if(!g.med[id]||g.med[id]>date)g.med[id]=date;
  for(const [id,n] of Object.entries(b.mis||{}))g.mis[id]=Math.max(n,g.mis[id]||0);
  for(const k of ['hito','partidas','alea','gipfel','cero','finPost'])g[k]=Math.max(a[k]||0,b[k]||0);
+ if(a.exams||b.exams)g.exams=[...new Set([...(a.exams??a.niv??[]),...(b.exams??b.niv??[])])].sort();
  g.temaNo=[a.temaNo,b.temaNo].filter(Boolean).sort().pop()||'';
  return g;
 }
@@ -48,7 +81,6 @@ export function weeklyTopic(items,level,g,key){
  return options[Number(key.slice(-2))%options.length]?.id||'';
 }
 export function situationWords(words,level){
- const sorted=[...words].sort((a,b)=>a.niv.localeCompare(b.niv));
- return sorted.slice(0,Math.max(8,sorted.filter(p=>p.niv<=level).length));
+ return practicePool(words,level,8);
 }
 export const optionCount=level=>level==='A1'?2:3;

@@ -51,7 +51,7 @@ test('los siete modos y los retos rotan objetivos aptos sin mezclar niveles',()=
 test('evaluación y avisos también se reparten por temas',()=>{
  const test=buildLevelTest(words);
  for(const nivel of LEVELS){
-  assert.equal(new Set(test.filter(p=>p.niv===nivel).map(p=>p.cat)).size,4);
+  if(nivel<='B1')assert.equal(new Set(test.filter(p=>nivel==='B1'?p.niv>='B1':p.niv===nivel).map(p=>p.cat)).size,4);
   const state={perfil:{nivel,suizo:'no',aviso:{on:false,pal:5,desde:'10:00',hasta:'10:00'}}};
   const alerts=dueAlerts(words,state,new Date(2026,11,14,10),'2026-12-14',{});
   const selected=alerts.map(a=>words.find(p=>p.id===a.id));

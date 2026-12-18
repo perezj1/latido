@@ -1,3 +1,4 @@
+import {LEVELS} from './levels.js';
 export const category=p=>p.cat??p.tema??'propias';
 
 export function repeatedTopic(history){
@@ -62,4 +63,35 @@ export function feedBatch(words,history=[],daily=null,random=Math.random){
   batch.push(next);tail.push(next);
  }
  return batch;
+}
+
+// One pass through the selected vocabulary before recycling any seen words.
+export function discoveryOrder(words,level,progress={},history=[]){
+ const target=level==='A0'?'A1':level;
+ const next=LEVELS.at(LEVELS.indexOf(target)+1);
+ const groups=[[],[],[],[],[]];
+ for(const p of words){
+  const n=p.niv||target,w=progress[p.id];
+  groups[w?.v||w?.c>=3?4:n===target?0:n===next?1:n<target?2:3].push(p);
+ }
+ // Round-robin within each difficulty keeps a large topic from crowding out smaller ones.
+ for(const [i,group] of groups.entries())groups[i]=alternateTopics(group,[],()=>0.999999);
+ const result=[],tail=history.slice(-2);
+ const pattern=[0,0,0,1,0,0,0,0,1,2];
+ while(result.length<words.length){
+  const order=[pattern[result.length%10],0,1,2,3,4];
+  const blocked=repeatedTopic(tail);
+  let group=groups[order.find(k=>groups[k].length)];
+  let index=blocked===null?0:group.findIndex(p=>category(p)!==blocked);
+  if(index<0&&group!==groups[4]){
+   for(const k of order){
+    if(k===4)break;
+    index=groups[k].findIndex(p=>category(p)!==blocked);
+    if(index>=0){group=groups[k];break}
+   }
+  }
+  const [word]=group.splice(Math.max(0,index),1);
+  result.push(word);tail.push(word);if(tail.length>2)tail.shift();
+ }
+ return result;
 }

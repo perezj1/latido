@@ -30,8 +30,8 @@ for(const engine of [chromium,webkit]){
     const values=await page.evaluate(name=>window.practice(name),name);
     if(name==='descubre')assert.equal(new Set(values).size,5);
     else if(name==='tema')assert.ok(values>20);
-    else if(name==='test')assert.equal(new Set(values).size,6);
-    else assert.ok(values.length&&values.every(v=>v==='C2'));
+    else if(name==='test')assert.equal(values.length,12);
+    else assert.ok(values.length&&values.every(v=>v<='C2'));
     if(!['descubre','tema','tarjetas'].includes(name))assert.equal(await page.locator('#quiz .op').count(),3);
     if(engine===chromium)await page.screenshot({path:out+'/'+width+'-'+name+'.png'});
    }

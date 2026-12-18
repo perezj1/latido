@@ -2,8 +2,8 @@ import IDS from './data/situation-ids.json';
 import {isoWeek,weeklyTopic,situationWords,optionCount} from './rewards.js';
 import './rewards.css';
 import G from './data/progreso.json';
-import {wordState,correctDays,examGoal,adaptLevel,unlocked,earnMedals} from './rewards.js';
-import {alternateTopics,feedBatch} from './rotation.js';
+import {wordState,correctDays,examGoal,adaptLevel,migrateLevel,applyAssessment,passExam,examWords,unlocked,earnMedals} from './rewards.js';
+import {alternateTopics,discoveryOrder} from './rotation.js';
 import {alertsEnabled,deliverLocal,toggleAlerts,remotePush,disableAlerts} from './daily-alerts.js';
 import { guide } from './guide.js';
 import { createDiscoverBack } from './discover-back.js';
@@ -12,7 +12,7 @@ import { chooseNotification, formatTime, notificationSettings, notificationTimes
 import { comparison, correctCount, obtenerReparto, recordCorrect } from './comparison.js';
 import { topo } from './topography.js';
 import { invite, shareMessage, whatsappUrl, emailUrl } from './share.js';
-import { LEVELS, LEVEL_NAMES, LEVEL_DESCRIPTIONS, learningLevel, levelPool } from './levels.js';
+import { LEVELS, LEVEL_DESCRIPTIONS, learningLevel, practicePool, struggling } from './levels.js';
 import { syncStatusBar } from './viewport.js';
 import { createPronunciation } from './pronunciation.js';
 import { canonicalPath, sectionPath, sectionForPath } from './navigation.js';
@@ -214,7 +214,7 @@ const app=$('#app'),vista=$('#vista'),capa=$('#capa'),hoja=$('#hoja'),avisoEl=$(
 // ===== estado (solo en este navegador) =====
 const CLAVE='diccio-latido-v1';
 const BASE=()=>({g:gBase(),v3:1,onb:0,pista:0,plus:false,test:0,cuenta:null,
- perfil:{nombre:'',metas:[],zona:'',nivel:'A1',dia:5,temas:['basicos','papeles'],suizo:'si',fondo:'suave',aviso:notificationSettings()},
+ perfil:{nombre:'',metas:[],zona:'',nivel:'A0',dia:5,temas:['basicos','papeles'],suizo:'si',fondo:'suave',aviso:notificationSettings()},
  aj:{tema:'dia',estilo:'moderno',trad:true,color:true,auto:false,vel:.9},
  seguir:['basicos','papeles','suizo','helvetismos'],
  w:{},favs:[],listas:[{id:'repaso',n:'Para repasar',ids:[]}],propias:[],hist:[],
@@ -223,7 +223,7 @@ let S=BASE();
 function cargar(d){ d=persistence.load(d);
  let x=d&&typeof d==='object'&&!Array.isArray(d)?d:null;
  if(!x){try{x=JSON.parse(localStorage.getItem(CLAVE)||'null')}catch(e){}}
- if(x){const b=BASE();S=Object.assign(b,x);S.g={...gBase(),...x.g};S.perfil=Object.assign(BASE().perfil,x.perfil||{});S.aj=Object.assign(BASE().aj,x.aj||{});if(!x.v3){S.v3=1;S.aj.tema='dia';S.aj.estilo='moderno'}}
+ if(x){const b=BASE();S=Object.assign(b,x);S.g={...gBase(),...x.g};migrateLevel(S);S.perfil=Object.assign(BASE().perfil,x.perfil||{});S.aj=Object.assign(BASE().aj,x.aj||{});if(!x.v3){S.v3=1;S.aj.tema='dia';S.aj.estilo='moderno'}}
 }
 function guardar(){ persistence.save(S); }
 
@@ -245,12 +245,12 @@ const propiasActivas=()=>S.propias.filter(p=>!/\s/.test(p.w));
 const palabrasDe=c=>c==='propias'?propiasActivas():PAL.filter(CATS[c]?.v||(p=>p.cat===c||p.grammar===c));
 const libre=c=>contentAvailable(CATS[c],S.plus);
 const ws=id=>S.w[id]||(S.w[id]={v:0,ok:0,ko:0,c:0});
-function pool(){const s=new Set();Object.keys(CATS).forEach(c=>{if(libre(c))palabrasDe(c).forEach(p=>s.add(p))});propiasActivas().forEach(p=>s.add(p));let a=[...s];if(S.perfil.suizo==='no')a=a.filter(p=>p.cat!=='suizo');return levelPool(a,nivJug())}
+function pool(){const s=new Set();Object.keys(CATS).forEach(c=>{if(libre(c))palabrasDe(c).forEach(p=>s.add(p))});propiasActivas().forEach(p=>s.add(p));let a=[...s];if(S.perfil.suizo==='no')a=a.filter(p=>p.cat!=='suizo');return practicePool(a,nivJug())}
 function practiceWords(topic){
  const words=palabrasDe(topic).filter(p=>S.perfil.suizo!=='no'||p.cat!=='suizo');
- return LEVELS.includes(topic)?words:levelPool(words,nivJug());
+ return LEVELS.includes(topic)?words:practicePool(words,nivJug(),10);
 }
-function poolFeed(bySituation=true){if(bySituation&&SITU[S.g.sit])return sitPalabras(S.g.sit);const s=new Set();(S.seguir||[]).forEach(c=>{if(CATS[c]&&libre(c))palabrasDe(c).forEach(p=>s.add(p))});propiasActivas().forEach(p=>s.add(p));let a=[...s];if(S.perfil.suizo==='no')a=a.filter(p=>p.cat!=='suizo');a=levelPool(a,nivJug());if(a.length<12)pool().forEach(p=>{if(!a.includes(p))a.push(p)});return a}
+function poolFeed(bySituation=true){if(bySituation&&SITU[S.g.sit])return sitPalabras(S.g.sit);const s=new Set();(S.seguir||[]).forEach(c=>{if(CATS[c]&&libre(c))palabrasDe(c).forEach(p=>s.add(p))});propiasActivas().forEach(p=>s.add(p));let a=[...s];if(S.perfil.suizo==='no')a=a.filter(p=>p.cat!=='suizo');if(a.length<12)pool().forEach(p=>{if(!a.includes(p))a.push(p)});return a}
 const vistas=()=>Object.keys(S.w).filter(k=>S.w[k].v).length;
 const aprendidas=()=>Object.keys(S.w).filter(k=>S.w[k].c>=3).length;
 const fallos=()=>Object.keys(S.w).filter(k=>S.w[k].ko>S.w[k].ok&&POR[k]).map(k=>POR[k]);
@@ -264,7 +264,7 @@ let vozDE=null;
 const pronunciation=createPronunciation({getPreferences:()=>S.aj,onStatus:aviso,onStarted:(text,voice)=>window.dispatchEvent(new CustomEvent('diccio:spoken',{detail:{text,voice:voice.name,lang:voice.lang}}))});
 function voces(){vozDE=pronunciation.supported()?{lang:'de-DE'}:null}
 function decir(t){return pronunciation.speak(t)}
-function elegirNivel(){abrirHoja(`<div class="level-list"><h3>Nivel y dificultad</h3><p class="mut">Descubre y las partidas generales usan palabras de este nivel.</p>${LEVELS.map(level=>`<button class="opt" data-a="ajNivel" data-v="${level}" aria-pressed="${S.perfil.nivel===level}"><div><b>${level} · ${LEVEL_NAMES[level]}</b><small>${PAL.filter(p=>p.niv===level).length} palabras · ${LEVEL_DESCRIPTIONS[level]}</small></div><span class="ck">${ic('check')}</span></button>`).join('')}</div><div class="level-footer"><button class="btn" data-a="test"><span>Evaluar mi vocabulario</span><small>24 preguntas</small></button></div>`);hoja.dataset.tipo='nivel'}
+
 
 // ===== avisos, hojas y pantallas =====
 let tAviso;
@@ -296,18 +296,28 @@ function refrescar(){if(tab==='descubre'){if(temasCambio){temasCambio=false;pint
 function aplicarTema(){app.classList.toggle('quieto',!!S.aj.quieto);app.classList.toggle('noche',S.aj.tema==='noche');app.classList.toggle('clasico',S.aj.estilo==='clasico');app.classList.toggle('mano',S.aj.estilo==='mano');syncStatusBar(app)}
 
 // ===== Palabras: el feed =====
-let cola=[],iVista=-1,tVista=null,diaP=null;
+let pendingWords=[],cola=[],iVista=-1,tVista=null,diaP=null;
 function palabraDelDia(base){const h=[...hoy()].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);const topics=[...new Set(base.map(p=>p.cat))].sort();const o=base.filter(p=>p.cat===topics[h%topics.length]).sort((a,b)=>a.id<b.id?-1:1);return o[Math.floor(h/topics.length)%o.length]}
-function gamePool(mode){
- const selected=poolFeed(false);
+function gamePool(mode,minimum=12){
+ const selected=practicePool(poolFeed(false),nivJug(),minimum);
  const playable=mode==='escucha'&&!vozDE?'significa':mode;
  return selected.some(p=>eligible(playable,p,!!vozDE))?selected:pool();
 }
 function rellenar(){
- const base=poolFeed();if(!base.length)return;
- if(!cola.length)diaP=palabraDelDia(base);
- const candidates=mezclar(base).sort((a,b)=>(!!S.w[a.id]?.v)-(!!S.w[b.id]?.v));
- cola.push(...feedBatch(candidates,cola.slice(-24),cola.length?null:diaP));
+ if(!pendingWords.length){
+  const base=poolFeed();if(!base.length)return;
+  const candidates=mezclar(base);
+  if(!cola.length){
+   const current=base.filter(p=>p.niv===nivJug()&&!S.w[p.id]?.v&&!(S.w[p.id]?.c>=3));
+   if(current.length){
+    const daily=palabraDelDia(current);
+    candidates.splice(candidates.indexOf(daily),1);candidates.unshift(daily);
+   }
+  }
+  pendingWords=discoveryOrder(candidates,nivJug(),S.w,cola);
+  if(!cola.length)diaP=pendingWords[0];
+ }
+ cola.push(...pendingWords.splice(0,12));
 }
 function tarjeta(p,i){
  const fs=titleSize(p);
@@ -329,7 +339,7 @@ function tarjeta(p,i){
 }
 function vPalabras(){
  const f=background(S.perfil.fondo);
- cola=[];iVista=-1;rellenar();
+ pendingWords=[];cola=[];iVista=-1;rellenar();
  return `<div class="fondo-${f.id} ${f.claro?'fclaro':'foscuro'}" style="position:absolute;inset:0">
  <div id="fondo">${escena(f.id)}</div>
  <div class="feed" id="feed" tabindex="-1">${cola.map(tarjeta).join('')}</div>
@@ -541,7 +551,7 @@ function vJuegosB(){
  <div class="g2"><button class="card tile" data-a="tarjetas">${il('tarjetas')}<b>Tarjetas</b><small>${rep?rep+' por repasar':'Repasa a tu ritmo'}</small></button>
  <button class="card tile" data-a="fallos">${il('significa')}<b>Tus fallos</b><small>${fal?fal+(fal===1?' se te resiste':' se te resisten'):'Sin fallos todavía'}</small></button></div>
  <div class="grupo" style="margin-top:14px">${filaSitus()}<button class="aj" data-a="explorar">${il('basicos','mi')}<div><b>Juega con un tema</b><small>Vivienda, trabajo, salud…</small></div>${ic('sig')}</button>
- <button class="aj" data-a="test">${il('test','mi')}<div><b>${S.test?'Repetir el test de nivel':'Test de nivel'}</b><small>${S.test?'Tu nivel: '+P.nivel:'24 preguntas de A1 a C2'}</small></div>${ic('sig')}</button></div></div>`;
+ <button class="aj" data-a="test">${il('test','mi')}<div><b>${S.test?'Repetir el test de nivel':'Test de nivel'}</b><small>${S.test?'Tu nivel: '+P.nivel:'Marca tu nivel en dos minutos'}</small></div>${ic('sig')}</button></div></div>`;
 }
 function vRutaB(){return vCamino(`<header class="cab"><h1>Tu ruta</h1><span class="chip">${ic('llama')} ${racha()}</span></header>`)}
 
@@ -662,17 +672,30 @@ function fin(){
  <div style="margin-top:auto;display:grid;gap:12px">${replay?`<button class="btn" data-a="otra">${sin?'Reintentar':'Otra ronda'}</button>`:''}<button class="btn ${replay?'sec':''}" data-a="finQ">${Q.cap&&!sin?'Continuar':'Terminar'}</button></div></div>`;
 }
 const DESC_NIVEL=LEVEL_DESCRIPTIONS;
-function abrirTest(){
- const orden=buildLevelTest(PAL);
+function abrirTest(previous=[]){
+ const used=new Set(previous.map(p=>p.id));
+ const orden=buildLevelTest(PAL.filter(p=>!used.has(p.id)));
  nuevaPartida({modo:'significa',pool:orden,orden,vidas:99,test:1});
 }
+const listaColores=a=>{const t=a.map(x=>'el '+NIVNOM[x]);return t.length>1?t.slice(0,-1).join(', ')+' y '+t[t.length-1]:t[0]};
+function aplicarNivel(n){
+ const gained=applyAssessment(S,n);
+ if(SITU[S.g.week?.id]?.n>nivJug())delete S.g.week;
+ temasCambio=true;guardar();repAj();
+ if(!gained.length)return '';
+ const cols=listaColores(gained);
+ fiesta({k:'nivel',n,cols:gained.length>1?cols:''},true);
+ return `<p class="mut" style="margin-top:8px">Tu cursor gana ${cols}.</p>`;
+}
 function finTest(){
- const r=Q.res,cuenta=(a,b)=>r.slice(a,b).filter(Boolean).length;
+ avisoEl.classList.remove('on');
+ const r=Q.res,cuenta=(a,b)=>r.slice(a,b).filter(Boolean).length,a1=cuenta(0,4),a2=cuenta(4,8),b1=cuenta(8,12);
  const n=levelFromAnswers(r);
- Q.nivel=n;
- $('#quiz').innerHTML=`<div class="fin">${IL[n==='A0'?'A1':n]?il(n==='A0'?'test':n):il('test')}<h1>Tu nivel: ${n}</h1><p class="mut">${DESC_NIVEL[n]}</p><p class="peque">Resultado orientativo de vocabulario. No evalúa todas las destrezas del idioma.</p>
- <div class="grupo" style="text-align:left;margin-top:24px">${LEVELS.map((t,i)=>[t,cuenta(i*4,i*4+4)]).map(([t,c])=>`<div class="aj"><b style="width:44px">${t}</b><div><div class="pbar" style="margin:0"><b style="width:${c/4*100}%"></b></div></div><span class="mut">${c}/4</span></div>`).join('')}</div>
- <div style="margin-top:auto;display:grid;gap:12px"><button class="btn" data-a="guardarNivel">Guardar mi nivel</button><button class="btn sec" data-a="otra">Repetir el test</button></div></div>`;
+ Q.nivel=n;const ant=S.perfil.nivel,habia=S.test,mas=aplicarNivel(n);
+ $('#quiz').innerHTML=`<div class="fin">${IL[n==='A0'?'A1':n]?il(n==='A0'?'test':n):il('test')}<h1>Tu nivel: ${n}</h1><p class="mut">${DESC_NIVEL[n]}</p>${(habia||ant!=='A0')&&ant!==n?`<p class="mut" style="margin-top:8px">Antes tenías ${esc(ant)}. Desde ahora, tus palabras, juegos y la Ruta son de ${nivJug()}.</p>`:''}${mas}
+ <div class="grupo" style="text-align:left;margin-top:24px">${[['A1',a1],['A2',a2],['B1+',b1]].map(([t,c])=>`<div class="aj"><b style="width:44px">${t}</b><div><div class="pbar" style="margin:0"><b style="width:${c/4*100}%"></b></div></div><span class="mut">${c}/4</span></div>`).join('')}</div>
+ <div style="margin-top:auto;display:grid;gap:12px"><button class="btn" data-a="finQ">${n==='A0'?'Empezar desde cero':'Empezar con '+n}</button><button class="btn sec" data-a="otra">Repetir el test</button></div></div>`;
+
 }
 
 // ===== Tarjetas =====
@@ -719,7 +742,7 @@ function vYo(){
  ${htmlSabes()}${htmlNivel()}${htmlMedallas()}${htmlPostales()}
  <h2 class="etq">Tú y los demás</h2><div class="card cmp" id="cmp">${htmlCompara()}</div>
  <h2 class="etq">Tu alemán</h2><div class="grupo">
- ${fila('test','Nivel '+P.nivel,LEVEL_NAMES[P.nivel]||'Principiante','eligeNivel')}
+ ${fila('test',P.nivel==='A0'?'Empiezas desde cero':'Nivel '+P.nivel,S.test?'Lo marcó el test · repetir':'Haz el test para marcar tu nivel','test')}
  ${fila('tarjetas',P.dia+' palabras al día','Tu objetivo diario','ajDia')}
  ${fila('temasSigues','Temas de tus palabras',etiquetaTemas(),'seguir')}</div>
  ${S.plus?'':bannerPlus('Diccio Plus','Todos los temas, fondos y estilos, sin límites.')}
@@ -739,7 +762,7 @@ function htmlAjustes(){
  return `<h2 class="etq" style="margin-top:8px">Tu cuenta</h2><div class="grupo">${S.cuenta?`<button class="aj" data-a="miCuenta"><div><b>Mi cuenta</b><small>${esc(S.cuenta.correo)}</small></div>${ic('sig')}</button><button class="aj" data-a="accSalir"><div><b>Cerrar sesión</b></div>${ic('salir')}</button>`:`<button class="aj" data-a="crearCuenta"><div><b>Crear cuenta o entrar</b><small>Con Google, con tu cuenta de Latido o con tu correo</small></div>${ic('sig')}</button>`}</div>
  <h2 class="etq">Tu perfil</h2><div class="grupo">
  <label class="aj"><div><b>Nombre</b></div><input class="inp" id="ajn" value="${esc(P.nombre)}" maxlength="30" autocomplete="given-name" style="max-width:58%;min-height:44px"></label>
- <div class="aj apilado"><b>Nivel y dificultad</b><div class="seg niveles">${['A0',...LEVELS].map(n=>`<button data-a="ajNivel" data-v="${n}" aria-pressed="${P.nivel===n}">${n}</button>`).join('')}</div></div>
+ <button class="aj" data-a="test"><div><b>Nivel</b><small>${P.nivel==='A0'?'Desde cero':P.nivel} · Se cambia con el test de nivel</small></div>${ic('sig')}</button>
  <div class="aj apilado"><b>Palabras al día</b><div class="seg">${[3,5,10,15].map(n=>`<button data-a="ajDiaN" data-v="${n}" aria-pressed="${P.dia===n}">${n}</button>`).join('')}</div></div></div>
  <h2 class="etq">Aprendizaje</h2><div class="grupo">
  <button class="aj" role="switch" aria-checked="${P.suizo!=='no'}" data-a="swSuizo"><div><b>Suizo alemán</b><small>Incluye palabras en dialecto</small></div><span class="sw"></span></button>
@@ -932,7 +955,7 @@ const PASOS=[
  {k:'multi',id:'metas',t:'¿Para qué quieres el alemán?',s:'Elige todas las que quieras.',ops:[['trabajo','Para el trabajo'],['papeles','Para papeles y trámites'],['gente','Para hablar con vecinos y amigos'],['hijos','Por el colegio de mis hijos'],['examen','Para un examen oficial'],['gusto','Por interés personal']]},
  {k:'uno',id:'zona',t:'¿Dónde vives?',s:'Así sabemos qué palabras vas a oír.',ops:[['zh','Zúrich'],['be','Berna'],['bs','Basilea'],['lu','Lucerna y Suiza central'],['sg','San Galo y el este'],['ag','Argovia y Soleura'],['otra','Otra zona de Suiza'],['fuera','Todavía no vivo en Suiza']]},
  {k:'parte',t:'Personaliza la app',s:'Parte 2 de 3 · 4 pasos rápidos',il:'estilos'},
- {k:'uno',id:'nivel',t:'¿Qué tal tu alemán?',s:'Sin presión: luego puedes hacer el test.',ops:[['A0','Empiezo de cero','Nunca lo he estudiado'],['A1','Sé lo básico','Saludar, presentarme, los números'],['A2','Me defiendo','Tiendas, trámites, transporte'],['B1','Me comunico bien','Trabajo y conversaciones'],['B2','Intermedio alto','Argumentación y vocabulario más preciso'],['C1','Avanzado','Matices y lenguaje profesional'],['C2','Dominio','Precisión y matices de significado']]},
+ {k:'uno',id:'inicioNivel',t:'¿Qué tal tu alemán?',s:'Tu nivel lo marca un test corto: así todo lo que ves es para ti.',ops:[['A0','Empiezo de cero','Nunca lo he estudiado'],['test','Ya sé algo de alemán','Al terminar, un test de 2 minutos marca tu nivel']]},
  {k:'uno',id:'dia',t:'¿Cuántas palabras al día?',s:'Es tu objetivo diario. Lo puedes cambiar cuando quieras.',ops:[[3,'3 palabras','Tranquilo'],[5,'5 palabras','Normal'],[10,'10 palabras','En serio'],[15,'15 palabras','A tope']]},
  {k:'temas',t:'¿Qué temas te interesan?',s:'Tu feed empezará por aquí.'},
  {k:'uno',id:'suizo',t:'¿Quieres entender también el suizo alemán?',s:'En la calle se habla dialecto. Te enseñamos lo justo para entenderlo.',ops:[['si','Sí, quiero entender el dialecto','Grüezi, Merci vielmal, Znüni…'],['no','Solo alemán estándar','Puedes activarlo más tarde']]},
@@ -945,7 +968,7 @@ const PASOS=[
 let O=null;
 function abrirOnb(){
  const d=JSON.parse(JSON.stringify(S.perfil));
- if(!S.onb){d.nivel='';d.suizo='';d.zona=''}
+ d.inicioNivel='';if(!S.onb){d.nivel='A0';d.suizo='';d.zona=''}
  ONB_P=null;O={i:0,d};pintaOnb();
 }
 const opcion=(v,t,s,on)=>`<button class="opt" data-a="onbOp" data-v="${v}" aria-pressed="${on}"><div>${t}${s?`<small>${s}</small>`:''}</div><span class="ck">${ic('check')}</span></button>`;
@@ -970,10 +993,10 @@ function pintaOnb(){
  if(P.k==='nombre')setTimeout(()=>{const x=$('#onbN');if(x)x.focus()},60);
 }
 function terminarOnb(){
- const d=O.d;if(!d.nivel)d.nivel='A1';if(!d.suizo)d.suizo='si';
+ const d=O.d,conTest=d.inicioNivel==='test';delete d.inicioNivel;d.nivel=S.onb?S.perfil.nivel:'A0';if(!d.suizo)d.suizo='si';
  S.perfil=d;S.seguir=[...new Set([...d.temas,...(d.suizo==='si'?['suizo','helvetismos']:['helvetismos'])])];S.onb=1;guardar();
  const el=$('#onb');if(el)el.remove();O=null;
- navigate('/descubre');
+ navigate('/descubre');if(conTest)abrirTest();
 }
 
 // ===== Cuenta: entrar o crear cuenta con Google, con Latido o con tu correo =====
@@ -1112,7 +1135,7 @@ function htmlFiesta(o){
   return `${postalHTML(fin?'fin':o.ci)}<p class="f-k" style="margin-top:16px">${fin?'Ruta completada':'Etapa '+(o.ci+1)+' completada · postal nueva'}</p><h3>${fin?'Has recorrido toda Suiza':'Grüsse aus '+esc(L.n)}</h3><p class="mut">${esc(L.d)}</p><p class="f-fondo">${ic('imagen')}<span>Fondo nuevo: <b>${F?F.t:''}</b></span></p><div class="dos" style="margin-top:16px"><button class="btn sec" data-a="fiestaSig">Continuar</button><button class="btn" data-a="postalUsar" data-v="${L.f}">Usar de fondo</button></div>`}
  if(o.k==='medalla'){const m=MEDALLAS.find(x=>x.id===o.id);return `<div class="f-clavo">${clavoSVG(m,1)}</div><p class="f-k">Nueva medalla</p><h3>${m.t}</h3><p class="mut">${m.d}</p>${seguir}`}
  if(o.k==='chuleta'){const s=SITU[o.id];return `<div class="f-chu" style="--mc:var(--${s.c})">${il(s.il)}<span>${ic('nota')}</span></div><p class="f-k">Chuleta nueva</p><h3>Chuleta: ${esc(s.t)}</h3><p class="mut">Las ${s.f.length} frases clave para ese momento, con su audio, ya están en tu mochila.</p><div class="dos" style="margin-top:16px"><button class="btn sec" data-a="fiestaSig">Continuar</button><button class="btn" data-a="chuleta" data-v="${o.id}">Ver chuleta</button></div>`}
- if(o.k==='nivel')return `<div class="f-ficha">${fichaXL()}</div><p class="f-k">Nivel nuevo</p><h3>¡${o.n} conseguido!</h3><p class="mut">Tu cursor gana el ${NIVNOM[o.n]}. Cada nivel pinta un color más.</p>${seguir}`;
+ if(o.k==='nivel')return `<div class="f-ficha">${fichaXL()}</div><p class="f-k">Nivel nuevo</p><h3>¡${o.n} conseguido!</h3><p class="mut">${o.cols?'El test lo confirma: tu cursor gana '+o.cols+'.':'Tu cursor gana el '+NIVNOM[o.n]+'. Cada nivel pinta un color más.'}</p>${seguir}`;
  return seguir;
 }
 function revisar(mudo){
@@ -1132,7 +1155,7 @@ function juegoFin(sin){
  if(Q.cap&&!sin&&Q.cap[1]===CAPITULOS[Q.cap[0]].j.length-1&&!Q.fallos.length)g.gipfel=1;
  let o=null;
  if(Q.mis){const ok=!sin&&Q.ok>=8;if(ok)pasoMis(Q.mis,2);o=ok?{tit:'¡Paso 2 hecho!',sub:'Solo te queda «¿Qué dirías?» para ganar la chuleta.',ilu:'trofeo'}:{tit:'Casi',sub:'Necesitas 8 aciertos de 10. Inténtalo otra vez.',ilu:'cero'}}
- if(Q.examen){const ok=!sin&&Q.ok>=8;if(ok&&!g.niv.includes(Q.examen)){g.niv.push(Q.examen);fiesta({k:'nivel',n:Q.examen},1)}o=ok?{tit:'¡'+Q.examen+' conseguido!',sub:'Tu cursor gana el '+NIVNOM[Q.examen]+'.',ilu:'trofeo'}:{tit:'Esta vez no',sub:'Necesitas 8 aciertos de 10. Repasa un poco y vuelve a intentarlo.',ilu:'cero'}}
+ if(Q.examen){const ok=!sin&&Q.ok>=8;if(ok&&!g.niv.includes(Q.examen)){passExam(S,Q.examen);temasCambio=true;fiesta({k:'nivel',n:Q.examen},1)}o=ok?{tit:'¡'+Q.examen+' conseguido!',sub:'Tu cursor gana el '+NIVNOM[Q.examen]+'.',ilu:'trofeo'}:{tit:'Esta vez no',sub:'Necesitas 8 aciertos de 10. Repasa un poco y vuelve a intentarlo.',ilu:'cero'}}
  revisar();return o;
 }
 function htmlSabes(){
@@ -1145,13 +1168,14 @@ function htmlSabes(){
 }
 function htmlNivel(){
  const n=nivSig(),act=nivActual();let t,p,btn='',pc=100;
- if(n){const ps=palNivel(n),k=sabesDe(ps),meta=examGoal(ps.length);pc=Math.min(100,Math.round(k/meta*100));
+ if(n){const ps=palNivel(n),k=sabesDe(ps),meta=examGoal(ps.length,n);pc=Math.min(100,Math.round(k/meta*100));
   t=act?'Nivel '+act:'Tu primer color: A1';
   if(k>=meta){p=`Ya sabes ${k} palabras de ${n}. Haz el examen y tu cursor gana el ${NIVNOM[n]}.`;btn=`<button class="btn" data-a="examen" data-v="${n}">Haz el examen de ${n}</button>`}
   else p=`Aprende ${meta} palabras de ${n} para hacer su examen. Llevas ${k}.`}
- else{t='Nivel '+act;p='Has llegado a B1. B2, C1 y C2 llegarán con más palabras.'}
+ else{t='Nivel '+act;p=act>'B1'?'Conservas los colores de tu evaluación anterior.':'Has completado los exámenes disponibles hasta B1.'}
  return `<div class="card nivc"><div class="nv1">${fichaXL()}<div><small>Tu nivel</small><h3>${t}</h3><p>${p}</p></div></div>
  ${n?`<div class="pbar"><b style="width:${pc}%"></b></div>`:''}
+ ${struggling(PAL,S.w,nivJug())?`<p class="nivaviso">Te están costando las palabras de ${nivJug()}. <button data-a="test">Repite el test de nivel</button></p>`:''}
  <div class="nivs" aria-label="Colores de tu cursor">${NIV6.map(x=>{const on=S.g.niv.includes(x);return `<span class="${on?'on':''}"><i style="${on?'background:'+NIVCOL[x]:''}"></i>${x}</span>`}).join('')}</div>${btn}</div>`;
 }
 function hEstados(){
@@ -1312,7 +1336,7 @@ const A={
 
  fiestaSig:()=>cerrarHoja(),
  estados:()=>hEstados(),
- examen:v=>v===nivSig()&&sabesDe(palNivel(v))>=examGoal(palNivel(v).length)&&nuevaPartida({modo:'mezcla',pool:palNivel(v),n:10,vidas:3,examen:v,titulo:'Examen de '+v}),
+ examen:v=>v===nivSig()&&sabesDe(palNivel(v))>=examGoal(palNivel(v).length,v)&&nuevaPartida({modo:'mezcla',pool:examWords(palNivel(v),S.w),n:10,vidas:3,examen:v,titulo:'Examen de '+v}),
 
  tab:v=>navigate(sectionPath(v)),
  cerrar:()=>cerrar(),
@@ -1370,13 +1394,13 @@ const A={
  tipoP:(v,b)=>document.querySelectorAll('#tp button').forEach(x=>x.setAttribute('aria-pressed',x===b)),
  tarjetas:()=>{const r=paraRepasar();abrirTarjetas(r.length?r:pool(),{titulo:r.length?'Para repasar':'Tarjetas'})},
  fallos:()=>{const f=fallos();if(!f.length)return aviso('Todavía no tienes fallos. ¡Sigue así!');nuevaPartida({modo:'mezcla',pool:f,n:Math.min(10,Math.max(5,f.length)),vidas:3})},
- test:()=>{cerrarHoja();abrirTest()},eligeNivel:()=>elegirNivel(),
- guardarNivel:()=>{S.perfil.nivel=Q.nivel;S.test=1;guardar();temasCambio=true;cerrar();aviso('Nivel guardado: '+S.perfil.nivel)},
- reto:v=>nuevaPartida({modo:'mezcla',pool:gamePool('mezcla'),reto:v,n:v==='cero'?15:1e9,vidas:v==='cero'?1:3}),
+ test:()=>{cerrarHoja();abrirTest()},
+
+ reto:v=>nuevaPartida({modo:'mezcla',pool:gamePool('mezcla',20),reto:v,n:v==='cero'?15:1e9,vidas:v==='cero'?1:3}),
  modo:v=>nuevaPartida({modo:v,pool:gamePool(v),n:10,vidas:3}),
  resp:v=>responder(+v),
  sigQ:()=>{const f=$('#quiz .fb');if(f)f.remove();siguiente()},
- otra:()=>{const c=Q?Q.cfg:null;cerrar();if(c)c.test?abrirTest():nuevaPartida(c)},
+ otra:()=>{const c=Q?Q.cfg:null;cerrar();if(c)c.test?abrirTest(c.orden):nuevaPartida(c)},
  finQ:()=>cerrar(),
  girar:()=>{const c=$('#tarj .cara');if(c)c.classList.toggle('vuelta')},
  tarjSi:()=>{if(!T)return;const p=T.ps[T.i];if(!p)return;const w=ws(p.id);w.c=Math.min(5,w.c+1);w.ok++;w.d=correctDays(w.d,[hoy()]);T.sabe++;T.i++;guardar();pintaTarj()},
@@ -1386,7 +1410,7 @@ const A={
  ajustes:()=>abrirAjustes(),estilos:()=>abrirEstilos(),fondos:()=>abrirFondos(),avisos:()=>navigate('/yo/notificaciones'),instalar:()=>abrirInstalar(),
  sw:v=>{S.aj[v]=!S.aj[v];if(v==='quieto'){aplicarTema();const el=$('#fondo');if(el)el.innerHTML=escena(S.perfil.fondo)}guardar();repAj()},
  swSuizo:()=>{S.perfil.suizo=S.perfil.suizo==='no'?'si':'no';guardar();repAj()},
- ajNivel:v=>{if(!['A0',...LEVELS].includes(v))return;S.perfil.nivel=v;guardar();temasCambio=true;repAj();if(hoja.dataset.tipo==='nivel'){cerrarHoja();aviso('Nivel '+v+' guardado')}refrescar()},
+
  ajDiaN:v=>{S.perfil.dia=+v;guardar();repAj();if(hoja.classList.contains('on')){cerrarHoja();aviso('Objetivo: '+v+' palabras al día')}actMeta()},
  ajVel:v=>{S.aj.vel=+v;guardar();repAj()},
  tema:v=>{S.aj.tema=v;guardar();aplicarTema();const e=$('#est');if(e)e.innerHTML=htmlEstilos();repAj()},
@@ -1621,7 +1645,7 @@ const operation=async(fn,target)=>{
  finally{layer?.removeAttribute('aria-busy');buttons.forEach(b=>b.disabled=false)}
 };
 persistence.configure({getState:()=>S,onChange:value=>{
- const before=JSON.stringify([S.seguir,S.propias,S.perfil.fondo,nivJug(),S.g.sit,S.aj.trad,S.aj.color]),account=S.cuenta,base=BASE();S={...base,...value,g:{...base.g,...value.g},perfil:{...base.perfil,...value.perfil},aj:{...base.aj,...value.aj},cuenta:account};
+ const before=JSON.stringify([S.seguir,S.propias,S.perfil.fondo,nivJug(),S.g.sit,S.aj.trad,S.aj.color]),account=S.cuenta,base=BASE();S={...base,...value,g:{...base.g,...value.g},perfil:{...base.perfil,...value.perfil},aj:{...base.aj,...value.aj},cuenta:account};migrateLevel(S);
  propiasActivas().forEach(p=>POR[p.id]=p);aplicarTema();voces();if(before!==JSON.stringify([S.seguir,S.propias,S.perfil.fondo,nivJug(),S.g.sit,S.aj.trad,S.aj.color]))temasCambio=true;
  if(!Q&&!O){refrescar();document.querySelectorAll('#feed [data-a=marcar]').forEach(b=>{const on=S.listas[0].ids.includes(b.dataset.v);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);const label=b.querySelector('span');if(label)label.textContent=on?'Guardada':'Guardar'})}
 },onStatus:message=>{const node=$('#sync-status');if(node)node.textContent=message}});

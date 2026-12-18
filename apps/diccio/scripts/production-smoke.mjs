@@ -25,7 +25,7 @@ try{
  assert.ok(runtimeText.includes('10 preguntas con modo aleatorio')&&runtimeText.includes('Tu mochila'),'nombres y navegación finales publicados');
  assert.ok(runtimeText.includes('Oscuro')&&runtimeText.includes('Barco al atardecer')&&!runtimeText.includes('Azul Latido'),'lista nueva de fondos publicada');
  assert.ok(runtimeText.includes('Seleccionar todos')&&runtimeText.includes('role="tablist"'),'selección masiva y pestañas de Mochila publicadas');
- assert.ok(runtimeText.includes('Nivel y dificultad')&&!runtimeText.includes('Voz masculina')&&!runtimeText.includes('Voz femenina'),'niveles y selección de pronunciación publicados');
+ assert.ok(runtimeText.includes('Marca tu nivel en dos minutos')&&!runtimeText.includes('ajNivel')&&!runtimeText.includes('Voz masculina')&&!runtimeText.includes('Voz femenina'),'niveles y selección de pronunciación publicados');
  const vocabulary=assets.find(file=>file.startsWith('vocabulario-')&&file.endsWith('.js'));
  const catalog=await ctx.request.get(base+'/assets/'+vocabulary);
  assert.equal(catalog.status(),200);
@@ -37,11 +37,9 @@ try{
  const signed=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',serviceWorkers:'block'});
  await mockAccounts(signed,{authenticated:true,state:{v3:1,onb:1,pista:1,favs:['See'],perfil:{nombre:'Ana',nivel:'C2',dia:99,fondo:'oscuro'}}});
  const profile=await signed.newPage();await profile.goto(base+'/yo');await profile.locator('#barra').waitFor({state:'visible'});await profile.locator('#carga').waitFor({state:'detached'});
- assert.ok((await profile.locator('[data-a=eligeNivel]').innerText()).includes('C2'));
- await profile.locator('[data-a=eligeNivel]').click();assert.equal(await profile.locator('#hoja [data-a=ajNivel]').count(),6);
- const assessment=await profile.locator('.level-footer [data-a=test]').boundingBox();
- assert.ok(assessment.height>=76&&assessment.y+assessment.height<844);
- await profile.keyboard.press('Escape');assert.equal(await profile.locator('[data-a=voz]').count(),0);
+ await profile.getByText('Nivel C2',{exact:true}).last().click();
+ assert.equal(await profile.locator('#quiz .cnt').innerText(),'1/12');
+ await profile.locator('#quiz [data-a=cerrar]').click();
  await profile.locator('#barra [data-v=descubre]').click();
  assert.equal(await profile.locator('meta[name=theme-color]').getAttribute('content'),'#1A2034');
  const nav=await profile.locator('#barra').boundingBox();

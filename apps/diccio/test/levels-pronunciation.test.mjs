@@ -15,13 +15,13 @@ test('el nivel limita el banco y A0 conserva acceso a A1; las propias siguen dis
  assert.ok(levelPool(words,'A0').every(p=>p.niv==='A1'));
  assert.equal(levelPool([{niv:'',id:'propia'}],'C2').length,1);
 });
-test('24 preguntas distintas, cuatro por nivel, con distractores del mismo nivel',()=>{
- const order=buildLevelTest(words);assert.equal(order.length,24);assert.equal(new Set(order.map(p=>p.id)).size,24);
- for(const[levelIndex,level]of LEVELS.entries()){
-  const block=order.slice(levelIndex*4,levelIndex*4+4);assert.ok(block.every(p=>p.niv===level));
-  const valid=new Set(words.filter(p=>p.niv===level).map(p=>p.es));
-  for(const p of block){const q=buildQuestion('significa',p,words);assert.ok(q);assert.ok(q.ops.every(o=>valid.has(o)))}
+test('12 preguntas distintas y cuatro por tramo con distractores del mismo nivel',()=>{
+ const order=buildLevelTest(words);assert.equal(order.length,12);assert.equal(new Set(order.map(p=>p.id)).size,12);
+ for(const [index,p] of order.entries()){
+  assert.ok([['A1'],['A2'],['B1','B2']][Math.floor(index/4)].includes(p.niv));
+  const valid=new Set(words.filter(w=>w.niv===p.niv).map(w=>w.es));
+  const q=buildQuestion('significa',p,words);assert.ok(q);assert.ok(q.ops.every(o=>valid.has(o)));
  }
- assert.equal(assessVocabulary(Array(24).fill(true)),'C2');
- for(let fail=0;fail<6;fail++){const answers=Array(24).fill(true);answers[fail*4]=answers[fail*4+1]=false;assert.equal(assessVocabulary(answers),fail?LEVELS[fail-1]:'A0')}
+ assert.equal(assessVocabulary(Array(12).fill(true)),'B1');
+ for(let fail=0;fail<3;fail++){const answers=Array(12).fill(true);answers[fail*4]=answers[fail*4+1]=false;assert.equal(assessVocabulary(answers),fail?LEVELS[fail-1]:'A0')}
 });

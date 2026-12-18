@@ -977,3 +977,19 @@ Las cuatro fases comparten `src/runtime.js`, `src/integration.js.txt` (copia del
 **Comprobación.** Ejecutar `npm run lint`, `npm test` y `npm run build`. Con Vite en 127.0.0.1:5280, ejecutar `node scripts/rewards-browser.mjs 1 2 3 4`. Se usa una sesión simulada en Chromium. Las capturas se guardan en `output/diccio/23/{1,2,3,4}`, en ambos temas a 375 × 812, 375 × 667, 390 × 844 y 1280 × 900. `node scripts/production-smoke.mjs` comprueba también el dominio publicado con sesión simulada.
 
 Las palabras, los recuentos, la situación semanal y el avance pueden diferir del ejemplo del diseño. Los nombres largos del selector se acortan en pantalla y conservan el nombre accesible completo. Queda la verificación en teléfonos físicos con VoiceOver y TalkBack y la sincronización de logros con una misma cuenta real.
+
+## 24 · Nivel automático y adaptación
+
+El test tiene doce preguntas en tres bloques de cuatro, con tres aciertos para pasar cada bloque. El último combina B1 y B2 y otorga como máximo B1. La bienvenida deja empezar desde cero o iniciar el test. El resultado se guarda automáticamente y repetir excluye las doce preguntas anteriores. Un nivel anterior, incluso C1 o C2, se conserva hasta repetir la evaluación.
+
+Los colores del primer test y los de evaluaciones ya guardadas se acreditan sin reiniciar la Ruta. Una repetición cambia el perfil y conserva los premios. Los exámenes aprobados se guardan aparte en g.exams y fijan un mínimo para la práctica. Los objetivos se limitan a 100, 150 y 200 palabras. Con diez o más vistas el examen usa ese subconjunto.
+
+Descubre mezcla siete actuales, dos del siguiente nivel y una anterior por decena cuando hay suficientes. Prioriza palabras nuevas y alterna temas. Situaciones, partidas, Ruta y tarjetas comparten el filtro de dificultad. Las listas y los fallos conservan sus propias palabras.
+
+Pruebas con Vite en 5280 mediante `node scripts/adaptation-browser.mjs` y `node scripts/topics22-browser.mjs`. Capturas locales en output/diccio/24 y output/diccio/25. La referencia usa un catálogo menor y un usuario de ejemplo, por eso cambian los contadores, los objetivos y los textos de descripción de nivel.
+
+## 25 · Auditoría inicial A1
+
+Ver FUENTES.md y los informes en output/diccio/25. El catálogo publicado se mantiene en 5.246 entradas. El paquete de vocabulario sigue ocupando 257,65 kB gzip. No hay incremento por datos ni cambio de carga. Las tandas editoriales quedan pendientes de revisión.
+
+`npm run palabras:validar` informa de los defectos del catálogo existente y devuelve un código de error mientras queden incidencias. Faltan 5.104 IPA, 1.863 plurales y 65 pasados. Tres ejemplos superan diez palabras y hay tres usos de eszett en dos notas y una variante alemana. No se han completado automáticamente. La guía de pronunciación visible sigue siendo la simplificada.

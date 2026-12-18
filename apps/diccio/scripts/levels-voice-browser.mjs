@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {mockAccounts} from './mock-accounts.mjs';
 const base='http://127.0.0.1:5280',out=new URL('../output/diccio/niveles-y-voces/',import.meta.url);
 await mkdir(out,{recursive:true});
-const words=JSON.parse(await readFile(new URL('../src/data/palabras.json',import.meta.url),'utf8')).palabras,byId=new Map(words.map(p=>[p.id,p]));
+const words=JSON.parse(await readFile(new URL('../src/data/palabras.json',import.meta.url),'utf8')).palabras;
 const norm=s=>s.replace(/\s+/g,' ').trim().normalize('NFC');
 async function ready(page){await page.locator('#barra').waitFor({state:'visible'});await page.locator('#carga').waitFor({state:'detached'});await page.evaluate(()=>document.fonts.ready)}
 for(const[name,engine]of [['chromium',chromium],['webkit',webkit]]){
@@ -27,16 +27,8 @@ for(const[name,engine]of [['chromium',chromium],['webkit',webkit]]){
    assert.equal((await page.evaluate(()=>window.__spoken))[0].lang,'de-CH');
    assert.equal(await page.locator('#hoja.on').count(),0);await shot('voz-automatica');
    await page.locator('#barra [data-v=yo]').click();assert.equal(await page.locator('[data-a=voz]').count(),0);await shot('yo-sin-selector');
-   for(const level of ['A1','A2','B1','B2','C1','C2']){
-    await page.locator('[data-a=eligeNivel]').click();assert.equal(await page.locator('#hoja [data-a=ajNivel]').count(),6);await shot('selector-'+level);
-    await page.locator(`#hoja [data-v=${level}]`).click();await page.locator('#barra [data-v=descubre]').click();await page.locator('#feed article').first().waitFor();
-    const seen=await page.locator('#feed [data-a=marcar]').evaluateAll(nodes=>nodes.map(n=>n.dataset.v));assert.ok(seen.length>=12);assert.ok(seen.every(id=>byId.get(id)?.nivel===level),level);
-    const bounds=await page.locator('#feed article').first().evaluate(article=>{const card=article.getBoundingClientRect(),save=article.querySelector('.acc3').getBoundingClientRect();return{cardBottom:card.bottom,saveBottom:save.bottom}});
-    assert.ok(bounds.saveBottom<=bounds.cardBottom+1,`acciones cortadas ${level} ${width}: ${JSON.stringify(bounds)}`);await shot('descubre-'+level);
-    await page.locator('#barra [data-v=yo]').click();
-   }
-   await page.locator('[data-a=eligeNivel]').click();await page.locator('#hoja [data-a=test]').click();await page.locator('#quiz .op').first().waitFor();
-   for(let i=0;i<24;i++){
+   await page.locator('.scr .aj[data-a=test]').last().click();await page.locator('#quiz .op').first().waitFor();
+   for(let i=0;i<12;i++){
     const study=page.locator('#quiz .prompt .study');
     const main=norm(await study.evaluate(el=>[...el.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('')));
     const word=words.find(p=>p.palabra===main);
@@ -47,13 +39,13 @@ for(const[name,engine]of [['chromium',chromium],['webkit',webkit]]){
     }
     assert.ok(word,main);const options=page.locator('#quiz .op'),labels=await options.allTextContents(),answer=labels.findIndex(label=>norm(label)===norm(word.es));assert.ok(answer>=0,main);
     await options.nth(answer).click();
-    if(i<23)await page.waitForFunction(i=>document.querySelector('#quiz .cnt')?.textContent.replace(/\s/g,'').startsWith((i+2)+'/'),i);
+    if(i<11)await page.waitForFunction(i=>document.querySelector('#quiz .cnt')?.textContent.replace(/\s/g,'').startsWith((i+2)+'/'),i);
    }
-   await page.getByRole('heading',{name:'Tu nivel: C2'}).waitFor();assert.equal(await page.locator('#quiz .grupo .aj').count(),6);await shot('resultado-c2');
-   const saved=page.waitForResponse(r=>r.url().includes('/rest/v1/diccio_progreso')&&['PATCH','POST'].includes(r.request().method()));await page.locator('[data-a=guardarNivel]').click();await(await saved).finished();await page.waitForTimeout(200);
-   await page.reload();await ready(page);await page.locator('#barra [data-v=yo]').click();assert.ok((await page.locator('[data-a=eligeNivel]').innerText()).includes('C2'));
-   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);await ctx.close();console.log(`${name}: A1–C2 y voces ${theme} ${width}`);
+   await page.getByRole('heading',{name:'Tu nivel: B1'}).waitFor();assert.equal(await page.locator('#quiz .grupo .aj').count(),3);await shot('resultado-b1');
+   await page.locator('[data-a=finQ]').click();await page.waitForTimeout(1500);
+   await page.reload();await ready(page);await page.locator('#barra [data-v=yo]').click();assert.ok((await page.locator('.scr .aj[data-a=test]').last().innerText()).includes('B1'));
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);await ctx.close();console.log(`${name}: A1–B1 y voces ${theme} ${width}`);
   }
-  await writeFile(new URL(name+'-resultado.json',out),JSON.stringify({ok:true,checks:['seis niveles','feed al nivel','24 preguntas completas, resultado C2','voz alemana automatica sin modal','Yo sin selector','nivel tras recarga','390/375/1280 Día/Noche','acciones visibles']},null,2));
+  await writeFile(new URL(name+'-resultado.json',out),JSON.stringify({ok:true,checks:['12 preguntas completas, resultado B1','voz alemana automatica sin modal','Yo sin selector','nivel tras recarga','390/375/1280 Día/Noche','acciones visibles']},null,2));
  }finally{await browser.close()}
 }

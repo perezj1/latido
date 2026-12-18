@@ -12,6 +12,7 @@
     "preview": "vite preview --host 127.0.0.1 --port 5281",
     "lint": "eslint src scripts test vite.config.js public/sw.js",
     "test": "node --test test/*.test.mjs",
+    "palabras:validar": "node scripts/validate-words.mjs",
     "test:browser": "node scripts/browser.mjs",
     "test:accounts": "node scripts/accounts-browser.mjs",
     "test:access": "node scripts/access-browser.mjs",

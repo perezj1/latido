@@ -4,4 +4,17 @@ export const LEVEL_DESCRIPTIONS={A0:'Empiezas de cero. Empieza con las palabras 
 export const learningLevel=level=>LEVELS.includes(level)?level:'A1';
 export const atLevel=(word,level)=>!word.niv||word.niv===learningLevel(level);
 export function levelPool(words,level){return words.filter(word=>atLevel(word,level))}
-export function assessVocabulary(answers){let result='A0';for(const [i,level]of LEVELS.entries()){const block=answers.slice(i*4,i*4+4);if(block.length!==4||block.filter(Boolean).length<3)break;result=level}return result}
+export function assessVocabulary(answers){let result='A0';for(const [i,level]of LEVELS.slice(0,3).entries()){const block=answers.slice(i*4,i*4+4);if(block.length!==4||block.filter(Boolean).length<3)break;result=level}return result}
+
+// Keep eligible easier words. Only borrow harder ones to fill a short deck.
+export function practicePool(words,level,minimum=12){
+ const target=learningLevel(level);
+ const sorted=words.slice().sort((a,b)=>(a.niv||target).localeCompare(b.niv||target));
+ return sorted.slice(0,Math.max(minimum,sorted.filter(p=>!p.niv||p.niv<=target).length));
+}
+export function struggling(words,progress,level){
+ if(level<'A2')return false;
+ let ok=0,ko=0;
+ for(const p of words)if(p.niv===level){ok+=progress[p.id]?.ok||0;ko+=progress[p.id]?.ko||0}
+ return ok+ko>=20&&ko>ok;
+}

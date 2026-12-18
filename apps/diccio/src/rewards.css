@@ -161,3 +161,5 @@
 #app.quieto #hoja[data-tipo=fiesta] *{animation:none!important;transition:none!important}
 .pestas .pt{font-size:clamp(10px,2.78vw,12px)}
 .sitl .sitm:focus-visible{outline-offset:-3px;border-radius:12px}
+.nivaviso{margin:14px 0 0;font-size:14px;line-height:1.45;color:var(--mut)}
+.nivaviso button{display:inline;padding:0;color:var(--latx);font-weight:600;text-decoration:underline;text-underline-offset:3px}

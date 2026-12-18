@@ -73,17 +73,8 @@ for(const [name,engine] of [['chromium',chromium],['webkit',webkit]]){
    }
    await page.locator('#barra [data-v=yo]').click();await navFits(page);
    assert.equal(await color(),theme==='dia'?'#F4F6FB':'#131722');
-   await page.locator('[data-a=eligeNivel]').click();
-   const button=page.locator('#hoja [data-a=test]'),list=page.locator('.level-list');
-   const start=await button.boundingBox();
-   assert.ok(start.height>=76&&start.y+start.height<=height-17);
-   await shot('nivel');
-   await list.evaluate(el=>el.scrollTop=el.scrollHeight);
-   assert.deepEqual(await button.boundingBox(),start);
-   const c2=await list.locator('[data-v=C2]').boundingBox();
-   assert.ok(c2.y+c2.height<=start.y);
-   await shot('nivel-c2');
-   await button.click();await page.locator('#quiz .op').first().waitFor();
+   await page.locator('.scr .aj[data-a=test]').last().click();
+   await page.locator('#quiz .op').first().waitFor();
    assert.deepEqual(errors,[]);await ctx.close();
    console.log(name,theme,width,'OK');
   }

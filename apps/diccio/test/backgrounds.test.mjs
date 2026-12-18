@@ -25,7 +25,7 @@ test('cada etapa ofrece preguntas del nivel seleccionado',()=>{
  const words=data('palabras').palabras.map(p=>({id:p.id,cat:p.tema,tipo:p.tipo,w:p.palabra,ex:p.extra,es:p.es,ej:p.ejemplo,niv:p.nivel}));
  for(const level of ['A1','A2','B1','B2','C1','C2'])data('juego').etapas.forEach(({tema,juegos},i)=>{
   const pool=chapterWords(words,tema,level,i);
-  assert.ok(pool.length>=10&&pool.every(p=>p.niv===level),level+tema);
+  assert.ok(pool.length>=10&&pool.every(p=>p.niv<=level&&p.cat===tema),level+tema);
   for(const modo of juegos.slice(1,-1))assert.ok(nextQuestion({pool,modo,usadas:[]},words),level+tema+modo);
  });
 });

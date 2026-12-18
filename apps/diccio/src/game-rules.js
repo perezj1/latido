@@ -1,7 +1,7 @@
 import {alternateTopics,category,repeatedTopic} from './rotation.js';
 import { noun, lema, esc } from './lema.js';
 export { noun };
-import {assessVocabulary,LEVELS,learningLevel} from './levels.js';
+import {assessVocabulary,practicePool} from './levels.js';
 export const modes=['significa','dice','articulo','hueco','escucha','plural'];
 export const normalize=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const form=p=>/\*([^*]+)\*/.exec(p.ej||'')?.[1]||p.w;
@@ -62,8 +62,8 @@ export function nextQuestion(game,bank,voice=true,random=Math.random){
 export function gameFinished(game){if(game.test)return game.i>=game.n;if(game.reto==='reloj')return game.seg<=0;if(game.reto==='racha')return !!game.fallo;return game.vidas<=0||game.i>=game.n}
 export const levelFromAnswers=assessVocabulary;
 export function buildLevelTest(bank,random=Math.random){
- return LEVELS.flatMap(level=>{
-  const words=shuffle(bank.filter(p=>p.niv===level&&p.cat!=='suizo'),random);
+ return [['A1'],['A2'],['B1','B2']].flatMap(levels=>{
+  const words=shuffle(bank.filter(p=>levels.includes(p.niv)&&p.cat!=='suizo'),random);
   const selected=[];
   for(const p of alternateTopics(words,[],random)){
    if(buildQuestion('significa',p,words,random))selected.push(p);
@@ -74,17 +74,6 @@ export function buildLevelTest(bank,random=Math.random){
 }
 export function wordAnswer(word,correct){return {...word,ok:(word.ok||0)+(correct?1:0),ko:(word.ko||0)+(correct?0:1),c:correct?Math.min(5,(word.c||0)+1):0}}
 
-// Keep a stable practice deck across the six nodes, including sparse topics.
-export function chapterWords(words,topic,level,index=0){
- const bank=words.filter(p=>p.niv===learningLevel(level)&&(topic==='suizo')===(p.cat==='suizo'));
- const deck=bank.filter(p=>p.cat===topic);
- const rest=bank.filter(p=>p.cat!==topic),offset=index*23%Math.max(1,rest.length);
- let plurals=deck.filter(p=>eligible('plural',p)).length;
- for(const word of [...rest.slice(offset),...rest.slice(0,offset)]){
-  const plural=eligible('plural',word);
-  if(deck.length>=12&&(!plural||plurals>=8))continue;
-  deck.push(word);
-  if(plural)plurals++;
- }
- return deck;
+export function chapterWords(words,topic,level){
+ return practicePool(words.filter(p=>p.cat===topic||p.grammar===topic),level,10);
 }
