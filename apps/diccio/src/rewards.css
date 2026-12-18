@@ -95,7 +95,7 @@
 .weeklyc .mbar i.on{background:var(--mc)}
 .weeklyc .il{width:92px;height:76px;flex:none;margin-top:14px}
 .temac{position:relative}
-.temac .mc-x{position:absolute;top:9px;right:9px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--tx) 7%,transparent);color:var(--mut)}
+.temac .mc-x{position:absolute;top:2px;right:2px;width:44px;height:44px;box-sizing:border-box;border:7px solid transparent;padding:0;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--tx) 7%,transparent);background-clip:padding-box;color:var(--mut)}
 .temac .mc-x svg{width:15px;height:15px}
 .sit-niv{margin:4px 2px 12px;font-size:14px}
 .segts{margin:4px 0 16px}
