@@ -28,7 +28,7 @@ try {
     assert.equal(await page.locator('#map').evaluate(el => getComputedStyle(el).pointerEvents), 'none')
     assert.ok(!page.url().includes('/auth'))
     assert.equal(await page.locator('a[href*="chat.whatsapp.com"]').count(), 0)
-    await expect(page.locator('.origin')).toContainText('Un proyecto de aridondetoque, Road to Swiss y Latido.ch')
+    await expect(page.locator('.origin')).toContainText('Una propuesta de aridondetoque (Road to Swiss), creada por Latido.ch')
     await expect(page.locator('.hero-lead')).toContainText('Cualquier persona hispanohablante en Suiza puede participar.')
     await expect(page.locator('#quote a[href="https://www.instagram.com/aridondetoque/"]')).toBeVisible()
     const collaborate = page.getByRole('link', { name:'Quiero colaborar', exact:true })

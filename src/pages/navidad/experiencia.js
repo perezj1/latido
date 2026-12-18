@@ -241,7 +241,7 @@ const shareBtn = $('#share-btn'), shareStatus = $('#share-status')
 listen(shareBtn, 'click', async () => {
   shareStatus.textContent = ''
   if (navigator.share) {
-    try { await navigator.share({ title: 'Estas fiestas, nadie solo · aridondetoque × Road to Swiss × Latido.ch', text: 'Para toda la comunidad hispanohablante en Suiza. Encuentra tu grupo y comparte estas fiestas. Gratis y sin registro.', url: SHARE_URL }); return }
+    try { await navigator.share({ title: 'Estas fiestas, nadie solo · Road to Swiss × Latido.ch', text: 'Una propuesta de aridondetoque (Road to Swiss), creada por Latido.ch para toda la comunidad hispanohablante en Suiza. Gratis y sin registro.', url: SHARE_URL }); return }
     catch (err) { if (err.name === 'AbortError') return }
   }
   try { await navigator.clipboard.writeText(SHARE_URL); shareStatus.textContent = 'Enlace copiado. Compártelo con quien pueda necesitarlo.' }

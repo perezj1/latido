@@ -118,7 +118,6 @@ html:has(.xmas-page){-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-
 /* ---------- gracias ---------- */
 .xmas-page .thanks{text-align:center}
 .xmas-page .duo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(12px,2vw,22px)}
-.xmas-page .duo-ari{font-size:16px;font-weight:600;overflow-wrap:anywhere}
 .xmas-page .duo-cross{color:var(--muted)}
 .xmas-page .duo-lat{display:flex;align-items:center;gap:8px;font-weight:800;font-size:26px;letter-spacing:-.045em;color:#2563eb}
 .xmas-page .duo-lat img{width:30px;height:30px}

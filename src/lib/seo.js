@@ -102,9 +102,9 @@ const ROUTE_SEO = [
   {
     path:'/navidad',
     robots:'noindex, nofollow',
-    title:'Estas fiestas, nadie solo | aridondetoque × Road to Swiss × Latido.ch',
-    description:'Un proyecto de aridondetoque, Road to Swiss y Latido.ch para toda la comunidad hispanohablante en Suiza. Seis grupos de WhatsApp por zonas. Gratis y sin registro.',
-    socialDescription:'Cualquier persona hispanohablante en Suiza puede participar. Seis grupos para compartir estas fiestas. aridondetoque × Road to Swiss × Latido.ch. Gratis y sin registro.',
+    title:'Estas fiestas, nadie solo | Road to Swiss × Latido.ch',
+    description:'Una propuesta de aridondetoque (Road to Swiss), creada por Latido.ch para toda la comunidad hispanohablante en Suiza. Seis grupos de WhatsApp. Gratis y sin registro.',
+    socialDescription:'Una propuesta de aridondetoque (Road to Swiss), creada por Latido.ch. Cualquier persona hispanohablante en Suiza puede participar. Seis grupos. Gratis y sin registro.',
     image:'/navidad/og-navidad-postal.jpg',
   },
   {
@@ -973,10 +973,10 @@ export function getEnhancedStructuredData(seo = DEFAULT_SEO) {
 export function getSeoSnapshot(seo = DEFAULT_SEO) {
   if (seo.path === '/navidad') {
     return {
-      eyebrow:'aridondetoque × Road to Swiss × Latido.ch · Navidad y Año Nuevo 2026–2027',
+      eyebrow:'Road to Swiss × Latido.ch · Navidad y Año Nuevo 2026–2027',
       title:'Estas fiestas, nadie solo.',
       description:seo.description,
-      body:'Un proyecto de aridondetoque, Road to Swiss y Latido.ch para toda la comunidad hispanohablante en Suiza.',
+      body:'Una propuesta de aridondetoque (Road to Swiss), creada por Latido.ch para toda la comunidad hispanohablante en Suiza.',
       facts:['Cualquier persona hispanohablante en Suiza puede participar. Gratis y sin registro.', 'Busca tu cantón o ciudad para encontrar uno de los seis grupos regionales.', 'Los 26 cantones están cubiertos por los grupos de WhatsApp.'],
       links:[{ label:'Encontrar mi cantón', href:'/navidad#cantones' }],
     }

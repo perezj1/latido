@@ -1,4 +1,4 @@
-# Navidad · aridondetoque × Road to Swiss × Latido.ch
+# Navidad · Road to Swiss × Latido.ch
 
 Página pública: `/navidad` (también admite `/navidad/`). No requiere cuenta,
 instalación ni completar el perfil de Latido. La campaña es Navidad y Año Nuevo
@@ -54,7 +54,8 @@ El selector muestra seis zonas; la búsqueda acepta sus nombres, los 26 cantones
 sus ciudades. Al elegir una zona se destacan todos sus cantones en el mapa.
 El panel del grupo solo aparece con una selección. Cualquier persona
 hispanohablante en Suiza puede participar, gratis y sin registro. Los créditos
-nombran a aridondetoque (con enlace a Instagram), Road to Swiss y Latido.ch.
+identifican la propuesta como «Una propuesta de aridondetoque (Road to Swiss),
+creada por Latido.ch», con enlace a Instagram de aridondetoque.
 Un enlace vacío o inválido conserva el estado «En preparación» sin salida.
 No se crean registros en Supabase ni se participa automáticamente en los grupos.
 
