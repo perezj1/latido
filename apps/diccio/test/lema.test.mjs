@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {singleWord,lema,renderLema,renderTitle,spoken,titleSize,toggleExample} from '../src/lema.js';
+import {sheetTitleSize,sheetSpeech,singleWord,lema,renderLema,renderTitle,spoken,titleSize,toggleExample} from '../src/lema.js';
 import {buildQuestion} from '../src/game-rules.js';
 
 const see={w:'See',tipo:'der',es:'lago',id:1};
@@ -50,4 +50,14 @@ test('El título separa la píldora y calcula el tamaño solo con la palabra',()
  assert.equal(singleWord('organizar'),'<span class="word-line">organizar</span>');
  assert.equal(titleSize({tipo:'das',w:'Wochenende'}),50);
  assert.equal(titleSize({tipo:'die',w:'a'.repeat(30)}),24);
+});
+
+test('Ficha: tamaño por longitud y artículo solo en su audio',()=>{
+ assert.equal(sheetTitleSize('Velo'),38);
+ assert.equal(sheetTitleSize('Aufenthaltsbewilligung'),24);
+ assert.equal(sheetTitleSize('Verfahrensmangel'),27);
+ const noun={w:'Velo',tipo:'das'};
+ assert.equal(sheetSpeech(noun),'das Velo');
+ assert.equal(spoken(noun),'Velo');
+ assert.equal(sheetSpeech({w:'gehen',tipo:'v'}),'gehen');
 });

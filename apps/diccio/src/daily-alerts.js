@@ -1,7 +1,7 @@
 import {adaptLevel} from './rewards.js';
 import {applicationServerKey} from './push-key.js';
 import {notificationSettings,notificationTimes,chooseNotification,formatTime} from './notifications.js';
-import {lema} from './lema.js';
+
 import {learningLevel} from './levels.js';
 
 export function dueAlerts(words,state,date,day,sent){
@@ -16,7 +16,7 @@ export function dueAlerts(words,state,date,day,sent){
   const word=chooseNotification(bank.filter(p=>!taken.has(p.id)),state,null,Math.random,recent);
   if(!word)return;
   taken.add(word.id);recent.push(word.cat);
-  alerts.push({slot,id:word.id,title:lema(word),body:word.es});
+  alerts.push({slot,id:word.id,title:word.w,body:word.es});
  });
  if(settings.on&&settings.hora===now&&settings.dias.includes((date.getDay()+6)%7)&&!sent.reminder&&!state.dias?.includes(day)){
   alerts.push({slot:'reminder',id:'',title:'Diccio',body:'Practica hoy para mantener tu racha.'});
@@ -32,6 +32,12 @@ export const remotePush=()=>location.hostname==='diccio.latido.ch';
 async function requestPush(client,action,subscription){
  const {data,error}=await client.functions.invoke('diccio-push',{body:{action,subscription:subscription.toJSON(),zone:Intl.DateTimeFormat().resolvedOptions().timeZone}});
  if(error||!data?.ok)throw Error('Push');
+ return data;
+}
+export async function checkSubscription(id,client){
+ if(!remotePush()||!alertsEnabled(id))return;
+ const sub=await (await navigator.serviceWorker.ready).pushManager?.getSubscription();
+ if(!sub||!(await requestPush(client,'status',sub)).active)localStorage.removeItem(key(id));
 }
 export async function disableAlerts(id,client){
  const reg=await navigator.serviceWorker?.getRegistration();
@@ -46,8 +52,8 @@ export async function disableAlerts(id,client){
 }
 export async function toggleAlerts(id,client){
  if(alertsEnabled(id))return disableAlerts(id,client);
- if(!globalThis.Notification||!navigator.serviceWorker?.controller)return 'Instala Diccio y ábrela desde la pantalla de inicio.';
- if(await Notification.requestPermission()!=='granted'||Notification.permission!=='granted')return 'Permite las notificaciones en los ajustes del navegador.';
+ if(!globalThis.Notification||!navigator.serviceWorker)return 'Instala Diccio y ábrela desde la pantalla de inicio.';
+ if(Notification.permission!=='granted'&&await Notification.requestPermission()!=='granted')return 'Permite las notificaciones en los ajustes del navegador.';
  if(remotePush()){
   const reg=await navigator.serviceWorker.ready;
   if(!reg.pushManager)return 'Este navegador no admite las notificaciones. Prueba desde la app instalada.';

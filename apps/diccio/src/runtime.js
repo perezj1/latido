@@ -6,10 +6,11 @@ import './rewards.css';
 import G from './data/progreso.json';
 import {wordState,correctDays,examGoal,adaptLevel,migrateLevel,applyAssessment,passExam,examWords,unlocked,earnMedals} from './rewards.js';
 import {alternateTopics,discoveryOrder} from './rotation.js';
-import {alertsEnabled,deliverLocal,toggleAlerts,remotePush,disableAlerts} from './daily-alerts.js';
+import {vocabularySources} from './vocabulary-sources.js';
+import {checkSubscription,alertsEnabled,deliverLocal,toggleAlerts,remotePush,disableAlerts} from './daily-alerts.js';
 import { guide } from './guide.js';
 import { createDiscoverBack } from './discover-back.js';
-import { wordLine, singleWord, esc, esCH, altTxt, lema, renderLema, renderTitle, noun as esSust, spoken, titleSize, toggleExample } from './lema.js';
+import { wordLine, singleWord, esc, esCH, altTxt, lema, renderLema, renderTitle, noun as esSust, spoken, titleSize, sheetTitleSize, sheetSpeech, toggleExample } from './lema.js';
 import { chooseNotification, formatTime, notificationSettings, notificationTimes } from './notifications.js';
 import { comparison, correctCount, obtenerReparto, recordCorrect } from './comparison.js';
 import { topo } from './topography.js';
@@ -232,7 +233,7 @@ function guardar(){ persistence.save(S); }
 
 
 // ===== palabras =====
-const PAL=WORDS.palabras.map(p=>({id:p.id,cat:p.tema,grammar:p.gramatica,tipo:p.tipo,w:p.palabra,ex:p.extra||'',ipa:guide(p.palabra),es:p.es,ej:p.ejemplo||'',ejEs:p.ejemploEs||'',niv:p.nivel,nota:p.nota||'',alt:p.enAlemania?'DE:'+p.enAlemania:p.estandar?'STD:'+p.estandar:''})); const POR=Object.fromEntries(PAL.map(p=>[p.id,p]));
+const PAL=WORDS.palabras.map(p=>({id:p.id,cat:p.tema,grammar:p.gramatica,tipo:p.tipo,w:p.palabra,ex:p.extra||'',ipa:guide(p.palabra),transcription:p.ipa||'',es:p.es,ej:p.ejemplo||'',ejEs:p.ejemploEs||'',niv:p.nivel,nota:p.nota||'',alt:p.enAlemania?'DE:'+p.enAlemania:p.estandar?'STD:'+p.estandar:''})); const POR=Object.fromEntries(PAL.map(p=>[p.id,p]));
 const forma=p=>{const m=/\*([^*]+)\*/.exec(p.ej||'');return m?m[1]:p.w};
 const ejHTML=p=>esc(p.ej).replace(/\*([^*]+)\*/,'<b>$1</b>');
 const ejHueco=p=>esc(p.ej).replace(/\*([^*]+)\*/,'<span class="hueco"></span>');
@@ -322,11 +323,12 @@ function rellenar(){
  }
  cola.push(...pendingWords.splice(0,12));
 }
+const swissCorner=p=>esCH(p)?`<span class="esquina" role="img" aria-label="${p.cat==='suizo'?'Suizo alemán':'Palabra de Suiza'}" title="${p.cat==='suizo'?'Suizo alemán':'Palabra de Suiza'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6z" fill="#fff"/></svg></span>`:'';
 function tarjeta(p,i){
  const fs=titleSize(p);
  const enRep=S.listas[0].ids.includes(p.id),ex=extra(p);
  return `<section class="pal" data-i="${i}"><article class="pcard t2">
- ${esCH(p)?`<span class="esquina" role="img" aria-label="${p.cat==='suizo'?'Suizo alemán':'Palabra de Suiza'}" title="${p.cat==='suizo'?'Suizo alemán':'Palabra de Suiza'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6z" fill="#fff"/></svg></span>`:''}
+ ${swissCorner(p)}
  <div class="t2-top"><span></span>${i===0&&p===diaP?`<span class="chipdia">${ic('llama')} Palabra del día</span>`:'<span></span>'}<button class="mas2 mas" data-a="mas" data-v="${esc(p.id)}" aria-label="Más: ficha, listas y compartir">${ic('mas3')}</button></div>
  <h2 class="w" lang="de" style="--fs:${fs}px">${renderTitle(p,S.aj.color)}</h2>
  ${p.ipa?`<p class="ipa" lang="es">[${esc(p.ipa)}]</p>`:''}
@@ -398,12 +400,15 @@ function hStats(){
 function hDia(){abrirHoja(`<h3>Tu objetivo diario</h3><p class="mut" style="margin-bottom:16px">¿Cuántas palabras nuevas quieres ver cada día?</p>${[[3,'Tranquilo'],[5,'Normal'],[10,'En serio'],[15,'A tope']].map(([n,t])=>`<button class="opt" data-a="ajDiaN" data-v="${n}" aria-pressed="${S.perfil.dia===n}"><div>${n} palabras<small>${t}</small></div><span class="ck">${ic('check')}</span></button>`).join('')}`)}
 function hInfo(id){
  const p=POR[id];if(!p)return;const C=CATS[p.cat],ex=extra(p),saved=S.listas[0].ids.includes(id);
- abrirHoja(`<div style="display:flex;align-items:center;gap:12px"><div style="flex:1;min-width:0"><h3 lang="de"${p.w.length>=20?' class="long-word"':''}>${lemaHTML(p)}</h3><p class="mut">${p.ipa?'['+esc(p.ipa)+'] · ':''}${tipoTxt(p)}${p.niv?' · '+p.niv:''}${C?' · '+C.t:''}</p></div><button class="rb" data-a="decir" data-v="${esc(id)}" aria-label="Escuchar ${esc(spoken(p))}">${ic('alt')}</button></div>
- ${estadoChip(id)}<h4>Significado</h4><p style="font-size:19px">${esc(p.es)}</p>
- ${ex?`<h4>${esSust(p)?'Plural':'Pasado'}</h4><p lang="de">${esc(ex.replace(/^(Plural|Pasado): /,''))}</p>`:''}
- ${p.ej?`<h4>Ejemplo</h4><p lang="de" style="font-size:17px">${ejHTML(p)}</p><p class="mut">${esc(p.ejEs)}</p>`:''}
+ const fs=sheetTitleSize(p.w),E=EST[estado(id)];
+ abrirHoja(`<div class="fi">${swissCorner(p)}
+ <div class="fi-cab">${esSust(p)?`<span class="art${S.aj.color?' '+p.tipo:''}" lang="de">${p.tipo}</span>`:''}<h3 class="fi-w word-line" lang="de" style="--sheet-size:${fs}px">${esc(p.w)}</h3>
+ <button class="pron fi-pr" data-a="decir" data-v="${esc(id)}" aria-label="Escuchar ${esc(sheetSpeech(p))}">${ic('alt')}<span>${p.transcription?'['+esc(p.transcription)+']':'Escuchar'}</span></button>
+ <p class="fi-es">${tipoTxt(p)?`<i>(${tipoTxt(p)})</i> `:''}${esc(p.es)}</p>
+ <div class="fi-chips">${p.niv?`<span class="fi-chip">${esc(p.niv)}</span>`:''}${C?`<span class="fi-chip">${esc(C.t)}</span>`:''}${E?`<span class="fi-chip estado" style="--ec:${E.c}" role="img" title="${esc(E.h)}" aria-label="${esc(E.t)}. ${esc(E.h)}"><i></i>${E.t}</span>`:''}</div></div>
+ ${ex||p.ej?`<div class="fi-det">${ex?`<div class="fi-f"><span>${esSust(p)?'Plural':p.tipo==='v'?'Pasado':'Forma'}</span><p lang="de">${esc(ex.replace(/^(Plural|Pasado): /,''))}</p></div>`:''}${p.ej?`<div class="fi-f"><span>Ejemplo</span><div><p lang="de">${ejHTML(p)}</p>${p.ejEs?`<small>${esc(p.ejEs)}</small>`:''}</div></div>`:''}</div>`:''}
  ${p.nota?`<div class="nota">${esc(p.nota)}</div>`:''}
- ${p.alt?`<div class="nota ch">${BAND_DE}<span>${esc(altTxt(p))}</span></div>`:''}
+ ${p.alt?`<div class="nota ch">${BAND_DE}<span>${esc(altTxt(p))}</span></div>`:''}</div>
  <div class="dos ficha-acc"><button class="btn sec" data-a="aLista" data-v="${esc(id)}">${ic('lista')} A una lista</button><button class="btn${saved?' sec':''}" data-a="marcar" data-v="${esc(id)}" data-hoja="1" aria-pressed="${saved}">${ic('mochila')} <span>${saved?'Guardada':'Guardar'}</span></button></div>`);
  hoja.dataset.tipo='info';hoja.dataset.id=id;
 }
@@ -654,7 +659,7 @@ function responder(k){
 function feedback(bien){
  const q=Q.p,p=q.w,el=$('#quiz');
  el.insertAdjacentHTML('beforeend',`<div class="fb ${bien?'':'mal'}" role="status"><div class="r"><i>${ic(bien?'check':'x')}</i>${bien?elegir(['¡Correcto!','¡Muy bien!','¡Eso es!','¡Genial!']):'Casi. La buena era esta:'}</div>
- <div class="pw" lang="de">${studyWord(p)}<button class="rb" data-a="decir" data-v="${esc(p.id)}" aria-label="Escuchar ${esc(spoken(p))}">${ic('alt')}</button></div>
+ <div class="pw" lang="de"><button class="answer-word" data-a="info" data-v="${esc(p.id)}" aria-label="Ver la ficha de ${esc(p.w)}">${studyWord(p)}</button><button class="rb" data-a="decir" data-v="${esc(p.id)}" aria-label="Escuchar ${esc(spoken(p))}">${ic('alt')}</button></div>
  <p><b>Significa:</b> ${esc(p.es)}${q.modo==='plural'?` · <b>Plural:</b> <span lang="de">die ${esc(p.ex)}</span>`:''}${p.ej?`<br><span class="mut" lang="de">${ejHTML(p)}</span>`:''}</p>
  <button class="btn" data-a="sigQ">${terminada()?'Ver resultado':'Siguiente'}</button></div>`);
  const b=$('#quiz .fb .btn');if(b)b.focus({preventScroll:true});
@@ -783,7 +788,7 @@ function htmlAjustes(){
  <h2 class="etq">Tus datos</h2><div class="grupo">
  <button class="aj" data-a="repetirOnb"><div><b>Ver otra vez la bienvenida</b></div>${ic('sig')}</button>
  <button class="aj peligro" data-a="borrar"><div><b>Borrar mi progreso</b><small>Tu progreso se guarda solo en este navegador</small></div></button></div>
- <div class="pie-latido"><img src="${CORAZON}" alt=""><span>Diccio es una herramienta de latido.ch<br><a href="/fuentes-vocabulario.txt" target="_blank" rel="noopener">Fuentes del vocabulario</a></span></div>`;
+ <div class="pie-latido"><img src="${CORAZON}" alt=""><span>Diccio es una herramienta de latido.ch</span><button class="source-link" data-a="fuentes">Fuentes del vocabulario</button></div>`;
 }
 function abrirEstilos(){abrir(`${tb('Estilos')}<div class="cuerpo" id="est">${htmlEstilos()}</div>`)}
 function htmlEstilos(){
@@ -794,8 +799,8 @@ function htmlEstilos(){
 function abrirFondos(){abrir(`${tb('Fondos')}<div class="cuerpo"><p class="mut" style="margin-top:0">El paisaje que ves detrás de cada palabra. Si eliges una foto tuya, se queda solo en este dispositivo.</p><div class="fondos" id="fds">${htmlFondos()}</div></div>`)}
 function htmlFondos(onb=false){
  const selected=background((onb?O.d:S.perfil).fondo).id;
- return FONDOS.filter(f=>!onb||unlocked(f.id,G.ruta,()=>false)).map(f=>{
-  if(!onb&&!unlocked(f.id,G.ruta,postalHecha,selected))return fndBloq(f);
+ return FONDOS.map(f=>{
+  if(!unlocked(f.id,G.ruta,postalHecha,selected))return fndBloq(f);
   if(f.id==='foto'&&!photo)return `<button class="fnd fnd-foto" data-a="fotoElegir"><span class="ff-in">${ic('imagen')}<b>Tu foto</b><small>Elige una de tu galería</small></span></button>`;
   const tile=`<button class="fnd" data-a="${onb?'onbFondo':'fondo'}" data-v="${f.id}" aria-pressed="${selected===f.id}">${escena(f.id)}${f.anim?'<i class="animb">Animado</i>':''}<span>${f.t}</span></button>`;
   return f.id==='foto'?`<div class="fndw">${tile}<button class="fpill" data-a="fotoElegir">${ic('imagen')}Cambiar</button><button class="fqui" data-a="fotoQuitar" aria-label="Quitar tu foto">${ic('x')}</button></div>`:tile;
@@ -836,10 +841,25 @@ const DIAS_ES=['domingo','lunes','martes','miércoles','jueves','viernes','sába
 function palNoti(previousId,profile){
  return chooseNotification(PAL,profile?{perfil:profile,w:S.w}:S,previousId);
 }
-const notiHTML=p=>`<div class="noti"><span class="noti-ic"><img src="/marca/diccio-icono.svg" alt=""></span><div><small><b>Diccio</b> · ahora</small><strong lang="de">${wordLine(lema(p))}</strong><span>${esc(p.es)}</span></div></div>`;
+const notiHTML=p=>`<div class="noti"><span class="noti-ic"><img src="/marca/diccio-icono.svg" alt=""></span><div><small><b>Diccio</b> · ahora</small><strong lang="de">${wordLine(p.w)}</strong><span>${esc(p.es)}</span></div></div>`;
 let NOTI_P=null,ONB_P=null;
 function htmlBloqueo(){const f=background(S.perfil.fondo),d=new Date(),p=NOTI_P||(NOTI_P=palNoti());
- return `<div class="bloqueo ${f.claro?'claro':''}" aria-label="Así se verá en tu móvil"><div class="bgw">${escena(f.id)}</div><div class="bl-h" aria-hidden="true"><b>${formatTime(d.getHours()*60+d.getMinutes())}</b><span>${DIAS_ES[d.getDay()]} ${d.getDate()} de ${MESES_ES[d.getMonth()]}</span></div><button class="bl-n" data-a="otraNoti" aria-label="Ejemplo: ${esc(lema(p))}, ${esc(p.es)}. Toca para ver otra palabra">${notiHTML(p)}</button></div>`}
+ return `<div class="bloqueo ${f.claro?'claro':''}" aria-label="Así se verá en tu móvil"><div class="bgw">${escena(f.id)}</div><div class="bl-h" aria-hidden="true"><b>${formatTime(d.getHours()*60+d.getMinutes())}</b><span>${DIAS_ES[d.getDay()]} ${d.getDate()} de ${MESES_ES[d.getMonth()]}</span></div><button class="bl-n" data-a="otraNoti" aria-label="Ejemplo: ${esc(p.w)}, ${esc(p.es)}. Toca para ver otra palabra">${notiHTML(p)}</button></div>`}
+let activating=false;
+async function enableDeviceAlerts(report=aviso){
+ if(activating||!sessionUser)return false;
+ const id=sessionUser.id;
+ if(alertsEnabled(id))return true;
+ activating=true;
+ try{
+  const message=await toggleAlerts(id,accounts.client);
+  if(sessionUser?.id!==id)return false;
+  report(message);
+  repAv();
+  return alertsEnabled(id);
+ }catch{report('No se pudieron activar los avisos. Comprueba la conexión y vuelve a intentarlo.');return false}
+ finally{activating=false}
+}
 function abrirAvisos(){NOTI_P=null;abrir(`${tb('Notificaciones')}<div class="cuerpo" id="avs">${htmlAvisos()}</div>`,'notifications')}
 
 function updateClock(){
@@ -874,6 +894,7 @@ function timeChange(input){
 }
 function htmlAvisos(){const A=S.perfil.aviso,hs=notificationTimes(A),hora=(id,v)=>`<input class="inp" type="time" id="${id}" value="${esc(v)}" style="max-width:150px;min-height:44px">`;
  return `${htmlBloqueo()}
+ ${remotePush()&&!alertsEnabled(sessionUser?.id)?'<button class="btn" data-a="avisosLocal">Activar avisos aquí</button><p class="peque">Permite las notificaciones para recibir palabras aunque cierres Diccio. En iPhone, abre la app desde la pantalla de inicio.</p>':''}
  <h2 class="etq">Palabras en tu móvil</h2><div class="grupo">
  <button class="aj" role="switch" aria-checked="${!!A.npal}" data-a="swPal"><div><b>Recibir palabras</b><small>Cada una con su significado</small></div><span class="sw"></span></button>
  ${A.npal?`<div class="aj apilado"><b>¿Cuántas al día?</b><div class="seg cuantas">${[1,2,3,4,5].map(n=>`<button data-a="avPal" data-v="${n}" aria-pressed="${A.pal===n}" aria-label="${n} ${n===1?'palabra':'palabras'} al día">${n}</button>`).join('')}</div></div>
@@ -881,31 +902,14 @@ function htmlAvisos(){const A=S.perfil.aviso,hs=notificationTimes(A),hora=(id,v)
  <label class="aj"><div><b>Hasta</b></div>${hora('avHasta',A.hasta)}</label>
  <div class="aj apilado"><b>¿Qué palabras?</b><div class="seg">${[['mix','Las dos'],['nuevas','Nuevas'],['repaso','Repaso']].map(([v,t])=>`<button data-a="avQue" data-v="${v}" aria-pressed="${A.que===v}">${t}</button>`).join('')}</div></div>`:''}</div>
  ${A.npal?`<p class="horas">${ic('reloj')}<span>${A.pal===1?'Llegará a las ':'Llegarán a las '}${hs.join(' · ')}</span></p>`:''}
- <button class="btn suave" data-a="probarNoti">${ic('campana')}Probar una notificación</button>
  <h2 class="etq">Tu racha</h2><div class="grupo">
  <button class="aj" role="switch" aria-checked="${!!A.on}" data-a="swAviso"><div><b>Recordatorio diario</b><small>Solo si ese día aún no has jugado</small></div><span class="sw"></span></button>
  ${A.on?`<label class="aj"><div><b>Hora</b></div>${hora('avh',A.hora)}</label><div class="aj apilado"><b>Días</b><div class="dias">${['L','M','X','J','V','S','D'].map((d,i)=>`<button data-a="avDia" data-v="${i}" aria-pressed="${A.dias.includes(i)}" aria-label="${['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'][i]}">${d}</button>`).join('')}</div></div>`:''}</div>
  ${installationPlatform().ios&&!installationState().installed?'<button class="install-link" data-a="instalar">Cómo instalar Diccio en tu iPhone</button>':''}
- <button class="btn" style="margin-top:12px" data-a="avisosLocal">${alertsEnabled(sessionUser?.id)?'Desactivar avisos aquí':'Activar avisos aquí'}</button>
+ ${remotePush()&&!alertsEnabled(sessionUser?.id)?'':`<button class="btn" style="margin-top:12px" data-a="avisosLocal">${alertsEnabled(sessionUser?.id)?'Desactivar avisos aquí':'Activar avisos aquí'}</button>`}
  <p class="peque">${remotePush()?'Hasta 5 palabras al día, incluso con Diccio cerrada. Recibirás los avisos en el último dispositivo que actives. En iPhone, abre Diccio desde la pantalla de inicio.':'Hasta 5 palabras al día mientras la app local esté abierta.'}</p>`}
 
-function quitarNoti(){
- clearTimeout(lanzarNoti.t);
- const b=$('#notiban');
- if(b&&document.activeElement===b)$('#avs [data-a=probarNoti]')?.focus({preventScroll:true});
- b?.remove();
-}
-function lanzarNoti(){
- quitarNoti();
- const p=NOTI_P||palNoti(),b=document.createElement('button');
- b.id='notiban';
- b.dataset.a='notiAbrir';b.dataset.v=p.id;b.setAttribute('aria-label','Notificación de Diccio: '+lema(p)+', '+p.es+'. Abrir la ficha');b.innerHTML=notiHTML(p);
-
- $('#avs [data-a=probarNoti]').after(b);
- void b.offsetWidth;b.classList.add('on');b.focus({preventScroll:true});
- lanzarNoti.t=setTimeout(quitarNoti,5000);
-}
-const txtNoti=A=>A.npal?`${A.pal} ${A.pal===1?'palabra':'palabras'} al día · ${A.desde}–${A.hasta}`:A.on?'Solo el recordatorio diario':'Desactivadas';
+const txtNoti=A=>remotePush()&&(A.npal||A.on)&&!alertsEnabled(sessionUser?.id)?'Activar en este dispositivo':A.npal?`${A.pal} ${A.pal===1?'palabra':'palabras'} al día · ${A.desde}–${A.hasta}`:A.on?'Solo el recordatorio diario':'Desactivadas';
 
 
 let CMP='todos';
@@ -937,10 +941,31 @@ function centerComparison(focus){
  if(focus)button.focus({preventScroll:true});
  row.scrollLeft+=button.getBoundingClientRect().left-row.getBoundingClientRect().left-(row.clientWidth-button.offsetWidth)/2;
 }
+let alertFeedback='';
+function needsAlertPermission(){
+ return O&&PASOS[O.i].k==='aviso'&&O.d.aviso.npal&&remotePush()&&!alertsEnabled(sessionUser?.id);
+}
+async function activateOnboardingAlerts(){
+ if(!needsAlertPermission()||activating)return;
+ const current=O;
+ alertFeedback='';
+ const result=enableDeviceAlerts(message=>{if(O===current)alertFeedback=message});
+ pintaOnb();
+ const active=await result;
+ if(O!==current||PASOS[O.i].k!=='aviso')return;
+ if(active)void persistence.flush();
+ pintaOnb();
+ $('#onbBtn').focus({preventScroll:true});
+}
 function onbNotification(value){
+ if(activating)return;
  const a=O.d.aviso,scroll=$('#onb .cue').scrollTop;
  if(value)a.pal=notificationSettings({pal:value}).pal;
- else a.npal=!a.npal;
+ else{
+  a.npal=!a.npal;
+  alertFeedback='';
+  if(needsAlertPermission())return activateOnboardingAlerts();
+ }
  pintaOnb();
  $('#onb .cue').scrollTop=scroll;
  $(value?'#onb [data-a=onbPal][aria-pressed=true]':'#onb [data-a=onbSwPal]').focus({preventScroll:true});
@@ -962,7 +987,7 @@ const PASOS=[
  {k:'uno',id:'zona',t:'¿Dónde vives?',s:'Así sabemos qué palabras vas a oír.',ops:[['zh','Zúrich'],['be','Berna'],['bs','Basilea'],['lu','Lucerna y Suiza central'],['sg','San Galo y el este'],['ag','Argovia y Soleura'],['otra','Otra zona de Suiza'],['fuera','Todavía no vivo en Suiza']]},
  {k:'parte',t:'Personaliza la app',s:'Parte 2 de 3 · 4 pasos rápidos',il:'estilos'},
  {k:'uno',id:'inicioNivel',t:'¿Qué tal tu alemán?',s:'Un test de vocabulario adapta Diccio a tu nivel.',ops:[['A0','Empiezo de cero','Nunca lo he estudiado'],['test','Ya sé algo de alemán','Al terminar, un test de 24 preguntas marca tu nivel']]},
- {k:'uno',id:'dia',t:'¿Cuántas palabras al día?',s:'Es tu objetivo diario. Lo puedes cambiar cuando quieras.',ops:[[3,'3 palabras','Tranquilo'],[5,'5 palabras','Normal'],[10,'10 palabras','En serio'],[15,'15 palabras','A tope']]},
+ {k:'uno',id:'dia',t:'Elige tu objetivo',s:'Es tu objetivo diario. Lo puedes cambiar cuando quieras.',ops:[[3,'3 palabras','Tranquilo'],[5,'5 palabras','Normal'],[10,'10 palabras','En serio'],[15,'15 palabras','A tope']]},
  {k:'temas',t:'¿Qué temas te interesan?',s:'Tu feed empezará por aquí.'},
  {k:'uno',id:'suizo',t:'¿Quieres entender también el suizo alemán?',s:'En la calle se habla dialecto. Te enseñamos lo justo para entenderlo.',ops:[['si','Sí, quiero entender el dialecto','Grüezi, Merci vielmal, Znüni…'],['no','Solo alemán estándar','Puedes activarlo más tarde']]},
  {k:'parte',t:'Últimos detalles',s:'Parte 3 de 3 · 3 pasos rápidos',il:'recordatorios'},
@@ -975,7 +1000,7 @@ let O=null;
 function abrirOnb(){
  const d=JSON.parse(JSON.stringify(S.perfil));
  d.inicioNivel='';if(!S.onb){d.nivel='A0';d.suizo='';d.zona=''}
- ONB_P=null;O={i:0,d};pintaOnb();
+ alertFeedback='';ONB_P=null;O={i:0,d};pintaOnb();
 }
 const opcion=(v,t,s,on)=>`<button class="opt" data-a="onbOp" data-v="${v}" aria-pressed="${on}"><div>${t}${s?`<small>${s}</small>`:''}</div><span class="ck">${ic('check')}</span></button>`;
 function pintaOnb(){
@@ -988,14 +1013,20 @@ function pintaOnb(){
  else if(P.k==='multi'){cue=P.ops.map(([v,t])=>opcion(v,t,'',d[P.id].includes(v))).join('');ok=d[P.id].length>0}
  else if(P.k==='uno'){cue=P.ops.map(([v,t,s])=>opcion(v,t,s,String(d[P.id])===String(v))).join('');ok=d[P.id]!==''&&d[P.id]!=null}
  else if(P.k==='temas'){cue=`${filaTodos('onb')}<div class="chips">${ONB_TEMAS().map(c=>`<button data-a="onbChip" data-v="${c}" aria-pressed="${d.temas.includes(c)}">${il(c,'')}${CATS[c].t}</button>`).join('')}</div>`;ok=topicSelection(d.temas,ONB_TEMAS()).count>0}
- else if(P.k==='aviso'){const p=ONB_P||(ONB_P=palNoti(null,d));cue=`<div class="noti-demo">${notiHTML(p)}</div><div class="grupo"><button class="aj" role="switch" aria-checked="${!!d.aviso.npal}" data-a="onbSwPal"><div><b>Recibir palabras</b></div><span class="sw"></span></button>${d.aviso.npal?`<div class="aj apilado"><b>¿Cuántas al día?</b><div class="seg cuantas">${[1,2,3,4,5].map(n=>`<button data-a="onbPal" data-v="${n}" aria-pressed="${d.aviso.pal===n}" aria-label="${n} ${n===1?'palabra':'palabras'} al día">${n}</button>`).join('')}</div></div>`:''}</div><p class="peque" style="text-align:left">Llegan entre las ${esc(d.aviso.desde)} y las ${esc(d.aviso.hasta)}. Lo cambias cuando quieras en Yo › Notificaciones.</p>`}
+ else if(P.k==='aviso'){if(needsAlertPermission()){
+  btn=activating?'Activando…':alertFeedback?'Volver a intentar':'Activar notificaciones';
+  ok=!activating;
+ }
+ const p=ONB_P||(ONB_P=palNoti(null,d));cue=`<div class="noti-demo">${notiHTML(p)}</div><div class="grupo"><button class="aj" role="switch" aria-checked="${!!d.aviso.npal}" data-a="onbSwPal" ${activating?'disabled':''}><div><b>Recibir palabras</b></div><span class="sw"></span></button>${d.aviso.npal?`<div class="aj apilado"><b>¿Cuántas al día?</b><div class="seg cuantas">${[1,2,3,4,5].map(n=>`<button data-a="onbPal" ${activating?'disabled':''} data-v="${n}" aria-pressed="${d.aviso.pal===n}" aria-label="${n} ${n===1?'palabra':'palabras'} al día">${n}</button>`).join('')}</div></div>`:''}</div><p class="peque" style="text-align:left">Llegan entre las ${esc(d.aviso.desde)} y las ${esc(d.aviso.hasta)}. Lo cambias cuando quieras en Yo › Notificaciones.</p>`}
  else if(P.k==='fondo')cue=`<div class="fondos">${htmlFondos(true)}</div>`;
  else if(P.k==='cuenta'){ACC={modo:'crear',desde:'onb'};cue=`${botonesAcceso('crear')}<p class="ac-nota">${ic('escudo')}<span>¿Tienes cuenta en Latido? Úsala aquí.</span></p>`;btn='Ahora no'}
  else if(P.k==='listo'){const f=background(d.fondo);cue=`<div class="movil ${f.claro?'claro':''}"><div class="bgw">${escena(f.id)}</div><div class="pw" lang="de">${renderTitle({w:'Wohnung',tipo:'die'},S.aj.color)}<small>piso, vivienda</small></div><span class="mano">${ic('arriba')}</span></div><h1>${P.t}</h1><p class="sub">${P.s}</p>`;btn='Empezar a aprender'}
  el.className='onb'+(centro?' centro':'');
  el.innerHTML=`${P.k==='hola'?'':`<div class="top"><button class="rb" data-a="onbAtras" aria-label="Atrás">${ic('atras')}</button><div class="prog"><b style="width:${O.i/(PASOS.length-1)*100}%"></b></div></div>`}
  ${centro?'':`<h1>${P.t}</h1>${P.s?`<p class="sub">${P.s}</p>`:''}`}<div class="cue">${cue}</div>
- <div class="pie"><button class="btn ${P.k==='cuenta'?'sec':''}" data-a="onbSig" id="onbBtn" ${ok?'':'disabled'}>${btn}</button>${P.k==='hola'?'<button class="ac-link ya" data-a="onbYaCuenta">Ya tengo cuenta</button><p class="peque">Una herramienta de latido.ch para la comunidad hispanohablante en Suiza</p>':''}</div>`;
+ <div class="pie">
+ ${P.k==='aviso'&&d.aviso.npal&&remotePush()?`<p class="peque" role="status" id="onbAlertStatus">${alertsEnabled(sessionUser?.id)?'Notificaciones activadas en este dispositivo':activating?'Acepta el permiso del dispositivo para recibir palabras.':esc(alertFeedback||'Puedes activarlas aquí. Si usas un iPhone, abre Diccio desde la pantalla de inicio.')}</p>`:''}
+ <button class="btn ${P.k==='cuenta'?'sec':''}" data-a="onbSig" id="onbBtn" ${ok?'':'disabled'}>${btn}</button>${needsAlertPermission()&&!activating?'<button class="ac-link ya" data-a="onbSkipAlerts">Ahora no</button>':''}${P.k==='hola'?'<button class="ac-link ya" data-a="onbYaCuenta">Ya tengo cuenta</button><p class="peque">Una herramienta de latido.ch para la comunidad hispanohablante en Suiza</p>':''}</div>`;
  if(P.k==='nombre')setTimeout(()=>{const x=$('#onbN');if(x)x.focus()},60);
 }
 function terminarOnb(){
@@ -1120,7 +1151,6 @@ function nivJug(){return adaptLevel(S.perfil.nivel,S.g)}
 const sabesDe=ps=>ps.filter(p=>((S.w[p.id]||{}).c||0)>=3).length;
 const sabesN=()=>Object.keys(S.w).filter(k=>POR[k]&&S.w[k].c>=3).length;
 function contarEstados(){const c={vista:0,aprendiendo:0,sabes:0,dominada:0};Object.keys(S.w).forEach(k=>{if(!POR[k])return;const e=estado(k);if(e in c)c[e]++});return c}
-function estadoChip(id){const e=estado(id),E=EST[e];return `<div class="estado-w"><span class="estado" style="--ec:${E.c}"><i></i>${E.t}</span><small>${E.h}</small></div>`}
 const palNivel=n=>PAL.filter(p=>p.niv===n);
 const nivSig=()=>G.examen.niveles.find(n=>!S.g.niv.includes(n))||'';
 const nivActual=()=>NIV6.filter(n=>S.g.niv.includes(n)).pop()||'';
@@ -1358,7 +1388,7 @@ const A={
  cerrarHoja:()=>cerrarHoja(),
  si:()=>{const f=alConfirmar;alConfirmar=null;cerrarHoja();if(f)f()},
  frase:(_,button)=>toggleExample(button),
- decir:v=>{const p=POR[v];if(p)decir(spoken(p))},
+ decir:(v,button)=>{const p=POR[v];if(p)decir(button?.classList.contains('fi-pr')?sheetSpeech(p):spoken(p))},
  oir:()=>{if(Q&&Q.p)decir(spoken(Q.p.w))},
  info:v=>hInfo(v),
 
@@ -1421,6 +1451,7 @@ const A={
  tarjNo:()=>{if(!T)return;const p=T.ps[T.i];if(!p)return;const w=ws(p.id);w.c=0;T.otra.push(p);T.i++;guardar();pintaTarj()},
  tarjOtra:()=>{const r=T.otra,o=T.o;cerrar();abrirTarjetas(r,{titulo:o.titulo})},
  nodo:v=>{const[ci,i]=v.split('|').map(Number),h=S.camino[ci]||0;if(!capAbierto(ci))return aviso('Termina primero la etapa '+ci);if(i>h)return aviso('Termina primero el juego anterior');jugarNodo(ci,i)},
+ fuentes:()=>abrir(tb('Fuentes del vocabulario')+vocabularySources(),'vocab-sources'),
  ajustes:()=>abrirAjustes(),estilos:()=>abrirEstilos(),fondos:()=>abrirFondos(),avisos:()=>navigate('/yo/notificaciones'),instalar:()=>abrirInstalar(),
  sw:v=>{S.aj[v]=!S.aj[v];if(v==='quieto'){aplicarTema();const el=$('#fondo');if(el)el.innerHTML=escena(S.perfil.fondo)}guardar();repAj()},
  swSuizo:()=>{S.perfil.suizo=S.perfil.suizo==='no'?'si':'no';guardar();repAj()},
@@ -1433,18 +1464,11 @@ const A={
  fondo:v=>{S.perfil.fondo=v;guardar();const e=$('#fds');if(e)e.innerHTML=htmlFondos();repAj();aviso('Fondo cambiado')},
  swSeguir:(v,b)=>{const on=!S.seguir.includes(v);S.seguir=on?[...S.seguir,v]:S.seguir.filter(x=>x!==v);guardar();temasCambio=true;b.setAttribute('aria-checked',on);refTodos()},
  swAviso:()=>{S.perfil.aviso.on=!S.perfil.aviso.on;guardar();repAv()},
- swPal:()=>{S.perfil.aviso.npal=!S.perfil.aviso.npal;guardar();repAv()},
+ swPal:()=>{S.perfil.aviso.npal=!S.perfil.aviso.npal;guardar();repAv();if(S.perfil.aviso.npal&&remotePush())void enableDeviceAlerts()},
  avPal:v=>{S.perfil.aviso.pal=notificationSettings({pal:v}).pal;guardar();repAv()},
  avQue:v=>{S.perfil.aviso.que=v;NOTI_P=null;guardar();repAv()},
  otraNoti:()=>{NOTI_P=palNoti(NOTI_P?.id);repAv()},
- avisosLocal:async()=>{try{aviso(await toggleAlerts(sessionUser.id,accounts.client));repAv();checkAlerts()}catch{aviso('No se pudieron configurar los avisos en este dispositivo.')}} ,
- probarNoti:async()=>{
-  if(!alertsEnabled(sessionUser?.id))return lanzarNoti();
-  const p=NOTI_P||palNoti();
-  try{const reg=await navigator.serviceWorker.ready;await reg.showNotification(lema(p),{body:p.es,icon:'/marca/icon-192.png',data:{word:p.id}})}
-  catch{aviso('Comprueba los permisos de notificaciones.')}
- },
- notiAbrir:v=>{quitarNoti();hInfo(v)},
+ avisosLocal:async()=>{if(!alertsEnabled(sessionUser.id))return enableDeviceAlerts();try{aviso(await toggleAlerts(sessionUser.id,accounts.client));repAv();checkAlerts()}catch{aviso('No se pudieron configurar los avisos en este dispositivo.')}} ,
  cmpG:selectComparison,
  avDia:(v,b)=>{const d=S.perfil.aviso.dias,i=+v;S.perfil.aviso.dias=d.includes(i)?d.filter(x=>x!==i):[...d,i];guardar();b.setAttribute('aria-pressed',S.perfil.aviso.dias.includes(i))},
  repetirOnb:()=>{capa.innerHTML='';abrirOnb()},
@@ -1468,7 +1492,8 @@ const A={
  accSalir:()=>confirmar('¿Cerrar sesión?','Tu progreso queda guardado en tu cuenta. En este dispositivo seguirás sin cuenta.','Cerrar sesión',()=>{S.cuenta=null;guardar();capa.innerHTML='';refrescar();aviso('Has cerrado sesión')}),
  accEliminar:()=>confirmar('¿Eliminar tu cuenta de Diccio?','Se borran tu cuenta y tu progreso guardado en ella. Tu cuenta de Latido no se toca. No se puede deshacer.','Eliminar',()=>{S.cuenta=null;guardar();capa.innerHTML='';refrescar();aviso('Cuenta eliminada')}),
  borrar:()=>confirmar('¿Borrar todo tu progreso?','Se borran tus palabras vistas, listas, rachas y ajustes de este navegador. No se puede deshacer.','Borrar todo',()=>{S=BASE();guardar();capa.innerHTML='';aplicarTema();irTab('descubre');abrirOnb()}),
- onbSig:()=>{if(O.i>=PASOS.length-1)return terminarOnb();O.i++;if(PASOS[O.i].k==='cuenta'&&S.cuenta)O.i++;pintaOnb()},
+ onbSkipAlerts:()=>{if(needsAlertPermission()&&!activating){O.d.aviso.npal=false;A.onbSig()}},
+ onbSig:()=>{if(needsAlertPermission())return activateOnboardingAlerts();if(O.i>=PASOS.length-1)return terminarOnb();O.i++;if(PASOS[O.i].k==='cuenta'&&S.cuenta)O.i++;pintaOnb()},
  onbAtras:()=>{if(O.i>0){O.i--;if(PASOS[O.i].k==='cuenta'&&S.cuenta&&O.i>0)O.i--;pintaOnb()}},
  onbYaCuenta:()=>abrirEntrar('entrar','onb'),
  onbOp:v=>{const P=PASOS[O.i];if(P.k==='multi'){const a=O.d[P.id];O.d[P.id]=a.includes(v)?a.filter(x=>x!==v):[...a,v]}else O.d[P.id]=P.id==='dia'?+v:v;pintaOnb()},
@@ -1677,6 +1702,7 @@ const accounts=createAccounts({onStatus:aviso,onSignedOut:()=>{FIESTAS=[];setPho
  const identity={correo:user.email,formas:[...new Set((user.identities||[]).map(i=>i.provider==='email'?'correo':i.provider))],desde:(user.created_at||new Date().toISOString()).slice(0,10)};
  if(!identity.formas.length)identity.formas=['correo'];
  S.cuenta=identity;await persistence.connect(client,session);S.cuenta=identity;sessionReady=true;
+ if(changed)checkSubscription(user.id,client).then(repAv).catch(()=>{});
  capa.querySelectorAll('.acceso').forEach(x=>x.remove());
  O=null;$('#onb')?.remove();$('#barra').hidden=false;
  navigate(accountReturn||'/descubre',true);
@@ -1723,18 +1749,40 @@ const nativeOwn=F.propia,nativeList=F.nuevaLista;
 F.propia=form=>{const before=S.propias.length;nativeOwn(form);if(S.propias.length>before){const p=S.propias.at(-1),old=p.id;p.id='u'+crypto.randomUUID();delete POR[old];POR[p.id]=p;guardar();refrescar()}};
 F.nuevaLista=form=>{const before=S.listas.length;nativeList(form);if(S.listas.length>before){S.listas.at(-1).id='l'+crypto.randomUUID();guardar()}};
 const install=registerInstallation();
-let offerThisVisit=true;
-try{offerThisVisit=localStorage.getItem('diccio:install:offered')!=='1'}catch{}
-function dismissInstallOffer(){offerThisVisit=false;$('#install-banner')?.remove()}
+const offerKey='diccio:install:offered',offerInterval=7*24*60*60*1000;
+let lastOffer=0;
+function rememberOffer(){
+ lastOffer=Date.now();
+ try{localStorage.setItem(offerKey,String(lastOffer))}catch{}
+}
+function readOffer(){
+ try{
+  const saved=Number(localStorage.getItem(offerKey));
+  // Older versions stored only a flag, without the date of the last offer.
+  if(saved===1||saved>Date.now())rememberOffer();
+  else if(Number.isFinite(saved))lastOffer=saved;
+ }catch{}
+}
+readOffer();
+window.addEventListener('storage',event=>{if(event.key===offerKey)readOffer()});
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden){
+  readOffer();
+  if($('#install-banner')&&Date.now()-lastOffer>=offerInterval)rememberOffer();
+  renderInstallOffer();
+ }
+});
+function dismissInstallOffer(){$('#install-banner')?.remove()}
 function renderInstallOffer(){
  const state=installationState(),existing=$('#install-banner');
- const eligible=sessionUser&&sessionReady&&S.onb&&!O&&!$('#onb')&&!capa.lastElementChild&&!hoja.classList.contains('on')&&!Q&&!T&&!state.installed&&offerThisVisit;
+ const eligible=sessionUser&&sessionReady&&S.onb&&!O&&!$('#onb')&&!capa.lastElementChild&&!hoja.classList.contains('on')&&!Q&&!T&&!state.installed&&
+  (existing||(!document.hidden&&Date.now()-lastOffer>=offerInterval));
  if(!eligible){existing?.remove();return}
  let banner=existing;
  if(!banner){
   banner=document.createElement('aside');banner.id='install-banner';banner.className='install-banner';banner.setAttribute('aria-label','Instalar Diccio');
   banner.innerHTML=`<div class="install-heading"><img src="/marca/icon-192.png" alt="" width="48" height="48"><div><h2>Diccio, a un toque</h2><p>Añádela a tu pantalla de inicio y abre tus palabras como una app.</p></div></div><div class="install-actions"><button class="btn" data-a="installNative"></button><button class="btn sec" data-a="installLater">Ahora no</button></div>`;
-  app.append(banner);try{localStorage.setItem('diccio:install:offered','1')}catch{}
+  app.append(banner);rememberOffer();
  }
  const button=banner.querySelector('[data-a=installNative]'),label=state.busy?'Abriendo…':state.available?'Instalar':'Cómo instalar';
  if(button.textContent!==label)button.textContent=label;
@@ -1748,12 +1796,21 @@ function installationGuide(){
   'Pulsa <b>Compartir</b> (el cuadrado con una flecha hacia arriba). Si está dentro de <b>···</b>, abre primero ese menú.',
   'Busca <b>Añadir a pantalla de inicio</b>. Puede estar dentro de <b>Ver más</b>.',
   'Deja activado <b>Abrir como app web</b>, si aparece, y confirma con <b>Añadir</b>.'
+ ]:platform.brave&&platform.android?[
+  'Abre el menú de <b>tres puntos ⋮</b> de Brave.',
+  'Pulsa <b>Añadir a pantalla de inicio</b>. En algunas versiones se llama <b>Instalar y crear acceso directo</b>.',
+  'Si aparece <b>Instalar</b>, elígelo. Si solo ves <b>Añadir</b>, confirma para crear el acceso directo.',
+  'Abre <b>Diccio</b> desde el icono de tu pantalla de inicio.'
+ ]:platform.brave?[
+  'Pulsa el <b>icono de instalación</b> a la derecha de la barra de direcciones de Brave.',
+  'Si no lo ves, abre el menú de Brave y elige <b>Guardar y compartir</b> → <b>Instalar Diccio</b>.',
+  'Confirma con <b>Instalar</b>.'
  ]:platform.macSafari?[
   'Abre <b>diccio.latido.ch</b> en Safari.',
   'Pulsa <b>Compartir</b> en la barra de herramientas y elige <b>Añadir al Dock</b>.',
   'Confirma con <b>Añadir</b>. Después abre Diccio desde su icono.'
  ]:platform.android?[
-  'Abre <b>diccio.latido.ch</b> en Chrome.',
+  'Abre <b>diccio.latido.ch</b> en Chrome o Brave.',
   'Abre el menú de <b>tres puntos</b> y busca <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.',
   'Confirma la instalación. Después abre Diccio desde su icono.'
  ]:[
@@ -1762,7 +1819,7 @@ function installationGuide(){
   'Confirma con <b>Instalar</b>. Si no aparece la opción, prueba con Chrome o Edge actualizados.'
  ];
  const video=platform.ios?`<details class="install-video"><summary>Ver el vídeo paso a paso</summary><p>El vídeo muestra Latido. Sigue estos pasos en <b>diccio.latido.ch</b> para añadir <b>Diccio</b>.</p><video data-src="/videos/install-ios.mp4" controls playsinline preload="none" aria-label="Vídeo de Latido: pasos para añadir Diccio a la pantalla de inicio"></video><p class="peque">Si no puedes ver el vídeo, sigue los pasos de arriba.</p></details>`:'';
- const guide=abrir(`${tb('Instalar Diccio')}<div class="cuerpo install-guide"><div class="heroc">${il('instalar')}<div><h1>Tus palabras, siempre a mano</h1><p>Añade Diccio a tu pantalla de inicio. Gratis y sin pasar por una tienda.</p></div></div>${state.installed?'<p class="install-note" role="status">Diccio ya está instalada en este dispositivo.</p>':`${platform.embedded?'<p class="install-note">Estás en el navegador de otra app. Abre su menú y elige abrir esta página en Safari o Chrome.</p>':''}<button class="btn" data-a="installNative" ${state.available?'':'hidden'}>Instalar Diccio</button><h2>${platform.ios?'En iPhone y iPad':platform.macSafari?'En Safari, en tu Mac':platform.android?'En Android':'En tu ordenador'}</h2><ol class="install-steps">${steps.map(step=>`<li>${step}</li>`).join('')}</ol>${video}`}<p data-install-status role="status"></p><button class="btn sec" data-a="cerrar">Entendido</button></div>`);
+ const guide=abrir(`${tb('Instalar Diccio')}<div class="cuerpo install-guide"><div class="heroc">${il('instalar')}<div><h1>Tus palabras, siempre a mano</h1><p>Añade Diccio a tu pantalla de inicio. Gratis y sin pasar por una tienda.</p></div></div>${state.installed?'<p class="install-note" role="status">Diccio ya está instalada en este dispositivo.</p>':`${platform.embedded?'<p class="install-note">Estás en el navegador de otra app. Abre su menú y elige abrir esta página en Safari o Chrome.</p>':''}<button class="btn" data-a="installNative" ${state.available?'':'hidden'}>Instalar Diccio</button><h2>${platform.ios?'En iPhone y iPad':platform.brave?(platform.android?'En Brave para Android':'En Brave para ordenador'):platform.macSafari?'En Safari, en tu Mac':platform.android?'En Android':'En tu ordenador'}</h2><ol class="install-steps">${steps.map(step=>`<li>${step}</li>`).join('')}</ol>${video}`}<p data-install-status role="status"></p><button class="btn sec" data-a="cerrar">Entendido</button></div>`);
  guide.id='installation-guide';
 }
 async function installOrGuide(){
@@ -1817,7 +1874,7 @@ new MutationObserver(()=>{
  vista.inert=!!top;$('#barra').inert=!!top;
  [...capa.children].forEach(node=>node.inert=!!top&&node!==top);
  if(top===activeLayer&&(!top||top.contains(document.activeElement)))return;
- if(top){top.setAttribute('role','dialog');top.setAttribute('aria-modal','true');top.setAttribute('aria-label',top.querySelector('h1,h2,h3')?.textContent||'Diccio');const focus=top.querySelector('input,button,a[href],[tabindex="0"]');focus?.focus({preventScroll:true});}
+ if(top){top.setAttribute('role','dialog');top.setAttribute('aria-modal','true');top.setAttribute('aria-label',top.querySelector('h1,h2,h3')?.textContent||'Diccio');const focus=(activeLayer?.classList.contains('vocab-sources')&&top.querySelector('[data-a=fuentes]'))||top.querySelector('input,button,a[href],[tabindex="0"]');focus?.focus({preventScroll:true});}
  else {restoreTrigger();if(tab==='descubre'){iVista=-1;enPalabra(Math.round(($('#feed')?.scrollTop||0)/($('#feed')?.clientHeight||1)))}}
  activeLayer=top;
 }).observe(app,{childList:true,subtree:true});

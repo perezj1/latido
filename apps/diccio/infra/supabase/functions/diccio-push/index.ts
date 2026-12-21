@@ -70,7 +70,7 @@ Deno.serve(async req=>{
    if(probe){
     // Verify encryption in this runtime without contacting a delivery service.
     const sample={endpoint:'https://fcm.googleapis.com/fcm/send/test',keys:{auth:'AAAAAAAAAAAAAAAAAAAAAA',p256dh:publicKey}};
-    const signed=prepare(sample,{title:'Termin, der',body:'cita'});
+    const signed=prepare(sample,{title:'Termin',body:'cita'});
     return reply({encrypted:signed.body.length>100,signed:!!signed.headers.Authorization,words:words.length});
    }
    const instant=new Date(minute);
@@ -82,7 +82,19 @@ Deno.serve(async req=>{
   if(!token)return reply({},401);
   const {data:{user}}=await db.auth.getUser(token);
   if(!user)return reply({},401);
-  const {action,subscription,zone}=await req.json();
+  const {action,subscription,zone,word}=await req.json();
+  if(action==='status'||action==='test'){
+   const {data:row,error}=await table().select('subscription').eq('user_id',user.id).maybeSingle();
+   if(error)return reply({},500);
+   const active=!!row&&row.subscription.endpoint===subscription.endpoint;
+   if(action==='status')return reply({ok:true,active});
+   const p=words.find(p=>p.id===word);
+   if(!active||!p||!allowed(row.subscription))return reply({},400);
+   const test=prepare(row.subscription,{title:p.w,body:p.es,id:p.id,slot:'test'});
+   const response=await fetch(test.endpoint,{method:'POST',headers:test.headers,body:test.body,redirect:'error',signal:AbortSignal.timeout(8000)});
+   await response.body?.cancel();
+   return reply({ok:response.ok},response.ok?200:502);
+  }
   if(action==='disable'){
    const {error}=await table().delete().eq('user_id',user.id).eq('subscription->>endpoint',subscription.endpoint);
    return reply({ok:!error},error?500:200);

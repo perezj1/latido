@@ -1015,3 +1015,13 @@ Temas y Situaciones cambian de modo. Pulsar el activo conserva la vista. Sin sit
 Se verificaron `npm run lint`, `npm test` (110 pruebas) y `npm run build`. Con Vite en el puerto 5280, `node scripts/selector-browser.mjs` comprueba los cambios de selección, Tab, Enter, Espacio, el retorno del foco y la posición del selector y el anillo en Chromium y WebKit.
 
 Capturas en `output/diccio/27/` y recortes del prototipo en `referencia/`, a 375 × 812, 390 × 844, 375 × 667 y 1280 de ancho, en Día y Noche con Claro y Oscuro. El perfil de prueba B2 tiene palabras y progreso distintos del prototipo. No se apreciaron diferencias de diseño en el selector.
+
+## 28 · Ficha de cada palabra
+
+La ficha común de Descubre, Mochila, respuesta de juego y enlace de notificación presenta el artículo, la palabra, el audio y la traducción centrados. En la respuesta se abre al tocar la palabra. La ayuda del estado queda en el título y en el nombre accesible de la etiqueta junto al tema y al nivel. La esquina suiza reutiliza la de Descubre. Se conservan las acciones de lista, guardado y eliminación de palabras propias.
+
+La ficha usa la transcripción del catálogo cuando existe y muestra «Escuchar» en los demás casos. Solo al pulsar su botón se pide audio con el artículo. El resto de la app mantiene su lectura sin artículo. El tamaño parte de 24 a 38 px y se ajusta al ancho disponible. Las notas y formas gramaticales aparecen solo cuando hay datos.
+
+Verificación local con npm run lint, npm test (111 pruebas), npm run build y node scripts/word-fit-browser.mjs. La compilación mantiene el aviso de tamaño del vocabulario. Para reproducir la comparación, sirve la app con Vite en 127.0.0.1:5280 y el paquete de diseño en 127.0.0.1:8000. Ejecuta node scripts/word-sheet-browser.mjs. Usa cuentas y voz simuladas en Chromium y WebKit. Prueba teclado, orden de foco, audio, entradas a la ficha, una expresión sin detalles y cinco palabras en Día y Noche. Comprueba el enlace que abre una notificación, sin enviar avisos reales.
+
+Capturas de Chromium en output/diccio/28/ y las correspondientes del HTML de diseño en referencia/ con el mismo nombre. Tamaños de 375 × 812, 390 × 844, 375 × 667 y 1280 × 900. La ficha conserva los datos reales de Diccio. En el catálogo, «Grüezi» figura como interjección, «Ausweis» tiene nivel A1 y una traducción más breve, y la nota de «gehen» explica la doble ese con otra redacción. El contenido detrás de la hoja puede variar. Se ha oscurecido el texto secundario y el color del artículo de día para mejorar el contraste.

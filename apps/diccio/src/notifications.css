@@ -35,10 +35,6 @@
  #onb .noti-demo+.grupo{margin-bottom:8px}
  #onb .noti-demo~.peque{margin:0}
 }
-#notiban{position:absolute;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:150;display:block;width:calc(100% - 24px);text-align:left;transform:translateY(-150%);opacity:0;transition:transform .4s cubic-bezier(.2,.9,.3,1.15),opacity .25s;pointer-events:none}
-#notiban.on{transform:none;opacity:1;pointer-events:auto}
-#notiban .noti{box-shadow:0 14px 34px rgba(20,30,60,.28)}
-@media (prefers-reduced-motion:reduce){#notiban{transition:none;transform:none}}
 /* tú y los demás */
 .cmp{padding:14px 16px 14px;margin:8px 0 22px}
 .cmp-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 14px;padding:2px;scroll-padding-inline:2px}

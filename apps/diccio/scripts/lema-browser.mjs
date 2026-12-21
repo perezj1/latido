@@ -162,12 +162,9 @@ async function run(browser,name,theme,width,height,fondo){
    await capture('respuesta');
   }
   await section('/yo/notificaciones','notificaciones','.bl-n');
-  assert.equal(await app.locator('.bl-n strong').textContent(),'Termin, der');
+  assert.equal(await app.locator('.bl-n strong').textContent(),'Termin');
   assert.equal(await app.locator('.bl-n .noti div>span').textContent(),'cita');
   await capture('notificaciones');
-  await click('[data-a=probarNoti]');
-  assert.equal(await app.locator('#notiban strong').textContent(),'Termin, der');
-  assert.equal(await app.locator('#notiban .noti div>span').textContent(),'cita');
   assert.deepEqual(errors,[]);
   console.log(name,theme,width,fondo,'OK');
  }catch(error){console.error(name,theme,width,fondo,errors);throw error}

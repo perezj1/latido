@@ -21,7 +21,8 @@ window.addEventListener('storage',event=>{if(event.key===installedKey&&event.new
 if(standalone())rememberInstalled();
 export function installationPlatform(){
  const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/i.test(ua)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
- return {ios,android:/Android/i.test(ua),macSafari:!ios&&/Macintosh/i.test(ua)&&/Safari/i.test(ua)&&!/Chrome|Chromium|Edg|OPR/i.test(ua),embedded:/FBAN|FBAV|Instagram|; wv\)|Line\//i.test(ua)};
+ const brave=typeof navigator.brave?.isBrave==='function'||/Brave\//i.test(ua);
+ return {ios,brave,android:/Android/i.test(ua),macSafari:!ios&&/Macintosh/i.test(ua)&&/Safari/i.test(ua)&&!/Chrome|Chromium|Edg|OPR/i.test(ua),embedded:/FBAN|FBAV|Instagram|; wv\)|Line\//i.test(ua)};
 }
 // Invoke prompt before the first await, while the click's user activation is live.
 export async function requestInstallation(){

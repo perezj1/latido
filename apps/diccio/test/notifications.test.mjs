@@ -92,7 +92,7 @@ test('avisos locales por turno, nivel, significado y límite entre recargas',()=
  const aviso={on:false,pal:5,desde:'09:00',hasta:'21:00'},state={perfil:{nivel:'C1',aviso}},sent={};
  for(const hour of [9,12,15,18,21]){
   const now=new Date(2026,11,14,hour),due=()=>dueAlerts(words,state,now,'2026-12-14',sent);
-  const [alert]=due();assert.match(alert.title,/^Termin[0-5], der$/);assert.equal(alert.body,'cita');
+  const [alert]=due();assert.match(alert.title,/^Termin[0-5]$/);assert.equal(alert.body,'cita');
   sent[alert.slot]=alert.id;assert.deepEqual(due(),[]);
  }
  assert.equal(new Set(Object.values(sent)).size,5);

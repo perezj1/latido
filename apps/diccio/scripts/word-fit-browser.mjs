@@ -29,7 +29,7 @@ for(const engine of [chromium,webkit]){
   for(const width of [320,375,390,1280,375]){
    await page.setViewportSize({width,height:812});
    await page.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(r))))});
-   for(const sel of ['.pal .word-line','.flash .word-line','.prompt .word-line','.op .word-line','.fb .word-line','.lpal .lema','.noti .word-line','#hoja .lema']){
+   for(const sel of ['.pal .word-line','.flash .word-line','.prompt .word-line','.op .word-line','.fb .word-line','.lpal .lema','.noti .word-line','#hoja .fi-w']){
     const metrics=await page.locator(sel).first().evaluate(el=>[el.clientWidth,el.scrollWidth,getComputedStyle(el).whiteSpace,el.getBoundingClientRect().right]);
     assert.ok(metrics[0]>0&&metrics[1]<=metrics[0]+1&&metrics[2]==='nowrap'&&metrics[3]<=width+1,[engine.name(),sel,width,...metrics].join(' '));
    }

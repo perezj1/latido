@@ -120,6 +120,7 @@ const accounts=createAccounts({onStatus:aviso,onSignedOut:()=>{FIESTAS=[];setPho
  const identity={correo:user.email,formas:[...new Set((user.identities||[]).map(i=>i.provider==='email'?'correo':i.provider))],desde:(user.created_at||new Date().toISOString()).slice(0,10)};
  if(!identity.formas.length)identity.formas=['correo'];
  S.cuenta=identity;await persistence.connect(client,session);S.cuenta=identity;sessionReady=true;
+ if(changed)checkSubscription(user.id,client).then(repAv).catch(()=>{});
  capa.querySelectorAll('.acceso').forEach(x=>x.remove());
  O=null;$('#onb')?.remove();$('#barra').hidden=false;
  navigate(accountReturn||'/descubre',true);
@@ -166,18 +167,40 @@ const nativeOwn=F.propia,nativeList=F.nuevaLista;
 F.propia=form=>{const before=S.propias.length;nativeOwn(form);if(S.propias.length>before){const p=S.propias.at(-1),old=p.id;p.id='u'+crypto.randomUUID();delete POR[old];POR[p.id]=p;guardar();refrescar()}};
 F.nuevaLista=form=>{const before=S.listas.length;nativeList(form);if(S.listas.length>before){S.listas.at(-1).id='l'+crypto.randomUUID();guardar()}};
 const install=registerInstallation();
-let offerThisVisit=true;
-try{offerThisVisit=localStorage.getItem('diccio:install:offered')!=='1'}catch{}
-function dismissInstallOffer(){offerThisVisit=false;$('#install-banner')?.remove()}
+const offerKey='diccio:install:offered',offerInterval=7*24*60*60*1000;
+let lastOffer=0;
+function rememberOffer(){
+ lastOffer=Date.now();
+ try{localStorage.setItem(offerKey,String(lastOffer))}catch{}
+}
+function readOffer(){
+ try{
+  const saved=Number(localStorage.getItem(offerKey));
+  // Older versions stored only a flag, without the date of the last offer.
+  if(saved===1||saved>Date.now())rememberOffer();
+  else if(Number.isFinite(saved))lastOffer=saved;
+ }catch{}
+}
+readOffer();
+window.addEventListener('storage',event=>{if(event.key===offerKey)readOffer()});
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden){
+  readOffer();
+  if($('#install-banner')&&Date.now()-lastOffer>=offerInterval)rememberOffer();
+  renderInstallOffer();
+ }
+});
+function dismissInstallOffer(){$('#install-banner')?.remove()}
 function renderInstallOffer(){
  const state=installationState(),existing=$('#install-banner');
- const eligible=sessionUser&&sessionReady&&S.onb&&!O&&!$('#onb')&&!capa.lastElementChild&&!hoja.classList.contains('on')&&!Q&&!T&&!state.installed&&offerThisVisit;
+ const eligible=sessionUser&&sessionReady&&S.onb&&!O&&!$('#onb')&&!capa.lastElementChild&&!hoja.classList.contains('on')&&!Q&&!T&&!state.installed&&
+  (existing||(!document.hidden&&Date.now()-lastOffer>=offerInterval));
  if(!eligible){existing?.remove();return}
  let banner=existing;
  if(!banner){
   banner=document.createElement('aside');banner.id='install-banner';banner.className='install-banner';banner.setAttribute('aria-label','Instalar Diccio');
   banner.innerHTML=`<div class="install-heading"><img src="/marca/icon-192.png" alt="" width="48" height="48"><div><h2>Diccio, a un toque</h2><p>Añádela a tu pantalla de inicio y abre tus palabras como una app.</p></div></div><div class="install-actions"><button class="btn" data-a="installNative"></button><button class="btn sec" data-a="installLater">Ahora no</button></div>`;
-  app.append(banner);try{localStorage.setItem('diccio:install:offered','1')}catch{}
+  app.append(banner);rememberOffer();
  }
  const button=banner.querySelector('[data-a=installNative]'),label=state.busy?'Abriendo…':state.available?'Instalar':'Cómo instalar';
  if(button.textContent!==label)button.textContent=label;
@@ -191,12 +214,21 @@ function installationGuide(){
   'Pulsa <b>Compartir</b> (el cuadrado con una flecha hacia arriba). Si está dentro de <b>···</b>, abre primero ese menú.',
   'Busca <b>Añadir a pantalla de inicio</b>. Puede estar dentro de <b>Ver más</b>.',
   'Deja activado <b>Abrir como app web</b>, si aparece, y confirma con <b>Añadir</b>.'
+ ]:platform.brave&&platform.android?[
+  'Abre el menú de <b>tres puntos ⋮</b> de Brave.',
+  'Pulsa <b>Añadir a pantalla de inicio</b>. En algunas versiones se llama <b>Instalar y crear acceso directo</b>.',
+  'Si aparece <b>Instalar</b>, elígelo. Si solo ves <b>Añadir</b>, confirma para crear el acceso directo.',
+  'Abre <b>Diccio</b> desde el icono de tu pantalla de inicio.'
+ ]:platform.brave?[
+  'Pulsa el <b>icono de instalación</b> a la derecha de la barra de direcciones de Brave.',
+  'Si no lo ves, abre el menú de Brave y elige <b>Guardar y compartir</b> → <b>Instalar Diccio</b>.',
+  'Confirma con <b>Instalar</b>.'
  ]:platform.macSafari?[
   'Abre <b>diccio.latido.ch</b> en Safari.',
   'Pulsa <b>Compartir</b> en la barra de herramientas y elige <b>Añadir al Dock</b>.',
   'Confirma con <b>Añadir</b>. Después abre Diccio desde su icono.'
  ]:platform.android?[
-  'Abre <b>diccio.latido.ch</b> en Chrome.',
+  'Abre <b>diccio.latido.ch</b> en Chrome o Brave.',
   'Abre el menú de <b>tres puntos</b> y busca <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.',
   'Confirma la instalación. Después abre Diccio desde su icono.'
  ]:[
@@ -205,7 +237,7 @@ function installationGuide(){
   'Confirma con <b>Instalar</b>. Si no aparece la opción, prueba con Chrome o Edge actualizados.'
  ];
  const video=platform.ios?`<details class="install-video"><summary>Ver el vídeo paso a paso</summary><p>El vídeo muestra Latido. Sigue estos pasos en <b>diccio.latido.ch</b> para añadir <b>Diccio</b>.</p><video data-src="/videos/install-ios.mp4" controls playsinline preload="none" aria-label="Vídeo de Latido: pasos para añadir Diccio a la pantalla de inicio"></video><p class="peque">Si no puedes ver el vídeo, sigue los pasos de arriba.</p></details>`:'';
- const guide=abrir(`${tb('Instalar Diccio')}<div class="cuerpo install-guide"><div class="heroc">${il('instalar')}<div><h1>Tus palabras, siempre a mano</h1><p>Añade Diccio a tu pantalla de inicio. Gratis y sin pasar por una tienda.</p></div></div>${state.installed?'<p class="install-note" role="status">Diccio ya está instalada en este dispositivo.</p>':`${platform.embedded?'<p class="install-note">Estás en el navegador de otra app. Abre su menú y elige abrir esta página en Safari o Chrome.</p>':''}<button class="btn" data-a="installNative" ${state.available?'':'hidden'}>Instalar Diccio</button><h2>${platform.ios?'En iPhone y iPad':platform.macSafari?'En Safari, en tu Mac':platform.android?'En Android':'En tu ordenador'}</h2><ol class="install-steps">${steps.map(step=>`<li>${step}</li>`).join('')}</ol>${video}`}<p data-install-status role="status"></p><button class="btn sec" data-a="cerrar">Entendido</button></div>`);
+ const guide=abrir(`${tb('Instalar Diccio')}<div class="cuerpo install-guide"><div class="heroc">${il('instalar')}<div><h1>Tus palabras, siempre a mano</h1><p>Añade Diccio a tu pantalla de inicio. Gratis y sin pasar por una tienda.</p></div></div>${state.installed?'<p class="install-note" role="status">Diccio ya está instalada en este dispositivo.</p>':`${platform.embedded?'<p class="install-note">Estás en el navegador de otra app. Abre su menú y elige abrir esta página en Safari o Chrome.</p>':''}<button class="btn" data-a="installNative" ${state.available?'':'hidden'}>Instalar Diccio</button><h2>${platform.ios?'En iPhone y iPad':platform.brave?(platform.android?'En Brave para Android':'En Brave para ordenador'):platform.macSafari?'En Safari, en tu Mac':platform.android?'En Android':'En tu ordenador'}</h2><ol class="install-steps">${steps.map(step=>`<li>${step}</li>`).join('')}</ol>${video}`}<p data-install-status role="status"></p><button class="btn sec" data-a="cerrar">Entendido</button></div>`);
  guide.id='installation-guide';
 }
 async function installOrGuide(){
@@ -260,7 +292,7 @@ new MutationObserver(()=>{
  vista.inert=!!top;$('#barra').inert=!!top;
  [...capa.children].forEach(node=>node.inert=!!top&&node!==top);
  if(top===activeLayer&&(!top||top.contains(document.activeElement)))return;
- if(top){top.setAttribute('role','dialog');top.setAttribute('aria-modal','true');top.setAttribute('aria-label',top.querySelector('h1,h2,h3')?.textContent||'Diccio');const focus=top.querySelector('input,button,a[href],[tabindex="0"]');focus?.focus({preventScroll:true});}
+ if(top){top.setAttribute('role','dialog');top.setAttribute('aria-modal','true');top.setAttribute('aria-label',top.querySelector('h1,h2,h3')?.textContent||'Diccio');const focus=(activeLayer?.classList.contains('vocab-sources')&&top.querySelector('[data-a=fuentes]'))||top.querySelector('input,button,a[href],[tabindex="0"]');focus?.focus({preventScroll:true});}
  else {restoreTrigger();if(tab==='descubre'){iVista=-1;enPalabra(Math.round(($('#feed')?.scrollTop||0)/($('#feed')?.clientHeight||1)))}}
  activeLayer=top;
 }).observe(app,{childList:true,subtree:true});
