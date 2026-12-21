@@ -27,7 +27,7 @@ for(const [name,engine]of [['chromium',chromium],['webkit',webkit]]){
   const b=await device();b.page.setDefaultTimeout(15000);await login(b.page);await b.page.locator('#barra [data-v=bolsillo]').click();await b.page.locator('.lpal').first().waitFor();
   await b.page.locator('#barra [data-v=descubre]').click();await b.page.locator('#feed article').first().locator('[data-a=fav]').click();await b.page.waitForTimeout(5500);
   await a.page.evaluate(()=>window.dispatchEvent(new Event('focus')));await a.page.waitForFunction(()=>document.querySelector('#feed [data-a=fav]')?.getAttribute('aria-pressed')==='true');
-  await b.page.locator('#barra [data-v=yo]').click();await b.page.locator('[data-a=miCuenta]').click();
+  await b.page.locator('#barra [data-v=yo]').click();await b.page.locator('[data-a=ajustes]').click();await b.page.locator('[data-a=miCuenta]').click();
   const download=b.page.waitForEvent('download');await b.page.locator('[data-a=accDescargar]').click();assert.equal((await download).suggestedFilename(),'diccio-mis-datos.json');
   await b.page.locator('[data-a=accSalir]').click();await b.page.locator('#hoja [data-a=si]').click();await b.page.locator('[data-a=crearCuenta]').first().waitFor();
   console.log(name+': entrar, dos dispositivos, sincronizar, descargar y cerrar sesión correctos; backend solo en memoria');

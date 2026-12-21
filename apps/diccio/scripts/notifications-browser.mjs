@@ -70,14 +70,15 @@ async function compare(browser,name,theme,width,height,fondo){
    await app.reload();await app.locator('[data-a=onbPal][data-v="5"][aria-pressed=true]').waitFor();
   }else{
    if(fondo==='suave'){
-    await both(p=>ready(p,p===app?base+'/yo':reference+'#yo','#cmp'));
+    await both(p=>ready(p,p===app?base+'/yo':reference+'#yo','.cmp2'));
+    await click('[data-a=cmpHoja]');
     await center('#cmp');
     assert.equal(await app.locator('.cmp-top b').textContent(),'42');
     assert.match(await app.locator('.cmp-frase').textContent(),/Pronto/);
     assert.equal(await app.locator('.histo').count(),0);
     await capture('sin-datos');
     if(design){
-     await ready(app,dev+'/yo','#cmp .histo');await center('#cmp');
+     await ready(app,dev+'/yo','.cmp2');await app.locator('.cmp2').click();await center('#cmp');
      assert.equal(await app.locator('.barras i').count(),20);
      assert.equal(await app.locator('.mini-ficha b').textContent(),'Á');
      await capture('reparto');
@@ -126,7 +127,7 @@ async function compare(browser,name,theme,width,height,fondo){
     assert.equal(await app.locator('[data-a=avQue][aria-pressed=true]').innerText(),'Repaso');
     await app.locator('.notifications .tb button').click();
     await app.waitForURL('**/yo');
-    assert.match(await app.locator('[data-a=avisos] small').innerText(),/5 palabras al día · 10:15–21:00/);
+    assert.match(await app.locator('[data-a=avisos]').getAttribute('aria-label'),/5 palabras al día · 10:15–21:00/);
     await app.locator('[data-a=avisos]').click();await app.waitForURL('**/yo/notificaciones');
    }
   }

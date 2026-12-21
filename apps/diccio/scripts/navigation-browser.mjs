@@ -1,6 +1,6 @@
 import{chromium,webkit}from'@playwright/test';import assert from'node:assert/strict';import{mkdir,writeFile}from'node:fs/promises';import{fileURLToPath}from'node:url';import{mockAccounts}from'./mock-accounts.mjs';
 const base=process.env.DICCIO_TEST_URL||'http://127.0.0.1:5280',reference=process.env.DICCIO_REFERENCE_URL||'http://127.0.0.1:8000/disenos/diccio.html',out=new URL(process.env.DICCIO_OUTPUT||'../output/diccio/10/',import.meta.url);await mkdir(out,{recursive:true});const gallery=[];
-const tabs=[['descubre','Descubre','/descubre','descubre'],['juegos','Juega','/juega','juega'],['ruta','Tu ruta','/ruta','ruta'],['bolsillo','Tu mochila','/mochila','mochila'],['yo','Hola, Ana','/yo','yo']];
+const tabs=[['descubre','Descubre','/descubre','descubre'],['juegos','Juega','/juega','juega'],['ruta','Tu ruta','/ruta','ruta'],['bolsillo','Tu mochila','/mochila','mochila'],['yo','Ana','/yo','yo']];
 async function ready(page){await page.locator('#vista #feed,#vista .scr,#cam,#vista .cuerpo').first().waitFor();await page.locator('#barra').waitFor({state:'visible'});await page.locator('#carga').waitFor({state:'detached'});await page.evaluate(()=>document.fonts.ready)}
 for(const[name,engine]of[['chromium',chromium],['webkit',webkit]]){
  const browser=await engine.launch();try{
@@ -27,7 +27,7 @@ for(const[name,engine]of[['chromium',chromium],['webkit',webkit]]){
    for(const[key,,path]of tabs){await page.locator(`#barra [data-v=${key}]`).focus();await page.keyboard.press('Enter');assert.equal(new URL(page.url()).pathname,path)}
    await page.locator('#barra .centro').focus();assert.equal(await page.locator('#barra .centro .ico').evaluate(node=>getComputedStyle(node).outlineStyle),'solid');await page.screenshot({path:fileURLToPath(new URL(`${name}-${theme}-${width}-foco-ruta.png`,out))});
    await page.locator('#barra [data-v=juegos]').click();await page.locator('[data-a=modo][data-v=significa]').click();await page.locator('#quiz').waitFor();await page.waitForFunction(()=>document.querySelector('#barra').hidden);await page.locator('#quiz .qtop button').first().click();assert.equal(new URL(page.url()).pathname,'/juega');await page.locator('#barra').waitFor({state:'visible'});
-   await page.locator('#barra [data-v=yo]').click();await page.locator('[data-a=miCuenta]').click();await page.waitForFunction(()=>document.querySelector('#barra').hidden);await ctx.close();console.log(name+': versión B '+theme+' '+width);
+   await page.locator('#barra [data-v=yo]').click();await page.locator('[data-a=ajustes]').click();await page.locator('[data-a=miCuenta]').click();await page.waitForFunction(()=>document.querySelector('#barra').hidden);await ctx.close();console.log(name+': versión B '+theme+' '+width);
   }
   const ctx=await browser.newContext({reducedMotion:'reduce'});await mockAccounts(ctx,{authenticated:true,state:{v3:1,onb:1,pista:1,perfil:{nombre:'Ana'}}});const page=await ctx.newPage();page.setDefaultTimeout(12000);
   for(const[from,to]of Object.entries({'/':'/descubre','/descubre':'/descubre','/inicio':'/descubre','/palabras':'/descubre','/juega':'/juega','/juegos':'/juega','/bolsillo':'/mochila','/juega/juegos':'/juega','/juega/retos':'/juega','/juega/ruta':'/ruta'})){await page.goto(base+from);await ready(page);assert.equal(new URL(page.url()).pathname,to)}

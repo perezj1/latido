@@ -17,14 +17,16 @@ try{
  await page.goto('http://127.0.0.1:5281/descubre');
  await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
  await page.click('#barra [data-v=yo]');
+ await page.click('[data-a=cmpHoja]');
  await page.locator('.cmp-chips button').nth(2).click();
  await page.locator('#cmp').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
  assert.ok(await page.locator('#cmp').evaluate(e=>{
-  const inside=e.querySelector('.cmp-chips').getBoundingClientRect(),outside=e.getBoundingClientRect();
+  const inside=e.querySelector('.cmp-chips').getBoundingClientRect(),outside=e.closest('.panel').getBoundingClientRect();
   return inside.left-outside.left>=14&&outside.right-inside.right>=14;
  }));
  await mkdir('output/diccio/21',{recursive:true});
  await page.screenshot({path:'output/diccio/21/comparacion.png'});
+ await page.keyboard.press('Escape');
  await page.click('[data-a=avisos]');await page.click('[data-a=avisosLocal]');
  await page.waitForFunction(()=>window.received.length===1);
  const [message]=await page.evaluate(()=>window.received);

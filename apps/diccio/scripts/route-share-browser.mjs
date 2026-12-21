@@ -92,7 +92,7 @@ async function compare(name,browser,theme,width,height,progress){
    await app.locator('#quiz,#tarj').waitFor();
   }else{
    await app.locator('.nodo.ahora .disco').tap();await app.locator('#tarj').waitFor();
-   await Promise.all(pages.map(p=>ready(p,p===app?base+'/yo':reference+'#yo','.compc')));
+   await Promise.all(pages.map(p=>ready(p,p===app?base+'/yo':reference+'#yo','.yt[data-a=compartirApp]')));
    await capture('yo');
    const header=app.getByRole('button',{name:'Compartir Diccio',exact:true});
    await header.focus();await app.keyboard.press('Enter');
@@ -111,8 +111,8 @@ async function compare(name,browser,theme,width,height,progress){
    assert.ok(await header.evaluate(n=>n===document.activeElement));
    await Promise.all(pages.map(p=>p.locator('#vista .scr').evaluate(n=>n.scrollTop=n.scrollHeight)));
    await capture('tarjeta');
-   assert.equal((await app.locator('.compc button').boundingBox()).height,46);
-   await Promise.all(pages.map(p=>p.locator('.compc button').click()));
+   assert.ok((await app.locator('.yt[data-a=compartirApp]').boundingBox()).height>=44);
+   await Promise.all(pages.map(p=>p.locator('.yt[data-a=compartirApp]').click()));
    await capture('compartir');
    await Promise.all(pages.map(p=>p.locator('[data-a=copiarApp]').click()));
    await app.locator('#aviso.on').waitFor();assert.equal(await app.locator('#aviso').innerText(),'Enlace copiado');

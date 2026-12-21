@@ -73,7 +73,7 @@ for(const [name,engine] of [['chromium',chromium],['webkit',webkit]]){
    }
    await page.locator('#barra [data-v=yo]').click();await navFits(page);
    assert.equal(await color(),theme==='dia'?'#F4F6FB':'#131722');
-   await page.locator('.scr .aj[data-a=test]').last().click();
+   await page.locator('.yt[data-a=test]').last().click();
    await page.locator('#quiz .op').first().waitFor();
    assert.deepEqual(errors,[]);await ctx.close();
    console.log(name,theme,width,'OK');

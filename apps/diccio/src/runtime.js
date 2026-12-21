@@ -293,7 +293,6 @@ function pintar(){
  app.classList.toggle('fclaro',tab==='descubre'&&!!f.claro);
  document.querySelectorAll('#barra button').forEach(b=>{if(b.dataset.v===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  vista.innerHTML=VISTAS[tab]();
- if(tab==='yo'&&CMP!=='todos')centerComparison(false);
  if(MONTAR[tab])MONTAR[tab]();
 }
 function refrescar(){if(tab==='descubre'){if(temasCambio){temasCambio=false;pintar()}else actMeta();return}const sc=vista.querySelector('.scr');const y=sc?sc.scrollTop:0;pintar();const s2=vista.querySelector('.scr');if(s2)s2.scrollTop=y}
@@ -379,7 +378,6 @@ function verPalabra(p){
 function actMeta(){hoyReset();const n=Math.min(S.dia.vistas.length,S.perfil.dia),m=$('#metaN');if(m){m.textContent=n+'/'+S.perfil.dia;const r=$('#metaR');if(r){r.style.strokeDashoffset=(113.1*(1-n/S.perfil.dia)).toFixed(1);r.style.opacity=n?1:0}}}
 // anillo del objetivo diario (en el feed lleva ids para actualizarse al deslizar)
 function anillo(enFeed){hoyReset();const n=Math.min(S.dia.vistas.length,S.perfil.dia),k=n/S.perfil.dia;return `<button class="anillo" data-a="stats" aria-label="Objetivo de hoy: ${n} de ${S.perfil.dia} palabras"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="base" cx="22" cy="22" r="18"/><circle class="prog" ${enFeed?'id="metaR"':''} cx="22" cy="22" r="18" stroke-dasharray="113.1" style="stroke-dashoffset:${(113.1*(1-k)).toFixed(1)};opacity:${n?1:0}"/></svg><span ${enFeed?'id="metaN"':''}>${n}/${S.perfil.dia}</span></button>`}
-function etiquetaTemas(){const c=(S.seguir||[]).filter(x=>CATS[x]);if(!c.length)return'Todos los temas';return c.length>1?CATS[c[0]].t+' +'+(c.length-1):CATS[c[0]].t}
 function cumplido(){
  const h=hoy();if(S.racha.f!==h){S.racha.n=S.racha.f===ayer()?S.racha.n+1:1;S.racha.f=h;if(!S.dias.includes(h))S.dias.push(h);S.dias=S.dias.slice(-60)}
  guardar();
@@ -450,7 +448,6 @@ function marcarGuardar(id,on){
 }
 
 // ===== Temas =====
-const bannerPlus=()=>'';
 function tile(c,ancha){
  const C=CATS[c],n=practiceWords(c).length,lk=!libre(c),nivel=/^[ABC][12]$/.test(c);
  return `<button class="card tile ${ancha?'ancha':''}" data-a="cat" data-v="${c}">${ilCat(c)}${lk?`<span class="lock">${ic('candado')}</span>`:S.seguir.includes(c)?`<span class="sigo" title="En tus palabras">${ic('check')}</span>`:''}<b>${nivel?C.d:C.t}</b><small>${ancha?C.d:n+' palabras'}</small></button>`;
@@ -745,26 +742,42 @@ function hCompartir(){
  ${typeof navigator.share==='function'?`<button class="comp-b" data-a="compartirMas"><i>${ic('mas3')}</i><span>Más</span></button>`:''}</div>`);
 }
 function vYo(){
- const P=S.perfil,nom=P.nombre||'',r=racha();
- const fila=(i,t,d,a)=>`<button class="aj" data-a="${a}">${il(i,'mi')}<div><b>${t}</b>${d?`<small>${d}</small>`:''}</div>${ic('sig')}</button>`;
- return `<div class="scr"><header class="cab"><h1>${nom?'Hola, '+esc(nom):'Tu espacio'}</h1><button class="rb" data-a="compartirApp" aria-label="Compartir Diccio">${ic('compartir')}</button><button class="rb" data-a="ajustes" aria-label="Ajustes">${ic('ajustes')}</button></header>
- ${S.cuenta?'':`<div class="card cuentac"><div><b>Guarda tu progreso</b><span>Con una cuenta no pierdes tus palabras ni tu racha, y las tienes en todos tus dispositivos.</span></div><div class="dos"><button class="btn lat" data-a="crearCuenta">Crear cuenta</button><button class="btn sec" data-a="entrarCuenta">Entrar</button></div></div>`}
+ const P=S.perfil,nom=(P.nombre||'').trim(),r=racha(),act=nivActual();
+ const t=(i,b,d,a,l)=>`<button class="yt" data-a="${a}" aria-label="${esc(l||b+': '+d)}">${il(i,'mi')}<b>${esc(b)}</b><small>${esc(d)}</small></button>`;
+ const themes=selectorLabel('',S.seguir,TEMAS_SEL()),fo=background(P.fondo).t;
+ const style=S.aj.tema==='dia'?'Día':'Noche';
+ return `<div class="scr yo2"><header class="yo-cab">${fichaXL()}<div class="yo-q"><h1>${nom?esc(nom):'Tu espacio'}</h1><div class="yo-chips">
+ ${act?`<span class="yo-chip" tabindex="0"><i style="background:${NIVCOL[act]}"></i>Nivel ${act}</span>`:`<button class="yo-chip" data-a="test" aria-label="Haz el test de nivel">Haz el test</button>`}
+ <span class="yo-chip" tabindex="0" role="group" title="Racha" aria-label="${r?r+(r===1?' día seguido':' días seguidos'):'Aún sin racha'}">${ic('llama')}${r?r+(r===1?' día':' días'):'Sin racha'}</span></div></div>
+ <button class="rb" data-a="ajustes" aria-label="Ajustes">${ic('ajustes')}</button></header>
+ ${S.cuenta?'':`<button class="card yo-cta" data-a="crearCuenta"><i>${ic('escudo')}</i><div><b>Guarda tu progreso</b><span>Crea tu cuenta: no pierdes tus palabras ni tu racha.</span></div>${ic('sig')}</button>`}
+ <h2 class="etq">Ajustes rápidos</h2><div class="yts">
+ ${t('tarjetas','Objetivo',P.dia+' al día','ajDia','Objetivo diario: '+P.dia+' palabras al día')}
+ ${t('temasSigues','Temas',themes==='Todos los temas'?'Todos':themes,'temasFeed','Temas de tus palabras: '+themes)}
+ ${t('fondos','Fondo',fo,'fondos','Fondo de las palabras: '+fo)}
+ ${t('estilos','Estilo',style,'estilos','Tema y letra: '+style)}
+ ${t('recordatorios','Avisos',P.aviso&&P.aviso.npal?P.aviso.pal+' al día':P.aviso&&P.aviso.on?'Recordatorio':'Apagados','avisos','Notificaciones: '+txtNoti(P.aviso))}
+ ${t('test','Nivel',S.test?'Repetir test':'Hacer test','test',S.test?'Repetir test de nivel':'Hacer test de nivel')}
+ ${t('instalar','Instalar','Como app','instalar','Instalar en el móvil')}
+ <button class="yt" data-a="compartirApp" aria-label="Compartir Diccio"><span class="yt-logo">${logoCompartir}</span><b>Compartir</b><small>Invita</small></button></div>
+ <h2 class="etq">Tu progreso</h2>
  <div class="card hoyc"><div class="fila1"><div><small>Tu semana</small><b>${ic('llama')} ${r} ${r===1?'día seguido':'días seguidos'}</b></div>${anillo()}</div>${semana()}</div>
- ${htmlSabes()}${htmlNivel()}${htmlMedallas()}${htmlPostales()}
- <h2 class="etq">Tú y los demás</h2><div class="card cmp" id="cmp">${htmlCompara()}</div>
- <h2 class="etq">Tu alemán</h2><div class="grupo">
- ${fila('test',P.nivel==='A0'?'Empiezas desde cero':'Nivel '+P.nivel,S.test?'Lo marcó el test · repetir':'Haz el test para marcar tu nivel','test')}
- ${fila('tarjetas',P.dia+' palabras al día','Tu objetivo diario','ajDia')}
- ${fila('temasSigues','Temas de tus palabras',etiquetaTemas(),'seguir')}</div>
- ${S.plus?'':bannerPlus('Diccio Plus','Todos los temas, fondos y estilos, sin límites.')}
- <h2 class="etq">Tu Diccio</h2><div class="grupo">
- ${S.cuenta?`<button class="aj" data-a="miCuenta"><span class="avatar mini">${esc(S.cuenta.correo.charAt(0).toUpperCase())}</span><div><b>Mi cuenta</b><small>${esc(S.cuenta.correo)}</small></div>${ic('sig')}</button>`:''}
- ${fila('fondos','Fondo de las palabras',(background(P.fondo)).t,'fondos')}
- ${fila('estilos','Tema y letra',(S.aj.tema==='dia'?'Día':'Noche')+' · '+(ESTILOS.find(e=>e.id===S.aj.estilo)||ESTILOS[0]).t,'estilos')}
- ${fila('recordatorios','Notificaciones',txtNoti(P.aviso),'avisos')}
- ${fila('instalar','Instalar en el móvil','Ábrela como una app','instalar')}</div>
- <div class="card compc"><span class="compc-logo">${logoCompartir}</span><div><b>Comparte Diccio</b><span>Invita a quien también esté aprendiendo alemán.</span></div><button class="btn lat peq" data-a="compartirApp">${ic('compartir')}Compartir</button></div>
+ ${htmlNivel()}${htmlSabes()}${cmpMini()}
+ <h2 class="etq">Tus logros</h2>${htmlMedallas()}${htmlPostales()}
  <div class="pie-latido"><img src="${CORAZON}" alt=""><span>Diccio es una herramienta de latido.ch</span></div></div>`;
+}
+
+function cmpMini(){
+ const n=correctCount(S.w),stats=comparison(n,obtenerReparto('todos'));
+ const phrase=!n?'Juega y compárate con los demás':stats?`Superas al ${stats.percent} % de quienes juegan`:'Pronto podrás compararte con los demás';
+ const bars=stats?.heights??Array(20).fill(0);
+ return `<button class="card cmp2" data-a="cmpHoja"><div class="bc1"><div><small>Tú y los demás</small><b>${phrase}</b></div>${ic('sig')}</div>
+ <div class="cmp2-b" aria-hidden="true">${bars.map((x,i)=>`<i${i===stats?.bin&&n?' class="tu"':''} style="height:${stats?Math.max(10,x):5}%"></i>`).join('')}</div>
+ <span class="cmp2-n">${n} ${n===1?'palabra acertada':'palabras acertadas'}${stats?' · '+stats.personas+' personas':''}</span></button>`;
+}
+function openComparison(){
+ CMP='todos';
+ abrirHoja(`<h3>Tú y los demás</h3><div class="cmp cmp-h" id="cmp">${htmlCompara()}</div>`);
 }
 function abrirAjustes(){abrir(`${tb('Ajustes')}<div class="cuerpo" id="aj">${htmlAjustes()}</div>`)}
 function repAj(){const a=$('#aj');if(a)a.innerHTML=htmlAjustes()}
@@ -909,7 +922,7 @@ function htmlAvisos(){const A=S.perfil.aviso,hs=notificationTimes(A),hora=(id,v)
  ${remotePush()&&!alertsEnabled(sessionUser?.id)?'':`<button class="btn" style="margin-top:12px" data-a="avisosLocal">${alertsEnabled(sessionUser?.id)?'Desactivar avisos aquí':'Activar avisos aquí'}</button>`}
  <p class="peque">${remotePush()?'Hasta 5 palabras al día, incluso con Diccio cerrada. Recibirás los avisos en el último dispositivo que actives. En iPhone, abre Diccio desde la pantalla de inicio.':'Hasta 5 palabras al día mientras la app local esté abierta.'}</p>`}
 
-const txtNoti=A=>remotePush()&&(A.npal||A.on)&&!alertsEnabled(sessionUser?.id)?'Activar en este dispositivo':A.npal?`${A.pal} ${A.pal===1?'palabra':'palabras'} al día · ${A.desde}–${A.hasta}`:A.on?'Solo el recordatorio diario':'Desactivadas';
+const txtNoti=A=>A.npal?`${A.pal} ${A.pal===1?'palabra':'palabras'} al día · ${A.desde}–${A.hasta}`:A.on?'Solo el recordatorio diario':'Desactivadas';
 
 
 let CMP='todos';
@@ -918,7 +931,7 @@ function htmlCompara(){
  const g=CMP,n=correctCount(S.w,g),stats=comparison(n,obtenerReparto(g));
  const head=`<div class="cmp-chips" role="group" aria-label="Elige el juego">${CMP_G.map(x=>`<button data-a="cmpG" data-v="${x}" aria-pressed="${g===x}">${x==='todos'?'Todos los juegos':MODOS[x].t}</button>`).join('')}</div>
  <div class="cmp-top"><b>${n}</b><span>${n===1?'palabra acertada':'palabras acertadas'}</span></div>`;
- if(!stats)return head+'<p class="cmp-frase">Pronto podrás compararte con quienes juegan en Diccio</p>';
+ if(!stats)return head+'<p class="cmp-frase">Pronto podrás compararte con quienes juegan en Diccio</p><p class="peque">Solo se usan totales. Nadie ve tu nombre.</p>';
  const {personas,maximo:M,bin:b,percent:pc,mean:media,heights:d}=stats;
  const B=d.length,alto=i=>d[i];
  return head+`
@@ -1205,11 +1218,11 @@ function htmlSabes(){
 function htmlNivel(){
  const n=nivSig(),act=nivActual();let t,p,btn='',pc=100;
  if(n){const ps=palNivel(n),k=sabesDe(ps),meta=examGoal(ps.length,n);pc=Math.min(100,Math.round(k/meta*100));
-  t=act?'Nivel '+act:'Tu primer color: A1';
+  t=act?'Nivel '+act:'Tu primer color';
   if(k>=meta){p=`Ya sabes ${k} palabras de ${n}. Haz el examen y tu cursor gana el ${NIVNOM[n]}.`;btn=`<button class="btn" data-a="examen" data-v="${n}">Haz el examen de ${n}</button>`}
   else p=`Aprende ${meta} palabras de ${n} para hacer su examen. Llevas ${k}.`}
  else{t='Nivel '+act;p='Has conseguido los seis colores de tu cursor.'}
- return `<div class="card nivc"><div class="nv1">${fichaXL()}<div><small>Tu nivel</small><h3>${t}</h3><p>${p}</p></div></div>
+ return `<div class="card nivc nivc2"><div class="nv2"><div><small>Tu nivel</small><h3>${t}</h3></div>${n?`<span class="nv-sig">Siguiente: <b>${n}</b></span>`:''}</div><p>${p}</p>
  ${n?`<div class="pbar"><b style="width:${pc}%"></b></div>`:''}
  ${struggling(PAL,S.w,nivJug())?`<p class="nivaviso">Te están costando las palabras de ${nivJug()}. <button data-a="test">Repite el test de nivel</button></p>`:''}
  <div class="nivs" aria-label="Colores de tu cursor">${NIV6.map(x=>{const on=S.g.niv.includes(x);return `<span class="${on?'on':''}"><i style="${on?'background:'+NIVCOL[x]:''}"></i>${x}</span>`}).join('')}</div>${btn}</div>`;
@@ -1233,7 +1246,7 @@ function postalHTML(ci,mini){
 }
 function postal(ci){fiesta({k:'postal',ci},1);if(postalesN()>=LUGARES.length&&!S.g.finPost){S.g.finPost=1;FIESTAS.splice(1,0,{k:'postalFin'})}}
 function htmlPostales(){
- return `<h2 class="etq etq-n">Tus postales <span>${postalesN()} de ${LUGARES.length}</span></h2><div class="posts">${LUGARES.map((L,ci)=>`<button data-a="postal" data-v="${ci}" aria-label="${postalHecha(ci)?'Postal de '+esc(L.n):'Postal bloqueada: termina la etapa '+(ci+1)}">${postalHTML(ci,1)}</button>`).join('')}<button data-a="postal" data-v="fin" aria-label="${postalesN()===8?'Postal final':'Postal final bloqueada: termina toda la Ruta'}" >${postalHTML('fin',1)}</button></div>`;
+ return `<div class="card postc"><div class="bc1"><div><small>Tus postales</small><b>${postalesN()} de ${LUGARES.length} lugares</b></div></div><div class="posts">${LUGARES.map((L,ci)=>`<button data-a="postal" data-v="${ci}" aria-label="${postalHecha(ci)?'Postal de '+esc(L.n):'Postal bloqueada: termina la etapa '+(ci+1)}">${postalHTML(ci,1)}</button>`).join('')}<button data-a="postal" data-v="fin" aria-label="${postalesN()===8?'Postal final':'Postal final bloqueada: termina toda la Ruta'}" >${postalHTML('fin',1)}</button></div></div>`;
 }
 const MEDALLAS=G.medallas.map(m=>({id:m.id,t:m.nombre,d:m.descripcion,c:m.color,i:m.icono}));
 function clavoSVG(m,on){return `<svg class="clavo-s" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19.5" fill="${on?m.c:'none'}" stroke="${on?'rgba(20,25,40,.2)':'var(--clavoff)'}" stroke-width="2.2"${on?'':' stroke-dasharray="4.2 3.4"'}/>${on?'<circle cx="22" cy="22" r="15.2" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.6"/><path d="M9 15.5a15 15 0 0 1 11-9" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2.4" stroke-linecap="round"/>':''}<g transform="translate(13 13) scale(.75)" fill="none" stroke="${on?'#fff':'var(--clavoff)'}" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">${ICO[m.i]||''}</g></svg>`}
@@ -1456,7 +1469,7 @@ const A={
  sw:v=>{S.aj[v]=!S.aj[v];if(v==='quieto'){aplicarTema();const el=$('#fondo');if(el)el.innerHTML=escena(S.perfil.fondo)}guardar();repAj()},
  swSuizo:()=>{S.perfil.suizo=S.perfil.suizo==='no'?'si':'no';guardar();repAj()},
 
- ajDiaN:v=>{S.perfil.dia=+v;guardar();repAj();if(hoja.classList.contains('on')){cerrarHoja();aviso('Objetivo: '+v+' palabras al día')}actMeta()},
+ ajDiaN:v=>{S.perfil.dia=+v;guardar();repAj();if(hoja.classList.contains('on')){cerrarHoja();aviso('Objetivo: '+v+' palabras al día')}if(tab==='yo')refrescar();else actMeta()},
  ajVel:v=>{S.aj.vel=+v;guardar();repAj()},
  tema:v=>{S.aj.tema=v;guardar();aplicarTema();const e=$('#est');if(e)e.innerHTML=htmlEstilos();repAj()},
  estilo:v=>{S.aj.estilo=v;guardar();aplicarTema();const e=$('#est');if(e)e.innerHTML=htmlEstilos();repAj()},
@@ -1469,7 +1482,9 @@ const A={
  avQue:v=>{S.perfil.aviso.que=v;NOTI_P=null;guardar();repAv()},
  otraNoti:()=>{NOTI_P=palNoti(NOTI_P?.id);repAv()},
  avisosLocal:async()=>{if(!alertsEnabled(sessionUser.id))return enableDeviceAlerts();try{aviso(await toggleAlerts(sessionUser.id,accounts.client));repAv();checkAlerts()}catch{aviso('No se pudieron configurar los avisos en este dispositivo.')}} ,
+ cmpHoja:openComparison,
  cmpG:selectComparison,
+ temasFeed:hTemas,
  avDia:(v,b)=>{const d=S.perfil.aviso.dias,i=+v;S.perfil.aviso.dias=d.includes(i)?d.filter(x=>x!==i):[...d,i];guardar();b.setAttribute('aria-pressed',S.perfil.aviso.dias.includes(i))},
  repetirOnb:()=>{capa.innerHTML='';abrirOnb()},
  crearCuenta:()=>abrirEntrar('crear'),
