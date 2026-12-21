@@ -9,8 +9,8 @@ test('estados y fallo tras dominar',()=>{
  assert.equal(wordState(w),'dominada');w.c=0;assert.equal(wordState(w),'aprendiendo');
 });
 test('nivel efectivo y examen',()=>{
- assert.equal(adaptLevel('A0'),'A1');assert.equal(adaptLevel('A2'),'A2');
- assert.equal(adaptLevel('A2',{niv:['B1']}),'B1');assert.equal(adaptLevel('C1',{niv:['A1']}),'C1');
+ assert.equal(adaptLevel('A0'),'A1');assert.equal(adaptLevel('A2'),'B1');
+ assert.equal(adaptLevel('A2',{niv:['B1']}),'B2');assert.equal(adaptLevel('C1',{niv:['A1']}),'C2');
  assert.equal(examGoal(10),8);assert.equal(examGoal(11),9);
 });
 test('unión de logros entre dispositivos',()=>{

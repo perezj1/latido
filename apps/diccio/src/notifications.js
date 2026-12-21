@@ -36,15 +36,16 @@ export function notificationTimes(settings) {
 export function chooseNotification(words,state,previousId,random=Math.random,recentTopics=[]) {
   const {perfil={},w={}}=state;
   const topics=state.seguir ?? perfil.temas;
-  const bank=words.filter(p=>perfil.suizo!=='no'||p.cat!=='suizo');
+  const eligible=words.filter(p=>perfil.suizo!=='no'||p.cat!=='suizo');
+  const target=adaptLevel(perfil.nivel,state.g,[...new Set(eligible.map(p=>p.niv))]);
+  const level=eligible.filter(p=>p.niv===target);
+  const bank=level.length?level:eligible;
   const followed=bank.filter(p=>!topics?.length||topics.includes(p.cat)||topics.includes(p.grammar)||topics.includes(p.niv)||((p.swiss||p.alt?.startsWith('DE:'))&&topics.includes('helvetismos')));
   const pool=followed.length?followed:bank;
   const kind=perfil.aviso?.que;
   const matches=pool.filter(p=>kind==='nuevas'?!w[p.id]?.v:kind==='repaso'?w[p.id]?.ko>0:true);
   const candidates=matches.length?matches:pool;
-  const others=candidates.length>1?candidates.filter(p=>p.id!==previousId):candidates;
-  const level=others.filter(p=>p.niv===adaptLevel(perfil.nivel,state.g));
-  const choices=level.length?level:others;
+  const choices=candidates.length>1?candidates.filter(p=>p.id!==previousId):candidates;
   const allTopics=[...new Set(choices.map(p=>p.cat))];
   const fresh=allTopics.filter(topic=>!recentTopics.includes(topic));
   const topicsLeft=fresh.length?fresh:allTopics;

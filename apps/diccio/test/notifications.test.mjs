@@ -100,3 +100,10 @@ test('avisos locales por turno, nivel, significado y límite entre recargas',()=
  const reminder=()=>dueAlerts(words,state,new Date(2026,11,14,19),'2026-12-14',sent);
  assert.equal(reminder()[0].slot,'reminder');state.dias=['2026-12-14'];assert.deepEqual(reminder(),[]);
 });
+
+test('el aviso y la vista previa usan el curso siguiente al mejor color',()=>{
+ const state={perfil:{nivel:'A1',aviso:{pal:3,desde:'09:00',hasta:'21:00'}},g:{niv:['A1','A2']},seguir:['casa']};
+ const words=[{id:1,niv:'A2',cat:'casa'},{id:2,niv:'B1',cat:'viajes'}];
+ assert.equal(chooseNotification(words,state).id,2);
+ assert.equal(dueAlerts(words,state,new Date(2026,11,14,9),'2026-12-14',{})[0].id,2);
+});

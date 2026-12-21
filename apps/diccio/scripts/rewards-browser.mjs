@@ -25,7 +25,7 @@ for(const [width,height] of [[375,812],[390,844],[375,667],[1280,900]]){
     await page.waitForTimeout(90);
     await page.screenshot({path:`output/diccio/23/${phase}/${width}x${height}-${theme}-${name}.png`});
    };
-   await run(`FIESTAS=[];S.perfil.fondo='suave';S.g=gBase();S.w={};S.camino={};S.aj.tema='${theme}';aplicarTema();irTab('yo')`);
+   await run(`FIESTAS=[];S.perfil.fondo='suave';S.g=gBase();S.perfil.nivel=phase==='1'?'A0':'A1';migrateLevel(S);S.w={};S.camino={};S.aj.tema='${theme}';aplicarTema();irTab('yo')`);
    if(phase==='1'){
     await shot('yo',"PAL.slice(0,135).forEach(p=>S.w[p.id]={c:3,ok:3});pintar()");
     await shot('estados','hEstados()');
@@ -86,9 +86,9 @@ for(const [width,height] of [[375,812],[390,844],[375,667],[1280,900]]){
     await shot('bloqueada',"abrirChuleta('medico')");
     await shot('situacion',"cerrar();abrirSitu('medico')");
     await run("A.misPaso('medico|1');for(const p of T.ps)A.tarjSi();cerrar();A.misPaso('medico|2');for(let i=0;i<10;i++){responder(Q.p.ops.indexOf(Q.p.ok));siguiente()}cerrar();FIESTAS=[]");
-    await run("S.perfil.nivel='A1';A.misPaso('medico|3')");
+    await run("S.perfil.nivel='A0';S.g.niv=[];A.misPaso('medico|3')");
     assert.equal(await page.locator('#dir .op').count(),2);
-    await run("cerrar();S.perfil.nivel='A2';A.misPaso('medico|3');window.audioCount=0;pronunciation.speak=()=>window.audioCount++");
+    await run("cerrar();S.perfil.nivel='A1';migrateLevel(S);A.misPaso('medico|3');window.audioCount=0;pronunciation.speak=()=>window.audioCount++");
     assert.equal(await page.locator('#dir .op').count(),3);
     await shot('dirias','dirResp(DQ.ops.indexOf(DQ.o[0]))');
     assert.equal(await run('window.audioCount'),0);

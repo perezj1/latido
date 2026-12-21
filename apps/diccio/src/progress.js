@@ -1,10 +1,11 @@
-import {correctDays,mergeRewards} from './rewards.js';
+import {correctDays,mergeRewards,migrateLevel} from './rewards.js';
 import { migrateBackgrounds } from './backgrounds.js';
 import { migrateNotifications } from './notifications.js';
 export const normalize = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function migrate(value){
  const state=migrateNotifications(migrateBackgrounds(value));
  if(!state)return state;
+ if(state.g||state.perfil?.nivel)migrateLevel(state);
  const sets=state._sync?.sets||{};
  const ids=new Set(state.favs||[]);
  for(const [key,event] of Object.entries(sets)){
@@ -54,7 +55,7 @@ export function mergeProgress(left={},right={}) {
   for(const list of result.listas)list.ids=list.ids.filter(id=>!deleted.words[id]);
   const history=new Map();for(const h of [...(a.hist||[]),...(b.hist||[])]){const key=Array.isArray(h)?h[0]:typeof h==='string'?h:h.id;if(!deleted.words[key]){const old=history.get(key);history.set(key,!old||(h[1]||0)>(old[1]||0)?h:old)}}
   result.hist=[...history.values()].sort((x,y)=>(y[1]||0)-(x[1]||0)).slice(0,300);
-  if(a.g||b.g)result.g=mergeRewards(a.g,b.g,choose('g'));
+  if(a.g||b.g){result.g=mergeRewards(a.g,b.g,choose('g'));migrateLevel(result)}
   result.w={};
   for(const id of union(Object.keys(a.w||{}),Object.keys(b.w||{}))){
     if(deleted.words[id])continue;

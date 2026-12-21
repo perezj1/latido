@@ -1,7 +1,7 @@
 import {alternateTopics,category,repeatedTopic} from './rotation.js';
 import { noun, lema, esc } from './lema.js';
 export { noun };
-import {LEVELS,assessVocabulary,practicePool} from './levels.js';
+import {LEVELS,assessVocabulary,studyPool,previousLevel} from './levels.js';
 export const modes=['significa','dice','articulo','hueco','escucha','plural'];
 export const normalize=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const form=p=>/\*([^*]+)\*/.exec(p.ej||'')?.[1]||p.w;
@@ -53,8 +53,10 @@ export function nextQuestion(game,bank,voice=true,random=Math.random){
     const ordered=alternateTopics(candidates,previous,random);
     // Three practice turns favour the target level, the fourth revisits earlier vocabulary.
     if(game.targetLevel){
-     const priority=p=>game.i%4===3?p.niv<game.targetLevel:p.niv===game.targetLevel;
-     ordered.sort((a,b)=>Number(priority(b))-Number(priority(a)));
+     const previous=previousLevel(game.targetLevel);
+     const review=previous&&(game.i+1)%(game.moreReview?2:4)===0;
+     const rank=p=>p.niv===(review?previous:game.targetLevel)?0:p.niv===(review?game.targetLevel:previous)?1:2;
+     ordered.sort((a,b)=>rank(a)-rank(b));
     }
     for(const p of ordered){
      const q=buildQuestion(mode,p,combined,random);
@@ -81,5 +83,5 @@ export function buildLevelTest(bank,random=Math.random){
 export function wordAnswer(word,correct){return {...word,ok:(word.ok||0)+(correct?1:0),ko:(word.ko||0)+(correct?0:1),c:correct?Math.min(5,(word.c||0)+1):0}}
 
 export function chapterWords(words,topic,level){
- return practicePool(words.filter(p=>p.cat===topic||p.grammar===topic),level,10);
+ return studyPool(words.filter(p=>p.cat===topic||p.grammar===topic),level);
 }

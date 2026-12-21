@@ -28,3 +28,12 @@ export function discoverySituation(words,level,progress={}){
   b.niv.localeCompare(a.niv)||(progress[a.id]?.v||0)-(progress[b.id]?.v||0));
  return current.concat(review.slice(0,Math.max(0,8-current.length)));
 }
+
+export const previousLevel=level=>LEVELS[LEVELS.indexOf(level)-1];
+export function studyPool(words,level){
+ const target=learningLevel(level),review=previousLevel(target);
+ const selected=words.filter(p=>!p.niv||p.niv===target||p.niv===review);
+ if(selected.length)return selected;
+ const fallback=LEVELS.filter(n=>n<target&&words.some(p=>p.niv===n)).at(-1);
+ return words.filter(p=>p.niv===fallback);
+}

@@ -1,42 +1,49 @@
-import {practicePool,LEVELS,learningLevel} from './levels.js';
+import {practicePool,LEVELS} from './levels.js';
 export function wordState(w){
  if(w?.c>=3)return new Set(w.d).size>=3?'dominada':'sabes';
  return w?.ok?'aprendiendo':w?.v?'vista':'nueva';
 }
 export const correctDays=(a=[],b=[])=>[...new Set([...a,...b])].sort().slice(-5);
-export const examGoal=(n,level='A1')=>Math.min(Math.ceil(n*.8),{A1:100,A2:150,B1:200}[level]||200);
+export const examGoal=n=>Math.ceil(n*4/5);
 export function examWords(words,w){
+ const known=words.filter(p=>w[p.id]?.c>=3);
+ if(known.length>=10)return known;
  const seen=words.filter(p=>w[p.id]?.v);
  return seen.length>=10?seen:words;
 }
-// Before release 24, every earned band came from an exam.
-export function migrateLevel(state){
- const g=state.g;
- if(g.exams)return;
- g.exams=[...g.niv];
- if(state.test)awardBands(g,state.perfil.nivel);
+// Profile and bands are evidence of mastery. The practice level is derived, never saved.
+export function masteredLevel(profile,g){
+ const levels=new Set([profile,...g?.niv??[],...g?.exams??[]]);
+ return LEVELS.findLast(n=>levels.has(n))||'A0';
 }
-function awardBands(g,level){
- const added=LEVELS.filter(n=>n<=level&&!g.niv.includes(n));
- g.niv.push(...added);
- return added;
+export function adaptLevel(profile,g,available=LEVELS){
+ const mastered=masteredLevel(profile,g);
+ const next=LEVELS[LEVELS.indexOf(mastered)+1];
+ return next&&available.includes(next)?next:mastered==='A0'?'A1':mastered;
+}
+export function migrateLevel(state){
+ const g=state.g??={};
+ state.perfil??={};
+ g.exams??=[...g.niv??[]];
+ const level=masteredLevel(state.perfil.nivel,g);
+ g.niv=LEVELS.slice(0,LEVELS.indexOf(level)+1);
+ state.perfil.nivel=level;
 }
 export function applyAssessment(state,level){
  migrateLevel(state);
- const earned=state.test?[]:awardBands(state.g,level);
+ const count=state.g.niv.length;
  state.test=1;
- state.perfil.nivel=level;
- return earned;
+ if(LEVELS.indexOf(level)>=count)state.perfil.nivel=level;
+ migrateLevel(state);
+ return state.g.niv.slice(count);
 }
 export function passExam(state,level){
  migrateLevel(state);
- const g=state.g;
- if(!g.exams.includes(level))g.exams.push(level);
- awardBands(g,level);
- if(level>state.perfil.nivel)state.perfil.nivel=level;
+ if(!LEVELS.includes(level)||state.g.exams.includes(level))return;
+ state.g.exams.push(level);
+ migrateLevel(state);
 }
 
-export const adaptLevel=(profile,g)=>[learningLevel(profile),...(g?.exams??g?.niv??[])].sort().at(-1);
 export function mergeRewards(a={},b={},latest={}){
  const g={...latest,niv:[...new Set([...a.niv||[],...b.niv||[]])].sort(),
   manana:[...new Set([...a.manana||[],...b.manana||[]])].sort(),med:{...a.med},mis:{...a.mis}};

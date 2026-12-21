@@ -1033,3 +1033,13 @@ El perfil reúne la ficha, el nombre, el nivel y la racha. El botón de Ajustes 
 La tarjeta de comparación siempre resume Todos los juegos. La hoja permite seleccionar otro juego y mantiene la nota de privacidad. En producción obtenerReparto sigue sin proporcionar una distribución agregada. La tarjeta muestra el recuento real de aciertos, sin inventar un percentil, una media ni un número de usuarios. Para el contraste visual, solo el navegador de pruebas recibe una distribución de ejemplo. La aplicación sigue requiriendo una cuenta. La fila de invitado se comprueba simulando ese estado, sin cambiar el acceso.
 
 Se ejecutaron npm run lint, npm test (111 pruebas) y npm run build. Con la aplicación en 127.0.0.1:5280 y el diseño en 127.0.0.1:8000, node scripts/profile-browser.mjs comprueba el orden, los dos estados del perfil, los ocho botones, los cambios de valores, el teclado, la hoja, el nombre largo y el nivel C2 en Chromium y WebKit. En output/diccio/29/ hay 64 capturas de Chromium y otras 64 del diseño en referencia/, con Día y Noche, perfiles nuevos y con progreso, a 375 × 812, 390 × 844, 375 × 667 y 1280 × 900. Los objetivos del examen y las cifras del ejemplo varían según el catálogo y el progreso.
+
+## Nivel y práctica unificados
+
+El perfil conserva el mayor nivel acreditado por el test, los colores o los exámenes al abrir y al sincronizar. Desde cero se practica A1. Con A2 se conservan dos colores y se practica B1. Al terminar C2 se sigue practicando C2. Si falta el siguiente curso se mantiene el repaso.
+
+Descubre reserva una de cada cinco palabras al nivel anterior y los juegos una de cada cuatro preguntas si hay material. Con al menos 20 respuestas del curso y más fallos que aciertos, Yo ofrece aumentar el repaso a la mitad. La preferencia solo se aplica al curso actual.
+
+Yo permite practicar palabras pendientes de todos los temas del curso. Para acceder al examen hay que saber el 80 % del vocabulario de ese nivel, redondeado hacia arriba, respetando la preferencia de suizo alemán. Se aprueba con 8 de 10. Los avisos usan el curso en práctica.
+
+Para verificar el flujo con Vite en el puerto 5280, ejecutar `node scripts/adaptation-browser.mjs`. Para publicar avisos, regenerar el catálogo con `node scripts/push-catalog.mjs` y desplegar diccio-push.

@@ -104,7 +104,7 @@ for(const engine of [chromium,webkit]){
   assert.equal(await app.locator('.yt[data-a=ajDia]').getAttribute('aria-label'),'Objetivo diario: 5 palabras al día');
   assert.equal(await app.locator('.yt[data-a=test] small').innerText(),'Hacer test');
   await app.locator('.yo-chip').first().focus();
-  for(const sel of ['.yo-chip:last-child','[data-a=ajustes]',...tiles.map(t=>'.yt[data-a='+t+']'),'.anillo','.sabesc','.cmp2','.medallasc','.posts button']){
+  for(const sel of ['.yo-chip:last-child','[data-a=ajustes]',...tiles.map(t=>'.yt[data-a='+t+']'),'.anillo','[data-a=practicarNivel]','.sabesc','.cmp2','.medallasc','.posts button']){
    await app.keyboard.press('Tab');
    assert.ok(await app.evaluate(s=>document.activeElement.matches(s+':focus-visible')&&getComputedStyle(document.activeElement).outlineStyle!=='none',sel),sel);
   }

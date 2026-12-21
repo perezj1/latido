@@ -1,7 +1,7 @@
 import situationExtras from './data/descubre-situaciones.json';
 import {discoverySituation} from './levels.js';
 import IDS from './data/situation-ids.json';
-import {isoWeek,weeklyTopic,situationWords,optionCount} from './rewards.js';
+import {isoWeek,weeklyTopic,optionCount} from './rewards.js';
 import './rewards.css';
 import G from './data/progreso.json';
 import {wordState,correctDays,examGoal,adaptLevel,migrateLevel,applyAssessment,passExam,examWords,unlocked,earnMedals} from './rewards.js';
@@ -15,7 +15,7 @@ import { chooseNotification, formatTime, notificationSettings, notificationTimes
 import { comparison, correctCount, obtenerReparto, recordCorrect } from './comparison.js';
 import { topo } from './topography.js';
 import { invite, shareMessage, whatsappUrl, emailUrl } from './share.js';
-import { LEVELS, LEVEL_DESCRIPTIONS, learningLevel, practicePool, struggling } from './levels.js';
+import { LEVELS, LEVEL_DESCRIPTIONS, learningLevel, studyPool, previousLevel, struggling } from './levels.js';
 import { syncStatusBar } from './viewport.js';
 import { createPronunciation } from './pronunciation.js';
 import { canonicalPath, sectionPath, sectionForPath } from './navigation.js';
@@ -227,7 +227,7 @@ let S=BASE();
 function cargar(d){ d=persistence.load(d);
  let x=d&&typeof d==='object'&&!Array.isArray(d)?d:null;
  if(!x){try{x=JSON.parse(localStorage.getItem(CLAVE)||'null')}catch(e){}}
- if(x){const b=BASE();S=Object.assign(b,x);S.g={...gBase(),...x.g};migrateLevel(S);S.perfil=Object.assign(BASE().perfil,x.perfil||{});S.aj=Object.assign(BASE().aj,x.aj||{});if(!x.v3){S.v3=1;S.aj.tema='dia';S.aj.estilo='moderno'}}
+ if(x){const b=BASE();S=Object.assign(b,x);S.g={...gBase(),...x.g};S.perfil=Object.assign(BASE().perfil,x.perfil||{});migrateLevel(S);S.aj=Object.assign(BASE().aj,x.aj||{});if(!x.v3){S.v3=1;S.aj.tema='dia';S.aj.estilo='moderno'}}
 }
 function guardar(){ persistence.save(S); }
 
@@ -249,10 +249,10 @@ const propiasActivas=()=>S.propias.filter(p=>!/\s/.test(p.w));
 const palabrasDe=c=>c==='propias'?propiasActivas():PAL.filter(CATS[c]?.v||(p=>p.cat===c||p.grammar===c));
 const libre=c=>contentAvailable(CATS[c],S.plus);
 const ws=id=>S.w[id]||(S.w[id]={v:0,ok:0,ko:0,c:0});
-function pool(){const s=new Set();Object.keys(CATS).forEach(c=>{if(libre(c))palabrasDe(c).forEach(p=>s.add(p))});propiasActivas().forEach(p=>s.add(p));let a=[...s];if(S.perfil.suizo==='no')a=a.filter(p=>p.cat!=='suizo');return practicePool(a,nivJug())}
+function pool(){const s=new Set();Object.keys(CATS).forEach(c=>{if(libre(c))palabrasDe(c).forEach(p=>s.add(p))});propiasActivas().forEach(p=>s.add(p));let a=[...s];if(S.perfil.suizo==='no')a=a.filter(p=>p.cat!=='suizo');return studyPool(a,nivJug())}
 function practiceWords(topic){
  const words=palabrasDe(topic).filter(p=>S.perfil.suizo!=='no'||p.cat!=='suizo');
- return LEVELS.includes(topic)?words:practicePool(words,nivJug(),10);
+ return LEVELS.includes(topic)?words:studyPool(words,nivJug());
 }
 function poolFeed(bySituation=true){if(bySituation&&SITU[S.g.sit])return situationFeed(S.g.sit);const s=new Set();(S.seguir||[]).forEach(c=>{if(CATS[c]&&libre(c))palabrasDe(c).forEach(p=>s.add(p))});propiasActivas().forEach(p=>s.add(p));let a=[...s];if(S.perfil.suizo==='no')a=a.filter(p=>p.cat!=='suizo');if(a.length<12)pool().forEach(p=>{if(!a.includes(p))a.push(p)});return a}
 const vistas=()=>Object.keys(S.w).filter(k=>S.w[k].v).length;
@@ -301,23 +301,26 @@ function aplicarTema(){app.classList.toggle('quieto',!!S.aj.quieto);app.classLis
 // ===== Palabras: el feed =====
 let pendingWords=[],cola=[],iVista=-1,tVista=null,diaP=null;
 function palabraDelDia(base){const h=[...hoy()].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);const topics=[...new Set(base.map(p=>p.cat))].sort();const o=base.filter(p=>p.cat===topics[h%topics.length]).sort((a,b)=>a.id<b.id?-1:1);return o[Math.floor(h/topics.length)%o.length]}
-function gamePool(mode,minimum=12){
- const selected=practicePool(poolFeed(false),nivJug(),minimum);
+function gamePool(mode){
+ const selected=studyPool(poolFeed(false),nivJug());
  const playable=mode==='escucha'&&!vozDE?'significa':mode;
  return selected.some(p=>eligible(playable,p,!!vozDE))?selected:pool();
 }
 function rellenar(){
  if(!pendingWords.length){
-  const base=poolFeed();if(!base.length)return;
+  const base=studyPool(poolFeed(),nivJug());if(!base.length)return;
   const candidates=mezclar(base);
   if(!cola.length){
-   const current=base.filter(p=>p.niv===nivJug()&&!S.w[p.id]?.v&&!(S.w[p.id]?.c>=3));
+   const target=nivJug(),current=base.filter(p=>p.niv===target&&!S.w[p.id]?.v&&!(S.w[p.id]?.c>=3));
    if(current.length){
     const daily=palabraDelDia(current);
     candidates.splice(candidates.indexOf(daily),1);candidates.unshift(daily);
    }
   }
-  pendingWords=discoveryOrder(candidates,nivJug(),S.w,cola);
+  pendingWords=discoveryOrder(candidates,nivJug(),S.w,cola,extraReview());
+  // Refresh the mix before the previous level takes over the entire deck.
+  const course=nivJug(),courseSize=base.filter(p=>!p.niv||p.niv===course).length;
+  if(courseSize)pendingWords=pendingWords.slice(0,Math.ceil(courseSize*(extraReview()?2:1.25)));
   if(!cola.length)diaP=pendingWords[0];
  }
  cola.push(...pendingWords.splice(0,12));
@@ -392,7 +395,7 @@ function hStats(){
  abrirHoja(`<h3>Tu progreso</h3><p class="mut">Hoy llevas ${Math.min(S.dia.vistas.length,S.perfil.dia)} de ${S.perfil.dia} palabras</p>
  <div class="stats"><div><b>${ic('llama')}${racha()}</b><span>días de racha</span></div><div><b>${vistas()}</b><span>vistas</span></div><div><b>${aprendidas()}</b><span>aprendidas</span></div></div>
  ${semana()}
- <div class="stats" style="margin-top:0"><div><b>${pc}%</b><span>aciertos</span></div><div><b>${nivJug()}</b><span>tu nivel</span></div><div><b>${visibles(S.listas[0].ids).length}</b><span>guardadas</span></div></div>
+ <div class="stats" style="margin-top:0"><div><b>${pc}%</b><span>aciertos</span></div><div><b>${nivJug()}</b><span>en práctica</span></div><div><b>${visibles(S.listas[0].ids).length}</b><span>guardadas</span></div></div>
  <div class="dos"><button class="btn sec" data-a="ajDia">Cambiar objetivo</button><button class="btn" data-a="cerrarHoja">Seguir</button></div>`);
 }
 function hDia(){abrirHoja(`<h3>Tu objetivo diario</h3><p class="mut" style="margin-bottom:16px">¿Cuántas palabras nuevas quieres ver cada día?</p>${[[3,'Tranquilo'],[5,'Normal'],[10,'En serio'],[15,'A tope']].map(([n,t])=>`<button class="opt" data-a="ajDiaN" data-v="${n}" aria-pressed="${S.perfil.dia===n}"><div>${n} palabras<small>${t}</small></div><span class="ck">${ic('check')}</span></button>`).join('')}`)}
@@ -537,7 +540,7 @@ function vCamino(cab){
  return h;
 }
 function jugarNodo(ci,i){
- const C=CAPITULOS[ci],m=C.j[i],ps=mezclar(chapterWords(PAL,C.cat,nivJug(),ci));
+ const C=CAPITULOS[ci],m=C.j[i],ps=discoveryOrder(mezclar(chapterWords(PAL,C.cat,nivJug())),nivJug(),S.w,[],extraReview());
  if(m==='descubre')return abrirTarjetas(ps,{titulo:C.t,cap:[ci,i],orden:1});
  nuevaPartida({modo:m==='repaso'?'mezcla':m,pool:ps,targetLevel:nivJug(),n:m==='repaso'?10:8,vidas:3,cap:[ci,i]});
 }
@@ -556,7 +559,7 @@ function vJuegosB(){
  <div class="g2"><button class="card tile" data-a="tarjetas">${il('tarjetas')}<b>Tarjetas</b><small>${rep?rep+' por repasar':'Repasa a tu ritmo'}</small></button>
  <button class="card tile" data-a="fallos">${il('significa')}<b>Tus fallos</b><small>${fal?fal+(fal===1?' se te resiste':' se te resisten'):'Sin fallos todavía'}</small></button></div>
  <div class="grupo" style="margin-top:14px">${filaSitus()}<button class="aj" data-a="explorar">${il('basicos','mi')}<div><b>Juega con un tema</b><small>Vivienda, trabajo, salud…</small></div>${ic('sig')}</button>
- <button class="aj" data-a="test">${il('test','mi')}<div><b>${S.test?'Repetir el test de nivel':'Test de nivel'}</b><small>${S.test?'Tu nivel: '+P.nivel:'24 preguntas de A1 a C2'}</small></div>${ic('sig')}</button></div></div>`;
+ <button class="aj" data-a="test">${il('test','mi')}<div><b>${S.test?'Repetir el test de nivel':'Test de nivel'}</b><small>${S.test?'Practicas '+nivJug():'24 preguntas de A1 a C2'}</small></div>${ic('sig')}</button></div></div>`;
 }
 function vRutaB(){return vCamino(`<header class="cab"><h1>Tu ruta</h1><span class="chip">${ic('llama')} ${racha()}</span></header>`)}
 
@@ -687,7 +690,7 @@ function abrirTest(previous=[]){
 }
 const listaColores=a=>{const t=a.map(x=>'el '+NIVNOM[x]);return t.length>1?t.slice(0,-1).join(', ')+' y '+t[t.length-1]:t[0]};
 function aplicarNivel(n){
- const gained=applyAssessment(S,n);
+ const gained=applyAssessment(S,n);NOTI_P=null;
  if(SITU[S.g.week?.id]?.n>nivJug())delete S.g.week;
  temasCambio=true;guardar();repAj();
  if(!gained.length)return '';
@@ -699,10 +702,11 @@ function finTest(){
  avisoEl.classList.remove('on');
  const r=Q.res,blocks=LEVELS.map((level,i)=>[level,r.slice(i*4,i*4+4).filter(Boolean).length]);
  const n=levelFromAnswers(r);
- Q.nivel=n;const ant=S.perfil.nivel,habia=S.test,mas=aplicarNivel(n);
- $('#quiz').innerHTML=`<div class="fin assessment-result">${IL[n==='A0'?'A1':n]?il(n==='A0'?'test':n):il('test')}<h1>Tu nivel: ${n}</h1><p class="mut">${DESC_NIVEL[n]}</p><p class="mut assessment-note">Estimación de vocabulario de Diccio, sin validez oficial.</p>${(habia||ant!=='A0')&&ant!==n?`<p class="mut" style="margin-top:8px">Antes tenías ${esc(ant)}. Desde ahora, tus palabras, juegos y la Ruta son de ${nivJug()}.</p>`:''}${mas}
+ Q.nivel=n;const ant=nivActual(),mas=aplicarNivel(n);
+ const result=ant&&n<ant?'Conservas tu nivel '+ant+' y todos tus colores.':nivActual()?'Dominas hasta '+nivActual()+'.':'Empiezas desde cero.';
+ $('#quiz').innerHTML=`<div class="fin assessment-result">${IL[n==='A0'?'A1':n]?il(n==='A0'?'test':n):il('test')}<h1>${result}</h1><p class="mut">${courseMessage()} ${DESC_NIVEL[nivJug()]}</p><p class="mut assessment-note">Estimación de vocabulario de Diccio, sin validez oficial.</p>${mas}
  <div class="grupo" style="text-align:left;margin-top:24px">${blocks.map(([t,c])=>`<div class="aj"><b style="width:44px">${t}</b><div><div class="pbar" style="margin:0"><b style="width:${c/4*100}%"></b></div></div><span class="mut">${c}/4</span></div>`).join('')}</div>
- <div style="margin-top:auto;display:grid;gap:12px"><button class="btn" data-a="finQ">${n==='A0'?'Empezar desde cero':'Empezar con '+n}</button><button class="btn sec" data-a="otra">Repetir el test</button></div></div>`;
+ <div style="margin-top:auto;display:grid;gap:12px"><button class="btn" data-a="finQ">${nivSig()?'Aprender ':'Practicar '}${nivJug()}</button><button class="btn sec" data-a="otra">Repetir el test</button></div></div>`;
 
 }
 
@@ -786,7 +790,7 @@ function htmlAjustes(){
  return `<h2 class="etq" style="margin-top:8px">Tu cuenta</h2><div class="grupo">${S.cuenta?`<button class="aj" data-a="miCuenta"><div><b>Mi cuenta</b><small>${esc(S.cuenta.correo)}</small></div>${ic('sig')}</button><button class="aj" data-a="accSalir"><div><b>Cerrar sesión</b></div>${ic('salir')}</button>`:`<button class="aj" data-a="crearCuenta"><div><b>Crear cuenta o entrar</b><small>Con Google, con tu cuenta de Latido o con tu correo</small></div>${ic('sig')}</button>`}</div>
  <h2 class="etq">Tu perfil</h2><div class="grupo">
  <label class="aj"><div><b>Nombre</b></div><input class="inp" id="ajn" value="${esc(P.nombre)}" maxlength="30" autocomplete="given-name" style="max-width:58%;min-height:44px"></label>
- <button class="aj" data-a="test"><div><b>Nivel</b><small>${P.nivel==='A0'?'Desde cero':P.nivel} · Se cambia con el test de nivel</small></div>${ic('sig')}</button>
+ <button class="aj" data-a="test"><div><b>Nivel</b><small>${nivActual()?'Dominas hasta '+nivActual():'Desde cero'} · Practicas ${nivJug()}</small></div>${ic('sig')}</button>
  <div class="aj apilado"><b>Palabras al día</b><div class="seg">${[3,5,10,15].map(n=>`<button data-a="ajDiaN" data-v="${n}" aria-pressed="${P.dia===n}">${n}</button>`).join('')}</div></div></div>
  <h2 class="etq">Aprendizaje</h2><div class="grupo">
  <button class="aj" role="switch" aria-checked="${P.suizo!=='no'}" data-a="swSuizo"><div><b>Suizo alemán</b><small>Incluye palabras en dialecto</small></div><span class="sw"></span></button>
@@ -1160,12 +1164,19 @@ const estado=id=>wordState(S.w[id]);
 const HITOS=G.hitos,NIV6=G.niveles.map(x=>x.nivel);
 const NIVCOL=Object.fromEntries(G.niveles.map(x=>[x.nivel,x.color]));
 const NIVNOM=Object.fromEntries(G.niveles.map(x=>[x.nivel,x.nombreColor]));
-function nivJug(){return adaptLevel(S.perfil.nivel,S.g)}
+const availableLevels=LEVELS.filter(n=>PAL.some(p=>p.niv===n));
+function nivJug(){return adaptLevel(S.perfil.nivel,S.g,availableLevels)}
+function extraReview(){return S.aj.reviewLevel===nivJug()&&!!previousLevel(nivJug())}
+function courseMessage(){
+ const level=nivJug();
+ if(nivActual()==='C2')return 'Has conseguido todos los colores. Sigue practicando C2.';
+ return nivSig()?'Ahora aprendes '+level+'.':'Sigue repasando '+level+' hasta que haya palabras del siguiente nivel.';
+}
 const sabesDe=ps=>ps.filter(p=>((S.w[p.id]||{}).c||0)>=3).length;
 const sabesN=()=>Object.keys(S.w).filter(k=>POR[k]&&S.w[k].c>=3).length;
 function contarEstados(){const c={vista:0,aprendiendo:0,sabes:0,dominada:0};Object.keys(S.w).forEach(k=>{if(!POR[k])return;const e=estado(k);if(e in c)c[e]++});return c}
-const palNivel=n=>PAL.filter(p=>p.niv===n);
-const nivSig=()=>G.examen.niveles.find(n=>!S.g.niv.includes(n))||'';
+const palNivel=n=>PAL.filter(p=>p.niv===n&&(S.perfil.suizo!=='no'||p.cat!=='suizo'));
+const nivSig=()=>S.g.niv.includes(nivJug())?'':nivJug();
 const nivActual=()=>NIV6.filter(n=>S.g.niv.includes(n)).pop()||'';
 function gradCursor(){return 'linear-gradient(180deg,'+NIV6.map((n,i)=>`${S.g.niv.includes(n)?NIVCOL[n]:'#D5DAE4'} ${(i*100/6).toFixed(2)}% ${((i+1)*100/6).toFixed(2)}%`).join(',')+')'}
 const fichaXL=()=>`<span class="ficha fija xl" aria-hidden="true"><b>${esc(inicialJugador())}</b><i style="background:${gradCursor()}"></i></span>`;
@@ -1184,7 +1195,7 @@ function htmlFiesta(o){
   return `${postalHTML(fin?'fin':o.ci)}<p class="f-k" style="margin-top:16px">${fin?'Ruta completada':'Etapa '+(o.ci+1)+' completada · postal nueva'}</p><h3>${fin?'Has recorrido toda Suiza':'Grüsse aus '+esc(L.n)}</h3><p class="mut">${esc(L.d)}</p><p class="f-fondo">${ic('imagen')}<span>Fondo nuevo: <b>${F?F.t:''}</b></span></p><div class="dos" style="margin-top:16px"><button class="btn sec" data-a="fiestaSig">Continuar</button><button class="btn" data-a="postalUsar" data-v="${L.f}">Usar de fondo</button></div>`}
  if(o.k==='medalla'){const m=MEDALLAS.find(x=>x.id===o.id);return `<div class="f-clavo">${clavoSVG(m,1)}</div><p class="f-k">Nueva medalla</p><h3>${m.t}</h3><p class="mut">${m.d}</p>${seguir}`}
  if(o.k==='chuleta'){const s=SITU[o.id];return `<div class="f-chu" style="--mc:var(--${s.c})">${il(s.il)}<span>${ic('nota')}</span></div><p class="f-k">Chuleta nueva</p><h3>Chuleta: ${esc(s.t)}</h3><p class="mut">Las ${s.f.length} frases clave para ese momento, con su audio, ya están en tu mochila.</p><div class="dos" style="margin-top:16px"><button class="btn sec" data-a="fiestaSig">Continuar</button><button class="btn" data-a="chuleta" data-v="${o.id}">Ver chuleta</button></div>`}
- if(o.k==='nivel')return `<div class="f-ficha">${fichaXL()}</div><p class="f-k">Nivel nuevo</p><h3>¡${o.n} conseguido!</h3><p class="mut">${o.cols?'El test lo confirma: tu cursor gana '+o.cols+'.':'Tu cursor gana el '+NIVNOM[o.n]+'. Cada nivel pinta un color más.'}</p>${seguir}`;
+ if(o.k==='nivel')return `<div class="f-ficha">${fichaXL()}</div><p class="f-k">Nivel nuevo</p><h3>¡${o.n} conseguido!</h3><p class="mut">${o.cols?'El test lo confirma: tu cursor gana '+o.cols+'.':'Tu cursor gana el '+NIVNOM[o.n]+'.'} ${courseMessage()}</p>${seguir}`;
  return seguir;
 }
 function revisar(mudo){
@@ -1204,7 +1215,7 @@ function juegoFin(sin){
  if(Q.cap&&!sin&&Q.cap[1]===CAPITULOS[Q.cap[0]].j.length-1&&!Q.fallos.length)g.gipfel=1;
  let o=null;
  if(Q.mis){const ok=!sin&&Q.ok>=8;if(ok)pasoMis(Q.mis,2);o=ok?{tit:'¡Paso 2 hecho!',sub:'Solo te queda «¿Qué dirías?» para ganar la chuleta.',ilu:'trofeo'}:{tit:'Casi',sub:'Necesitas 8 aciertos de 10. Inténtalo otra vez.',ilu:'cero'}}
- if(Q.examen){const ok=!sin&&Q.ok>=8;if(ok&&!g.niv.includes(Q.examen)){passExam(S,Q.examen);temasCambio=true;fiesta({k:'nivel',n:Q.examen},1)}o=ok?{tit:'¡'+Q.examen+' conseguido!',sub:'Tu cursor gana el '+NIVNOM[Q.examen]+'.',ilu:'trofeo'}:{tit:'Esta vez no',sub:'Necesitas 8 aciertos de 10. Repasa un poco y vuelve a intentarlo.',ilu:'cero'}}
+ if(Q.examen){const ok=!sin&&Q.ok>=8;if(ok&&!g.niv.includes(Q.examen)){passExam(S,Q.examen);temasCambio=true;NOTI_P=null;fiesta({k:'nivel',n:Q.examen},1)}o=ok?{tit:'¡'+Q.examen+' conseguido!',sub:'Tu cursor gana el '+NIVNOM[Q.examen]+'. '+courseMessage(),ilu:'trofeo'}:{tit:'Esta vez no',sub:'Necesitas 8 aciertos de 10. Repasa un poco y vuelve a intentarlo.',ilu:'cero'}}
  revisar();return o;
 }
 function htmlSabes(){
@@ -1217,14 +1228,17 @@ function htmlSabes(){
 }
 function htmlNivel(){
  const n=nivSig(),act=nivActual();let t,p,btn='',pc=100;
- if(n){const ps=palNivel(n),k=sabesDe(ps),meta=examGoal(ps.length,n);pc=Math.min(100,Math.round(k/meta*100));
+ if(n){const ps=palNivel(n),k=sabesDe(ps),meta=examGoal(ps.length);pc=Math.min(100,Math.floor(k/meta*100));
   t=act?'Nivel '+act:'Tu primer color';
   if(k>=meta){p=`Ya sabes ${k} palabras de ${n}. Haz el examen y tu cursor gana el ${NIVNOM[n]}.`;btn=`<button class="btn" data-a="examen" data-v="${n}">Haz el examen de ${n}</button>`}
-  else p=`Aprende ${meta} palabras de ${n} para hacer su examen. Llevas ${k}.`}
- else{t='Nivel '+act;p='Has conseguido los seis colores de tu cursor.'}
- return `<div class="card nivc nivc2"><div class="nv2"><div><small>Tu nivel</small><h3>${t}</h3></div>${n?`<span class="nv-sig">Siguiente: <b>${n}</b></span>`:''}</div><p>${p}</p>
+  else{
+   p=`Estás aprendiendo ${n}. Sabes ${k} de ${ps.length} palabras. Al llegar a ${meta} (80 %) podrás hacer el examen.`;
+   btn=`<button class="btn suave" data-a="practicarNivel">Practicar ${n}</button>`;
+  }}
+ else{t='Nivel '+act;p=courseMessage()}
+ return `<div class="card nivc nivc2"><div class="nv2"><div><small>Tu nivel</small><h3>${t}</h3></div>${n?`<span class="nv-sig">En curso · <b>${n}</b></span>`:''}</div><p>${p}</p>
  ${n?`<div class="pbar"><b style="width:${pc}%"></b></div>`:''}
- ${struggling(PAL,S.w,nivJug())?`<p class="nivaviso">Te están costando las palabras de ${nivJug()}. <button data-a="test">Repite el test de nivel</button></p>`:''}
+ ${extraReview()||struggling(PAL,S.w,nivJug())?`<p class="nivaviso">${extraReview()?'Estás repasando más palabras de '+previousLevel(nivJug())+'.':'¿Te cuesta '+nivJug()+'?'} <button data-a="masRepaso" aria-pressed="${extraReview()}">${extraReview()?'Volver al ritmo habitual':'Mezclar más palabras de '+previousLevel(nivJug())}</button></p>`:''}
  <div class="nivs" aria-label="Colores de tu cursor">${NIV6.map(x=>{const on=S.g.niv.includes(x);return `<span class="${on?'on':''}"><i style="${on?'background:'+NIVCOL[x]:''}"></i>${x}</span>`}).join('')}</div>${btn}</div>`;
 }
 function hEstados(){
@@ -1280,7 +1294,7 @@ const discoveryDecks=Object.fromEntries(Object.entries(SITU).map(([id,situation]
  id,[...situation.p.map(key=>POR[key]),...situationExtras[id].map(word=>byLemma.get(word))].filter(Boolean)
 ]));
 const situationFeed=id=>discoverySituation(discoveryDecks[id],nivJug(),S.w);
-const sitPalNivel=id=>situationWords(sitPalabras(id),nivJug());
+const sitPalNivel=id=>discoveryOrder(situationFeed(id),nivJug(),S.w,[],extraReview());
 const sitPalabras=id=>(SITU[id]?SITU[id].p:[]).map(x=>POR[x]).filter(Boolean);
 const nivIdx=n=>Math.max(0,NIV6.indexOf(n==='A0'?'A1':n));
 const chuletas=()=>Object.keys(SITU).filter(id=>(S.g.mis[id]||0)>=3);
@@ -1393,7 +1407,13 @@ const A={
 
  fiestaSig:()=>cerrarHoja(),
  estados:()=>hEstados(),
- examen:v=>v===nivSig()&&sabesDe(palNivel(v))>=examGoal(palNivel(v).length,v)&&nuevaPartida({modo:'mezcla',pool:examWords(palNivel(v),S.w),n:10,vidas:3,examen:v,titulo:'Examen de '+v}),
+ masRepaso:()=>{S.aj.reviewLevel=extraReview()?'':nivJug();guardar();refrescar();$('[data-a=masRepaso]')?.focus({preventScroll:true})},
+ practicarNivel:()=>{
+  const level=nivSig();if(!level)return;
+  const pending=alternateTopics(palNivel(level).filter(p=>!(S.w[p.id]?.c>=3)).sort((a,b)=>(S.w[b.id]?.c||0)-(S.w[a.id]?.c||0))).slice(0,20);
+  nuevaPartida({modo:'mezcla',pool:pending,practiceLevel:true,n:10,vidas:3,targetLevel:level,titulo:'Practica '+level});
+ },
+ examen:v=>v===nivSig()&&sabesDe(palNivel(v))>=examGoal(palNivel(v).length)&&nuevaPartida({modo:'mezcla',pool:examWords(palNivel(v),S.w),targetLevel:v,n:10,vidas:3,examen:v,titulo:'Examen de '+v}),
 
  tab:v=>navigate(sectionPath(v)),
  cerrar:()=>cerrar(),
@@ -1449,15 +1469,15 @@ const A={
  listas:()=>irBolsillo('listas'),lista:v=>abrirLista(v),propias:()=>irBolsillo('mias'),hist:()=>irBolsillo('vistas'),nuevaPal:()=>abrirNueva(),
  borrarLista:v=>{const l=S.listas.find(x=>x.id===v);if(l)confirmar('¿Borrar «'+esc(l.n)+'»?','Las palabras no se borran, solo la lista.','Borrar',()=>{S.listas=S.listas.filter(x=>x.id!==v);guardar();cerrar();const c=$('#lls');if(c)c.innerHTML=htmlListas()})},
  tipoP:(v,b)=>document.querySelectorAll('#tp button').forEach(x=>x.setAttribute('aria-pressed',x===b)),
- tarjetas:()=>{const r=paraRepasar();abrirTarjetas(r.length?r:pool(),{titulo:r.length?'Para repasar':'Tarjetas'})},
+ tarjetas:()=>{const r=paraRepasar();abrirTarjetas(r.length?r:discoveryOrder(mezclar(pool()),nivJug(),S.w,[],extraReview()),{orden:!r.length,titulo:r.length?'Para repasar':'Tarjetas'})},
  fallos:()=>{const f=fallos();if(!f.length)return aviso('Todavía no tienes fallos. ¡Sigue así!');nuevaPartida({modo:'mezcla',pool:f,n:Math.min(10,Math.max(5,f.length)),vidas:3})},
  test:()=>{cerrarHoja();abrirTest()},
 
- reto:v=>nuevaPartida({modo:'mezcla',pool:gamePool('mezcla',20),targetLevel:nivJug(),reto:v,n:v==='cero'?15:1e9,vidas:v==='cero'?1:3}),
+ reto:v=>nuevaPartida({modo:'mezcla',pool:gamePool('mezcla'),targetLevel:nivJug(),reto:v,n:v==='cero'?15:1e9,vidas:v==='cero'?1:3}),
  modo:v=>nuevaPartida({modo:v,pool:gamePool(v),targetLevel:nivJug(),n:10,vidas:3}),
  resp:v=>responder(+v),
  sigQ:()=>{const f=$('#quiz .fb');if(f)f.remove();siguiente()},
- otra:()=>{const c=Q?Q.cfg:null;cerrar();if(c)c.test?abrirTest(c.orden):nuevaPartida(c)},
+ otra:()=>{const c=Q?Q.cfg:null;cerrar();if(c)c.test?abrirTest(c.orden):c.practiceLevel?A.practicarNivel():nuevaPartida(c)},
  finQ:()=>cerrar(),
  girar:()=>{const c=$('#tarj .cara');if(c)c.classList.toggle('vuelta')},
  tarjSi:()=>{if(!T)return;const p=T.ps[T.i];if(!p)return;const w=ws(p.id);w.c=Math.min(5,w.c+1);w.ok++;w.d=correctDays(w.d,[hoy()]);T.sabe++;T.i++;guardar();pintaTarj()},
@@ -1613,10 +1633,10 @@ refrescar=function(){
  referenceRefresh();
  if(chip)$('#cmp [data-v="'+chip+'"]')?.focus({preventScroll:true});
 };
-preguntar=()=>nextQuestion(Q,PAL.filter(p=>S.perfil.suizo!=='no'||p.cat!=='suizo'),!!vozDE);
+preguntar=()=>nextQuestion(Q,Q.targetLevel?studyPool(PAL.filter(p=>S.perfil.suizo!=='no'||p.cat!=='suizo'),Q.targetLevel):PAL.filter(p=>S.perfil.suizo!=='no'||p.cat!=='suizo'),!!vozDE);
 terminada=()=>gameFinished(Q);
 const referenceGame=nuevaPartida;
-nuevaPartida=function(options){if(!nextQuestion({...options,i:0,usadas:[]},PAL,!!vozDE))return aviso('No hay suficientes palabras distintas para este juego. Prueba con tarjetas u otro tema.');return referenceGame(options)};
+nuevaPartida=function(options){if(!nextQuestion({...options,i:0,usadas:[]},PAL,!!vozDE))return aviso('No hay suficientes palabras distintas para este juego. Prueba con tarjetas u otro tema.');return referenceGame({...options,moreReview:extraReview()})};
 const referenceNode=jugarNodo;
 jugarNodo=function(chapter,index){if(CAPITULOS[chapter].cat==='suizo'&&S.perfil.suizo==='no')return aviso('Activa el suizo alemán en Ajustes para jugar esta etapa.');return referenceNode(chapter,index)};
 const referenceSeen=verPalabra;

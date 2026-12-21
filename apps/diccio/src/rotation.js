@@ -1,4 +1,4 @@
-import {LEVELS} from './levels.js';
+import {previousLevel} from './levels.js';
 export const category=p=>p.cat??p.tema??'propias';
 
 export function repeatedTopic(history){
@@ -65,32 +65,28 @@ export function feedBatch(words,history=[],daily=null,random=Math.random){
  return batch;
 }
 
-// One pass through the selected vocabulary before recycling any seen words.
-export function discoveryOrder(words,level,progress={},history=[]){
- const target=level==='A0'?'A1':level;
- const next=LEVELS.at(LEVELS.indexOf(target)+1);
+// Prefer unstudied course words and reserve regular turns for the last completed level.
+export function discoveryOrder(words,level,progress={},history=[],moreReview=false){
+ const target=level==='A0'?'A1':level,review=previousLevel(target);
  const groups=[[],[],[],[],[]];
  for(const p of words){
-  const n=p.niv||target,w=progress[p.id];
-  groups[w?.v||w?.c>=3?4:n===target?0:n===next?1:n<target?2:3].push(p);
+  const n=p.niv||target,w=progress[p.id],seen=w?.v||w?.c>=3;
+  groups[n===target?(seen?1:0):n===review?(seen?3:2):4].push(p);
  }
- // Round-robin within each difficulty keeps a large topic from crowding out smaller ones.
  for(const [i,group] of groups.entries())groups[i]=alternateTopics(group,[],()=>0.999999);
  const result=[],tail=history.slice(-2);
- const pattern=[0,0,0,1,0,0,0,0,1,2];
+ const interval=moreReview?2:5;
  while(result.length<words.length){
-  const order=[pattern[result.length%10],0,1,2,3,4];
+  const order=(history.length+result.length+1)%interval===0?[2,3,0,1,4]:[0,1,2,3,4];
   const blocked=repeatedTopic(tail);
-  let group=groups[order.find(k=>groups[k].length)];
-  let index=blocked===null?0:group.findIndex(p=>category(p)!==blocked);
-  if(index<0&&group!==groups[4]){
-   for(const k of order){
-    if(k===4)break;
-    index=groups[k].findIndex(p=>category(p)!==blocked);
-    if(index>=0){group=groups[k];break}
-   }
+  let group,index;
+  for(const k of order){
+   group=groups[k];
+   index=group.findIndex(p=>category(p)!==blocked);
+   if(index>=0)break;
   }
-  const [word]=group.splice(Math.max(0,index),1);
+  if(index<0){group=groups[order.find(k=>groups[k].length)];index=0}
+  const [word]=group.splice(index,1);
   result.push(word);tail.push(word);if(tail.length>2)tail.shift();
  }
  return result;
