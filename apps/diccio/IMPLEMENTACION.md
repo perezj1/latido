@@ -1073,3 +1073,11 @@ Cada etapa abierta ofrece «40 palabras» para practicar cuatro bloques de diez 
 ### Revisión de la ficha suiza
 
 Los tres tamaños usan el mismo componente. La cruz aparece con giro y rebote solo al conseguir el sexto sello y se mantiene estática con movimiento reducido. La W se ajusta al 90 % para separarla del pliegue rojo. El resto de las iniciales conserva el tamaño de referencia. El recorrido de navegador comprueba las medidas de la cruz, las capas de fondo y la animación. Incluye 18 capturas de detalle con T, M y W en Día y Noche en `output/diccio/30/3/detalles/`.
+
+## 31 · Cabecera de Ruta suiza
+
+La tarjeta Tus sellos aparece justo debajo de las pestañas. Los sellos obtenidos abren el mismo detalle que en Yo. Los huecos pendientes son informativos y solo se destaca la siguiente etapa abierta. La pista de acceso a B1 se oculta después de completar Züri, incluso sin test. La ficha suiza conserva los fondos por capas, la cruz animada y el ajuste para la W de la tarea 30.
+
+En pantallas estrechas se reduce el margen para conservar seis objetivos de 44 × 52 px. A 600 px de alto o menos se compactan los espacios para que Jugar no tape el acceso al test. Se conserva el botón de repaso de las 40 palabras, ausente en la referencia. No se han modificado los datos ni el progreso.
+
+Para comprobarlo con Vite en el puerto 5280, ejecutar `node scripts/swiss-browser.mjs --passport` y, para el recorrido de las seis etapas, `node scripts/swiss-browser.mjs`. Los estados de los sellos y las pistas se prueban en `test/route.test.mjs`. Capturas en `output/diccio/31/`, con detalles de las iniciales en `detalles/` y muestras del prototipo en `referencia/`. Se usaron cuentas simuladas en Chromium a 320 × 568, 375 × 812, 390 × 844 y 1280 × 900 en Día y Noche.

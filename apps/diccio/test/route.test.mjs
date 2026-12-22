@@ -11,7 +11,7 @@ test('la franja evita duplicar el título de la etapa siguiente',()=>{
 });
 
 import {readFileSync} from 'node:fs';
-import {regionalRound,stageOpen,stamps,advanceSwiss} from '../src/route.js';
+import {stampStatus,swissHint,regionalRound,stageOpen,stamps,advanceSwiss} from '../src/route.js';
 import {applyAssessment,passExam} from '../src/rewards.js';
 import {mergeProgress} from '../src/progress.js';
 import {nextQuestion,eligible,buildQuestion} from '../src/game-rules.js';
@@ -106,4 +106,31 @@ test('cada itinerario usa las 40 entradas en partidas cortas y recupera los fall
   const progress=Object.fromEntries(words.slice(0,30).map(p=>[p.id,{c:3}]));
   assert.deepEqual(regionalRound(words,e.juegos,5,progress),words.slice(-10));
  }
+});
+
+test('solo se destaca la siguiente región si está abierta',()=>{
+ const g={niv:[],rs:{}};
+ const slots=()=>stages.map((_,i)=>stampStatus(g,i));
+ assert.deepEqual(slots(),['next',...Array(5).fill('locked')]);
+ g.rs[0]=6;g.niv=['A1','A2'];
+ assert.deepEqual(slots(),['earned',...Array(5).fill('locked')]);
+ g.niv.push('B1');
+ for(let i=1;i<6;i++){
+  g.rs[i]=5;
+  assert.deepEqual(slots(),[...Array(i).fill('earned'),'next',...Array(5-i).fill('locked')]);
+  g.rs[i]=6;
+ }
+ assert.deepEqual(slots(),Array(6).fill('earned'));
+});
+
+test('la pista de acceso desaparece al acabar Züri, incluso sin test',()=>{
+ const g={niv:[],rs:{}};
+ assert.equal(swissHint(g,false),'Haz el test de nivel: con B1 se abren al momento.');
+ assert.equal(swissHint(g,true),'La primera ya puedes jugarla.');
+ g.niv=['A1','A2'];g.rs[0]=5;
+ assert.equal(swissHint(g,false),'La primera ya puedes jugarla.');
+ g.rs[0]=6;
+ assert.equal(swissHint(g,true),'');
+ g.niv=[];
+ assert.equal(swissHint(g,false),'');
 });

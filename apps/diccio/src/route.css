@@ -1,6 +1,6 @@
-.camino .cab{transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.camino .cab{--route-safe-top:env(safe-area-inset-top,0px);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
 .camino .cab>h1,.camino .cab>.chip,.camino .cab>.subtabs{transition:opacity .2s}
-.camino .cab.oculta{transform:translateY(calc(-100% + env(safe-area-inset-top)))}
+.camino .cab.oculta{transform:translateY(calc(-100% + var(--route-safe-top)))}
 .camino .cab.oculta>h1,.camino .cab.oculta>.chip,.camino .cab.oculta>.subtabs{opacity:0}
 /* arriba: la cabecera compacta, con la etapa que estás viendo y una línea con lo que llevas */
 .etbar{position:absolute;left:0;right:0;top:100%;padding:7px 28px 11px;text-align:center;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);opacity:0;pointer-events:none;transition:opacity .2s}
@@ -36,19 +36,29 @@
  -webkit-mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle,#0000 var(--h),#000 calc(var(--h) + .5px)) -4px -4px/8px 8px;
  mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle,#0000 var(--h),#000 calc(var(--h) + .5px)) -4px -4px/8px 8px}
 .sch img{object-fit:cover;display:block;width:100%;height:100%}
-.schw.m .sch{width:40px;height:48px;padding:3px;--h:1.7px}
 .schw.m{filter:drop-shadow(0 2px 3px rgba(20,30,60,.14))}
 .schw.xl .sch{width:152px;height:184px;padding:8px;--h:3px}
 .sch.off{filter:grayscale(1);opacity:.42}
 .sch-lock{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--card);color:var(--mut);box-shadow:var(--sh)}
 .sch-lock svg{width:17px;height:17px}
 .rs-top{padding:4px 20px 0;text-align:center}
-.rs-lema{color:var(--mut);font-size:14.5px;line-height:1.45;margin:2px auto 14px;max-width:320px}
-.rs-pas{margin:0 auto;max-width:360px;padding:14px 14px 13px;border-radius:22px;background:var(--card);box-shadow:var(--sh)}
-.rs-pas-h{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;margin:0 2px 10px}
-.rs-pas-h b{font-weight:700}
-.rs-pas-h span{color:var(--mut);font-weight:600}
+.rs-pas{box-sizing:border-box;width:100%;margin:6px auto 0;max-width:360px;padding:14px 16px 16px;border-radius:22px;background:var(--card);box-shadow:var(--sh)}
+.rs-pas-h{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;margin:0 0 12px}
+.rs-pas-h>b{font-weight:700}
+.rs-pas-h span{color:var(--mut);font-size:13.5px;font-weight:600}
+.rs-pas-h span b{color:var(--tx);font-size:15px;font-weight:800}
 .rs-pas-r{display:flex;justify-content:space-between;gap:4px}
+.rs-s{flex:none;box-sizing:border-box;display:block;width:44px;height:52px;padding:0;margin:0}
+.schw.m .sch{width:44px;height:52px;padding:3px;--h:1.7px}
+.rs-s.on:nth-child(odd) .schw{transform:rotate(-5deg)}
+.rs-s.on:nth-child(even) .schw{transform:rotate(4deg)}
+.rs-s.on:active .schw{transform:scale(.94)}
+.rs-s.vacio{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:7px;border:1.5px dashed color-mix(in srgb,var(--tx) 18%,transparent);color:color-mix(in srgb,var(--tx) 32%,transparent)}
+.rs-s.vacio b{font-size:16px;font-weight:800;line-height:1}
+.rs-s.vacio small{font-size:8.5px;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.rs-s.vacio.act{border-color:var(--cc);background:color-mix(in srgb,var(--cc) 12%,transparent);color:var(--tx)}
+.rs-s.vacio.act b{color:color-mix(in srgb,var(--cc) 72%,var(--tx))}
+#app.noche .rs-s.vacio.act b{color:var(--cc)}
 .rs-req{margin:12px auto 0;max-width:360px;text-align:left;padding:16px}
 .rs-req>b{display:block;font-size:16px;line-height:1.3}
 .rs-req p{color:var(--mut);font-size:14px;line-height:1.45;margin:4px 0 0}
@@ -74,7 +84,12 @@
 .rs-yo .posts>button{display:flex;flex-direction:column;align-items:center;gap:7px;flex:none;width:auto;scroll-snap-align:start}
 .rs-yo .posts small{font-size:12px;font-weight:600;color:var(--mut)}
 
-@media(max-width:350px){.rs-top{padding-inline:8px}}
+/* 264 px of stamps plus five 4 px gaps at the narrowest width. */
+@media(max-width:355px){
+ .rs-top{padding-inline:8px}
+ .rs-pas{padding-inline:clamp(10px,calc(50% - 142px),16px)}
+}
+.rs-s.on{border-radius:7px}
 
 .nivc2 [data-a=irRS]+p{margin-top:18px;border-top:1px solid var(--soft);padding-top:14px}
 
@@ -82,3 +97,20 @@
 .rs-words .ic{width:16px;height:16px}
 .rs-blocks{margin-top:16px}
 .rs-blocks .aj>div{flex:1;text-align:left}
+
+@media(max-width:359px){
+ .rs+.sig2{gap:8px}
+ .rs+.sig2 .ett b{font-size:16px}
+ .rs+.sig2 .btn.peq{padding-inline:14px}
+}
+@media(max-height:600px){
+ .rs .cab.consub{gap:4px;padding-block:calc(6px + env(safe-area-inset-top)) 4px}
+ .rs .subtabs{margin-top:0}
+ .rs-top{padding-top:2px}
+ .rs-pas{margin-top:0;padding-block:8px}
+ .rs-pas-h{margin-bottom:5px}
+ .rs-req{margin-top:8px;padding:9px 12px}
+ .rs-req p{font-size:13px;line-height:1.3}
+ .rs-req .rs-nivs{margin:7px 0}
+ .rs-req .btn.peq{height:44px;min-height:44px;padding-block:0}
+}

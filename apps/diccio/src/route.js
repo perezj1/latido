@@ -39,3 +39,13 @@ export function advanceSwiss(g,[stage,game]){
  if(stamps(g)===6)rewards.push({k:'fichaCH'});
  return rewards;
 }
+
+export function stampStatus(g,i){
+ if(g.rs?.[i]===6)return 'earned';
+ return stageOpen(g,i)?'next':'locked';
+}
+
+export function swissHint(g,hasTest){
+ if(g.rs?.[0]===6||g.niv.includes('B1'))return '';
+ return !hasTest&&!g.niv.length?'Haz el test de nivel: con B1 se abren al momento.':'La primera ya puedes jugarla.';
+}

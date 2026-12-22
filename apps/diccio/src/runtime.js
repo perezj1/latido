@@ -1,6 +1,6 @@
 import './route.css';
 import swissRoute from './data/ruta-suiza.json';
-import {visibleStage,stageOpen,advanceSwiss,stamps,regionalRound} from './route.js';
+import {visibleStage,stampStatus,swissHint,stageOpen,advanceSwiss,stamps,regionalRound} from './route.js';
 import situationExtras from './data/descubre-situaciones.json';
 import {discoverySituation} from './levels.js';
 import IDS from './data/situation-ids.json';
@@ -578,7 +578,7 @@ function sigPill(o){const r=15,L=2*Math.PI*r;
  return `<div class="siguiente sig2" style="--cc:${o.cc}"><span class="etr${o.ic?' eic':''}" aria-hidden="true">${o.ic?'':`<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="${r}" class="etr-f"/>${o.n?`<circle cx="18" cy="18" r="${r}" class="etr-p" stroke-dasharray="${o.n/o.t*L} ${L}"/>`:''}</svg>`}<b>${o.ic||o.num}</b></span><div class="ett"><small>${o.sup}</small><b>${o.tit}</b></div>${o.a?`<button class="btn peq" data-a="${o.a}" data-v="${o.v}"${o.al?` aria-label="${esc(o.al)}"`:''}>${o.btn||'Jugar'}</button>`:''}</div>`}
 function montarCabRuta(){
  const cam=$('#cam'),cab=cam&&cam.querySelector('.cab'),bar=$('#etbar');if(!cam||!cab||!bar)return;
- const caps=[...cam.querySelectorAll('.cap-h')],sa=parseFloat(getComputedStyle(cab).paddingTop)-18;
+ const caps=[...cam.querySelectorAll('.cap-h')],sa=parseFloat(getComputedStyle(cab).getPropertyValue('--route-safe-top'))||0;
  if(subR==='ruta'||Object.keys(S.g.rs||{}).length){
   const node=cam.querySelector('.nodo.ahora');
   if(node)cam.scrollTop=node.getBoundingClientRect().top-cam.getBoundingClientRect().top+(node.offsetHeight-cam.clientHeight)/2;
@@ -609,7 +609,7 @@ function montarCabRuta(){
 }
 function vRutaB(){return subR==='suiza'?vCaminoS(cabRuta()):vCamino(cabRuta())}
 const RS=swissRoute.etapas.map(e=>({n:e.nombre,l:e.lugar,t:e.titulo,c:e.color,j:e.juegos,w:e.palabras,blocks:e.bloques,d:e.dato,svg:e.sello}));
-const rsHecha=ci=>S.g.rs?.[ci]===6;
+const rsHecha=ci=>stampStatus(S.g,ci)==='earned';
 const rsN=()=>stamps(S.g);
 const rsFin=()=>rsN()===RS.length;
 const rsAbierta=()=>S.g.niv.includes('B1');
@@ -643,17 +643,25 @@ const fichaCH=()=>ficha('fija xl',true);
 // t: 'm' (pasaporte), '' (normal) o 'xl' (celebración); on: conseguido o no
 function sello(ci,t,on=true){return `<span class="schw ${t||''}"><span class="sch${on?'':' off'}" role="img" aria-label="${on?'Sello de '+esc(RS[ci].n):'Sello de '+esc(RS[ci].n)+', por conseguir'}">${selloSVG(ci)}</span>${on||t==='m'?'':`<span class="sch-lock">${ic('candado')}</span>`}</span>`}
 function rsReq(){
- const falta=['A1','A2','B1'].filter(x=>!S.g.niv.includes(x)),sinTest=!S.test&&!S.g.niv.length;
- const txt=sinTest?'¿Ya sabes alemán? Haz el test de nivel: si sacas B1, se abre al momento.':(falta.length>1?'Te faltan ':'Te falta ')+listaColores(falta)+'. Tu siguiente paso: el examen de '+falta[0]+'.';
- return `<div class="card rs-req"><b>Las etapas 2 a 6 se abren con el verde (B1)</b><p>${txt}${rsHecha(0)?'':' La primera etapa ya puedes jugarla.'}</p>
+ const sinTest=!S.test&&!S.g.niv.length;
+ const txt=swissHint(S.g,S.test);
+ return `<div class="card rs-req"><b>Etapas 2 a 6: con el verde (B1)</b>${txt?`<p>${txt}</p>`:''}
  <div class="nivs rs-nivs" aria-label="Colores que necesitas">${['A1','A2','B1'].map(x=>{const on=S.g.niv.includes(x);return `<span class="${on?'on':''}"><i style="${on?'background:'+NIVCOL[x]:''}"></i>${x}</span>`}).join('')}</div>
  ${sinTest?`<button class="btn peq" data-a="test">Haz el test de nivel</button>`:`<button class="btn peq sec" data-a="tab" data-v="yo">Ver tu nivel</button>`}
  </div>`;
 }
+function rsPasaporte(){
+ const slots=RS.map((e,ci)=>{
+  const state=stampStatus(S.g,ci),label='Sello de '+esc(e.n);
+  if(state==='earned')return `<button class="rs-s on" data-a="selloVer" data-v="${ci}" aria-label="${label}">${sello(ci,'m')}</button>`;
+  const next=state==='next';
+  return `<span class="rs-s vacio${next?' act':''}" style="--cc:var(--${e.c})" role="img" aria-label="${label}, ${next?'el siguiente':'por conseguir'}"><b>${ci+1}</b><small>${esc(e.n)}</small></span>`;
+ });
+ return `<div class="rs-pas"><div class="rs-pas-h"><b>Tus sellos</b><span><b>${rsN()}</b> de ${RS.length}</span></div><div class="rs-pas-r">${slots.join('')}</div></div>`;
+}
 function vCaminoS(cab){
- const P=S.g.rs||{},n=rsN(),ab=rsAbierta();
- let h=`<div class="camino rs" id="cam">${cab}<div class="rs-top"><p class="rs-lema">Lo que no te enseñan en el curso: suizo alemán, palabras de Suiza y las frases de cada región.</p>
- <div class="rs-pas"><div class="rs-pas-h"><b>Tus sellos</b><span>${n} de ${RS.length}</span></div><div class="rs-pas-r">${RS.map((_,ci)=>sello(ci,'m',rsHecha(ci))).join('')}</div></div>${ab?'':rsReq()}</div>`;
+ const P=S.g.rs||{},ab=rsAbierta();
+ let h=`<div class="camino rs" id="cam">${cab}<div class="rs-top">${rsPasaporte()}${ab?'':rsReq()}</div>`;
  RS.forEach((E,ci)=>{
   const hechos=P[ci]||0,abierta=rsAb(ci),N=E.j.length,H=N*PASO+20;
   const xs=E.j.map((_,i)=>Math.round(Math.sin((ci*N+i+3)*.95)*78)),pts=xs.map((x,i)=>`${170+x},${i*PASO+41}`);
