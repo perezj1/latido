@@ -57,7 +57,7 @@ export function MapPage(){
    else if(next.cofre){setSelected(null);navigate('/suizamente/cofre/'+next.cofre.id+'?volver=/suizamente/mapa')}
   }catch(e){setError(e.message);if(e.status===409)await load()}finally{setBusy(false)}
  }
- if(!data)return <section className="sv-screen"><div className="sv-content">{error?<Card><p role="alert">{error}</p><Button onClick={load}>Reintentar</Button></Card>:<div className="sv-skeleton" role="status" aria-label="Cargando mapa"><LoadingBar label="Cargando mapa"/></div>}</div></section>
+ if(!data)return <section className="sv-screen"><div className="sv-content">{error?<Card><p role="alert">{error}</p><Button onClick={load}>Reintentar</Button></Card>:<div className="sv-skeleton" role="status" aria-label="Cargando mapa"></div>}</div></section>
  const barra=config.mapa.barraCanton===true
  const serverView=celebration||data,view=exp&&viewedRegion!==null?{...serverView,region:viewedRegion}:serverView,visiting=exp&&view.region!==data.region,region=config.mapa.regiones[Math.min(view.region,config.mapa.regiones.length-1)],maximum=config.mapa.nivelesPorCanton,k=region.cantones.find(k=>k.id===selected)
  const level=view.niveles[selected]||0,cost=data.costes?.[selected]?.[level]??k?.costes[level]
@@ -93,4 +93,3 @@ export function MapLevels(){
  const descriptions=['La losa de tierra del cantón.','Relieve, árboles, animales y lagos.','Casitas y una carretera con coches.','El monumento y la vida del cantón.']
  return <section className="sv-screen"><Header title={'Así crece '+k.nombre} back={'/suizamente/mapa?canton='+canton}/><div className="sv-content"><p className="sv-muted">Cada nivel añade algo a la maqueta del cantón.</p><div className="sv-map-levels">{Array.from({length:config.mapa.nivelesPorCanton+1},(_,level)=><figure key={level}><WorldMap preview state={{...map,vuelta:map?.vuelta||1,region,niveles:{[canton]:level}}} selected={canton}/><figcaption><b>{level} · {stages[level]}</b><p>{descriptions[level]}</p></figcaption></figure>)}</div><Button to={'/suizamente/mapa?canton='+canton}>Volver al cantón</Button></div></section>
 }
-import {LoadingBar} from '../../../../Loading'

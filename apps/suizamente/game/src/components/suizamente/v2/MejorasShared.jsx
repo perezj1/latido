@@ -12,12 +12,11 @@ import {SHARE_URL} from './shareData'
 import './mejoras.css'
 import {homeModes,initialModes} from '../../../lib/suizamenteModes'
 import {useSoloCards} from './SoloModeCards'
-import {LoadingBar} from '../../../../Loading'
 
 export const mejoraActiva=(config,key)=>config?.mejoras?.[key]?.activo===true
 export function MejoraPage({title,children,right,back,className=''}){return <section className={'sv-screen sv-mj-page '+className}><Header title={title} back={back} right={right||<Wallet/>}/><div className="sv-mj-content">{children}</div></section>}
 export function MejoraError({error,retry}){return error?<Card><p className="sv-error" role="alert">{error}</p>{retry&&<Button tone="quiet" onClick={retry}>Reintentar</Button>}</Card>:null}
-export function MejoraLoading(){return <div className="sv-skeleton sv-mj-loading" role="status" aria-label="Cargando"><LoadingBar/></div>}
+export function MejoraLoading(){return <div className="sv-skeleton sv-mj-loading" role="status" aria-label="Cargando"></div>}
 export function MejoraQuestionTitle({question}){const ref=useRef(null);useEffect(()=>{ref.current?.focus({preventScroll:true})},[question?.id]);return <h1 ref={ref} tabIndex={-1} data-sz-content>{question?.pregunta}</h1>}
 export function useMejora(path,initial){
  const navigation=useNavigationType(),[state,setState]=useState(navigation!=='POP'?initial||null:null),[error,setError]=useState(''),[version,setVersion]=useState(0),writes=useRef(0)

@@ -113,10 +113,9 @@ export const WorldMap=forwardRef(function WorldMap({state,selected,onSelect=()=>
   return()=>{active=false}
  },[animated,ready,failed,reduced])
  return <div className={'sv-world-map'+(selected?' selected':'')+(preview?' preview':'')+(mini?' mini':'')+(home?' home':'')} ref={box} style={interactive?{touchAction:'none'}:undefined} onPointerUpCapture={e=>{if(e.pointerType==='touch'&&Date.now()<gesture.current.blockedUntil)e.stopPropagation()}} onClickCapture={e=>{if(Date.now()<gesture.current.blockedUntil){e.preventDefault();e.stopPropagation()}}} role={mini?'img':'group'} aria-label={selected?'Maqueta del cantón '+selected+', nivel '+(state.niveles[selected]||0):'Maqueta de los cantones de Suiza'}>
-  {!failed&&!ready&&<div className="sv-map-loading sv-skeleton" role="status" aria-label="Cargando tu mapa"><LoadingBar label="Cargando tu mapa"/></div>}{(failed||!ready)&&<MapDrawing levels={state.niveles} region={state.region} vuelta={state.vuelta} only={selected||undefined}/>}
+  {!failed&&!ready&&<div className="sv-map-loading sv-skeleton" role="status" aria-label="Cargando tu mapa"/>}{(failed||!ready)&&<MapDrawing levels={state.niveles} region={state.region} vuelta={state.vuelta} only={selected||undefined}/>}
   {businessPositions.map(p=><button type="button" key={p.id} className="sv-neg-pin" style={{left:p.x*100+'%',top:p.y*100+'%'}} onPointerDown={e=>e.stopPropagation()} onClick={e=>{e.stopPropagation();onBusiness?.(p.id)}} aria-label={businessLabel?.(p)||p.nombre+' · Patrocinado. Abrir ficha'}><Icono nombre="tuNegocio" size={48}/></button>)}
   {!!slots?.length&&<><svg aria-hidden="true" className="sv-mj-slot-lines" viewBox="0 0 100 100" preserveAspectRatio="none">{slotPositions.map(p=><line key={p.id} x1={p.ax*100} y1={p.ay*100} x2={p.x*100} y2={p.y*100}/>)}</svg>{slotPositions.map(p=><button type="button" key={p.id} className={'sv-mj-slot'+(selectedSlot===p.id?' active':'')} aria-pressed={selectedSlot===undefined?undefined:selectedSlot===p.id} style={{left:p.x*100+'%',top:p.y*100+'%'}} onPointerDown={e=>e.stopPropagation()} onClick={e=>{e.stopPropagation();onSlot?.(p.id)}} aria-label={slotLabel?slotLabel(p.id):'Colocar una decoración en '+p.id}><span aria-hidden="true">{slotText?slotText(p.id):'＋'}</span></button>)}</>}
 
  </div>
 })
-import {LoadingBar} from '../../../../Loading'

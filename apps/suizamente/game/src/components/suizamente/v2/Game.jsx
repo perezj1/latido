@@ -1,5 +1,4 @@
 import {ExperienceMatchFinish} from './ExperienceFinals'
-import {LoadingBar} from '../../../../Loading'
 import {Icono,iconizar,Sello,powerIcon} from './Icono'
 import {QuestionOptions} from './QuestionOptions'
 import {FirstGameHint} from './FirstGameHint'
@@ -163,7 +162,7 @@ export function Game(){
     setHandoff(false)
     navigate('/suizamente')
   }
-  if(!m)return <section className="sv-screen"><Header title="Partida"/><div className="sv-content">{error?<><p className="sv-error" role="alert">{error}</p><Button onClick={load}>Reintentar</Button></>:<div className="sv-skeleton" role="status" aria-label="Cargando la partida"><LoadingBar label="Cargando la partida"/></div>}</div></section>
+  if(!m)return <section className="sv-screen"><Header title="Partida"/><div className="sv-content">{error?<><p className="sv-error" role="alert">{error}</p><Button onClick={load}>Reintentar</Button></>:<div className="sv-skeleton" role="status" aria-label="Cargando la partida"></div>}</div></section>
   const categories=config.categorias,result=activeResult
   const playForSeal=result?.ok&&result.modo==='normal'&&m.teToca&&m.fase==='sello'
   const category=categories.find(c=>c.id===(q?.categoria||result?.categoria))||categories[0]
