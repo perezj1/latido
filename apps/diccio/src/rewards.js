@@ -1,3 +1,4 @@
+import {stamps} from './route.js';
 import {practicePool,LEVELS} from './levels.js';
 export function wordState(w){
  if(w?.c>=3)return new Set(w.d).size>=3?'dominada':'sabes';
@@ -46,8 +47,9 @@ export function passExam(state,level){
 
 export function mergeRewards(a={},b={},latest={}){
  const g={...latest,niv:[...new Set([...a.niv||[],...b.niv||[]])].sort(),
-  manana:[...new Set([...a.manana||[],...b.manana||[]])].sort(),med:{...a.med},mis:{...a.mis}};
+  manana:[...new Set([...a.manana||[],...b.manana||[]])].sort(),med:{...a.med},rs:{...a.rs},mis:{...a.mis}};
  for(const [id,date] of Object.entries(b.med||{}))if(!g.med[id]||g.med[id]>date)g.med[id]=date;
+ for(const [id,n] of Object.entries(b.rs||{}))g.rs[id]=Math.max(n,g.rs[id]||0);
  for(const [id,n] of Object.entries(b.mis||{}))g.mis[id]=Math.max(n,g.mis[id]||0);
  for(const k of ['hito','partidas','alea','gipfel','cero','finPost'])g[k]=Math.max(a[k]||0,b[k]||0);
  if(a.exams||b.exams)g.exams=[...new Set([...(a.exams??a.niv??[]),...(b.exams??b.niv??[])])].sort();
@@ -66,7 +68,7 @@ export function earnMedals(g,stats,today){
   erste:g.partidas>=1,grueezi:stats.swiss>=5,puenktlich:new Set(g.manana).size>=7,
   gipfel:!!g.gipfel,zug:g.alea>=10,papeles:stats.documents>0&&stats.documents===stats.knownDocuments,
   ausdauer:stats.streak>=7,hundert:stats.known>=100,blitz:stats.record>=15,fehlerlos:!!g.cero,
-  wanderer:stats.cards>=4,mision:Object.values(g.mis).includes(3),sammler:stats.cards>=8
+  wanderer:stats.cards>=4,mision:Object.values(g.mis).includes(3),sammler:stats.cards>=8,chuchi:stamps(g)===6
  };
  const earned=Object.keys(rules).filter(id=>rules[id]&&!g.med[id]);
  for(const id of earned)g.med[id]=today;

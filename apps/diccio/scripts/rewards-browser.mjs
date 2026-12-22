@@ -46,7 +46,7 @@ for(const [width,height] of [[375,812],[390,844],[375,667],[1280,900]]){
     await shot('fondos',"irTab('yo');abrirFondos()");
     assert.equal(await page.locator('.fnd.bloq').count(),9);
     await shot('postales',"irTab('yo');S.camino={0:6,1:6,2:6};pintar();document.querySelector('.posts').scrollIntoView({block:'center'})");
-    await page.locator('.posts button').first().press('Enter');
+    await page.locator('.postc:not(.rs-yo) .posts button').first().press('Enter');
     await shot('detalle');
     await shot('postal',"cerrarHoja();S.camino={0:6,1:6,2:6,3:6,4:6,5:6,6:6,7:5};jugarNodo(7,5);Q.ok=10;fin();cerrar()");
     const buttons=await page.locator('#hoja .dos button').evaluateAll(bs=>bs.map(b=>b.offsetTop));
@@ -59,7 +59,7 @@ for(const [width,height] of [[375,812],[390,844],[375,667],[1280,900]]){
     await shot('yo',"S.g.partidas=1;S.g.alea=10;revisar(true);pintar();document.querySelector('.medallasc').scrollIntoView({block:'center'})");
     await page.locator('.medallasc').press('Enter');
     await shot('medallas');
-    assert.equal(await page.locator('.medg button').count(),13);
+    assert.equal(await page.locator('.medg button').count(),14);
     await page.locator('.medg button').first().press('Enter');
     await shot('detalle');
     await shot('premio',"fiesta({k:'medalla',id:'erste'});fiesta({k:'medalla',id:'zug'});cerrarHoja()" );

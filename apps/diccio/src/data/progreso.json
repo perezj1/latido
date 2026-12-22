@@ -276,6 +276,14 @@
    "icono": "imagen",
    "color": "#FA2F35",
    "regla": "las 8 postales de la Ruta"
+  },
+  {
+   "id": "chuchi",
+   "nombre": "Chuchichäschtli",
+   "descripcion": "Completa la Ruta suiza.",
+   "icono": "mapa",
+   "color": "#FA2F35",
+   "regla": "los 6 sellos de la Ruta suiza"
   }
  ],
  "situaciones": [

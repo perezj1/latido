@@ -64,7 +64,7 @@ for(const engine of [chromium,webkit]){
   assert.equal(await app.locator('.yo-cta,.compc,.yo-cab [data-a=compartirApp]').count(),0);
   assert.doesNotMatch(await app.locator('.yo2').innerText(),/Tu alemán|Tu Diccio/);
   assert.deepEqual(await app.locator('.yt').evaluateAll(ns=>ns.map(n=>n.dataset.a)),tiles);
-  assert.deepEqual(await app.locator('.yo2>.card').evaluateAll(ns=>ns.map(n=>n.classList[1])),['hoyc','nivc','sabesc','cmp2','medallasc','postc']);
+  assert.deepEqual(await app.locator('.yo2>.card').evaluateAll(ns=>ns.map(n=>n.classList[1])),['hoyc','nivc','sabesc','cmp2','medallasc','postc','postc']);
   await action('cmpHoja').click();
   assert.match(await app.locator('#cmp').innerText(),/Pronto/);
   await app.keyboard.press('Escape');
@@ -81,7 +81,7 @@ for(const engine of [chromium,webkit]){
     assert.equal(await app.locator('.yo-q h1').innerText(),progress?'Lucía':'Tu espacio');
     assert.deepEqual(await app.locator('.yo-chip').allInnerTexts(),progress?['Nivel A1','8 días']:['Haz el test','Sin racha']);
     assert.equal(await app.locator('.nivc2 h3').innerText(),progress?'Nivel A1':'Tu primer color');
-    assert.equal(await app.locator('.postc .posts button').count(),9);
+    assert.equal(await app.locator('.postc:not(.rs-yo) .posts button').count(),9);
     assert.equal(await app.locator('.cmp2-b i').count(),20);
     assert.ok(await app.locator('.yo-chips').evaluate(n=>n.scrollWidth<=n.clientWidth+1&&n.offsetHeight===28),prefix);
     assert.ok(await app.locator('.yo2').evaluate(n=>n.scrollWidth<=n.clientWidth+1));

@@ -1,3 +1,6 @@
+import './route.css';
+import swissRoute from './data/ruta-suiza.json';
+import {visibleStage,stageOpen,advanceSwiss,stamps,regionalRound} from './route.js';
 import situationExtras from './data/descubre-situaciones.json';
 import {discoverySituation} from './levels.js';
 import IDS from './data/situation-ids.json';
@@ -285,7 +288,7 @@ function confirmar(t,d,b,fn){alConfirmar=fn;abrirHoja(`<h3>${t}</h3><p class="mu
 let tab='descubre',subB='guardadas',temasCambio=false;
 const VISTAS={descubre:vPalabras,juegos:vJuegosB,ruta:vRutaB,bolsillo:vBolsillo,yo:vYo};
 const ALIAS={palabras:'descubre',temas:'descubre',camino:'ruta',juega:'juegos',practicar:'juegos',mochila:'bolsillo',perfil:'yo'};
-const MONTAR={descubre:montarPalabras,ruta:()=>{$('.nodo.ahora')?.scrollIntoView({block:'center'})}};
+const MONTAR={descubre:montarPalabras,ruta:montarCabRuta};
 function irTab(t){clearTimeout(tVista);iVista=-1;t=ALIAS[t]||t;if(!VISTAS[t])t='descubre';tab=t;temasCambio=false;capa.innerHTML='';cerrarHoja();pararQuiz();pintar()}
 function pintar(){
  app.classList.toggle('enfeed',tab==='descubre');
@@ -512,14 +515,17 @@ const GLIFO={descubre:()=>ic('cartas'),significa:()=>'<b class="gl">?</b>',dice:
 const capAbierto=ci=>ci===0||(S.camino[ci-1]||0)>=CAPITULOS[ci-1].j.length;
 function actual(){for(let ci=0;ci<CAPITULOS.length;ci++){const h=S.camino[ci]||0;if(h<CAPITULOS[ci].j.length)return capAbierto(ci)?[ci,h]:null}return null}
 function inicialJugador(){return playerInitial(S.perfil.nombre,S.cuenta?.correo)}
-const ficha=lado=>`<span class="ficha ${lado}" aria-hidden="true"><b>${esc(inicialJugador())}</b><i style="background:${gradCursor()}"></i></span>`;
+const ficha=(lado,swiss=rsFin())=>{
+ const initial=inicialJugador();
+ return `<span class="ficha ${lado}${swiss?' ch':''}" aria-hidden="true">${swiss?FCH:''}<b${swiss&&initial==='W'?' class="wide"':''}>${esc(initial)}</b><i style="background:${gradCursor()}"></i></span>`;
+};
 const PASO=124;
 function vCamino(cab){
  let h='<div class="camino" id="cam">'+cab;
  CAPITULOS.forEach((C,ci)=>{
   const hechos=S.camino[ci]||0,ab=capAbierto(ci),N=C.j.length,H=N*PASO+20;
   const xs=C.j.map((_,i)=>Math.round(Math.sin((ci*N+i)*.95)*78)),pts=xs.map((x,i)=>`${170+x},${i*PASO+41}`);
-  h+=`<div class="cap-h"><small>Etapa ${ci+1} ·${ic("pin")}${LUGARES[ci].n}</small><h2>${C.t}</h2>${!ab?`<span class="chip">${ic('candado')} Termina la etapa ${ci}</span>`:hechos>=N?`<span class="chip">${ic('check')} Postal conseguida</span>`:`<span class="cap-p" style="--cc:var(--${CATS[C.cat].c})"><i><b style="width:${Math.round(hechos/N*100)}%"></b></i>${hechos} de ${N}</span>`}</div>`;
+  h+=`<div class="cap-h" data-n="${hechos}" data-t="${N}" data-ab="${ab?1:0}"><small>Etapa ${ci+1} ·${ic("pin")}${LUGARES[ci].n}</small><h2>${C.t}</h2>${!ab?`<span class="chip">${ic('candado')} Termina la etapa ${ci}</span>`:hechos>=N?`<span class="chip">${ic('check')} Postal conseguida</span>`:`<span class="cap-p" style="--cc:var(--${CATS[C.cat].c})"><i><b style="width:${Math.round(hechos/N*100)}%"></b></i>${hechos} de ${N}</span>`}</div>`;
   h+=`<div class="ruta" style="height:${H}px;--cc:var(--${CATS[C.cat].c})"><div class="mapa">${topo(ci,H)}</div><svg class="linea" viewBox="0 0 340 ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts.join(' ')}" fill="none" stroke="var(--ruta)" stroke-width="7" stroke-dasharray="1 15" stroke-linecap="round"/>${ab&&hechos>0?`<polyline points="${pts.slice(0,Math.min(hechos,N-1)+1).join(' ')}" fill="none" stroke="var(--cc)" stroke-width="7" stroke-dasharray="1 15" stroke-linecap="round"/>`:''}</svg>`;
   // Reserve room for the third label and the fourth player's marker on tight bends.
   const left=xs[2]+xs[3]>0,side=left?1:-1;
@@ -535,9 +541,9 @@ function vCamino(cab){
  });
  h+='</div>';
  const a=actual();
- if(a){const[ci,i]=a,m=CAPITULOS[ci].j[i];h+=`<div class="siguiente"><div><small>Etapa ${ci+1} · Juego ${i+1}</small><b>${i===CAPITULOS[ci].j.length-1?"Postal de "+LUGARES[ci].n:MODOS[m].t}</b><span>${MODOS[m].d}</span></div><button class="btn peq" data-a="nodo" data-v="${ci}|${i}">Jugar</button></div>`}
- else h+=`<div class="siguiente"><div><small>Ruta completada</small><b>¡Enhorabuena!</b><span>Repite cualquier juego cuando quieras.</span></div></div>`;
- return h;
+ if(!a)return h+rsSigFin();
+ const [ci,i]=a,C=CAPITULOS[ci],tit=MODOS[C.j[i]].t;
+ return h+sigPill({cc:`var(--${CATS[C.cat].c})`,num:ci+1,n:i,t:C.j.length,sup:`Etapa ${ci+1} ·${ic('pin')}${LUGARES[ci].n}`,tit,a:'nodo',v:ci+'|'+i,al:`Jugar: ${tit}, etapa ${ci+1}, juego ${i+1} de ${C.j.length}`});
 }
 function jugarNodo(ci,i){
  const C=CAPITULOS[ci],m=C.j[i],ps=discoveryOrder(mezclar(chapterWords(PAL,C.cat,nivJug())),nivJug(),S.w,[],extraReview());
@@ -561,7 +567,114 @@ function vJuegosB(){
  <div class="grupo" style="margin-top:14px">${filaSitus()}<button class="aj" data-a="explorar">${il('basicos','mi')}<div><b>Juega con un tema</b><small>Vivienda, trabajo, salud…</small></div>${ic('sig')}</button>
  <button class="aj" data-a="test">${il('test','mi')}<div><b>${S.test?'Repetir el test de nivel':'Test de nivel'}</b><small>${S.test?'Practicas '+nivJug():'24 preguntas de A1 a C2'}</small></div>${ic('sig')}</button></div></div>`;
 }
-function vRutaB(){return vCamino(`<header class="cab"><h1>Tu ruta</h1><span class="chip">${ic('llama')} ${racha()}</span></header>`)}
+let subR='ruta';
+try{if(localStorage.getItem('diccio.route')==='suiza')subR='suiza'}catch{}
+const etbarHTML=()=>'<div class="etbar" id="etbar" aria-hidden="true"><small>&nbsp;</small><b>&nbsp;</b></div>';
+function cabRuta(){
+ return `<header class="cab consub"><h1>Ruta</h1><span class="chip">${ic('llama')} ${racha()}</span><div class="subtabs" role="tablist" aria-label="Rutas">${[['ruta','Tu ruta'],['suiza','Ruta suiza']].map(([k,t])=>`<button role="tab" aria-selected="${subR===k}" data-a="subR" data-v="${k}">${k==='suiza'?'<i class="rs-cruz" aria-hidden="true"></i>':''}${t}</button>`).join('')}</div>${etbarHTML()}</header>`;
+}
+const rsSigFin=()=>sigPill({cc:'var(--red)',ic:'<i class="rs-cruz"></i>',sup:'Ruta completada',tit:'Sigue con la Ruta suiza',a:'subR',v:'suiza',btn:'Ver'});
+function sigPill(o){const r=15,L=2*Math.PI*r;
+ return `<div class="siguiente sig2" style="--cc:${o.cc}"><span class="etr${o.ic?' eic':''}" aria-hidden="true">${o.ic?'':`<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="${r}" class="etr-f"/>${o.n?`<circle cx="18" cy="18" r="${r}" class="etr-p" stroke-dasharray="${o.n/o.t*L} ${L}"/>`:''}</svg>`}<b>${o.ic||o.num}</b></span><div class="ett"><small>${o.sup}</small><b>${o.tit}</b></div>${o.a?`<button class="btn peq" data-a="${o.a}" data-v="${o.v}"${o.al?` aria-label="${esc(o.al)}"`:''}>${o.btn||'Jugar'}</button>`:''}</div>`}
+function montarCabRuta(){
+ const cam=$('#cam'),cab=cam&&cam.querySelector('.cab'),bar=$('#etbar');if(!cam||!cab||!bar)return;
+ const caps=[...cam.querySelectorAll('.cap-h')],sa=parseFloat(getComputedStyle(cab).paddingTop)-18;
+ if(subR==='ruta'||Object.keys(S.g.rs||{}).length){
+  const node=cam.querySelector('.nodo.ahora');
+  if(node)cam.scrollTop=node.getBoundingClientRect().top-cam.getBoundingClientRect().top+(node.offsetHeight-cam.clientHeight)/2;
+ }
+ cab.addEventListener('focusin',()=>{cab.classList.remove('oculta');acc=0});
+ cab.addEventListener('keydown',event=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+  event.preventDefault();
+  A.subR(event.key==='Home'?'ruta':event.key==='End'?'suiza':subR==='ruta'?'suiza':'ruta');
+ });
+ let last=cam.scrollTop,acc=0,clave='',raf=0;
+ const pinta=()=>{raf=0;
+  const st=Math.max(0,cam.scrollTop),dy=st-last;last=st;
+  if(st<=0){cab.classList.remove('oculta');acc=0}
+  else if(dy){acc=(acc>0)===(dy>0)?acc+dy:dy;if(acc>28)cab.classList.add('oculta');else if(acc<-28)cab.classList.remove('oculta')}
+  // la etapa que se ve: la última cuyo título ya ha pasado por debajo de la barra (donde va a quedar, no donde está a media animación)
+  const top=cam.getBoundingClientRect().top,lim=top+(cab.classList.contains('oculta')?sa+bar.offsetHeight:cab.offsetHeight);
+
+  const c=visibleStage(caps.map(h=>({top:h.getBoundingClientRect().top,bottom:h.querySelector('h2').getBoundingClientRect().bottom})),lim);
+  bar.classList.toggle('on',c>=0);if(c<0)return;
+  const h=caps[c],n=+h.dataset.n,t=+h.dataset.t,ab=h.dataset.ab==='1',k=c+'|'+n+'|'+ab;if(k===clave)return;clave=k;
+  const cc=(h.nextElementSibling&&h.nextElementSibling.style.getPropertyValue('--cc'))||'var(--lat)',fin=ab&&n>=t;
+  bar.style.setProperty('--cc',cc);
+  bar.innerHTML=`<small>${h.querySelector('small').innerHTML} · ${!ab?'Cerrada':fin?'Hecha':n+' de '+t}</small><b>${esc(h.querySelector('h2').textContent)}</b><i class="etl"><i style="width:${ab?Math.round(n/t*100):0}%"></i></i>`;
+ };
+ cam.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(pinta)},{passive:true});
+ pinta();
+}
+function vRutaB(){return subR==='suiza'?vCaminoS(cabRuta()):vCamino(cabRuta())}
+const RS=swissRoute.etapas.map(e=>({n:e.nombre,l:e.lugar,t:e.titulo,c:e.color,j:e.juegos,w:e.palabras,blocks:e.bloques,d:e.dato,svg:e.sello}));
+const rsHecha=ci=>S.g.rs?.[ci]===6;
+const rsN=()=>stamps(S.g);
+const rsFin=()=>rsN()===RS.length;
+const rsAbierta=()=>S.g.niv.includes('B1');
+const rsAb=ci=>stageOpen(S.g,ci);
+function rsActual(){
+ const ci=RS.findIndex((_,i)=>!rsHecha(i));
+ return ci>=0&&rsAb(ci)?[ci,S.g.rs?.[ci]||0]:null;
+}
+function jugarSuiza(ci,i){
+ if(!rsAb(ci))return aviso(!rsAbierta()?'Se abre con el verde (B1)':'Termina primero la etapa '+ci);
+ if(i>(S.g.rs?.[ci]||0))return aviso('Termina primero el juego anterior');
+ const e=RS[ci],m=e.j[i],ps=regionalRound(e.w.map(id=>POR[id]),e.j,i,S.w),rs=[ci,i];
+ if(m==='descubre')return abrirTarjetas(ps,{titulo:e.t,rs,orden:1});
+ nuevaPartida({modo:m==='repaso'?'mezcla':m,pool:ps,n:m==='repaso'?10:8,vidas:3,rs});
+}
+function regionalCards(ci){
+ if(!rsAb(ci))return;
+ const e=RS[ci];
+ abrirHoja(`<h3>Palabras de ${esc(e.l)}</h3><p class="mut">Elige un bloque para repasar con tarjetas. Las formas del suizo alemán pueden variar según la zona.</p>
+ <div class="grupo rs-blocks">${e.blocks.map((name,i)=>{
+  const words=e.w.slice(i*10,i*10+10).map(id=>POR[id]);
+  return `<button class="aj" data-a="rsCards" data-v="${ci}|${i}"><div><b>${esc(name)}</b><small>${sabesDe(words)} de ${words.length} aprendidas</small></div>${ic('sig')}</button>`;
+ }).join('')}</div>`);
+}
+function rsAvanza(pair){
+ FIESTAS.unshift(...advanceSwiss(S.g,pair));
+}
+function selloSVG(ci){return `<img src="/${RS[ci].svg}" alt="">`}
+const FCH='<span class="fch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6z" fill="#fff"/></svg></span>';
+const fichaCH=()=>ficha('fija xl',true);
+// t: 'm' (pasaporte), '' (normal) o 'xl' (celebración); on: conseguido o no
+function sello(ci,t,on=true){return `<span class="schw ${t||''}"><span class="sch${on?'':' off'}" role="img" aria-label="${on?'Sello de '+esc(RS[ci].n):'Sello de '+esc(RS[ci].n)+', por conseguir'}">${selloSVG(ci)}</span>${on||t==='m'?'':`<span class="sch-lock">${ic('candado')}</span>`}</span>`}
+function rsReq(){
+ const falta=['A1','A2','B1'].filter(x=>!S.g.niv.includes(x)),sinTest=!S.test&&!S.g.niv.length;
+ const txt=sinTest?'¿Ya sabes alemán? Haz el test de nivel: si sacas B1, se abre al momento.':(falta.length>1?'Te faltan ':'Te falta ')+listaColores(falta)+'. Tu siguiente paso: el examen de '+falta[0]+'.';
+ return `<div class="card rs-req"><b>Las etapas 2 a 6 se abren con el verde (B1)</b><p>${txt}${rsHecha(0)?'':' La primera etapa ya puedes jugarla.'}</p>
+ <div class="nivs rs-nivs" aria-label="Colores que necesitas">${['A1','A2','B1'].map(x=>{const on=S.g.niv.includes(x);return `<span class="${on?'on':''}"><i style="${on?'background:'+NIVCOL[x]:''}"></i>${x}</span>`}).join('')}</div>
+ ${sinTest?`<button class="btn peq" data-a="test">Haz el test de nivel</button>`:`<button class="btn peq sec" data-a="tab" data-v="yo">Ver tu nivel</button>`}
+ </div>`;
+}
+function vCaminoS(cab){
+ const P=S.g.rs||{},n=rsN(),ab=rsAbierta();
+ let h=`<div class="camino rs" id="cam">${cab}<div class="rs-top"><p class="rs-lema">Lo que no te enseñan en el curso: suizo alemán, palabras de Suiza y las frases de cada región.</p>
+ <div class="rs-pas"><div class="rs-pas-h"><b>Tus sellos</b><span>${n} de ${RS.length}</span></div><div class="rs-pas-r">${RS.map((_,ci)=>sello(ci,'m',rsHecha(ci))).join('')}</div></div>${ab?'':rsReq()}</div>`;
+ RS.forEach((E,ci)=>{
+  const hechos=P[ci]||0,abierta=rsAb(ci),N=E.j.length,H=N*PASO+20;
+  const xs=E.j.map((_,i)=>Math.round(Math.sin((ci*N+i+3)*.95)*78)),pts=xs.map((x,i)=>`${170+x},${i*PASO+41}`);
+  const chip=!abierta?`<span class="chip">${ic('candado')} ${ci&&!ab?'Se abre con el verde (B1)':'Termina la etapa '+ci}</span>`:hechos>=N?`<span class="chip">${ic('check')} Sello conseguido</span>`:`<span class="cap-p" style="--cc:var(--${E.c})"><i><b style="width:${Math.round(hechos/N*100)}%"></b></i>${hechos} de ${N}</span>`;
+  h+=`<div class="cap-h" data-n="${hechos}" data-t="${N}" data-ab="${abierta?1:0}"><small>Etapa ${ci+1} ·${ic('pin')}${E.l}</small><h2>${E.t}</h2>${chip}${abierta?`<button class="rs-words" data-a="rsWords" data-v="${ci}" aria-label="Repasar las ${E.w.length} palabras de ${esc(E.l)}">${E.w.length} palabras ${ic('sig')}</button>`:''}</div>`;
+  h+=`<div class="ruta" style="height:${H}px;--cc:var(--${E.c})"><div class="mapa">${topo(ci+11,H)}</div><svg class="linea" viewBox="0 0 340 ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts.join(' ')}" fill="none" stroke="var(--ruta)" stroke-width="7" stroke-dasharray="1 15" stroke-linecap="round"/>${abierta&&hechos>0?`<polyline points="${pts.slice(0,Math.min(hechos,N-1)+1).join(' ')}" fill="none" stroke="var(--cc)" stroke-width="7" stroke-dasharray="1 15" stroke-linecap="round"/>`:''}</svg>`;
+  h+=`<div class="deco rs-deco" style="top:${Math.round(H/2-60)}px;${xs[2]+xs[3]>0?'left:10px;--rot:-7deg':'right:10px;--rot:6deg'}">${sello(ci,'',rsHecha(ci))}</div>`;
+  E.j.forEach((m,i)=>{const est=!abierta?'cerrado':i<hechos?'hecho':i===hechos?'ahora':'cerrado',tr=i===N-1;
+   h+=`<div class="nodo ${est} ${tr?'trofeo':''}" style="left:${170+xs[i]}px;top:${i*PASO+(tr?2:8)}px;--ficha-left:${playerSide(xs,i)==='der'?(tr?74:58):-22}px">${est==='ahora'?ficha((i?xs[i-1]:xs[i+1]??0)<xs[i]?'der':'izq'):''}<button class="disco" data-a="nodoS" data-v="${ci}|${i}" aria-label="${esc(tr?'Sello de '+E.n:MODOS[m].t)}${est==='cerrado'?', bloqueado':est==='hecho'?', hecho':est==='ahora'?', te toca':''}">${GLIFO[m]()}${est==='hecho'?`<span class="hecho-m">${ic('check')}</span>`:''}</button><span class="nom" aria-hidden="true">${tr?'Sello de '+esc(E.n):MODOS[m].t}</span></div>`;
+  });
+  h+='</div>';
+ });
+ h+=`<div class="rs-meta"><div class="f-ficha">${fichaCH()}</div><b>${rsFin()?'Tu ficha ya es suiza':'Meta: tu ficha suiza'}</b><span>${rsFin()?'Lleva la esquina roja con la cruz, como las palabras de Suiza.':'Termina las 6 etapas y tu ficha gana la esquina roja con la cruz, como las palabras de Suiza. Y la medalla Chuchichäschtli.'}</span></div></div>`;
+ const a=rsActual();
+ if(a){const[ci,i]=a,E=RS[ci],tit=i===E.j.length-1?'Completa la etapa':MODOS[E.j[i]].t;h+=sigPill({cc:`var(--${E.c})`,num:ci+1,n:i,t:E.j.length,sup:`Etapa ${ci+1} ·${ic('pin')}${E.l}`,tit,a:'nodoS',v:ci+'|'+i,al:`Jugar: ${tit}, Ruta suiza, etapa ${ci+1}, juego ${i+1} de ${E.j.length}`})}
+ else if(rsFin())h+=sigPill({cc:'var(--red)',ic:ic('check'),sup:'Ruta suiza completada',tit:'Tu ficha ya es suiza'});
+ else h+=sigPill({cc:'var(--soft)',ic:ic('candado'),sup:'Etapa 1 completada',tit:'El resto, con el verde (B1)'});
+ return h;
+}
+
+
 
 // ===== Bolsillo: todo lo tuyo =====
 function vBolsillo(){
@@ -668,19 +781,20 @@ function fin(){
  if(!Q||Q.fin)return;Q.fin=1;clearInterval(Q.tim);const el=$('#quiz');if(!el)return;
  if(Q.test){juegoFin(false);return finTest()}
  const tot=Q.res.length,pc=tot?Math.round(Q.ok/tot*100):0,sin=Q.vidas<=0;
- let tit=pc===100&&tot?'¡Perfecto!':pc>=70?'¡Muy bien!':'¡Buen trabajo!',sub=Q.cap?'Juego completado':'Has terminado la ronda',ilu='trofeo';
+ let tit=pc===100&&tot?'¡Perfecto!':pc>=70?'¡Muy bien!':'¡Buen trabajo!',sub=Q.cap||Q.rs?'Juego completado':'Has terminado la ronda',ilu='trofeo';
  if(Q.reto){const prev=S.records[Q.reto]||0;if(Q.ok>prev){S.records[Q.reto]=Q.ok;sub='¡Nuevo récord!'}else sub=RETOS[Q.reto].t+': '+Q.ok+(Q.ok===1?' acierto':' aciertos');ilu=RETOS[Q.reto].il}
  if(sin&&!Q.reto){tit='Te has quedado sin vidas';sub='No pasa nada: cada fallo es una palabra que ya conoces un poco más.';ilu='cero'}else if(Q.reto&&(sin||Q.fallo))tit='Fin del reto';
 
+ if(Q.rs&&!sin)rsAvanza(Q.rs);
  if(Q.cap&&!sin){const[ci,i]=Q.cap;if((S.camino[ci]||0)<=i){S.camino[ci]=i+1;if(i+1>=CAPITULOS[ci].j.length)postal(ci)}}
  const special=juegoFin(sin);
  if(special)({tit,sub,ilu}=special);
- const replay=!special&&(sin||!Q.cap);
+ const replay=!special&&(sin||!(Q.cap||Q.rs));
  const fall=[...new Set(Q.fallos)].map(id=>POR[id]).filter(Boolean);
  el.innerHTML=`<div class="fin">${il(ilu)}<h1>${tit}</h1><p class="mut">${sub}</p>
  <div class="cifras"><div><b>${Q.ok}</b><span>aciertos</span></div><div><b>${pc}%</b><span>precisión</span></div><div><b>${Q.reto?(S.records[Q.reto]||0):racha()}</b><span>${Q.reto?'récord':'días de racha'}</span></div></div>
  ${fall.length?`<div class="fallos"><h2 class="etq" style="margin-top:0">Para repasar</h2>${fall.map(filaPal).join('')}</div>`:''}
- <div style="margin-top:auto;display:grid;gap:12px">${replay?`<button class="btn" data-a="otra">${sin?'Reintentar':'Otra ronda'}</button>`:''}<button class="btn ${replay?'sec':''}" data-a="finQ">${Q.cap&&!sin?'Continuar':'Terminar'}</button></div></div>`;
+ <div style="margin-top:auto;display:grid;gap:12px">${replay?`<button class="btn" data-a="otra">${sin?'Reintentar':'Otra ronda'}</button>`:''}<button class="btn ${replay?'sec':''}" data-a="finQ">${(Q.cap||Q.rs)&&!sin?'Continuar':'Terminar'}</button></div></div>`;
 }
 const DESC_NIVEL=LEVEL_DESCRIPTIONS;
 function abrirTest(previous=[]){
@@ -728,10 +842,11 @@ function pintaTarj(){
 }
 function finTarj(){
  if(T.o.mis)pasoMis(T.o.mis,1);
+ if(T.o.rs)rsAvanza(T.o.rs);
  if(T.o.cap){const[ci,i]=T.o.cap;if((S.camino[ci]||0)<=i){S.camino[ci]=i+1;if(i+1>=CAPITULOS[ci].j.length)postal(ci)}}revisar();
- $('#tarj').innerHTML=`<div class="fin">${il('tarjetas')}<h1>¡Mazo terminado!</h1><p class="mut">${T.o.cap?'Ya conoces las palabras de esta etapa.':'Has repasado '+T.ps.length+' palabras.'}</p>
+ $('#tarj').innerHTML=`<div class="fin">${il('tarjetas')}<h1>¡Mazo terminado!</h1><p class="mut">${T.o.cap||T.o.rs?'Ya conoces las palabras de esta etapa.':'Has repasado '+T.ps.length+' palabras.'}</p>
  <div class="cifras"><div><b>${T.sabe}</b><span>me las sé</span></div><div><b>${T.otra.length}</b><span>otra vez</span></div><div><b>${aprendidas()}</b><span>aprendidas</span></div></div>
- <div style="margin-top:auto;display:grid;gap:12px">${T.otra.length?`<button class="btn" data-a="tarjOtra">Repasar las ${T.otra.length} que faltan</button>`:''}<button class="btn ${T.otra.length?'sec':''}" data-a="finQ">${T.o.cap?'Continuar':'Terminar'}</button></div></div>`;
+ <div style="margin-top:auto;display:grid;gap:12px">${T.otra.length?`<button class="btn" data-a="tarjOtra">Repasar las ${T.otra.length} que faltan</button>`:''}<button class="btn ${T.otra.length?'sec':''}" data-a="finQ">${T.o.cap||T.o.rs?'Continuar':'Terminar'}</button></div></div>`;
 }
 
 // ===== Perfil y ajustes =====
@@ -767,7 +882,7 @@ function vYo(){
  <h2 class="etq">Tu progreso</h2>
  <div class="card hoyc"><div class="fila1"><div><small>Tu semana</small><b>${ic('llama')} ${r} ${r===1?'día seguido':'días seguidos'}</b></div>${anillo()}</div>${semana()}</div>
  ${htmlNivel()}${htmlSabes()}${cmpMini()}
- <h2 class="etq">Tus logros</h2>${htmlMedallas()}${htmlPostales()}
+ <h2 class="etq">Tus logros</h2>${htmlMedallas()}${htmlPostales()}${htmlSellos()}
  <div class="pie-latido"><img src="${CORAZON}" alt=""><span>Diccio es una herramienta de latido.ch</span></div></div>`;
 }
 
@@ -1179,8 +1294,8 @@ const palNivel=n=>PAL.filter(p=>p.niv===n&&(S.perfil.suizo!=='no'||p.cat!=='suiz
 const nivSig=()=>S.g.niv.includes(nivJug())?'':nivJug();
 const nivActual=()=>NIV6.filter(n=>S.g.niv.includes(n)).pop()||'';
 function gradCursor(){return 'linear-gradient(180deg,'+NIV6.map((n,i)=>`${S.g.niv.includes(n)?NIVCOL[n]:'#D5DAE4'} ${(i*100/6).toFixed(2)}% ${((i+1)*100/6).toFixed(2)}%`).join(',')+')'}
-const fichaXL=()=>`<span class="ficha fija xl" aria-hidden="true"><b>${esc(inicialJugador())}</b><i style="background:${gradCursor()}"></i></span>`;
-function gBase(){return{niv:[],med:{},mis:{},hito:0,partidas:0,alea:0,manana:[],sit:'',sitUlt:'',gipfel:0,cero:0,finPost:0}}
+const fichaXL=()=>ficha('fija xl');
+function gBase(){return{niv:[],med:{},mis:{},rs:{},hito:0,partidas:0,alea:0,manana:[],sit:'',sitUlt:'',gipfel:0,cero:0,finPost:0}}
 let FIESTAS=[];
 function fiesta(o,primero){primero?FIESTAS.unshift(o):FIESTAS.push(o)}
 function fiestas(){
@@ -1190,6 +1305,7 @@ function fiestas(){
 }
 function htmlFiesta(o){
  const seguir=`<button class="btn" data-a="fiestaSig" style="margin-top:20px">Continuar</button>`;
+ if(o.k==='sello'||o.k==='fichaCH')return fiestaSuiza(o,seguir);
  if(o.k==='hito'){const sig=HITOS.find(h=>h>o.n);return `<div class="f-num">${o.n}</div><p class="f-k">Nueva meta</p><h3>¡Ya sabes ${o.n} palabras!</h3><p class="mut">${sig?'La próxima meta: '+sig+' palabras.':'Eres de las personas que más palabras saben.'}</p>${seguir}`}
  if(o.k==='postal'||o.k==='postalFin'){const fin=o.k==='postalFin',L=fin?POSTAL_FIN:LUGARES[o.ci],F=FONDOS.find(f=>f.id===L.f);
   return `${postalHTML(fin?'fin':o.ci)}<p class="f-k" style="margin-top:16px">${fin?'Ruta completada':'Etapa '+(o.ci+1)+' completada · postal nueva'}</p><h3>${fin?'Has recorrido toda Suiza':'Grüsse aus '+esc(L.n)}</h3><p class="mut">${esc(L.d)}</p><p class="f-fondo">${ic('imagen')}<span>Fondo nuevo: <b>${F?F.t:''}</b></span></p><div class="dos" style="margin-top:16px"><button class="btn sec" data-a="fiestaSig">Continuar</button><button class="btn" data-a="postalUsar" data-v="${L.f}">Usar de fondo</button></div>`}
@@ -1210,7 +1326,7 @@ function revisar(mudo){
 function juegoFin(sin){
  const g=S.g;g.partidas++;
  if(new Date().getHours()<9&&!g.manana.includes(hoy()))g.manana.push(hoy());
- if(Q.modo==='mezcla'&&!Q.test&&!Q.cap&&!Q.reto&&!Q.mis&&!Q.examen)g.alea++;
+ if(Q.modo==='mezcla'&&!Q.test&&!Q.cap&&!Q.rs&&!Q.reto&&!Q.mis&&!Q.examen)g.alea++;
  if(Q.reto==='cero'&&!sin&&Q.ok>=15)g.cero=1;
  if(Q.cap&&!sin&&Q.cap[1]===CAPITULOS[Q.cap[0]].j.length-1&&!Q.fallos.length)g.gipfel=1;
  let o=null;
@@ -1226,6 +1342,20 @@ function htmlSabes(){
  <div class="sbley">${seg.map(([k,v])=>`<span><i style="background:${EST[k].c}"></i>${v} ${EST[k].p}</span>`).join('')}</div>
  ${sig?`<div class="sbmeta">${ic('cima')}<span>Próxima meta: <b>${sig} palabras</b> · te ${sig-n===1?'falta 1':'faltan '+(sig-n)}</span></div>`:''}</button>`;
 }
+function rsNivel(){
+ if(rsFin())return {p:'Has completado la Ruta suiza: tu ficha lleva la esquina suiza.',btn:''};
+ const n=rsN();
+ return {p:'Ya tienes los tres colores. Tu siguiente meta: la Ruta suiza, con suizo alemán y palabras de cada región.'+(n?' Llevas '+n+' de '+RS.length+' sellos.':''),btn:`<button class="btn" data-a="irRS">${S.g.rs?.[0]?'Sigue la Ruta suiza':'Empieza la Ruta suiza'}</button>`};
+}
+function htmlSellos(){
+ return `<div class="card postc rs-yo"><div class="bc1"><div><small>Tus sellos · Ruta suiza</small><b>${rsN()} de ${RS.length} regiones</b></div></div><div class="posts">${RS.map((E,ci)=>`<button data-a="selloVer" data-v="${ci}" aria-label="${rsHecha(ci)?'Sello de '+esc(E.n):'Sello de '+esc(E.n)+', por conseguir'}">${sello(ci,'',rsHecha(ci))}<small>${esc(E.l)}</small></button>`).join('')}</div></div>`;
+}
+
+// ---- celebraciones ----
+function fiestaSuiza(o,seguir){
+ if(o.k==='sello'){const E=RS[o.ci],sig=RS[o.ci+1];return `<div class="f-sello">${sello(o.ci,'xl')}</div><p class="f-k">Ruta suiza · etapa ${o.ci+1} completada</p><h3>Sello de ${esc(E.n)}</h3><p class="mut">${esc(E.d)}</p>${sig?`<p class="f-fondo">${ic('ruta')}<span>Siguiente: <b>${esc(sig.l)}</b> · ${esc(sig.t)}</span></p>`:''}${seguir}`}
+ return `<div class="f-ficha f-dobla">${fichaCH()}</div><p class="f-k">Ruta suiza completada</p><h3>Tu ficha ya es suiza</h3><p class="mut">Lleva la esquina roja con la cruz, como las palabras de Suiza. La verás en tu ruta y en Yo.</p>${seguir}`;
+}
 function htmlNivel(){
  const n=nivSig(),act=nivActual();let t,p,btn='',pc=100;
  if(n){const ps=palNivel(n),k=sabesDe(ps),meta=examGoal(ps.length);pc=Math.min(100,Math.floor(k/meta*100));
@@ -1236,10 +1366,14 @@ function htmlNivel(){
    btn=`<button class="btn suave" data-a="practicarNivel">Practicar ${n}</button>`;
   }}
  else{t='Nivel '+act;p=courseMessage()}
- return `<div class="card nivc nivc2"><div class="nv2"><div><small>Tu nivel</small><h3>${t}</h3></div>${n?`<span class="nv-sig">En curso · <b>${n}</b></span>`:''}</div><p>${p}</p>
+ const swiss=rsAbierta()?rsNivel():null;
+ const colors=`<div class="nivs" aria-label="Colores de tu cursor">${NIV6.map(x=>{const on=S.g.niv.includes(x);return `<span class="${on?'on':''}"><i style="${on?'background:'+NIVCOL[x]:''}"></i>${x}</span>`}).join('')}</div>`;
+ return `<div class="card nivc nivc2"><div class="nv2"><div><small>Tu nivel</small><h3>${t}</h3></div>${n?`<span class="nv-sig">En curso · <b>${n}</b></span>`:''}</div>
+ ${swiss?`<p>${swiss.p}</p>${colors}${swiss.btn}`:''}
+ <p>${p}</p>
  ${n?`<div class="pbar"><b style="width:${pc}%"></b></div>`:''}
  ${extraReview()||struggling(PAL,S.w,nivJug())?`<p class="nivaviso">${extraReview()?'Estás repasando más palabras de '+previousLevel(nivJug())+'.':'¿Te cuesta '+nivJug()+'?'} <button data-a="masRepaso" aria-pressed="${extraReview()}">${extraReview()?'Volver al ritmo habitual':'Mezclar más palabras de '+previousLevel(nivJug())}</button></p>`:''}
- <div class="nivs" aria-label="Colores de tu cursor">${NIV6.map(x=>{const on=S.g.niv.includes(x);return `<span class="${on?'on':''}"><i style="${on?'background:'+NIVCOL[x]:''}"></i>${x}</span>`}).join('')}</div>${btn}</div>`;
+ ${swiss?'':colors}${btn}</div>`;
 }
 function hEstados(){
  abrirHoja(`<h3>Cómo aprendes una palabra</h3><p class="mut">Cada palabra pasa por cuatro estados. «Sabes» cuenta las que ya sabes y las dominadas.</p>
@@ -1397,6 +1531,9 @@ const A={
  oirF:v=>{const[id,k]=v.split('|');if(SITU[id])decir(SITU[id].f[+k][0])},
  chuleta:v=>{cerrarHoja();abrirChuleta(v)},
 
+ irRS:()=>{cerrarHoja();A.subR('suiza')},
+ selloVer:v=>{const ci=+v,E=RS[ci];if(!rsHecha(ci))return aviso(rsAb(ci)?'Termina la etapa '+(ci+1)+' de la Ruta suiza para conseguirlo':ci&&!rsAbierta()?'La Ruta suiza se abre con el verde (B1)':'Termina primero la etapa '+ci+' de la Ruta suiza');
+  abrirHoja(`<div class="f-sello">${sello(ci,'xl')}</div><h3>Sello de ${esc(E.n)}</h3><p class="mut" style="font-weight:600">${esc(E.l)} · ${esc(E.t)}</p><p class="mut" style="margin-top:6px">${esc(E.d)}</p><button class="btn sec" data-a="irRS" style="margin-top:18px">Ver la Ruta suiza</button>`)},
  medallas:()=>abrirMedallas(),
  medalla:v=>hMedalla(v),
 
@@ -1415,6 +1552,12 @@ const A={
  },
  examen:v=>v===nivSig()&&sabesDe(palNivel(v))>=examGoal(palNivel(v).length)&&nuevaPartida({modo:'mezcla',pool:examWords(palNivel(v),S.w),targetLevel:v,n:10,vidas:3,examen:v,titulo:'Examen de '+v}),
 
+ subR:v=>{
+  subR=v;
+  try{localStorage.setItem('diccio.route',v)}catch{}
+  if(tab!=='ruta')return A.tab('ruta');
+  pintar();$('.camino [aria-selected=true]')?.focus({preventScroll:true});
+ },
  tab:v=>navigate(sectionPath(v)),
  cerrar:()=>cerrar(),
  sigPal:()=>{const fe=$('#feed');if(fe)fe.scrollBy({top:fe.clientHeight,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},
@@ -1483,6 +1626,14 @@ const A={
  tarjSi:()=>{if(!T)return;const p=T.ps[T.i];if(!p)return;const w=ws(p.id);w.c=Math.min(5,w.c+1);w.ok++;w.d=correctDays(w.d,[hoy()]);T.sabe++;T.i++;guardar();pintaTarj()},
  tarjNo:()=>{if(!T)return;const p=T.ps[T.i];if(!p)return;const w=ws(p.id);w.c=0;T.otra.push(p);T.i++;guardar();pintaTarj()},
  tarjOtra:()=>{const r=T.otra,o=T.o;cerrar();abrirTarjetas(r,{titulo:o.titulo})},
+ rsWords:v=>regionalCards(+v),
+ rsCards:v=>{
+  const [ci,b]=v.split('|').map(Number),e=RS[ci];
+  if(!rsAb(ci)||!e.blocks[b])return;
+  cerrarHoja();
+  abrirTarjetas(e.w.slice(b*10,b*10+10).map(id=>POR[id]),{titulo:e.blocks[b],orden:1});
+ },
+ nodoS:v=>jugarSuiza(...v.split('|').map(Number)),
  nodo:v=>{const[ci,i]=v.split('|').map(Number),h=S.camino[ci]||0;if(!capAbierto(ci))return aviso('Termina primero la etapa '+ci);if(i>h)return aviso('Termina primero el juego anterior');jugarNodo(ci,i)},
  fuentes:()=>abrir(tb('Fuentes del vocabulario')+vocabularySources(),'vocab-sources'),
  ajustes:()=>abrirAjustes(),estilos:()=>abrirEstilos(),fondos:()=>abrirFondos(),avisos:()=>navigate('/yo/notificaciones'),instalar:()=>abrirInstalar(),
@@ -1633,7 +1784,7 @@ refrescar=function(){
  referenceRefresh();
  if(chip)$('#cmp [data-v="'+chip+'"]')?.focus({preventScroll:true});
 };
-preguntar=()=>nextQuestion(Q,Q.targetLevel?studyPool(PAL.filter(p=>S.perfil.suizo!=='no'||p.cat!=='suizo'),Q.targetLevel):PAL.filter(p=>S.perfil.suizo!=='no'||p.cat!=='suizo'),!!vozDE);
+preguntar=()=>nextQuestion(Q,Q.rs?PAL:Q.targetLevel?studyPool(PAL.filter(p=>S.perfil.suizo!=='no'||p.cat!=='suizo'),Q.targetLevel):PAL.filter(p=>S.perfil.suizo!=='no'||p.cat!=='suizo'),!!vozDE);
 terminada=()=>gameFinished(Q);
 const referenceGame=nuevaPartida;
 nuevaPartida=function(options){if(!nextQuestion({...options,i:0,usadas:[]},PAL,!!vozDE))return aviso('No hay suficientes palabras distintas para este juego. Prueba con tarjetas u otro tema.');return referenceGame({...options,moreReview:extraReview()})};

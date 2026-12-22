@@ -67,7 +67,7 @@
    "color": "blu",
    "gratis": false,
    "filtro": "tema = vivienda",
-   "palabras": 370
+   "palabras": 373
   },
   {
    "id": "trabajo",
@@ -103,7 +103,7 @@
    "color": "blu",
    "gratis": false,
    "filtro": "tema = transporte",
-   "palabras": 246
+   "palabras": 248
   },
   {
    "id": "familia",
@@ -130,7 +130,7 @@
    "color": "red",
    "gratis": false,
    "filtro": "tema = comida",
-   "palabras": 358
+   "palabras": 359
   },
   {
    "id": "emociones",
@@ -148,7 +148,7 @@
    "color": "sky",
    "gratis": false,
    "filtro": "tema = tiempo",
-   "palabras": 210
+   "palabras": 211
   },
   {
    "id": "ocio",
@@ -166,7 +166,7 @@
    "color": "red",
    "gratis": true,
    "filtro": "tema = suizo",
-   "palabras": 712
+   "palabras": 788
   },
   {
    "id": "helvetismos",
@@ -175,7 +175,7 @@
    "color": "yel",
    "gratis": true,
    "filtro": "palabras con enAlemania",
-   "palabras": 145
+   "palabras": 154
   },
   {
    "id": "verbos",
@@ -211,7 +211,7 @@
    "color": "tur",
    "gratis": true,
    "filtro": "nivel A1",
-   "palabras": 1022
+   "palabras": 1042
   },
   {
    "id": "A2",
@@ -220,7 +220,7 @@
    "color": "sky",
    "gratis": true,
    "filtro": "nivel A2",
-   "palabras": 832
+   "palabras": 866
   },
   {
    "id": "B1",
@@ -229,7 +229,7 @@
    "color": "blu",
    "gratis": true,
    "filtro": "nivel B1",
-   "palabras": 890
+   "palabras": 912
   },
   {
    "id": "B2",
@@ -238,7 +238,7 @@
    "color": "yel",
    "gratis": true,
    "filtro": "nivel B2",
-   "palabras": 853
+   "palabras": 860
   },
   {
    "id": "C1",

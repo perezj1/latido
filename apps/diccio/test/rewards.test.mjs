@@ -31,6 +31,7 @@ for(const n of [0,3,8])test('fondos con '+n+' postales',()=>{
 
 import {earnMedals} from '../src/rewards.js';
 const examples={
+ chuchi:[{rs:{0:6,1:6,2:6,3:6,4:6,5:6}}],
  erste:[{partidas:1}],grueezi:[{},{swiss:5}],puenktlich:[{manana:[1,2,3,4,5,6,7]}],
  gipfel:[{gipfel:1}],zug:[{alea:10}],papeles:[{},{documents:4,knownDocuments:4}],
  ausdauer:[{},{streak:7}],hundert:[{},{known:100}],blitz:[{},{record:15}],

@@ -6,8 +6,10 @@ import { mergeProgress } from '../src/progress.js';
 import { guide } from '../src/guide.js';
 import { buildQuestion } from '../src/game-rules.js';
 
-const words=JSON.parse(readFileSync(new URL('../src/data/palabras.json',import.meta.url))).palabras;
+const catalog=JSON.parse(readFileSync(new URL('../src/data/palabras.json',import.meta.url))).palabras;
 
+// The regional route explicitly restores its greetings and expressions.
+const words=catalog.filter(w=>w.origen!=='ruta30');
 const archive=JSON.parse(readFileSync(new URL('../content/expresiones-ocultas.json',import.meta.url)));
 test('El banco activo tiene una palabra por tarjeta y conserva niveles y variedades',()=>{
  const ids=new Set(words.map(w=>w.id));

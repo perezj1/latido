@@ -16,7 +16,7 @@ refrescar=function(){
  referenceRefresh();
  if(chip)$('#cmp [data-v="'+chip+'"]')?.focus({preventScroll:true});
 };
-preguntar=()=>nextQuestion(Q,Q.targetLevel?studyPool(PAL.filter(p=>S.perfil.suizo!=='no'||p.cat!=='suizo'),Q.targetLevel):PAL.filter(p=>S.perfil.suizo!=='no'||p.cat!=='suizo'),!!vozDE);
+preguntar=()=>nextQuestion(Q,Q.rs?PAL:Q.targetLevel?studyPool(PAL.filter(p=>S.perfil.suizo!=='no'||p.cat!=='suizo'),Q.targetLevel):PAL.filter(p=>S.perfil.suizo!=='no'||p.cat!=='suizo'),!!vozDE);
 terminada=()=>gameFinished(Q);
 const referenceGame=nuevaPartida;
 nuevaPartida=function(options){if(!nextQuestion({...options,i:0,usadas:[]},PAL,!!vozDE))return aviso('No hay suficientes palabras distintas para este juego. Prueba con tarjetas u otro tema.');return referenceGame({...options,moreReview:extraReview()})};

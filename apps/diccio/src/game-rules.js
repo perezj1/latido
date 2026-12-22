@@ -7,9 +7,10 @@ export const normalize=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,
 const form=p=>/\*([^*]+)\*/.exec(p.ej||'')?.[1]||p.w;
 export function shuffle(array,random=Math.random){const a=[...array];for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 export function eligible(mode,p,voice=true){if(mode==='articulo')return noun(p);if(mode==='plural')return noun(p)&&!!p.ex&&!['=','—'].includes(p.ex);if(mode==='hueco')return /\*[^*]+\*/.test(p.ej||'');if(mode==='escucha')return voice&&p.cat!=='suizo';return true}
-export function buildQuestion(mode,p,bank,random=Math.random){
- bank=bank.filter(x=>!p.niv||!x.niv||x.niv===p.niv);
- const q={modo:mode,w:p,ops:[],ok:''},same=x=>x.id!==p.id&&(noun(p)?noun(x):x.tipo===p.tipo);
+const swiss=p=>p.cat==='suizo'||!!p.enAlemania||!!p.alt?.startsWith('DE:');
+export function buildQuestion(mode,p,bank,random=Math.random,regional=false){
+ bank=bank.filter(x=>regional?swiss(x)===swiss(p):!p.niv||!x.niv||x.niv===p.niv);
+ const q={modo:mode,w:p,ops:[],ok:''},same=x=>x.id!==p.id&&(noun(p)?noun(x):x.tipo===p.tipo||(regional&&['i','e'].includes(x.tipo)&&['i','e'].includes(p.tipo)));
  const options=(answer,fn,filter=same)=>{
   if(fn===lema)q.lemmas=new Map([[answer,p]]);
   const seen=new Set([normalize(answer)]),out=[answer];for(const x of shuffle(bank,random)){const value=fn(x);if(!filter(x)||!value||seen.has(normalize(value)))continue;seen.add(normalize(value));out.push(value);q.lemmas?.set(value,x);if(out.length===3)break}return out.length===3?shuffle(out,random):null;
@@ -38,6 +39,19 @@ export function nextQuestion(game,bank,voice=true,random=Math.random){
  const combined=[...game.pool,...bank];
  const pool=game.orden?[game.orden[game.i]]:shuffle(game.pool,random);
  const choices=game.modo==='mezcla'?shuffle(modes,random):[game.modo==='escucha'&&!voice?'significa':game.modo];
+ // Regional decks wrap in the supplied order. Skip incompatible prompts, e.g. verbs for articles.
+ if(game.rs){
+  const start=game.cursor||0;
+  for(let offset=0;offset<game.pool.length;offset++){
+   const index=(start+offset)%game.pool.length,p=game.pool[index];
+   for(const mode of choices){
+    if(!eligible(mode,p,voice))continue;
+    const q=buildQuestion(mode,p,combined,random,true);
+    if(q){game.cursor=(index+1)%game.pool.length;game.usadas.push(p.id);return q}
+   }
+  }
+  return null;
+ }
  const used=new Set(game.usadas);
  const byId=new Map(game.pool.map(p=>[p.id,p]));
  const previous=game.usadas.slice(-24).map(id=>byId.get(id)).filter(Boolean);

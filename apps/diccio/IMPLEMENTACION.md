@@ -1043,3 +1043,33 @@ Descubre reserva una de cada cinco palabras al nivel anterior y los juegos una d
 Yo permite practicar palabras pendientes de todos los temas del curso. Para acceder al examen hay que saber el 80 % del vocabulario de ese nivel, redondeado hacia arriba, respetando la preferencia de suizo alemán. Se aprueba con 8 de 10. Los avisos usan el curso en práctica.
 
 Para verificar el flujo con Vite en el puerto 5280, ejecutar `node scripts/adaptation-browser.mjs`. Para publicar avisos, regenerar el catálogo con `node scripts/push-catalog.mjs` y desplegar diccio-push.
+
+## 30 · Ruta suiza
+
+### Fase 1 · Pantalla compartida
+
+La pestaña se recuerda en el dispositivo con `diccio.route`. La cabecera utiliza el desplazamiento del mapa y un fotograma por actualización. La etapa se calcula mediante los títulos reales. La tarjeta de Jugar muestra el avance de la etapa. Al acabar Tu ruta, Ver abre la Ruta suiza.
+
+### Fase 2 · Seis regiones
+
+`src/data/ruta-suiza.json` usa los identificadores del catálogo local. De las 42 entradas desde Sali, nueve coincidían con palabras ya disponibles. Se conservan sus identificadores y niveles para mantener las estadísticas, con las equivalencias alemanas del paquete. Se añaden 33 entradas y se recuperan Merci vielmal y Uf Widerluege, necesarias para Züri. Estas expresiones regionales son la excepción a la regla de palabras sueltas. En total hay 49 entradas distintas en las seis etapas y 5.341 en el banco. Los recuentos de temas se basan en ese banco. En `public/disenos/sellos/` están los seis SVG originales.
+
+La primera etapa es libre. A partir de la segunda se necesita B1 y la etapa anterior. Las preguntas siguen el orden regional y omiten entradas incompatibles con el ejercicio. Se usan distractores de la misma variedad y se excluye el dialecto de Escucha y elige. El progreso `g.rs` guarda de 0 a 6 casillas por índice de etapa dentro del JSON existente. Al fusionar se toma el máximo de cada etapa. No requiere cambios de base de datos.
+
+### Fase 3 · Premios
+
+Los sellos y la esquina suiza se derivan de las etapas acabadas. Solo se encolan celebraciones al avanzar. La última entrega el sello, la ficha y la medalla Chuchichäschtli. La cuadrícula existente ya tenía siete columnas. En Yo se incluye la fila de sellos tras las postales y la invitación desde B1. A diferencia del prototipo, se mantiene debajo el avance y examen de B2 a C2. Las pestañas tienen 44 px de alto para facilitar el toque, cuatro más que el diseño. La esquina se pinta con un degradado hasta el borde exterior sobre el blanco y el aro de la ficha.
+
+### Comprobación local
+
+Ejecutar `npm run lint`, `npm test` y `npm run build`. Con Vite en 127.0.0.1 y puerto 5280, ejecutar `node scripts/swiss-browser.mjs`. El recorrido usa una cuenta simulada, completa las 36 casillas, recarga, verifica el acceso, el orden de los premios, el teclado y la posición de la casilla actual. Las capturas de Chromium están en `output/diccio/30/{1,2,3}/`, con muestras del HTML de diseño en las subcarpetas `referencia/`. También se comprobó el perfil con `node scripts/profile-browser.mjs` en Chromium y WebKit con el diseño servido en el puerto 8000. No se han probado cuentas reales ni dispositivos físicos.
+
+### Ampliación del vocabulario de la Ruta suiza
+
+Las seis etapas reúnen ahora 240 entradas distintas (227 de suizo alemán y 13 helvetismos). Se mantienen las 49 iniciales. De las 191 añadidas a la Ruta, 143 proceden del catálogo y 48 son nuevas, con traducción, alemán estándar y ejemplo bilingüe. Total actualizado de 5.389 entradas, 788 del tema suizo. Los bloques agrupan vocabulario cotidiano por contexto y pueden incluir formas compartidas por varias regiones. Las grafías y niveles son orientativos. Referencias puntuales de vocabulario [Zürich Tourismus](https://www.zuerich.com/de/informieren-planen/nuetzliche-infos-und-services/zuerichdeutsch) y [Walliserdeutsch](https://www.walliserdeutsch.ch/wort/chuchi).
+
+Cada etapa abierta ofrece «40 palabras» para practicar cuatro bloques de diez tarjetas sin adelantar casillas. El recorrido reparte las 40 entradas entre las tarjetas iniciales y cuatro juegos de ocho preguntas, reservando sustantivos para artículos. La copa repasa las diez con menos aciertos consecutivos. No se reinician las casillas ni los sellos. Las pruebas de ruta comprueban cobertura y orden. Las capturas del selector están en `output/diccio/30/2/*-bloques.png`.
+
+### Revisión de la ficha suiza
+
+Los tres tamaños usan el mismo componente. La cruz aparece con giro y rebote solo al conseguir el sexto sello y se mantiene estática con movimiento reducido. La W se ajusta al 90 % para separarla del pliegue rojo. El resto de las iniciales conserva el tamaño de referencia. El recorrido de navegador comprueba las medidas de la cruz, las capas de fondo y la animación. Incluye 18 capturas de detalle con T, M y W en Día y Noche en `output/diccio/30/3/detalles/`.
