@@ -1,3 +1,13 @@
+# Entrega App sencilla · 22.12.2026
+
+El usuario autorizó commit, push de `protege` y publicación de esta versión en el proyecto independiente `latido-protege`. El despliegue por CLI es necesario además del push: el proyecto no tiene Git conectado. El estado de producción descrito más abajo conserva el historial de la entrega anterior. La app nueva abre Inicio en `/`, y la landing está en `/como-funciona`; Radar pasa a `/casos`. El detalle actualizado está en `apps/protege/DISENO-IMPLEMENTACION.md`.
+
+Hay dos SQL nuevos **pendientes de aplicación manual**, no ejecutados en el servidor: `supabase/protege_advance_alert.sql` y `supabase/protege_cases.sql`. Primero se actualiza la regla de anticipo; después se sustituye la publicación/consulta de Casos por tipo únicamente. La semilla no actualiza registros existentes. No se debe reinstalar el esquema ni la publicación antigua después. Se conserva la fecha de publicación y el intervalo mínimo de 24 horas.
+
+Hasta aplicar el segundo SQL, Casos muestra «Aún hay pocos casos» sin error. Los avisos completos son visibles en todos los resultados, en la landing y al comienzo de Condiciones. El lema nuevo es «Antes de decidir, compruébalo.».
+
+---
+
 # Protege de latido.ch · producción
 
 Actualizado el 10 de diciembre de 2026. Rama `protege`.

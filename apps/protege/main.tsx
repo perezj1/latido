@@ -21,8 +21,15 @@ if (
   import.meta.env.DEV &&
   !new URLSearchParams(location.search).has("demo") &&
   !new URLSearchParams(location.search).has("live")
-)
-  history.replaceState(null, "", `${location.pathname}?demo=1`);
+) {
+  const query = new URLSearchParams(location.search);
+  query.set("demo", "1");
+  history.replaceState(
+    null,
+    "",
+    location.pathname + "?" + query + location.hash,
+  );
+}
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <BrowserRouter>

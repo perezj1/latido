@@ -1,437 +1,397 @@
-﻿import assert from "node:assert/strict";
-import { mkdir, readFile } from "node:fs/promises";
+import assert from "node:assert/strict";
 import { chromium } from "@playwright/test";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { DEFAULT_CATALOG } from "../apps/protege/content.ts";
 const base = process.env.PROTEGE_TEST_URL || "http://localhost:8080";
-await mkdir("output/protege", { recursive: true });
+const dir = "output/protege/sencilla";
+await mkdir(dir, { recursive: true });
 const browser = await chromium.launch();
-const context = await browser.newContext({
-  viewport: { width: 1280, height: 900 },
-  acceptDownloads: true,
-  permissions: ["clipboard-read", "clipboard-write"],
-});
-const page = await context.newPage(),
-  errors = [],
+const errors = [],
   requests = [];
-page.setDefaultTimeout(12000);
-page.on("pageerror", (error) => errors.push(error.message));
-page.on("request", (request) =>
-  requests.push({ url: request.url(), body: request.postData() || "" }),
-);
-page.on("dialog", (dialog) => dialog.accept());
-const go = async (path) => {
-  await page.goto(base + path + (path.includes("?") ? "&" : "?") + "demo=1");
-  await page.locator("h1").first().waitFor();
-};
-const next = () =>
-  page
-    .locator(".question-actions")
-    .getByRole("button", { name: "Siguiente", exact: true })
-    .click();
-const radio = (group, name) =>
-  page
-    .getByRole("group", { name: group, exact: true })
-    .getByRole("radio", { name, exact: true })
-    .check();
+const BODY =
+  "No debe usarse para tomar una decisión. Eres responsable de informarte, de contrastar la información, de tus decisiones y de sus consecuencias.";
+const titles = [
+  "¿Te piden dinero por adelantado?",
+  "¿Tienes un contrato escrito?",
+  "¿Sabes quién recibe el dinero?",
+  "¿Te meten prisa para pagar?",
+  "¿Has hablado con la empresa?",
+  "¿Has comprobado quién te lo ofrece?",
+];
 const sentinel = "LOCAL-PRIVATE-MUELLER-72941";
 try {
-  await go("/");
-  assert.equal(await page.locator(".landing-tool").count(), 4);
-  assert.equal(await page.locator(".mobile-nav").count(), 0);
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page
-    .locator(".landing-header")
-    .getByRole("link", { name: "Entrar", exact: true })
-    .click();
-  await page
-    .getByRole("button", { name: "Probar con una cuenta ficticia" })
-    .click();
-  await page
-    .getByRole("heading", { name: "¿Te han hecho una oferta?" })
-    .waitFor();
-  assert.equal(new URL(page.url()).pathname, "/");
-  assert.equal(await page.locator(".mobile-nav>a").count(), 4);
-  assert.equal(
-    await page.locator(".mobile-nav [aria-current=page]").innerText(),
-    "Inicio",
-  );
-  await page.getByRole("link", { name: "Mi cuenta", exact: true }).click();
-  await page
-    .getByRole("button", { name: "Cerrar sesión", exact: true })
-    .click();
-  await page.locator(".protege-landing").waitFor();
-  assert.equal(new URL(page.url()).pathname, "/");
-  await go("/comprobar");
-  await page.getByRole("link", { name: "Una agencia", exact: true }).click();
-  await page.getByRole("heading", { name: "Comprueba la agencia" }).waitFor();
-  await page
-    .locator(".verification-items input[type=checkbox]")
-    .first()
-    .check();
-  assert.match(
-    await page.locator(".verification-progress").innerText(),
-    /1 de 2 hechas/,
-  );
-  await page.getByRole("link", { name: "Pedir los datos por escrito" }).click();
-  assert.match(
-    await page.locator(".plain-text").innerText(),
-    /servicios, costes/,
-  );
-  assert.doesNotMatch(
-    await page.locator(".plain-text").innerText(),
-    /Qué autorizaciones/,
-  );
-  assert.equal(await page.locator(".mobile-nav").count(), 0);
-  await page
-    .getByRole("button", { name: "Copiar el mensaje", exact: true })
-    .click();
-  await page.getByRole("button", { name: "Copiado", exact: true }).waitFor();
-  await go("/verifica");
-  await page.waitForURL("**/comprobar?demo=1");
-
-  await go("/antes-de-pagar");
-  await page
-    .getByRole("radio", { name: "Vivienda o habitación", exact: true })
-    .check();
-  assert.equal(await page.locator(".mobile-nav").count(), 0);
-  await next();
-  await next();
-  const questions = page.locator(".check-question");
-  assert.equal(await questions.count(), 9);
-  for (const question of await questions.all())
-    await question
-      .getByRole("radio", { name: "No lo sé", exact: true })
-      .check();
-  await page
-    .getByRole("button", { name: "Ver el resultado", exact: true })
-    .click();
-  await page
-    .getByRole("heading", { name: "Te falta información", exact: true })
-    .waitFor();
-  assert.equal(await page.locator(".result-reason").count(), 9);
-  await page.getByRole("button", { name: "Revisar otra oferta" }).click();
-  await next();
-  await next();
-  for (const question of await page.locator(".check-question").all())
-    await question.getByRole("radio", { name: "No", exact: true }).check();
-  await page.getByRole("button", { name: "Ver el resultado" }).click();
-  await page
-    .getByRole("heading", { name: "No vemos señales de riesgo" })
-    .waitFor();
-  await page.getByRole("button", { name: "Revisar otra oferta" }).click();
-  await next();
-  await next();
-  for (const question of await page.locator(".check-question").all())
-    await question.getByRole("radio", { name: "Sí", exact: true }).check();
-  await page.getByRole("button", { name: "Ver el resultado" }).click();
-  await page.getByRole("heading", { name: "Hay señales de riesgo" }).waitFor();
-
-  await go("/radar");
-  assert.equal(await page.locator("details").getAttribute("open"), null);
-  await page.getByRole("button", { name: "Ver casos parecidos" }).click();
-  await page.locator(".radar-sample").waitFor();
-  assert.match(await page.locator(".radar-sample").innerText(), /120–129/);
-  assert.equal(await page.locator(".distribution").count(), 3);
-  assert.equal(await page.locator(".site-header.section-header").count(), 0);
-  await page.getByRole("button", { name: "Cambiar", exact: true }).click();
-  await page
-    .getByRole("button", { name: "Permisos y documentación", exact: true })
-    .click();
-  await page.getByRole("button", { name: "Ver casos parecidos" }).click();
-  await page
-    .getByRole("heading", { name: "Aún no hay suficientes casos" })
-    .waitFor();
-
-  await go("/experiencia");
-  assert.equal(await page.locator("textarea,input[type=file]").count(), 0);
-  await page
-    .getByRole("button", { name: "Probar con una cuenta ficticia" })
-    .click();
-  await next();
-  await radio("Resultado del servicio", "Servicio no recibido");
-  await radio("¿Llegaste a pagar?", "Sí");
-  await radio("Resultado de la devolución", "Devolución parcial");
-  await next();
-  await page.getByLabel("Presión para pagar", { exact: true }).check();
-  await next();
-  assert.equal(
-    await page
-      .getByRole("button", { name: "Enviar", exact: true })
-      .isDisabled(),
-    true,
-  );
-  await page.getByLabel("Es mi experiencia y acepto", { exact: false }).check();
-  await page.getByRole("button", { name: "Enviar", exact: true }).click();
-  await page
-    .getByRole("heading", { name: "Gracias por aportar información útil." })
-    .waitFor();
-  await page
-    .getByRole("link", { name: "Mis aportaciones", exact: true })
-    .click();
-  await page.getByRole("button", { name: "Editar aportación" }).click();
-  await next();
-  await radio("Resultado del servicio", "Servicio parcial recibido");
-  await next();
-  await next();
-  await page.getByLabel("Es mi experiencia y acepto", { exact: false }).check();
-  await page.getByRole("button", { name: "Guardar cambios" }).click();
-  await page.getByRole("button", { name: "Eliminar", exact: true }).click();
-  assert.equal(await page.locator(".own-list article").count(), 0);
-
-  await go("/ya-he-pagado");
-  await page.getByRole("link", { name: "Qué decir al banco" }).click();
-  await page.getByRole("heading", { name: "Qué decir a tu banco" }).waitFor();
-  await page.getByRole("link", { name: "Preparar la carta al banco" }).click();
-  await next();
-  await page
-    .getByLabel("Tu nombre", { exact: true })
-    .fill(sentinel + " Ángela Müller");
-  await page
-    .getByLabel("Dirección para el documento")
-    .fill("Dirección sintética sin uso real");
-  await next();
-  await page
-    .getByLabel("Nombre de la parte prestadora", { exact: false })
-    .fill("Entidad ficticia " + sentinel);
-  assert.equal(
-    await page.locator("details").first().getAttribute("open"),
-    null,
-  );
-  await page
-    .getByLabel("IBAN o número de cuenta", { exact: false })
-    .fill(sentinel);
-  await next();
-  await page.getByRole("button", { name: "Añadir pago" }).click();
-  await page.getByLabel("Importe del pago 1", { exact: true }).fill("100.10");
-  await page.getByLabel("Recuperado del pago 1").fill("20.05");
-  await page.getByLabel("Referencia del pago 1").fill(sentinel);
-  await page.getByRole("button", { name: "Añadir pago" }).click();
-  await page.getByLabel("Moneda del pago 2").selectOption("EUR");
-  await page.getByLabel("Importe del pago 2", { exact: true }).fill("200.20");
-  await next();
-  await page
-    .getByText("Cuéntalo con tus palabras (opcional)", { exact: true })
-    .click();
-  await page
-    .getByLabel("Relato original en español")
-    .fill(
-      "Relato sintético " +
-        sentinel +
-        ' <img src=x onerror="window.__unsafe=1">',
+  for (const width of [390, 768, 1280]) {
+    const context = await browser.newContext({
+      viewport: { width, height: 844 },
+      acceptDownloads: true,
+      permissions: ["clipboard-read", "clipboard-write"],
+    });
+    const page = await context.newPage();
+    page.setDefaultTimeout(12000);
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("request", (r) =>
+      requests.push({ url: r.url(), body: r.postData() || "" }),
     );
-  await next();
-  await page.locator("input[type=file]").setInputFiles({
-    name: "prueba-local-" + sentinel + ".txt",
-    mimeType: "text/plain",
-    buffer: Buffer.from("Documento sintético " + sentinel),
-  });
-  await next();
-  assert.equal(await page.locator(".document-choices>button").count(), 7);
-  await page
-    .getByRole("button", { name: "Todo en un PDF", exact: false })
-    .click();
-  const preview = await page
-    .locator(".document-preview.preview-active")
-    .innerText();
-  assert.match(preview, /100\.10 CHF/);
-  assert.match(preview, /200\.20 EUR/);
-  assert.match(preview, /80\.05 CHF/);
-  assert.equal(await page.locator(".document-preview img").count(), 0);
-  assert.equal(await page.evaluate(() => window.__unsafe), undefined);
-  for (const [language, name] of [
-    ["es", "español"],
-    ["de", "alemán"],
-  ]) {
-    if (language === "de") await radio("Idioma de vista previa", "Deutsch");
-    const pending = page.waitForEvent("download");
-    await page
-      .getByRole("button", { name: "Descargar PDF en " + name, exact: true })
-      .click();
-    const download = await pending;
-    await download.saveAs(`output/protege/browser-${language}.pdf`);
-    assert.ok(
-      (await readFile(`output/protege/browser-${language}.pdf`)).length > 2000,
-    );
-  }
-  assert.equal(
-    await page.locator(".document-preview.preview-active").getAttribute("lang"),
-    "de",
-  );
-  await page.emulateMedia({ media: "print" });
-  assert.equal(
-    await page.locator(".document-preview.preview-active").isVisible(),
-    true,
-  );
-  await page.pdf({
-    path: "output/protege/browser-print.pdf",
-    format: "A4",
-    printBackground: true,
-  });
-  await page.emulateMedia({ media: "screen" });
-  const storage = await page.evaluate(() =>
-    JSON.stringify({
-      local: { ...localStorage },
-      session: { ...sessionStorage },
-      url: location.href,
-    }),
-  );
-  assert.equal(storage.includes(sentinel), false);
-  assert.equal(
-    requests.some((request) => (request.url + request.body).includes(sentinel)),
-    false,
-  );
-  await page.getByRole("button", { name: "Cerrar vista previa" }).click();
-  await page.getByRole("button", { name: "Dónde acudir", exact: true }).click();
-  await page.getByRole("button", { name: "Terminar", exact: true }).click();
-  await page.getByRole("heading", { name: "Ya lo tienes todo" }).waitFor();
-  await page
-    .getByRole("link", { name: "Compartir mi caso", exact: false })
-    .click();
-  await page
-    .getByRole("button", { name: "Probar con una cuenta ficticia" })
-    .click();
-  await next();
-  await next();
-  await next();
-  assert.equal(
-    (await page.locator(".contribution-preview").innerText()).includes(
-      sentinel,
-    ),
-    false,
-  );
-  // Leave the contribution flow and return with client navigation: the case stays in memory.
-  await page
-    .getByRole("button", { name: "Atrás", exact: true })
-    .first()
-    .click();
-  await page.getByRole("button", { name: "Cerrar herramienta" }).click();
-  await page
-    .locator(".signed-door")
-    .filter({ hasText: "Qué hacer ahora" })
-    .click();
-  await page.getByRole("link", { name: "Empezar", exact: true }).click();
-  await next();
-  assert.match(
-    await page.getByLabel("Tu nombre", { exact: true }).inputValue(),
-    new RegExp(sentinel),
-  );
-  await page
-    .getByRole("button", { name: "Atrás", exact: true })
-    .first()
-    .click();
-  await page.getByText("Otras opciones", { exact: true }).click();
-  await page
-    .getByRole("button", { name: "Borrar sesión", exact: true })
-    .click();
-  await next();
-  assert.equal(
-    await page.getByLabel("Tu nombre", { exact: true }).inputValue(),
-    "",
-  );
-
-  await go("/crear-cuenta/correo?volver=/experiencia");
-  await page
-    .getByLabel("Correo", { exact: false })
-    .first()
-    .fill("prueba@example.invalid");
-  await page
-    .getByLabel("Contraseña", { exact: true })
-    .fill("Synthetic-pass-72941");
-  const sendLink = page.getByRole("button", {
-    name: "Crear cuenta",
-    exact: true,
-  });
-  assert.equal(await sendLink.isDisabled(), true);
-  await page.getByLabel("Acepto las", { exact: false }).check();
-  await sendLink.click();
-  await page.getByRole("heading", { name: "Revisa tu correo" }).waitFor();
-  await page
-    .getByText("En esta demostración no se ha enviado ningún correo.", {
-      exact: true,
-    })
-    .waitFor();
-  await go("/recuperar-contrasena");
-  await page
-    .getByLabel("Correo", { exact: true })
-    .fill("no-existe@example.invalid");
-  await page
-    .getByRole("button", { name: "Enviar enlace de recuperación", exact: true })
-    .click();
-  await page.getByRole("heading", { name: "Revisa tu correo" }).waitFor();
-  assert.equal(
-    requests.some((request) =>
-      /\/auth\/v1\/(signup|authorize|recover)/.test(request.url),
-    ),
-    false,
-  );
-
-  for (const [width, height] of [
-    [375, 667],
-    [390, 844],
-    [768, 844],
-    [1280, 900],
-  ]) {
-    await page.setViewportSize({ width, height });
-    for (const path of [
-      "/",
-      "/comprobar",
-      "/antes-de-pagar",
-      "/verifica?tipo=agencia",
-      "/verifica/preguntas",
-      "/radar",
-      "/experiencia",
-      "/ya-he-pagado",
-      "/ya-he-pagado/banco",
-      "/ya-he-pagado/pasos",
-      "/ya-he-pagado/fin",
-      "/fuentes",
-      "/privacidad",
-      "/admin",
-      "/entrar",
-      "/crear-cuenta/correo",
-      "/entrar/correo",
-      "/entrar/latido",
-      "/recuperar-contrasena",
-    ]) {
-      await go(path);
-      assert.equal(await page.locator("h1").count(), 1, `${path}: one h1`);
+    page.on("dialog", (d) => d.accept());
+    const go = async (path) => {
+      await page.goto(
+        base + path + (path.includes("?") ? "&" : "?") + "demo=1",
+      );
+      await page.locator("h1").first().waitFor();
+    };
+    const heading = async (name) =>
+      page.getByRole("heading", { name, exact: true, level: 1 }).waitFor();
+    const button = async (name) =>
+      page.getByRole("button", { name, exact: true }).click();
+    const shot = async (name) => {
+      await page.mouse.move(0, 0);
+      await page.evaluate(() => document.fonts.ready);
+      assert.equal(await page.locator("h1").count(), 1, name + ": one h1");
       assert.equal(
         await page.evaluate(
           () => document.documentElement.scrollWidth > innerWidth,
         ),
         false,
-        `${path} overflow at ${width}`,
+        name + ": no overflow",
       );
-      const tabsExpected =
-        width < 768 &&
-        [
-          "/comprobar",
-          "/verifica?tipo=agencia",
-          "/fuentes",
-          "/radar",
-          "/ya-he-pagado",
-          "/ya-he-pagado/banco",
-        ].includes(path);
-      assert.equal(
-        (await page.locator(".mobile-nav:visible").count()) > 0,
-        tabsExpected,
-        `${path}: tabs at ${width}`,
-      );
-      if (tabsExpected)
-        assert.equal(
-          await page.locator(".mobile-nav [aria-current=page]").count(),
-          1,
+      await page.screenshot({
+        path: `${dir}/${width}-${name}.png`,
+        fullPage: true,
+        style: ".demo-banner,.auth-demo{display:none!important}",
+      });
+    };
+    await go("/");
+    await heading("¿Qué te ofrecen?");
+    assert.equal(await page.locator(".offer-tile").count(), 4);
+    await shot("Inicio");
+    await page.getByRole("link", { name: "Vivienda", exact: true }).click();
+    await heading(titles[0]);
+    await button("No");
+    await heading(titles[1]);
+    await page.goBack();
+    await heading(titles[0]);
+    assert.equal(
+      await page
+        .getByRole("button", { name: "No", exact: true })
+        .getAttribute("aria-pressed"),
+      "true",
+    );
+    await page.goForward();
+    await heading(titles[1]);
+    assert.equal(
+      await page.evaluate(() => document.activeElement.tagName),
+      "H1",
+    );
+    for (const status of ["red", "orange", "green"]) {
+      await go("/comprobar?oferta=empleo");
+      for (let i = 0; i < titles.length; i++) {
+        await heading(titles[i]);
+        if (i === 1 && status === "red") await shot("Pregunta");
+        await button(
+          status === "red" && i === 0
+            ? "Sí"
+            : status === "orange" && i === 5
+              ? "No lo sé"
+              : [0, 3].includes(i)
+                ? "No"
+                : "Sí",
         );
+      }
+      await heading(
+        status === "red"
+          ? "Hay señales de riesgo"
+          : status === "orange"
+            ? "Falta comprobar"
+            : "No vemos señales de riesgo",
+      );
+      const notice = page.locator(".information-notice");
+      assert.equal(await notice.isVisible(), true);
+      assert.match(await notice.innerText(), /Es solo información\./);
+      assert.ok((await notice.innerText()).includes(BODY));
+      assert.equal(await notice.locator("xpath=ancestor::details").count(), 0);
+      if (status === "red") {
+        await page
+          .getByText("No es normal que te pidan dinero por adelantado.", {
+            exact: true,
+          })
+          .waitFor();
+        assert.equal(
+          await page.locator(".result-list").first().locator("li").count(),
+          1,
+          "Advance alone is the only detected signal",
+        );
+        assert.equal(await page.locator(".result-banner.danger").count(), 1);
+      }
+      await shot(
+        status === "red"
+          ? "ResultadoSenales"
+          : status === "orange"
+            ? "ResultadoFalta"
+            : "ResultadoBien",
+      );
     }
+    await go("/casos");
+    await button("Trabajo");
+    await page.locator(".cases-card").waitFor();
+    assert.equal(await page.locator(".outcome-bar").count(), 1);
+    assert.equal(await page.locator(".information-short").isVisible(), true);
+    await shot("Casos");
+    await button("Vivienda");
+    await page.getByRole("heading", { name: "Aún hay pocos casos" }).waitFor();
+    await shot("CasosPocos");
+    await go("/contar");
+    await button("Probar con una cuenta ficticia");
+    await heading("¿Qué te ofrecieron?");
+    await button("Trabajo");
+    await heading("¿Dónde lo viste?");
+    await button("Red social");
+    await heading("¿Cuánto te pidieron?");
+    await button("De 1.000 a 2.999");
+    await heading("¿Pagaste?");
+    await button("Sí");
+    await heading("¿Qué recibiste?");
+    await button("Nada");
+    await heading("¿Te devolvieron el dinero?");
+    await button("Nada");
+    await heading("¿Qué notaste?");
+    await page.getByLabel("Prisa para pagar", { exact: true }).check();
+    await button("Siguiente");
+    await heading("¿Está bien?");
+    assert.equal(
+      await page
+        .getByRole("button", { name: "Enviar", exact: true })
+        .isDisabled(),
+      true,
+    );
+    await page.getByLabel("Es mi caso.", { exact: false }).check();
+    await button("Enviar");
+    await heading("¡Gracias!");
+    await page
+      .getByRole("link", { name: "Volver al inicio", exact: true })
+      .click();
+    await heading("¿Qué te ofrecen?");
+    await page.getByRole("link", { name: "Mi cuenta", exact: true }).click();
+    await heading("Mi cuenta");
+    await button("Cambiar caso");
+    await heading("¿Está bien?");
+    await page
+      .getByRole("button", { name: "Cambiar Recibiste", exact: true })
+      .click();
+    await heading("¿Qué recibiste?");
+    await button("Una parte");
+    await button("Nada");
+    await button("Siguiente");
+    await page.getByLabel("Es mi caso.", { exact: false }).check();
+    await button("Guardar cambios");
+    await heading("Mi cuenta");
+    await button("Eliminar");
+    assert.equal(await page.locator(".own-list article").count(), 0);
+    await page
+      .getByRole("link", { name: "Contar mi caso", exact: true })
+      .click();
+    await heading("¿Qué te ofrecieron?");
+    await button("Vivienda");
+    await button("Página web");
+    await button("Nada");
+    await heading("¿Qué recibiste?");
+    await button("No seguí adelante");
+    await heading("¿Qué notaste?");
+    await button("Nada de esto");
+    await heading("¿Está bien?");
+    assert.match(await page.locator(".review-rows").innerText(), /No contraté/);
+    await page.getByLabel("Es mi caso.", { exact: false }).check();
+    await button("Enviar");
+    await heading("¡Gracias!");
+    await go("/ya-he-pagado");
+    await shot("Pague");
+    await page
+      .getByRole("link", { name: "Prepara tus documentos", exact: true })
+      .click();
+    await heading("¿Qué pagaste?");
+    await button("Trabajo y vivienda");
+    await button("Nada");
+    await heading("¿Cuánto pagaste?");
+    await page.getByLabel("Importe pagado", { exact: true }).fill("100.10");
+    await page.getByLabel("¿Cuándo?", { exact: true }).fill("2026-12-21");
+    await button("Siguiente");
+    await page
+      .getByLabel("Persona o empresa", { exact: true })
+      .fill(sentinel + " <img src=x onerror=window.__xss=1>");
+    await page
+      .getByLabel("Cuenta o IBAN", { exact: true })
+      .fill("SYNTHETIC-IBAN-DO-NOT-SEND");
+    await button("Siguiente");
+    await page.getByLabel("Archivos de prueba", { exact: true }).setInputFiles({
+      name: "proof-" + sentinel + ".txt",
+      mimeType: "text/plain",
+      buffer: Buffer.from("Synthetic local attachment"),
+    });
+    await button("Siguiente");
+    await page
+      .getByLabel("Nombre y apellidos", { exact: true })
+      .fill(sentinel + " Ángela Müller");
+    await page
+      .getByLabel("Dirección", { exact: true })
+      .fill("Dirección sintética privada");
+    await button("Crear documentos");
+    await heading("Tus documentos están listos");
+    await shot("PagueDocs");
+    await page
+      .getByRole("button", {
+        name: "Relación de hechos Para la policía",
+        exact: true,
+      })
+      .click();
+    await page.locator(".document-modal").waitFor();
+    await page.getByRole("radio", { name: "Deutsch", exact: true }).check();
+    assert.equal(
+      await page.locator(".preview-active").getAttribute("lang"),
+      "de",
+    );
+    assert.ok(
+      (await page.locator(".preview-active").innerText()).includes(sentinel),
+    );
+    const downloading = page.waitForEvent("download");
+    await page
+      .getByRole("button", { name: "Descargar en alemán", exact: true })
+      .click();
+    const download = await downloading;
+    await download.saveAs(`${dir}/${width}-facts-de.pdf`);
+    assert.equal(
+      (await readFile(`${dir}/${width}-facts-de.pdf`))
+        .subarray(0, 5)
+        .toString(),
+      "%PDF-",
+    );
+    await shot("PagueVista");
+    await page.emulateMedia({ media: "print" });
+    assert.equal(await page.locator(".preview-active").isVisible(), true);
+    assert.equal(
+      await page.locator(".document-preview:not(.preview-active)").isVisible(),
+      false,
+    );
+    await page.emulateMedia({ media: "screen" });
+    assert.equal(await page.evaluate(() => window.__xss), undefined);
+    assert.equal(
+      await page.evaluate(
+        (v) =>
+          JSON.stringify({ ...localStorage, ...sessionStorage }).includes(v),
+        sentinel,
+      ),
+      false,
+    );
+    await button("Cerrar vista previa");
+    await button("Borrar datos de esta sesión");
+    await heading("¿Qué pagaste?");
+    await go("/ya-he-pagado/documentos?paso=5");
+    assert.equal(
+      await page.getByLabel("Nombre y apellidos", { exact: true }).inputValue(),
+      "",
+    );
+    await go("/como-funciona");
+    await shot("Landing");
+    assert.ok(
+      (await page.locator(".information-notice").innerText()).includes(BODY),
+    );
+    for (const path of [
+      "/verificar",
+      "/fuentes",
+      "/verificar/mensaje",
+      "/entrar",
+      "/crear-cuenta",
+      "/crear-cuenta/correo",
+      "/condiciones",
+      "/mi-cuenta",
+    ]) {
+      await go(path);
+      await shot(path.replaceAll("/", "-") || "Home");
+    }
+    await context.close();
   }
+  // Missing migration and suppressed-cell behavior use mocked reads, never real data/writes.
+  const p = await browser.newPage();
+  p.on("pageerror", (e) => errors.push(e.message));
+  await p.route("**/rest/v1/rpc/protege_catalog", (r) =>
+    r.fulfill({ json: DEFAULT_CATALOG }),
+  );
+  await p.route("**/rest/v1/rpc/protege_cases", (r) =>
+    r.fulfill({
+      status: 404,
+      json: { code: "PGRST202", message: "Missing migration" },
+    }),
+  );
+  await p.goto(base + "/casos?live=1");
+  await p.getByRole("heading", { name: "Aún hay pocos casos" }).waitFor();
+  assert.equal(await p.getByRole("alert").count(), 0);
+  await p.unroute("**/rest/v1/rpc/protege_cases");
+  await p.route("**/rest/v1/rpc/protege_cases", (r) =>
+    r.fulfill({
+      json: {
+        available: true,
+        outcomes: [
+          { label: "completo", count: 25 },
+          { label: "parcial", count: null },
+          { label: "no_recibido", count: 65 },
+        ],
+      },
+    }),
+  );
+  await p.reload();
+  await p.locator(".cases-card").waitFor();
+  assert.equal(await p.locator(".outcome-bar").count(), 0);
+  assert.equal(await p.locator(".cases-card h2").count(), 0);
+  assert.equal(await p.locator(".case-rows li").count(), 2);
+  const regionalCatalog = structuredClone(DEFAULT_CATALOG);
+  regionalCatalog.authorities.push({
+    ...regionalCatalog.authorities.find((a) => a.id === "police"),
+    id: "synthetic-zh-police",
+    canton: "ZH",
+    website: "https://zh.example.test/policia",
+  });
+  regionalCatalog.routing.push({
+    ...regionalCatalog.routing.find((r) => r.authority_id === "police"),
+    id: "synthetic-zh-routing",
+    authority_id: "synthetic-zh-police",
+    cantons: ["ZH"],
+  });
+  await p.unroute("**/rest/v1/rpc/protege_catalog");
+  await p.route("**/rest/v1/rpc/protege_catalog", (r) =>
+    r.fulfill({ json: regionalCatalog }),
+  );
+  await p.goto(base + "/?live=1");
+  await p.getByRole("link", { name: /Ya he pagado/ }).click();
+  await p.getByRole("link", { name: "Denuncia", exact: true }).click();
+  await p.getByLabel("Tu cantón").selectOption("ZH");
+  await p.getByRole("link", { name: "zh.example.test", exact: true }).waitFor();
+  await p.getByLabel("Tu cantón").selectOption("BE");
+  assert.equal(
+    await p.getByRole("link", { name: "zh.example.test", exact: true }).count(),
+    0,
+  );
+  assert.equal(
+    await p
+      .getByRole("link", { name: "ch.ch", exact: true })
+      .getAttribute("href"),
+    DEFAULT_CATALOG.sources.find((s) => s.id === "police").url,
+  );
+  await p.close();
   assert.deepEqual(errors, []);
   assert.equal(
-    requests.some((request) =>
-      /protege_(save|admin_save|delete|publish)/.test(request.url),
+    requests.some(
+      (r) =>
+        r.body.includes(sentinel) ||
+        r.body.includes("SYNTHETIC-IBAN-DO-NOT-SEND"),
     ),
     false,
+    "Private documents must never be sent",
+  );
+  assert.equal(
+    requests.some((r) => /protege_(save|delete|admin|publish)/.test(r.url)),
+    false,
+    "Demo never mutates the backend",
   );
   console.log(
-    "Protege claro: four tabs/routes, three risk results, guided checks/copy, protected Radar, contribution CRUD, eight case steps, ES/DE PDF/print, XSS/network/storage privacy, whitelisted transfer, erasure, account demo/guards and four viewports passed.",
+    "App sencilla: three results and visible full notices; advance alone red; browser Back/focus; protected type-only Cases; paid/unpaid contribution CRUD; six local document steps/download/print; XSS/network/storage privacy; 390/768/1280 passed.",
   );
 } finally {
   await browser.close();

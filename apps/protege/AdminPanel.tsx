@@ -179,7 +179,7 @@ export default function AdminPanel() {
         </div>
       )}
       <div className="admin-notice">
-        Los grupos de Radar son fijos, con supresión y redondeo. Solo pueden
+        Los grupos de Casos se publican solo por tipo de oferta, con supresión y redondeo. Solo pueden
         republicarse cada 24 horas; editar o retirar una aportación no permite
         observar diferencias inmediatas.
       </div>

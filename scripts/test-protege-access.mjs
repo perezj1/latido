@@ -63,9 +63,7 @@ await page.route("**/functions/v1/protege-auth", async (r) => {
 });
 try {
   await page.goto(base + "/entrar?live=1&volver=%2Fexperiencia");
-  await page
-    .getByRole("heading", { name: "Hola de nuevo", exact: true })
-    .waitFor();
+  await page.getByRole("heading", { name: "Entra", exact: true }).waitFor();
   await mkdir("output/protege", { recursive: true });
   await page.screenshot({
     path: "output/protege/access-desktop.png",
@@ -108,14 +106,14 @@ try {
   );
   await createTab.focus();
   await page.keyboard.press("Home");
-  await page
-    .getByRole("heading", { name: "Hola de nuevo", exact: true })
-    .waitFor();
+  await page.getByRole("heading", { name: "Entra", exact: true }).waitFor();
   assert.equal(await enterTab.getAttribute("aria-selected"), "true");
   await page
-    .getByRole("link", { name: "Seguir sin cuenta", exact: true })
+    .getByRole("button", { name: "Cerrar acceso", exact: true })
     .click();
-  await page.locator(".protege-landing").waitFor();
+  await page
+    .getByRole("heading", { name: "Casos parecidos", exact: true })
+    .waitFor();
   await page.goto(base + "/entrar?live=1&volver=%2Fexperiencia");
   await page
     .getByRole("link", { name: "Entrar con tu correo", exact: true })
@@ -134,7 +132,9 @@ try {
   await page
     .getByRole("button", { name: "Iniciar sesión", exact: true })
     .click();
-  await page.getByRole("heading", { name: "La oferta", exact: true }).waitFor();
+  await page
+    .getByRole("heading", { name: "¿Qué te ofrecieron?", exact: true })
+    .waitFor();
   assert.equal(requests.find((r) => r.action === "login").method, "email");
   // A fresh document clears transient state; remove the mocked persisted session.
   await page.evaluate(() => localStorage.clear());
@@ -153,7 +153,7 @@ try {
     .getByRole("button", { name: "Iniciar sesión", exact: true })
     .click();
   await page
-    .getByRole("heading", { name: "¿Te han hecho una oferta?", exact: true })
+    .getByRole("heading", { name: "¿Qué te ofrecen?", exact: true })
     .waitFor();
   assert.equal(
     requests.filter((r) => r.action === "login").at(-1).method,
@@ -229,14 +229,16 @@ try {
     .getByRole("button", { name: "Guardar contraseña", exact: true })
     .click();
   await page
-    .getByRole("heading", { name: "¿Te han hecho una oferta?", exact: true })
+    .getByRole("heading", { name: "¿Qué te ofrecen?", exact: true })
     .waitFor();
   await page.evaluate(() => {
     localStorage.clear();
     sessionStorage.setItem("protege.google.verifier", "v".repeat(43));
   });
   await page.goto(base + "/auth/callback?code=synthetic-one-use-code");
-  await page.getByRole("heading", { name: "La oferta", exact: true }).waitFor();
+  await page
+    .getByRole("heading", { name: "¿Qué te ofrecieron?", exact: true })
+    .waitFor();
   const google = requests.find((r) => r.action === "google_finish");
   assert.equal(google.code, "synthetic-one-use-code");
   assert.equal(google.verifier, "v".repeat(43));

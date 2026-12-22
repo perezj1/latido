@@ -1,3 +1,53 @@
+# App sencilla y avisos · 22 de diciembre de 2026
+
+Entrega sobre `protege`, autorizada para commit, push y despliegue el 22.12.2026 después de las comprobaciones locales. No se ha ejecutado ninguna migración en Supabase: sigue vigente la instrucción de dejarlas preparadas para aplicación manual. Se leyó la especificación completa, el prompt adjunto del rediseño y los tableros nuevos. Los cambios de referencia proporcionados por el usuario en `DISENO.md` y `disenos/protege.html` se incluyen en la entrega; la implementación no los modifica.
+
+## Cambios
+
+- `/` pregunta siempre qué ofrecen; la landing está en `/como-funciona`. Tres pestañas y redirecciones de las rutas anteriores, conservando parámetros. Se actualizaron desarrollo, preview, cabeceras privadas, canonical, sitemap, manifiesto y caché PWA v4.
+- Comprobar hace entre 5 y 7 preguntas positivas y convierte las respuestas a los valores internos del catálogo. Una respuesta avanza; Atrás del navegador conserva lo elegido y el foco pasa al título. Las preguntas retiradas no generan señales ni pendientes.
+- Cualquier señal detectada es roja; el anticipo por sí solo también, incluso con un catálogo remoto que aún diga `atencion`. El nivel local y la semilla generada son `alta`. Naranja se reserva a pendientes sin señales.
+- Nuevo lema en Inicio, landing, títulos, metadatos, manifiesto e imagen social PNG (fuente SVG incluida, con el escudo suministrado).
+- Aviso completo siempre visible en los tres resultados y en la landing; corto en Inicio y Casos; frase nueva en el pie y primer punto de Condiciones.
+- Casos consulta solo el tipo. Si falta la migración, muestra «Aún hay pocos casos». La frase y barra usan exclusivamente los tres recuentos redondeados; con un componente oculto o ausente no se deducen totales. No se copian cifras del tablero.
+- Contar mi caso mantiene el formato cerrado y la RPC existente, el consentimiento, la edición/borrado, el límite y la confirmación de caso distinto. Se omiten las preguntas de pago/devolución cuando corresponde.
+- Ya he pagado pide los datos en seis pantallas. Las plantillas y `documents.ts` se mantienen. Archivos y datos siguen exclusivamente en memoria; se conservan descarga ES/DE, impresión, copia, correo voluntario, confirmación al salir y borrado de sesión. Detalles adicionales son opcionales.
+- Dónde denunciar resuelve los destinos con las reglas del catálogo y el cantón elegido. Se prioriza el organismo específico del cantón; si aún no está en el catálogo, se usa el directorio oficial general, sin inventar contactos.
+- Se reutiliza el acceso existente con Google, Latido y correo. Los retornos nuevos se traducen a los alias admitidos por el backend actual, sin cambiar proveedores. Latido sigue usando sus credenciales existentes; el puente SSO y la gestión administrativa de identidades no se amplían en esta revisión.
+
+## Aplicación manual en la base existente
+
+Abrir el SQL Editor del proyecto de Supabase usado por Protege. Ejecutar cada archivo completo, por separado:
+
+1. `supabase/protege_advance_alert.sql`: eleva a `alta` la regla existente de anticipo y comprueba que existe. La semilla `protege_content.sql` usa `ON CONFLICT DO NOTHING`, por lo que repetirla no sustituye la regla actual.
+2. `supabase/protege_cases.sql`: retira las particiones anteriores y sustituye ambas publicaciones (manual y programada) y la consulta por grupos de tipo. El endpoint viejo deja de exponer las particiones antiguas. Mantiene los umbrales, la supresión complementaria, el redondeo, los permisos, el límite de peticiones y la fecha de la última publicación.
+
+No hay que volver a ejecutar `protege.sql` ni `protege_operations.sql` sobre esta migración. En una instalación nueva, `protege_cases.sql` se aplica al final, después del esquema, catálogo, Auth y operaciones.
+
+La actualización no fuerza una publicación inmediata ni reinicia el intervalo de 24 horas. El trabajo existente `protege-statistics` publicará cuando corresponda; un administrador puede usar la publicación manual una vez transcurrido el intervalo. Hasta entonces Casos puede seguir mostrando el estado sin muestra suficiente.
+
+Comprobación posterior en SQL:
+
+```sql
+SELECT id, data->>'level' AS level FROM public.protege_risk_rules WHERE id='advance';
+SELECT cohort FROM public.protege_radar_snapshots;
+SELECT last_published_at FROM public.protege_settings;
+```
+
+La regla debe ser `alta`. Los grupos, cuando existan, empiezan por `service:`. No deben coexistir las claves antiguas por moneda/importe/canal/perfil. La función programada sigue sin permisos para las API públicas.
+
+## Validación y capturas
+
+Los tests incluyen anticipo solo rojo, catálogo remoto antiguo, conversión de preguntas y exclusión de las retiradas; avisos visibles en los tres resultados; Casos sin migración y con celdas ocultas; ambos caminos de contribución; documentos y privacidad de red/almacenamiento/XSS en 390, 768 y 1280. Los dos SQL se ensayan únicamente en PGlite local.
+
+Capturas y comparación: `output/protege/sencilla/index.html`. Generar con `npm run test:protege:browser` y `node scripts/capture-protege-design.mjs`. Los scripts de captura de Cercano se retiraron porque apuntaban a rutas y tableros sustituidos.
+
+Pasan `typecheck:protege`, `build:protege`, `test:protege`, `test:protege:browser`, `test:protege:landing`, `test:protege:auth`, `test:protege:access` y `test:protege:pwa` (esta última sobre la build). La comparación incluye 33 pares de capturas a 390, 768 y 1280 px. Diferencias deliberadas: los documentos muestran las plantillas reales conservadas y los campos declarados, no el ejemplo de texto del tablero; Casos usa cifras agregadas calculadas, no las cifras ilustrativas; Mi cuenta refleja los proveedores reales disponibles.
+
+Pendiente manual: aplicar los dos SQL, volver a revisar los canales oficiales de cada cantón y los textos alemanes antes de una nueva publicación. Las cifras del prototipo y el supuesto estado de conexión de proveedores no se presentan como datos reales. La revisión visual no modifica los perfiles existentes ni crea funciones de conexión/borrado de identidad que el backend aún no ofrece.
+
+---
+
 # Entrega de la rama protege · 10 de diciembre de 2026
 
 A petición del usuario, se reúnen en un commit y push de `protege` los cambios pendientes de producción, acceso, fuentes públicas, estilo Cercano y favicon. El diseño está publicado en https://protege.latido.ch; el despliegue del proyecto independiente se realiza mediante CLI desde esta rama. No se integra ni modifica `main`, que pertenece al sitio principal de Latido. Los apartados siguientes conservan el historial de cada entrega.

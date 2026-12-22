@@ -237,48 +237,43 @@ export function StepHeader({
   const destination =
     exit ||
     (tool === "Antes de pagar"
-      ? "/comprobar"
+      ? "/"
       : tool === "Ya he pagado"
         ? "/ya-he-pagado"
-        : "/");
+        : "/casos");
   const leave = () => {
     if (!beforeExit || beforeExit()) navigate(destination + location.search);
   };
   return (
     <div className="step-header">
-      <div className="step-top">
-        <button
-          className="icon-button"
-          aria-label="Atrás"
-          onClick={back || leave}
-        >
-          <ArrowLeft />
-        </button>
-        <b>{tool}</b>
-        <button
-          className="icon-button"
-          aria-label="Cerrar herramienta"
-          onClick={leave}
-        >
-          <X />
-        </button>
-      </div>
-      <div className="step-meta">
-        <span>
-          Paso {step + 1} de {total}
-        </span>
-      </div>
+      <button
+        className="icon-button"
+        aria-label="Atrás"
+        onClick={back || leave}
+      >
+        <ArrowLeft />
+      </button>
       <div
         className="step-progress"
+        role="progressbar"
         aria-label={`Paso ${step + 1} de ${total}`}
+        aria-valuemin={0}
+        aria-valuemax={total}
+        aria-valuenow={step + 1}
       >
-        {Array.from({ length: total }, (_, i) => (
-          <span key={i} className={i <= step ? "filled" : ""} />
-        ))}
+        <span style={{ width: `${((step + 1) / total) * 100}%` }} />
       </div>
+      <button
+        className="icon-button"
+        aria-label="Cerrar herramienta"
+        onClick={leave}
+      >
+        <X />
+      </button>
     </div>
   );
 }
+
 export function PageHeader({
   title,
   to = "/",
@@ -294,30 +289,26 @@ export function PageHeader({
     route = useLocation();
   return (
     <div className="page-header">
-      <div className="container">
+      <button
+        className="icon-button"
+        aria-label="Atrás"
+        onClick={back || (() => navigate(to + route.search))}
+      >
+        <ArrowLeft />
+      </button>
+      {closeTo && (
         <button
           className="icon-button"
-          aria-label="Atrás"
-          onClick={back || (() => navigate(to + route.search))}
+          aria-label="Cerrar herramienta"
+          onClick={() => navigate(closeTo + route.search)}
         >
-          <ArrowLeft />
+          <X />
         </button>
-        <b>{title}</b>
-        {closeTo ? (
-          <button
-            className="icon-button"
-            aria-label="Cerrar herramienta"
-            onClick={() => navigate(closeTo + route.search)}
-          >
-            <X />
-          </button>
-        ) : (
-          <span aria-hidden="true" />
-        )}
-      </div>
+      )}
     </div>
   );
 }
+
 export function Note({
   children,
   privacy = false,
@@ -370,10 +361,15 @@ export function TabIcon({ name }: { name: string }) {
           <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z" />
           <path d="M9 21v-8h6v8" />
         </>
-      ) : name === "Comprobar" ? (
+      ) : name === "Verificar" || name === "Comprobar" ? (
         <>
           <path d="M12 3 3 7v5c0 5 9 9 9 9s9-4 9-9V7Z" />
           <path d="m8 12 3 3 5-6" />
+        </>
+      ) : name === "Casos" ? (
+        <>
+          <circle cx="9" cy="8" r="3" />
+          <path d="M3 21v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m3 10v-2a6 6 0 0 0-3-5" />
         </>
       ) : name === "Radar" ? (
         <>

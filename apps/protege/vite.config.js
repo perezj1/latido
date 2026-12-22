@@ -7,7 +7,7 @@ import react from "@vitejs/plugin-react";
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const outDir = path.join(root, "apps/protege/dist");
 const routes =
-  /^\/(?:comprobar|radar|patrones|confirmar|verifica(?:\/preguntas)?|antes-de-pagar|experiencia|experiencias|cuenta-tu-experiencia|ya-he-pagado(?:\/(?:banco|pasos|fin))?|mi-cuenta|fuentes|sobre-protege|condiciones|contacto|acceso|admin|privacidad|mis-experiencias|auth\/callback|entrar(?:\/(?:correo|latido))?|crear-cuenta(?:\/correo)?|revisa-tu-correo|recuperar-contrasena)?\/?$/;
+  /^\/(?:como-funciona|casos|contar|verificar(?:\/mensaje)?|comprobar|radar|patrones|confirmar|verifica(?:\/preguntas)?|antes-de-pagar|experiencia|experiencias|cuenta-tu-experiencia|ya-he-pagado(?:\/(?:banco|pasos|fin|documentos|denunciar))?|mi-cuenta|fuentes|sobre-protege|condiciones|contacto|acceso|admin|privacidad|mis-experiencias|auth\/callback|entrar(?:\/(?:correo|latido))?|crear-cuenta(?:\/correo)?|revisa-tu-correo|recuperar-contrasena)?\/?$/;
 export default defineConfig({
   root,
   envDir: root,

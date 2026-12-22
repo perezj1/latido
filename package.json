@@ -14,7 +14,7 @@
     "preview:protege": "vite preview --config apps/protege/vite.config.js",
     "test:protege": "node --experimental-strip-types scripts/test-protege.mjs",
     "protege:content": "node --experimental-strip-types scripts/generate-protege-content.mjs",
-    "test:protege:browser": "node scripts/test-protege-browser.mjs",
+    "test:protege:browser": "node --experimental-strip-types scripts/test-protege-browser.mjs",
     "test:protege:landing": "node --experimental-strip-types scripts/test-protege-landing.mjs",
     "test:protege:pwa": "node --experimental-strip-types scripts/test-protege-pwa.mjs",
     "build": "vite build",

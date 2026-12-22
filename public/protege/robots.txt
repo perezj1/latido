@@ -2,6 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /ya-he-pagado
 Disallow: /mi-cuenta
+Disallow: /comprobar
+Disallow: /contar
 Disallow: /experiencia
 Disallow: /admin
 Disallow: /auth/callback

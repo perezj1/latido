@@ -208,8 +208,8 @@ export const DEFAULT_CATALOG: Catalog = {
 };
 const recommendations: Record<string, [string, string]> = {
   advance: [
-    "Un anticipo exige aclarar las obligaciones antes de pagar.",
-    "Pide un contrato detallado y comprueba a la parte contratante. Un anticipo no demuestra por sí solo un fraude.",
+    "Te piden dinero por adelantado.",
+    "No es normal que te pidan dinero por adelantado. Contrasta la información por tu cuenta antes de decidir.",
   ],
   reserve_job: [
     "Te solicitan dinero vinculado a reservar un empleo.",
@@ -261,7 +261,7 @@ DEFAULT_CATALOG.rules = DEFAULT_CATALOG.questions.map((q) => ({
   question_id: q.id,
   categories: q.categories,
   activation: ["yes"],
-  level: ["advance", "no_refund", "documents", "authorization"].includes(q.id)
+  level: ["no_refund", "documents", "authorization"].includes(q.id)
     ? "atencion"
     : "alta",
   explanation: recommendations[q.id][0],

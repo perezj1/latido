@@ -232,7 +232,10 @@ export function assessRisk(
     (q) => q.active && q.categories.includes(category),
   );
   const active = rules.filter(
-    (r) => r.active && r.categories.includes(category),
+    (r) =>
+      r.active &&
+      r.categories.includes(category) &&
+      applicable.some((q) => q.id === r.question_id),
   );
   return {
     detected: active.filter((r) =>
@@ -242,9 +245,8 @@ export function assessRisk(
       (q) => !answers[q.id] || answers[q.id] === "unknown",
     ),
     answered: applicable.every((q) => !!answers[q.id]),
-    attention: active.some(
-      (r) =>
-        r.level === "alta" && r.activation.includes(answers[r.question_id]),
+    attention: active.some((r) =>
+      r.activation.includes(answers[r.question_id]),
     ),
   };
 }
@@ -356,4 +358,101 @@ export function aggregateDemo(
     ),
     published_at: "2026-12-09",
   };
+}
+
+// Positive wording is a presentation adapter: stored/catalog rule answers stay unchanged.
+export const CHECK_QUESTIONS = [
+  {
+    id: "advance",
+    title: "¿Te piden dinero por adelantado?",
+    icon: "billete",
+    mode: "direct",
+  },
+  {
+    id: "no_contract",
+    title: "¿Tienes un contrato escrito?",
+    icon: "documento",
+    mode: "inverse",
+  },
+  {
+    id: "beneficiary",
+    title: "¿Sabes quién recibe el dinero?",
+    icon: "perfil",
+    mode: "inverse",
+  },
+  {
+    id: "pressure",
+    title: "¿Te meten prisa para pagar?",
+    icon: "reloj",
+    mode: "direct",
+  },
+  {
+    id: "no_employer",
+    title: "¿Has hablado con la empresa?",
+    icon: "agencia",
+    mode: "pending",
+  },
+  {
+    id: "no_visit",
+    title: "¿Has visto la vivienda?",
+    icon: "casa",
+    mode: "pending",
+  },
+  {
+    id: "authorization",
+    title: "¿Has comprobado quién te lo ofrece?",
+    icon: "verifica",
+    mode: "pending",
+  },
+] as const;
+export function checkQuestions(category: Service, catalog: Catalog) {
+  return CHECK_QUESTIONS.filter((q) =>
+    catalog.questions.some(
+      (x) => x.id === q.id && x.active && x.categories.includes(category),
+    ),
+  );
+}
+export function ruleAnswer(id: string, answer: Answer): Answer {
+  if (answer === "unknown") return "unknown";
+  const mode = CHECK_QUESTIONS.find((q) => q.id === id)?.mode;
+  return mode === "inverse"
+    ? answer === "yes"
+      ? "no"
+      : "yes"
+    : mode === "pending"
+      ? answer === "yes"
+        ? "no"
+        : "unknown"
+      : answer;
+}
+export function aggregateCases(
+  experiences: Experience[],
+  service: Service,
+  settings: Catalog["settings"],
+): RadarResult {
+  const rows = experiences.filter((e) => e.service_type === service);
+  if (rows.length < settings.min_samples) return { available: false };
+  return {
+    available: true,
+    outcomes: suppressedDistribution(
+      Object.fromEntries(
+        Object.keys(OUTCOMES).map((k) => [
+          k,
+          rows.filter((r) => r.service_outcome === k).length,
+        ]),
+      ),
+      settings.cell_min,
+      settings.rounding,
+    ),
+  };
+}
+export function caseSummary(outcomes: Distribution = []) {
+  const rows = ["completo", "parcial", "no_recibido"].map((id) =>
+    outcomes.find((r) => r.label === id),
+  );
+  if (rows.some((r) => !r || r.count === null || !Number.isFinite(r.count)))
+    return null;
+  const [complete, partial, none] = rows.map((r) => r!.count!);
+  const total = complete + partial + none;
+  return total > 0 ? { complete, partial, none, total } : null;
 }

@@ -43,6 +43,8 @@ const returnPaths = [
   "/cuenta-tu-experiencia",
   "/radar",
   "/mi-cuenta",
+  "/contar",
+  "/casos",
 ];
 const pendingType = ["signup", "magiclink", "recovery"].includes(
   authReturn.type,
@@ -106,6 +108,12 @@ export function Access({ origin }: { origin?: string }) {
     (confirming ? pendingReturn : "/");
   const returnTo = returnPaths.includes(requested) ? requested : "/";
   const review = sent || route.pathname === "/revisa-tu-correo";
+  const backendReturn =
+    returnTo === "/contar"
+      ? "/experiencia"
+      : returnTo === "/casos"
+        ? "/radar"
+        : returnTo;
   const query =
     (demo ? "demo=1&" : "") + "volver=" + encodeURIComponent(returnTo);
   const path = (value: string) => value + "?" + query;
@@ -200,7 +208,7 @@ export function Access({ origin }: { origin?: string }) {
       const data = await access({
         action: "google_start",
         challenge,
-        return_to: returnTo,
+        return_to: backendReturn,
       });
       const target = new URL(data.url);
       if (
@@ -223,7 +231,7 @@ export function Access({ origin }: { origin?: string }) {
         email,
         password,
         method: latido ? "latido" : "email",
-        return_to: returnTo,
+        return_to: backendReturn,
       });
       if (data.session) {
         await acceptSession(data.session);
@@ -262,9 +270,7 @@ export function Access({ origin }: { origin?: string }) {
                 ? "Entra con tu cuenta de Latido"
                 : emailForm
                   ? "Entra con tu correo"
-                  : origin
-                    ? "Tu experiencia protege a otras personas"
-                    : "Hola de nuevo";
+                  : "Entra";
   const passwordField = (label = "Contraseña", newPassword = false) => (
     <label>
       {label}
@@ -298,14 +304,33 @@ export function Access({ origin }: { origin?: string }) {
       <button
         className="icon-button auth-back"
         aria-label="Cerrar acceso"
-        onClick={() => navigate(returnTo + (demo ? "?demo=1" : ""))}
+        onClick={() =>
+          navigate(
+            ([
+              "/contar",
+              "/experiencia",
+              "/cuenta-tu-experiencia",
+              "/mi-cuenta",
+            ].includes(returnTo)
+              ? "/casos"
+              : returnTo) + (demo ? "?demo=1" : ""),
+          )
+        }
       >
         <X />
       </button>
       <section className="panel">
-        <PLink className="auth-brand" to="/" aria-label="Protege, inicio">
-          <Brand />
-        </PLink>
+        <div className="auth-entry-heading">
+          <PLink className="auth-brand" to="/" aria-label="Protege, inicio">
+            <Brand light={entry} />
+          </PLink>
+          {entry && (
+            <>
+              <h1>{title}</h1>
+              <p>Solo hace falta para contar tu caso.</p>
+            </>
+          )}
+        </div>
         {entry && (
           <div
             className="auth-mode"
@@ -362,7 +387,7 @@ export function Access({ origin }: { origin?: string }) {
               : undefined
           }
         >
-          <h1>{title}</h1>
+          {!entry && <h1>{title}</h1>}
           {error && <Notice danger>{error}</Notice>}
           {callback ? (
             <>
@@ -465,34 +490,41 @@ export function Access({ origin }: { origin?: string }) {
             </>
           ) : !emailForm ? (
             <>
-              <p className="auth-intro">
-                {creating
-                  ? "Solo la necesitas para contar tu experiencia."
-                  : "Entra como lo hiciste la primera vez."}
-              </p>
               <div className="auth-methods">
-                <button className="button" disabled={busy} onClick={google}>
+                <button
+                  className="button"
+                  aria-label={
+                    creating ? "Crear cuenta con Google" : "Entrar con Google"
+                  }
+                  disabled={busy}
+                  onClick={google}
+                >
                   <span className="auth-method-icon">
                     <GoogleIcon />
                   </span>
-                  <span>
-                    {busy
-                      ? "Abriendo Google…"
-                      : `${creating ? "Crear cuenta" : "Entrar"} con Google`}
-                  </span>
+                  <span>{busy ? "Abriendo Google…" : "Con Google"}</span>
                   <ChevronRight className="auth-method-arrow" />
                 </button>
-                <PLink className="button" to={path("/entrar/latido")}>
+                <PLink
+                  className="button"
+                  aria-label={
+                    creating ? "Crear cuenta con Latido" : "Entrar con Latido"
+                  }
+                  to={path("/entrar/latido")}
+                >
                   <span className="auth-method-icon">
                     <img src={latidoLogo} alt="" aria-hidden="true" />
                   </span>
-                  <span>
-                    {creating ? "Crear cuenta con Latido" : "Entrar con Latido"}
-                  </span>
+                  <span>Con Latido</span>
                   <ChevronRight className="auth-method-arrow" />
                 </PLink>
                 <PLink
                   className="button"
+                  aria-label={
+                    creating
+                      ? "Crear cuenta con tu correo"
+                      : "Entrar con tu correo"
+                  }
                   to={path(
                     creating ? "/crear-cuenta/correo" : "/entrar/correo",
                   )}
@@ -500,23 +532,10 @@ export function Access({ origin }: { origin?: string }) {
                   <span className="auth-method-icon">
                     <ColorIcon name="carta" size={26} />
                   </span>
-                  <span>
-                    {creating
-                      ? "Crear cuenta con tu correo"
-                      : "Entrar con tu correo"}
-                  </span>
+                  <span>Con tu correo</span>
                   <ChevronRight className="auth-method-arrow" />
                 </PLink>
               </div>
-              <div className="auth-divider">
-                <span>o</span>
-              </div>
-              <PLink className="text-link auth-guest" to="/">
-                Seguir sin cuenta
-              </PLink>
-              <p className="auth-guest-help">
-                Todas las herramientas funcionan sin cuenta.
-              </p>
             </>
           ) : (
             <>
@@ -624,7 +643,7 @@ export function Access({ origin }: { origin?: string }) {
         <p className="auth-privacy">
           <LockKeyhole size={15} />
           {entry
-            ? "Solo tu correo, sin tu nombre."
+            ? "No mostramos tu nombre ni tu correo."
             : "Tu correo no se publica en Radar."}
         </p>
         {!confirming && !callback && !review && (

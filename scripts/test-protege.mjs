@@ -12,6 +12,10 @@ import {
   assessRisk,
   suppressedDistribution,
   aggregateDemo,
+  checkQuestions,
+  ruleAnswer,
+  caseSummary,
+  aggregateCases,
 } from "../apps/protege/domain.ts";
 import {
   newCase,
@@ -84,6 +88,95 @@ assert.equal(
     catalog.questions,
   ).detected.length,
   0,
+);
+
+for (const category of ["empleo", "vivienda", "combinado", "otros"]) {
+  const asked = checkQuestions(category, catalog),
+    questions = asked.map((q) => catalog.questions.find((x) => x.id === q.id));
+  assert.equal(
+    asked.length,
+    category === "combinado" ? 7 : category === "otros" ? 5 : 6,
+  );
+  const good = Object.fromEntries(
+    asked.map((q) => [
+      q.id,
+      ruleAnswer(q.id, ["advance", "pressure"].includes(q.id) ? "no" : "yes"),
+    ]),
+  );
+  const advance = assessRisk(
+    category,
+    { ...good, advance: "yes" },
+    catalog.rules,
+    questions,
+  );
+  assert.equal(advance.attention, true, "Anticipo solo debe ser rojo");
+  assert.equal(advance.detected.length, 1);
+  assert.equal(advance.pending.length, 0);
+  const legacyRules = catalog.rules.map((r) =>
+    r.id === "advance" ? { ...r, level: "atencion" } : r,
+  );
+  assert.equal(
+    assessRisk(category, { ...good, advance: "yes" }, legacyRules, questions)
+      .attention,
+    true,
+    "A stale remote catalog must still flag advance red",
+  );
+  assert.equal(
+    assessRisk(category, good, catalog.rules, questions).attention,
+    false,
+  );
+  assert.equal(
+    assessRisk(category, good, catalog.rules, questions).pending.length,
+    0,
+  );
+  const extras = {
+    ...good,
+    reserve_job: "yes",
+    documents: "unknown",
+    no_refund: "unknown",
+  };
+  assert.equal(
+    assessRisk(category, extras, catalog.rules, questions).detected.length,
+    0,
+    "Unasked questions do not affect results",
+  );
+  assert.equal(
+    assessRisk(
+      category,
+      { ...good, authorization: "unknown" },
+      catalog.rules,
+      questions,
+    ).pending.length,
+    1,
+  );
+}
+assert.equal(catalog.rules.find((r) => r.id === "advance").level, "alta");
+assert.equal(ruleAnswer("no_contract", "yes"), "no");
+assert.equal(ruleAnswer("no_contract", "no"), "yes");
+assert.equal(ruleAnswer("authorization", "no"), "unknown");
+assert.equal(ruleAnswer("no_employer", "no"), "unknown");
+assert.equal(
+  caseSummary([
+    { label: "completo", count: 25 },
+    { label: "parcial", count: null },
+    { label: "no_recibido", count: 65 },
+  ]),
+  null,
+);
+assert.equal(
+  caseSummary([
+    { label: "completo", count: 25 },
+    { label: "parcial", count: 30 },
+  ]),
+  null,
+);
+assert.deepEqual(
+  caseSummary([
+    { label: "completo", count: 25 },
+    { label: "parcial", count: 30 },
+    { label: "no_recibido", count: 65 },
+  ]),
+  { complete: 25, partial: 30, none: 65, total: 120 },
 );
 assert.equal(
   suppressedDistribution({ a: 2, b: 8, c: 20 }).filter((x) => x.count === null)
@@ -435,6 +528,99 @@ await assert.rejects(
   db.query("SELECT protege_radar($1)", [filter]),
   /Rate limit/i,
 );
+
+// The manual migrations are exercised ONLY in this disposable local database.
+await db.exec("RESET ROLE;CREATE ROLE service_role");
+await db.query(
+  "UPDATE protege_risk_rules SET data=jsonb_set(data,'{level}','\"atencion\"') WHERE id='advance'",
+);
+await db.exec(await readFile("supabase/protege_advance_alert.sql", "utf8"));
+assert.equal(
+  (
+    await db.query(
+      "SELECT data->>'level' level FROM protege_risk_rules WHERE id='advance'",
+    )
+  ).rows[0].level,
+  "alta",
+);
+const last = (await db.query("SELECT last_published_at FROM protege_settings"))
+  .rows[0].last_published_at;
+await db.exec(await readFile("supabase/protege_cases.sql", "utf8"));
+assert.equal(
+  (await db.query("SELECT count(*)::int n FROM protege_radar_snapshots"))
+    .rows[0].n,
+  0,
+  "Old partitions must disappear atomically",
+);
+assert.equal(
+  (
+    await db.query("SELECT last_published_at FROM protege_settings")
+  ).rows[0].last_published_at.toISOString(),
+  last.toISOString(),
+  "A migration cannot reset the release cooldown",
+);
+await identity(admin, true);
+await assert.rejects(
+  db.query("SELECT protege_publish_statistics()"),
+  /24 hours/,
+);
+await db.exec(
+  "RESET ROLE;DELETE FROM protege_rate_limits;UPDATE protege_settings SET last_published_at=now()-interval '25 hours'",
+);
+await identity(admin, true);
+await db.query("SELECT protege_publish_statistics()");
+await db.exec("RESET ROLE");
+assert.ok(
+  (await db.query("SELECT cohort FROM protege_radar_snapshots")).rows.every(
+    (r) => r.cohort.startsWith("service:"),
+  ),
+);
+await identity("", false, "anon");
+const serviceResult = (await db.query("SELECT protege_cases('empleo') r"))
+  .rows[0].r;
+assert.equal(serviceResult.available, true);
+assert.equal(serviceResult.outcomes.filter((r) => r.count === null).length, 2);
+assert.equal(
+  caseSummary(serviceResult.outcomes),
+  null,
+  "No phrase/bar when any component is suppressed",
+);
+assert.deepEqual(
+  (await db.query("SELECT protege_radar($1) r", [filter])).rows[0].r,
+  { available: false },
+  "Legacy endpoint must not expose the former groups",
+);
+await assert.rejects(
+  db.query("SELECT protege_cases('asesoria')"),
+  /Service-only/,
+);
+await assert.rejects(
+  db.query("SELECT protege_publish_cases(false)"),
+  /permission denied/,
+);
+await assert.rejects(
+  db.query("SELECT protege_publish_statistics_scheduled()"),
+  /permission denied/,
+);
+for (const forbidden of ["user_id", "fingerprint", "email", "iban"])
+  assert.equal(JSON.stringify(serviceResult).includes(forbidden), false);
+await db.exec(
+  "RESET ROLE;DELETE FROM protege_rate_limits;UPDATE protege_settings SET last_published_at=now()-interval '25 hours'",
+);
+await db.query("SELECT protege_publish_statistics_scheduled()");
+const released = (
+  await db.query("SELECT last_published_at FROM protege_settings")
+).rows[0].last_published_at;
+await db.query("SELECT protege_publish_statistics_scheduled()");
+assert.equal(
+  (
+    await db.query("SELECT last_published_at FROM protege_settings")
+  ).rows[0].last_published_at.toISOString(),
+  released.toISOString(),
+);
+await identity("", false, "anon");
+for (let i = 0; i < 30; i++) await db.query("SELECT protege_cases('empleo')");
+await assert.rejects(db.query("SELECT protege_cases('empleo')"), /Rate limit/);
 await db.close();
 console.log(
   "Protege v2: typed rules, strict schema, currency arithmetic, 14 bilingual PDFs + long PDF, SQL migration, RLS, duplicate control, immutable/coarse Radar, complementary suppression, server rate limit and withdrawal passed.",

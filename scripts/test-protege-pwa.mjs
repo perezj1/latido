@@ -16,7 +16,7 @@ try {
   );
   await page.goto(base);
   await page
-    .getByRole("heading", { name: "¿Te piden dinero para venir a Suiza?" })
+    .getByRole("heading", { name: "¿Qué te ofrecen?" })
     .waitFor();
   const registration = await page.evaluate(async () => {
     const r = await navigator.serviceWorker.ready;
@@ -56,7 +56,7 @@ try {
     .getByRole("heading", { name: "Protegerte también empieza con una pausa." })
     .waitFor();
   const keys = await page.evaluate(() => caches.keys());
-  assert.ok(keys.includes("protege-v3"));
+  assert.ok(keys.includes("protege-v4"));
   await context.setOffline(false);
   console.log(
     "Protege PWA: manifest, PNG sizes, independent worker, root scope, Chromium installability and offline fallback passed.",
