@@ -18,14 +18,22 @@ def apply_review(root,words):
                 ejemploEs=translation,nivel=level,nota='',origen='vida26'))
     assert len({p['palabra'].casefold() for p in words})==len(words)
     launch=json.loads(read('revision32.json'))
+    examples={}
+    for row in read('ejemplos33.txt').splitlines():
+        key,de,es,meaning=row.split('|')
+        assert key not in examples and de.count('*')==2 and es
+        examples[key]=dict(ejemplo=de,ejemploEs=es)
+        if meaning:examples[key]['es']=meaning
     for p in words:
         k=p['palabra']
         if k in levels:p['nivel']=levels[k]['nivel']
         p.update(forms.get(k,{}))
         p.update(manual.get(k,{}))
         p.update(launch.get(k,{}))
+        p.update(examples.pop(k,{}))
         p['ejemplo']=p['ejemplo'].replace('An der Kasse fehlt mir den ', 'An der Kasse fehlt mir der ')
         p.pop('gramatica',None)
+    assert not examples, list(examples)
     # Recompute cross-topic grammar membership after level moves.
     from topics22 import assign_grammar
     # Keep the regional entries assigned exclusively to their original topics in Ruta suiza.

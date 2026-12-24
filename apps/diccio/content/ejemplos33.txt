@@ -1,0 +1,1609 @@
+Föhn|Der *Föhn* bringt warme Luft ins Tal.|El viento de los Alpes trae aire cálido al valle.|
+Pause|In der *Pause* essen wir etwas.|Durante la pausa comemos algo.|
+Schicht|Meine *Schicht* endet um Mitternacht.|Mi turno termina a medianoche.|
+Sitzung|Wer schreibt bei der *Sitzung* das Protokoll?|¿Quién toma nota en la reunión?|
+Ausbildung|Ich mache eine *Ausbildung* zum Koch.|Estoy haciendo una formación profesional de cocina.|
+Untersuchung|Für die *Untersuchung* ziehe ich die Jacke aus.|Me quito la chaqueta para el reconocimiento médico.|
+Prüfung|Ich habe die *Prüfung* bestanden!|¡He aprobado el examen!|
+Wanderung|Für die *Wanderung* packe ich feste Schuhe ein.|Para la caminata llevo calzado resistente.|
+Ausstellung|Die *Ausstellung* zeigt Fotos von Zürich.|La exposición muestra fotos de Zúrich.|
+Vollmacht|Mit der *Vollmacht* holt Anna mein Paket ab.|Con la autorización, Anna recoge mi paquete.|autorización para actuar en nombre de otro
+Kostenbeteiligung|Meine *Kostenbeteiligung* beträgt bei dieser Rechnung 50 Franken.|De esta factura me toca pagar 50 francos.|parte del gasto que te toca pagar
+Leistungspflicht|Muss die Kasse zahlen? Sie prüft ihre *Leistungspflicht*.|¿Tiene que pagar la aseguradora? Está comprobando si le corresponde.|
+Kostengutsprache|Mit der *Kostengutsprache* bestätigt die Kasse, dass sie zahlt.|La aseguradora confirma por escrito que cubrirá los gastos.|confirmación de que se cubre un gasto
+stichhaltig|Das Argument ist *stichhaltig*. Die Belege bestätigen es.|El argumento es sólido. Las pruebas lo confirman.|sólido
+Haftungsfrage|Wer bezahlt den Schaden? Die *Haftungsfrage* ist noch offen.|¿Quién paga los daños? Todavía no se sabe quién responde.|quién responde por los daños
+Mitwirkung|Dank eurer *Mitwirkung* war der Saal schnell fertig.|Gracias a vuestra colaboración, la sala estuvo lista enseguida.|colaboración
+Mitbestimmung|Wir stimmen über den Dienstplan ab. Das ist *Mitbestimmung*.|Votamos los turnos. Así participamos en las decisiones.|
+Herangehensweise|Meine *Herangehensweise* ist einfach. Ich frage zuerst die Kunden.|Mi manera de trabajar es sencilla. Primero pregunto a los clientes.|forma de abordar algo
+Gesundheitskompetenz|Zur *Gesundheitskompetenz* gehört, einen Beipackzettel zu verstehen.|Entender el prospecto de un medicamento es parte de saber cuidar la salud.|capacidad de entender información de salud
+Urteilsfähigkeit|Kann er die Folgen einschätzen? Wir prüfen seine *Urteilsfähigkeit*.|Evaluamos si puede entender las consecuencias de sus decisiones.|
+Einwilligungsfähigkeit|Versteht sie den Eingriff? Die Ärztin prüft ihre *Einwilligungsfähigkeit*.|La médica comprueba si entiende la intervención y puede dar su consentimiento.|
+Umweltverträglichkeit|Wir prüfen die *Umweltverträglichkeit* der Verpackung vor dem Kauf.|Antes de comprar comprobamos si el envase respeta el medio ambiente.|
+schlüssig|Deine Erklärung ist *schlüssig*. Alles passt zusammen.|Tu explicación es lógica. Todo encaja.|lógico
+fundiert|Der Rat ist *fundiert*. Er beruht auf Erfahrung.|El consejo está bien fundamentado. Se basa en la experiencia.|
+nuanciert|Sie urteilt *nuanciert* und sieht beide Seiten.|Juzga con matices y tiene en cuenta ambas versiones.|
+kohärent|Der Text ist *kohärent*. Jeder Satz passt zum nächsten.|El texto es coherente. Cada frase encaja con la siguiente.|
+konsistent|Seine Aussagen sind *konsistent*. Sie widersprechen sich nie.|Sus declaraciones son coherentes. Nunca se contradicen.|sin contradicciones
+plausibel|Die Erklärung klingt *plausibel*. So könnte es gewesen sein.|La explicación parece creíble. Pudo ocurrir así.|
+Güterabwägung|Bei der *Güterabwägung* vergleichen wir Sicherheit und Freiheit.|Al valorar qué pesa más, comparamos la seguridad y la libertad.|comparación de valores en conflicto
+Interessenabwägung|Bei der *Interessenabwägung* zählen Anwohner und Gäste.|Se tienen en cuenta los intereses de vecinos y visitantes.|valoración de intereses opuestos
+Ermessensüberschreitung|Die Behörde ging zu weit. Der Anwalt sieht eine *Ermessensüberschreitung*.|El abogado dice que la autoridad se excedió en sus funciones.|exceso de autoridad al decidir
+Ermessensunterschreitung|Die Behörde nutzte ihren Spielraum nicht. Das nennt man *Ermessensunterschreitung*.|La autoridad no usó el margen que tenía para decidir.|no usar el margen de decisión disponible
+Zumutbarkeit|Ist der Arbeitsweg zu lang? Wir prüfen die *Zumutbarkeit*.|Estudiamos si es razonable exigir un trayecto tan largo al trabajo.|
+Betulichkeit|Wegen seiner *Betulichkeit* verpassen wir den Zug.|Por su lentitud perdemos el tren.|
+Borniertheit|Aus *Borniertheit* lehnt er jede neue Idee ab.|Por su mentalidad cerrada, rechaza cualquier idea nueva.|mentalidad cerrada
+Kleinlichkeit|Wegen fünf Rappen streiten? Was für eine *Kleinlichkeit*!|¿Discutir por cinco céntimos? ¡Qué mezquindad!|mezquindad
+Pedanterie|Mit grosser *Pedanterie* korrigiert er jedes Komma.|Corrige cada coma con una precisión exagerada.|exceso de rigor
+Selbstgefälligkeit|Er lobt nur sich selbst. Seine *Selbstgefälligkeit* nervt.|Solo se elogia a sí mismo. Su autosatisfacción molesta.|exceso de satisfacción consigo mismo
+Selbstgerechtigkeit|Aus *Selbstgerechtigkeit* sieht er nur die Fehler anderer.|Se cree tan justo que solo ve los errores ajenos.|creerse moralmente superior
+Anmassung|Für alle zu entscheiden, ist eine *Anmassung*.|Decidir por todos es tomarse demasiadas atribuciones.|tomarse demasiadas atribuciones
+Überheblichkeit|Aus *Überheblichkeit* hört er den Anfängern nie zu.|Por arrogancia nunca escucha a los principiantes.|
+Geringschätzung|Sie spricht mit *Geringschätzung* über unsere Arbeit.|Habla con desprecio de nuestro trabajo.|
+Herablassung|Seine *Herablassung* stört mich. Ich bin kein Kind.|Me molesta que me hable como si fuera un niño.|trato de superioridad
+Unnachgiebigkeit|Seine *Unnachgiebigkeit* verhindert jeden Kompromiss.|Su falta de flexibilidad impide llegar a un acuerdo.|
+Unverblümtheit|Sie sagt direkt Nein. Ich schätze ihre *Unverblümtheit*.|Dice que no sin rodeos. Aprecio su franqueza.|
+Unverfrorenheit|Er drängelt sich vor. Was für eine *Unverfrorenheit*!|Se cuela en la fila. ¡Qué descaro!|
+Umsetzbarkeit|Fehlt uns das Geld? Wir prüfen die *Umsetzbarkeit* des Plans.|Comprobamos si tenemos dinero para llevar a cabo el plan.|viabilidad
+Übertragbarkeit|Wir prüfen die *Übertragbarkeit* der Ergebnisse auf andere Städte.|Comprobamos si los resultados se pueden aplicar a otras ciudades.|aplicación a otros casos
+Pfadabhängigkeit|Alte Entscheidungen begrenzen unsere Wahl. Das zeigt die *Pfadabhängigkeit*.|Las decisiones anteriores limitan nuestras opciones actuales.|
+Zirkelschluss|«Es stimmt, weil es stimmt» ist ein *Zirkelschluss*.|«Es verdad porque es verdad» es un razonamiento circular.|
+triftig|Der Grund ist *triftig*. Wir verschieben das Treffen.|El motivo es de peso. Aplazamos la reunión.|de peso
+unwiderlegbar|Der Beweis ist *unwiderlegbar*. Niemand kann ihn entkräften.|La prueba es irrefutable. Nadie puede rebatirla.|irrefutable
+Wasserhahn|Der *Wasserhahn* tropft die ganze Nacht.|El grifo gotea toda la noche.|
+Staubsauger|Mit dem *Staubsauger* sauge ich den Teppich.|Paso la aspiradora por la alfombra.|
+Strafregisterauszug|Für die neue Stelle brauche ich einen *Strafregisterauszug*.|Para el nuevo trabajo necesito un certificado de antecedentes penales.|
+Grundbuchauszug|Im *Grundbuchauszug* steht, wem das Haus gehört.|El extracto del registro de la propiedad indica de quién es la casa.|
+Pflichtteil|Die Tochter fragt, wie hoch ihr *Pflichtteil* ist.|La hija pregunta qué parte de la herencia le corresponde por ley.|
+Erdbeere|Auf dem Kuchen liegt eine rote *Erdbeere*.|Hay una fresa roja sobre el pastel.|
+Himbeere|Im Garten pflücke ich eine *Himbeere*.|Recojo una frambuesa del jardín.|
+Kirsche|Die *Kirsche* hat einen harten Stein.|La cereza tiene un hueso duro.|
+Traube|An der Rebe hängt eine reife *Traube*.|De la vid cuelga un racimo maduro.|uva, racimo de uvas
+Mango|Ich schäle die *Mango* für den Fruchtsalat.|Pelo el mango para la ensalada de frutas.|
+Schokolade|In der Sonne schmilzt die *Schokolade*.|El chocolate se derrite al sol.|
+Aprikose|Ich teile die *Aprikose* und entferne den Stein.|Parto el albaricoque y le quito el hueso.|
+Pflaume|Die *Pflaume* ist noch sauer.|La ciruela aún está ácida.|
+Feige|Die *Feige* ist innen rot.|El higo es rojo por dentro.|
+Waffel|Auf die warme *Waffel* streue ich Puderzucker.|Espolvoreo azúcar glas sobre el gofre caliente.|
+Nachttisch|Auf dem *Nachttisch* liegt mein Buch.|Mi libro está en la mesita de noche.|
+Wecker|Der *Wecker* klingelt um sechs.|El despertador suena a las seis.|
+Koffer|Ich packe meine Kleider in den *Koffer*.|Meto la ropa en la maleta.|
+Rucksack|Den *Rucksack* trage ich auf dem Rücken.|Llevo la mochila a la espalda.|
+Korb|Im *Korb* liegen frische Äpfel.|En la cesta hay manzanas frescas.|
+Ventilator|Der *Ventilator* bläst mir Luft ins Gesicht.|El ventilador me da aire en la cara.|
+Hocker|Setz dich auf den *Hocker* neben der Tür.|Siéntate en el taburete junto a la puerta.|
+Wäschekorb|Die schmutzige Wäsche kommt in den *Wäschekorb*.|La ropa sucia va al cesto de la ropa.|
+Grosspapi|Min *Grosspapi* verzellt mir Gschichte vo früener.|Mi abuelo me cuenta historias de antes.|
+Papi|De *Papi* holt mich vo de Schuel ab.|Papá me recoge del colegio.|
+Gascht|Mir decked für de *Gascht* no en Platz.|Ponemos un cubierto más para el invitado.|
+Schüeler|De *Schüeler* zeigt de Lehrerin sis Heft.|El alumno enseña su cuaderno a la profesora.|
+Nochber|Min *Nochber* wohnt grad näbed mir.|Mi vecino vive justo al lado.|
+Bsuech|Mir händ am Sunntig *Bsuech*.|El domingo tenemos visita.|
+Choch|De *Choch* probiert d Suppe.|El cocinero prueba la sopa.|
+Beck|De *Beck* bacht früeh am Morge Brot.|El panadero hace pan temprano por la mañana.|
+Stiefel|Der linke *Stiefel* ist voller Schnee.|La bota izquierda está llena de nieve.|
+Anzug|Zur Hochzeit trage ich einen *Anzug*.|Para la boda llevo traje.|
+Ring|Der *Ring* passt genau auf meinen Finger.|El anillo me queda perfecto en el dedo.|
+Bikini|Für die Badi packe ich meinen *Bikini* ein.|Meto el bikini en la bolsa para ir a la piscina.|
+Helm|Vor der Velotour setze ich den *Helm* auf.|Antes de salir en bici me pongo el casco.|
+Bademantel|Nach dem Duschen ziehe ich den *Bademantel* an.|Después de ducharme me pongo el albornoz.|
+Hausschuh|Mein zweiter *Hausschuh* liegt unter dem Bett.|Mi otra zapatilla de casa está debajo de la cama.|
+Strumpf|Der *Strumpf* hat ein Loch an der Ferse.|El calcetín largo tiene un agujero en el talón.|
+Sportschuh|Der *Sportschuh* drückt beim Laufen.|La zapatilla de deporte me aprieta al correr.|zapatilla de deporte
+Ohrring|Ich habe einen *Ohrring* verloren. Der andere ist da.|He perdido un pendiente. El otro está aquí.|
+Aufzug|Der *Aufzug* fährt in den fünften Stock.|El ascensor sube al quinto piso.|
+Rollladen|Ich lasse den *Rollladen* herunter, damit es dunkel wird.|Bajo la persiana para que quede oscuro.|
+Briefkasten|Im *Briefkasten* liegt ein Brief für dich.|Hay una carta para ti en el buzón.|
+Zaun|Der *Zaun* trennt die beiden Gärten.|La valla separa los dos jardines.|
+Abfluss|Der *Abfluss* ist verstopft. Das Wasser bleibt stehen.|El desagüe está atascado. El agua no baja.|
+Lichtschalter|Der *Lichtschalter* ist neben der Tür.|El interruptor de la luz está junto a la puerta.|interruptor de la luz
+Boiler|Der *Boiler* heizt das Wasser zum Duschen.|El calentador calienta el agua de la ducha.|
+Knoblauch|Die Sosse riecht stark nach *Knoblauch*.|La salsa huele mucho a ajo.|
+Pfeffer|Gib bitte noch etwas *Pfeffer* dazu.|Añade un poco más de pimienta, por favor.|
+Sellerie|Wir kaufen *Sellerie* für das Abendessen.|Compramos apio para la cena.|
+Kürbis|Ich schneide den *Kürbis* für die Suppe klein.|Corto la calabaza en trocitos para la sopa.|
+Ingwer|Ohne *Ingwer* schmeckt die Sosse ganz anders.|Sin jengibre la salsa sabe muy diferente.|
+Speck|Ich brate den *Speck* knusprig.|Frío el tocino hasta que quede crujiente.|
+Blumenkohl|Kannst du mir bitte *Blumenkohl* aus dem Laden mitbringen?|¿Me puedes traer coliflor de la tienda?|
+Kohlrabi|Ich schäle den *Kohlrabi* und schneide ihn in Scheiben.|Pelo el colinabo y lo corto en rodajas.|
+Mitarbeiter|Der neue *Mitarbeiter* bekommt einen Ausweis.|El nuevo empleado recibe una identificación.|
+Direktor|Der *Direktor* leitet die Schule.|El director dirige el colegio.|
+Assistent|Mein *Assistent* organisiert die Termine.|Mi asistente organiza las citas.|
+Praktikant|Der *Praktikant* bleibt für drei Monate bei uns.|El becario estará con nosotros tres meses.|
+Lehrling|Der *Lehrling* lernt, wie man Motoren repariert.|El aprendiz aprende a reparar motores.|
+Teamleiter|Der *Teamleiter* verteilt die Aufgaben im Team.|El jefe de equipo reparte las tareas.|
+Abteilungsleiter|Der *Abteilungsleiter* ist für die ganze Abteilung verantwortlich.|El jefe de departamento es responsable de toda la sección.|
+Mechaniker|Der *Mechaniker* wechselt die Reifen.|El mecánico cambia los neumáticos.|
+Personalplanung|Für die *Personalplanung* zählen wir die offenen Schichten.|Para organizar el personal contamos los turnos sin cubrir.|
+Personalplanig|Für d *Personalplanig* zähled mir d offene Schichte.|Para organizar el personal contamos los turnos sin cubrir.|
+Liefermenge|Die *Liefermenge* steigt von zehn auf zwanzig Kisten.|La cantidad que se entregará sube de diez a veinte cajas.|cantidad que se entrega
+Liefermängi|D *Liefermängi* stiigt vo zäh uf zwänzg Chischte.|La cantidad que se entregará sube de diez a veinte cajas.|cantidad que se entrega
+Messeauftritt|Für den *Messeauftritt* bauen wir einen Stand auf.|Montamos un puesto para participar en la feria.|
+Mässuftritt|Für de *Mässuftritt* baued mir en Stand uf.|Montamos un puesto para participar en la feria.|
+Eigenmietwert|In der Steuererklärung suche ich das Feld «*Eigenmietwert*».|Busco la casilla del valor de alquiler de mi vivienda en la declaración.|
+Eigemietwärt|Wo staht de *Eigemietwärt* i de Stüürerklärig?|¿Dónde figura el valor de alquiler de mi vivienda en la declaración?|
+Wut|Vor *Wut* schlägt er auf den Tisch.|Golpea la mesa de rabia.|
+Trauer|Nach ihrem Tod spürte ich tiefe *Trauer*.|Tras su muerte sentí una profunda tristeza.|
+Scham|Vor *Scham* wurde er rot.|Se puso rojo de vergüenza.|
+Reue|Er zeigt *Reue* und bittet um Verzeihung.|Muestra arrepentimiento y pide perdón.|
+Leere|Nach dem Abschied spüre ich eine grosse *Leere*.|Tras la despedida siento un gran vacío.|
+Hilflosigkeit|Ich konnte nichts tun. Diese *Hilflosigkeit* war schlimm.|No podía hacer nada. Esa impotencia fue terrible.|
+Erleichterung|Der Test ist bestanden. Was für eine *Erleichterung*!|He aprobado el examen. ¡Qué alivio!|
+Unruhe|Die lange Wartezeit macht mir *Unruhe*.|La larga espera me causa inquietud.|
+Verzweiflung|Aus *Verzweiflung* rief sie laut um Hilfe.|Desesperada, pidió ayuda a gritos.|
+Einsamkeit|Die Besuche helfen ihr gegen die *Einsamkeit*.|Las visitas le ayudan a combatir la soledad.|
+Umstrukturierung|Nach der *Umstrukturierung* arbeiten wir in neuen Teams.|Tras la reorganización trabajamos en equipos nuevos.|
+Firmenübernahme|Seit der *Firmenübernahme* haben wir einen neuen Chef.|Desde la compra de la empresa tenemos un jefe nuevo.|
+Gewinnverteilung|Die *Gewinnverteilung* legt fest, wer wie viel bekommt.|El reparto de beneficios determina cuánto recibe cada uno.|
+Nachfolgeregelung|Die *Nachfolgeregelung* bestimmt, wer den Betrieb später leitet.|El plan de sucesión indica quién dirigirá después la empresa.|
+Kapitalerhöhung|Für die *Kapitalerhöhung* gibt die Firma neue Aktien aus.|Para aumentar el capital, la empresa emite nuevas acciones.|
+Auslagerung|Nach der *Auslagerung* übernimmt eine andere Firma die Reinigung.|Tras la externalización, otra empresa se encarga de la limpieza.|contratación de una empresa externa
+Fusion|Durch die *Fusion* werden zwei Banken zu einer.|Con la fusión, dos bancos se convierten en uno.|
+Neuausrichtung|Seit der *Neuausrichtung* verkaufen wir nur noch online.|Desde el cambio de estrategia solo vendemos por internet.|
+Umsatzrückgang|Weniger Bestellungen führten zu einem *Umsatzrückgang*.|La reducción de pedidos provocó una caída de las ventas.|
+Forderungsausfall|Der Kunde zahlte nicht. Wir verbuchten einen *Forderungsausfall*.|El cliente no pagó y registramos el impago.|impago
+Kursverlust|Nach dem *Kursverlust* waren meine Aktien weniger wert.|Tras la caída de la cotización mis acciones valían menos.|caída de la cotización
+Zinsanstieg|Der *Zinsanstieg* macht neue Kredite teurer.|La subida de los intereses encarece los nuevos préstamos.|
+Kostenanstieg|Höhere Strompreise erklären den *Kostenanstieg*.|La electricidad más cara explica el aumento de los costes.|
+Währungsverlust|Beim Geldwechsel entstand ein *Währungsverlust*.|Al cambiar el dinero hubo una pérdida por el tipo de cambio.|pérdida por cambio de moneda
+Umsatzeinbruch|Die Verkäufe halbierten sich. Das war ein *Umsatzeinbruch*.|Las ventas se redujeron a la mitad. Fue un desplome.|
+Betriebsverlust|Die Kosten überstiegen die Einnahmen. Es entstand ein *Betriebsverlust*.|Los gastos superaron a los ingresos. El negocio tuvo pérdidas.|pérdida del negocio
+Blutgruppe|Kennst du deine *Blutgruppe*? Meine ist A positiv.|¿Sabes tu grupo sanguíneo? El mío es A positivo.|
+Blutgerinnung|Die *Blutgerinnung* hilft, eine Blutung zu stoppen.|La coagulación ayuda a detener una hemorragia.|
+Nierenfunktion|Die Ärztin erklärt mir die *Nierenfunktion* anhand eines Bildes.|La médica me explica con una imagen cómo funcionan los riñones.|
+Nierefunktion|D Ärztin erklärt mir d *Nierefunktion* mit eme Bild.|La médica me explica con una imagen cómo funcionan los riñones.|
+Herzfrequenz|Die Uhr misst meine *Herzfrequenz* beim Laufen.|El reloj mide mi frecuencia cardíaca al correr.|frecuencia cardíaca
+Sauerstoffsättigung|Das Gerät am Finger misst die *Sauerstoffsättigung*.|El aparato del dedo mide la saturación de oxígeno.|
+Medikation|Auf dem Zettel steht meine aktuelle *Medikation*.|En el papel figura la medicación que tomo ahora.|
+Vorerkrankung|Der Arzt fragt nach einer *Vorerkrankung*.|El médico pregunta si tenía alguna enfermedad previa.|
+Einverständniserklärung|Bitte lesen Sie die *Einverständniserklärung* vor der Unterschrift.|Lea el documento de consentimiento antes de firmar.|documento de consentimiento
+Narkosefähigkeit|Vor der Operation prüft das Team die *Narkosefähigkeit*.|Antes de la operación el equipo comprueba si tolero la anestesia.|
+Allergieliste|Auf meiner *Allergieliste* steht auch Penicillin.|La penicilina también está en mi lista de alergias.|
+Güterverkehr|Dieser Zug gehört zum *Güterverkehr*. Er transportiert Holz.|Este tren transporta mercancías. Lleva madera.|
+Güeterverchehr|Dä Zug isch für de *Güeterverchehr*. Er transportiert Holz.|Este tren transporta mercancías. Lleva madera.|
+Stromerzeugung|Wir nutzen Sonnenlicht zur *Stromerzeugung*.|Usamos la luz del sol para producir electricidad.|
+Stromerzüügig|Mir nutzed d Sunne für d *Stromerzüügig*.|Usamos el sol para producir electricidad.|
+Wohnungssuche|Bei der *Wohnungssuche* schaue ich jeden Morgen nach Inseraten.|Cada mañana miro anuncios para buscar piso.|
+Wohnigssuechi|Bi de *Wohnigssuechi* lueg ich jede Tag Inserat aa.|Miro anuncios cada día para buscar piso.|
+Schuldenberatung|Die *Schuldenberatung* hilft mir, meine Rechnungen zu ordnen.|Me ayudan a ordenar mis facturas en la asesoría de deudas.|
+Schuldeberatig|D *Schuldeberatig* hilft mir, mini Rechnige z ordne.|Me ayudan a ordenar mis facturas en la asesoría de deudas.|
+Existenzsicherung|Zur *Existenzsicherung* brauchen wir Geld für Miete und Essen.|Necesitamos dinero para cubrir el alquiler y la comida.|
+Existenzsicherig|Für d *Existenzsicherig* bruuched mir Gäld für Miete und Ässe.|Necesitamos dinero para cubrir el alquiler y la comida.|
+Pflegefinanzierung|Wer zahlt die Pflege? Wir fragen nach der *Pflegefinanzierung*.|Preguntamos cómo se pagan los cuidados y quién los cubre.|
+Pflegefinanzierig|Bi de *Pflegefinanzierig* gaats drum, wer d Pfleg zahlt.|La financiación de los cuidados determina quién los paga.|
+Wiedereingliederung|Nach der Krankheit beginnt meine *Wiedereingliederung* im Betrieb.|Tras la enfermedad empiezo a reincorporarme al trabajo.|
+Wiedereigliederig|Nach de Chrankheit fangt mini *Wiedereigliederig* aa.|Después de la enfermedad empieza mi reincorporación al trabajo.|
+Gesuchstellung|Welche Unterlagen brauche ich für die *Gesuchstellung*?|¿Qué documentos necesito para presentar la solicitud?|
+Gsuechstellig|Was bruuche ich für d *Gsuechstellig*?|¿Qué necesito para presentar la solicitud?|
+Krisenbewältigung|Bei der *Krisenbewältigung* hilft uns ein Notfallplan.|Un plan de emergencia nos ayuda a superar la crisis.|manejo de una crisis
+Krisebewältigung|En Notfallplan hilft üs bi de *Krisebewältigung*.|Un plan de emergencia nos ayuda a superar la crisis.|manejo de una crisis
+Stellensuche|Zur *Stellensuche* schicke ich täglich Bewerbungen ab.|En mi búsqueda de empleo envío solicitudes a diario.|
+Stellesuechi|Bi de *Stellesuechi* schriib ich vil Bewerbige.|En mi búsqueda de empleo envío muchas solicitudes.|
+Quellenangabe|Unter dem Foto fehlt die *Quellenangabe*. Wer hat es gemacht?|Falta la fuente de la foto. ¿Quién la hizo?|indicación de la fuente
+Vergleichsgruppe|Die *Vergleichsgruppe* bekam keinen Unterricht.|El grupo de comparación no recibió clases.|
+Stichprobengrösse|Unsere *Stichprobengrösse* beträgt hundert Personen.|El tamaño de la muestra es de cien personas.|
+Fehleranalyse|Die *Fehleranalyse* zeigt, wo wir uns verrechnet haben.|El análisis de errores muestra dónde nos equivocamos al calcular.|
+Datengrundlage|Als *Datengrundlage* dienen die Antworten der Gäste.|Las respuestas de los clientes son los datos de partida.|datos de partida
+Methodenbeschreibung|In der *Methodenbeschreibung* erklären wir den Ablauf des Tests.|En la descripción del método explicamos cómo hicimos la prueba.|
+Auswertung|Nach der Umfrage beginnt die *Auswertung*.|Tras la encuesta empieza el análisis de los resultados.|
+Begriffsdefinition|Die *Begriffsdefinition* erklärt, was «Einkommen» hier bedeutet.|La definición aclara qué significa aquí «ingresos».|definición de un término
+Gegenüberstellung|Die *Gegenüberstellung* zeigt beide Angebote nebeneinander.|La comparación muestra las dos ofertas una al lado de la otra.|
+Literaturangabe|In der *Literaturangabe* fehlt der Name des Autors.|Falta el nombre del autor en la referencia bibliográfica.|
+Rückwirkungsverbot|Das *Rückwirkungsverbot* schützt hier vor einer nachträglichen Strafe.|En este caso, la prohibición impide castigar un hecho pasado.|prohibición de aplicar una norma al pasado
+Rückwirkigsverbot|Wäge em *Rückwirkigsverbot* gilt das nöd für früener.|Por la prohibición de retroactividad, esto no se aplica a hechos pasados.|prohibición de aplicar una norma al pasado
+Bilanzierung|Bei der *Bilanzierung* erfassen wir auch die Schulden.|Al preparar el balance también anotamos las deudas.|elaboración del balance
+Bilanzierig|Bi de *Bilanzierig* zähled mir au d Schulde mit.|Al preparar el balance también contamos las deudas.|elaboración del balance
+Rückstellung|Für die Reparatur bilden wir eine *Rückstellung*.|Reservamos dinero para la reparación.|reserva para futuros gastos
+Rückstellig|Für d Reparatur mached mir e *Rückstellig*.|Hacemos una reserva para pagar la reparación.|reserva para futuros gastos
+Wertberichtigung|Die Maschine ist weniger wert. Wir buchen eine *Wertberichtigung*.|La máquina vale menos. Hacemos un ajuste de valor.|
+Wärtberichtigig|D Maschine isch weniger wärt. Mir bruuched e *Wärtberichtigig*.|La máquina vale menos. Necesitamos un ajuste de valor.|
+Gewinnverschiebung|Der Konzern prüft eine *Gewinnverschiebung* ins Ausland.|El grupo estudia trasladar beneficios al extranjero.|
+Gwünnverschiebig|D Firma plant e *Gwünnverschiebig* is Uusland.|La empresa planea trasladar beneficios al extranjero.|
+Scheinselbstständigkeit|Selbstständig mit festem Chef? Wir prüfen den Verdacht auf *Scheinselbstständigkeit*.|¿Autónomo con un jefe fijo? Estudiamos si es un falso autónomo.|trabajo como falso autónomo
+Schiisälbschtständigkeit|Isch er würkli sälbschtständig oder isch das *Schiisälbschtständigkeit*?|¿Es autónomo de verdad o trabaja como falso autónomo?|trabajo como falso autónomo
+Umgehung|Die *Umgehung* der Vorschrift fiel sofort auf.|Enseguida se notó que habían evitado cumplir la norma.|evasión de una norma
+Umgehig|D *Umgehig* vo de Regle fallt uf.|Se nota que se han saltado las normas.|evasión de una norma
+Mittelverwendung|Die Belege zeigen die *Mittelverwendung* im Projekt.|Los recibos muestran cómo se usó el dinero del proyecto.|
+Mittelverwendig|D Quittige zeiged d *Mittelverwendig*.|Los recibos muestran cómo se usó el dinero.|
+Doppelfinanzierung|Zwei Stellen bezahlten dieselbe Rechnung. Das war eine *Doppelfinanzierung*.|Dos entidades pagaron la misma factura. Hubo doble financiación.|
+Doppelfinanzierig|Zwei Stelle zahled s Gliiche. Das isch e *Doppelfinanzierig*.|Dos entidades pagan lo mismo. Es doble financiación.|
+Überbewertung|Der Preis war viel zu hoch. Eine klare *Überbewertung*!|El precio era demasiado alto. ¡Una clara sobrevaloración!|sobrevaloración
+Überbewärtig|De Priis isch viel z hoch. Das isch e *Überbewärtig*.|El precio es demasiado alto. Es una sobrevaloración.|sobrevaloración
+Vorwegnahme|Der Titel verrät das Ende. Das ist eine *Vorwegnahme*.|El título adelanta el final. Es un anticipo.|anticipo
+Rückblende|In einer *Rückblende* sehen wir sie als Kind.|En una escena del pasado la vemos de niña.|
+Verfremdung|Die fremde Stimme sorgt für *Verfremdung*.|La voz extraña hace que la escena resulte poco familiar.|
+Persiflage|Der Sketch ist eine *Persiflage* auf die Nachrichtensendung.|La escena es una parodia del noticiario.|parodia
+Karikatur|In der *Karikatur* hat er riesige Ohren.|En la caricatura tiene las orejas enormes.|
+Überzeichnung|Die bewusste *Überzeichnung* macht die Figur komisch.|La exageración intencionada hace gracioso al personaje.|
+Schlusspointe|Bei der *Schlusspointe* lacht der ganze Saal.|Con el remate final se ríe toda la sala.|remate final
+Umkehrung|Der Jäger wird gejagt. Das ist eine *Umkehrung* der Rollen.|El cazador pasa a ser la presa. Los papeles se invierten.|inversión
+Häme|Nach der Niederlage lachten alle voller *Häme*.|Tras la derrota todos se rieron con malicia.|burla maliciosa
+Hochmut|Aus *Hochmut* hält er sich für etwas Besseres.|Por soberbia se cree mejor que los demás.|
+Verlegenheit|Aus *Verlegenheit* wusste ich nicht, wohin ich schauen sollte.|Me dio tanta vergüenza que no sabía adónde mirar.|
+Verachtung|Er spricht mit *Verachtung* über ärmere Menschen.|Habla con desprecio de la gente con menos dinero.|
+Selbstironie|Sie lacht über ihre eigenen Fehler. Das ist *Selbstironie*.|Se ríe de sus propios errores. Sabe reírse de sí misma.|capacidad de reírse de uno mismo
+Niedergeschlagenheit|Nach der Absage spürte ich nur *Niedergeschlagenheit*.|Después del rechazo solo sentía desánimo.|desánimo
+Wehleidigkeit|Schon ein Kratzer bringt ihn zum Jammern. Welche *Wehleidigkeit*!|Se queja hasta por un rasguño. ¡Qué quejica!|tendencia a quejarse por poco
+Missbilligung|Sie schüttelt aus *Missbilligung* den Kopf.|Niega con la cabeza en señal de desaprobación.|
+Spott|Ihr *Spott* über meinen Akzent verletzt mich.|Me duele que se burle de mi acento.|
+Groll|Ich bin nicht mehr böse. Ich hege keinen *Groll*.|Ya no estoy enfadado. No guardo rencor.|
+Uneinsichtigkeit|Trotz klarer Beweise zeigt er nur *Uneinsichtigkeit*.|Aunque hay pruebas claras, se niega a admitir su error.|negativa a admitir errores
+Fremdenfeindlichkeit|Sie erlebt *Fremdenfeindlichkeit* wegen ihrer Herkunft.|Por su origen sufre rechazo por ser extranjera.|
+Polarisierung|Die *Polarisierung* teilt das Dorf in zwei Lager.|La polarización divide al pueblo en dos bandos.|división en bandos opuestos
+Stigmatisierung|Aus Angst vor *Stigmatisierung* verschweigt er seine Krankheit.|Oculta su enfermedad por miedo al rechazo social.|rechazo social por un prejuicio
+Ungleichbehandlung|Weniger Lohn für gleiche Arbeit ist eine *Ungleichbehandlung*.|Cobrar menos por el mismo trabajo es un trato desigual.|
+Abschottung|Die *Abschottung* des Landes erschwert den Austausch.|El aislamiento del país dificulta el intercambio.|aislamiento
+Radikalisierung|Die Familie bemerkt seine zunehmende *Radikalisierung*.|La familia nota que sus ideas son cada vez más radicales.|
+Hetze|Wir wehren uns gegen *Hetze* im Internet.|Nos oponemos a los mensajes de odio en internet.|
+Ausländerfeindlichkeit|Viele demonstrieren gegen *Ausländerfeindlichkeit*.|Muchas personas se manifiestan contra el rechazo a los extranjeros.|xenofobia, rechazo a los extranjeros
+Beweislastumkehr|Nach der *Beweislastumkehr* muss die andere Seite Beweise vorlegen.|Al invertirse la carga de la prueba, debe aportar pruebas la otra parte.|
+Ermessensmissbrauch|Der Richter prüft, ob die Bevorzugung ein *Ermessensmissbrauch* war.|El juez estudia si favorecer a alguien fue un abuso de poder.|abuso del poder de decisión
+Eigenbedarfskündigung|Der Vermieter will selbst einziehen. Wir erhalten eine *Eigenbedarfskündigung*.|El propietario cancela el alquiler porque quiere vivir en el piso.|fin del alquiler por uso propio
+Kellner|Der *Kellner* bringt uns die Speisekarte.|El camarero nos trae la carta.|
+Kellnerin|Ich bitte die *Kellnerin* um die Rechnung.|Le pido la cuenta a la camarera.|
+Mechanikerin|Die *Mechanikerin* repariert mein Auto.|La mecánica arregla mi coche.|
+Verkäufer|Der *Verkäufer* zeigt mir zwei Modelle.|El vendedor me enseña dos modelos.|
+Gärtner|Der *Gärtner* schneidet die Hecke.|El jardinero corta el seto.|
+Maler|Der *Maler* streicht die Decke.|El pintor pinta el techo.|
+Kassierer|Der *Kassierer* gibt mir das Wechselgeld.|El cajero me da el cambio.|
+Friseur|Der *Friseur* schneidet mir die Haare.|El peluquero me corta el pelo.|
+Sachgewährleistung|Beim defekten Gerät frage ich nach der *Sachgewährleistung*.|Como el aparato está averiado, pregunto por la garantía por defectos.|
+Produkthaftung|Wer haftet für Schäden? Hier geht es um *Produkthaftung*.|¿Quién responde por los daños? Hablamos de responsabilidad por el producto.|
+Rücktrittsrecht|Kann ich vom Kauf zurücktreten? Ich prüfe mein *Rücktrittsrecht*.|Compruebo si tengo derecho a cancelar la compra.|
+Haftungsausschluss|Im *Haftungsausschluss* steht, wofür die Firma nicht haftet.|La cláusula indica en qué casos la empresa no se responsabiliza.|
+Mängelrüge|Ich schicke dem Händler eine *Mängelrüge* mit Fotos.|Envío al vendedor una reclamación por defectos con fotos.|
+Nachbesserung|Die Tür klemmt noch. Ich bitte um *Nachbesserung*.|La puerta sigue atascada. Pido que corrijan el defecto.|corrección de un defecto
+Ersatzlieferung|Statt des kaputten Geräts bekomme ich eine *Ersatzlieferung*.|Me envían otro aparato para sustituir el averiado.|envío de un producto de sustitución
+Rückabwicklung|Bei der *Rückabwicklung* gebe ich die Ware zurück.|Al anular la compra devuelvo el producto.|
+Wertminderung|Der Kratzer führt zu einer *Wertminderung* beim Verkauf.|El arañazo hace que el coche pierda valor al venderlo.|
+Vertragsklausel|Diese *Vertragsklausel* regelt, wann ich kündigen kann.|Esta cláusula del contrato indica cuándo puedo cancelarlo.|
+Parkleitsystem|Das *Parkleitsystem* zeigt freie Plätze im Parkhaus.|Las señales indican cuántas plazas quedan libres en el aparcamiento.|señales para encontrar aparcamiento
+Verkehrsverlagerung|Die *Verkehrsverlagerung* bringt mehr Autos in unsere Strasse.|El desvío del tráfico trae más coches a nuestra calle.|desvío del tráfico
+Verkehrsdichte|Morgens ist die *Verkehrsdichte* besonders hoch.|Por la mañana hay mucha densidad de tráfico.|
+Trassenführung|Die neue *Trassenführung* umgeht das Dorf.|El nuevo trazado de la vía rodea el pueblo.|
+Streckenauslastung|Die *Streckenauslastung* ist hoch. Für weitere Züge fehlt Platz.|La línea está casi llena. No caben más trenes.|nivel de ocupación de la línea
+Bodenhaftung|Auf Eis verlieren die Reifen ihre *Bodenhaftung*.|Sobre el hielo los neumáticos pierden agarre.|
+Fahrtüchtigkeit|Müdigkeit kann die *Fahrtüchtigkeit* beeinträchtigen.|El cansancio puede afectar a la capacidad de conducir.|
+Verkehrssicherheit|Der neue Zebrastreifen verbessert die *Verkehrssicherheit*.|El nuevo paso de peatones mejora la seguridad vial.|
+Reaktionsweg|Bis ich bremse, fahre ich noch zehn Meter. Mein *Reaktionsweg*!|Recorro diez metros antes de frenar. Es mi distancia de reacción.|distancia recorrida hasta reaccionar
+Vorfahrtsregelung|Wer fährt zuerst? Das Schild zeigt die *Vorfahrtsregelung*.|¿Quién pasa primero? La señal indica la prioridad de paso.|norma de prioridad de paso
+Schleudergefahr|In der nassen Kurve besteht *Schleudergefahr*.|En la curva mojada hay riesgo de derrapar.|
+Sichtweite|Im Nebel beträgt die *Sichtweite* nur zwanzig Meter.|Con la niebla solo se ve a veinte metros.|
+jetzt|Der Bus kommt *jetzt*. Steig ein!|El autobús llega ahora. ¡Sube!|
+bald|Der Zug kommt *bald*. Wir warten am Gleis.|El tren llega pronto. Esperamos en el andén.|
+gleich|Warte kurz, ich komme *gleich*.|Espera un momento, voy enseguida.|
+später|Ich arbeite noch. Ich rufe dich *später* an.|Todavía estoy trabajando. Te llamo más tarde.|
+früh|Der Wecker klingelt *früh*, schon um fünf.|El despertador suena temprano, a las cinco.|
+morgens|Ich trinke *morgens* Kaffee.|Tomo café por las mañanas.|
+abends|Wir lesen *abends* vor dem Schlafengehen.|Leemos por la noche antes de dormir.|por la tarde o la noche
+mittags|Die Kinder essen *mittags* in der Schule.|Los niños comen en el colegio al mediodía.|
+montags|Die Bibliothek ist *montags* geschlossen.|La biblioteca cierra los lunes.|los lunes
+dienstags|Wir haben *dienstags* Deutschunterricht.|Tenemos clase de alemán los martes.|los martes
+mittwochs|Der Markt findet *mittwochs* statt.|El mercado se celebra los miércoles.|los miércoles
+donnerstags|Ich arbeite *donnerstags* von zu Hause aus.|Trabajo desde casa los jueves.|los jueves
+freitags|Wir essen *freitags* oft Pizza.|Los viernes solemos comer pizza.|los viernes
+samstags|Der Laden öffnet *samstags* erst um neun.|Los sábados la tienda abre a las nueve.|los sábados
+sonntags|Wir schlafen *sonntags* länger.|Dormimos más los domingos.|los domingos
+übermorgen|Heute ist Montag, *übermorgen* ist Mittwoch.|Hoy es lunes y pasado mañana es miércoles.|
+draussen|Es regnet. Die Wäsche hängt noch *draussen*.|Llueve y la ropa sigue fuera.|
+drinnen|Komm rein! Hier *drinnen* ist es warm.|¡Entra! Aquí dentro hace calor.|
+unten|Ich warte *unten* am Eingang.|Te espero abajo en la entrada.|
+oben|Die Küche ist *oben*, im zweiten Stock.|La cocina está arriba, en el segundo piso.|
+hinten|Im Bus sitzen wir ganz *hinten*.|En el autobús nos sentamos atrás del todo.|atrás, al fondo
+vorne|Bitte steigen Sie *vorne* beim Fahrer ein.|Suba por delante, junto al conductor.|
+gegenüber|Die Post ist direkt *gegenüber*, auf der anderen Strassenseite.|Correos está justo enfrente, al otro lado de la calle.|
+danach|Wir essen zuerst und gehen *danach* spazieren.|Primero comemos. Después vamos a dar un paseo.|
+vorher|Der Zug fährt um acht. Komm bitte *vorher*!|El tren sale a las ocho. ¡Ven antes!|
+unterwegs|Ich bin schon *unterwegs*. Bis gleich!|Ya estoy de camino. ¡Hasta ahora!|de camino
+dort|Siehst du die Brücke? *dort* wohne ich.|¿Ves el puente? Allí vivo.|
+hier|Setz dich *hier* neben mich.|Siéntate aquí a mi lado.|
+miteinander|Wir reden jeden Abend *miteinander*.|Cada noche hablamos el uno con el otro.|el uno con el otro
+wöchentlich|Der Kurs findet *wöchentlich* statt, immer dienstags.|El curso es cada semana, los martes.|
+monatlich|Die Miete zahlen wir *monatlich*.|Pagamos el alquiler cada mes.|
+täglich|Ich übe *täglich* zehn Minuten Deutsch.|Practico alemán diez minutos a diario.|
+manchmal|Ich nehme *manchmal* den Bus, wenn es regnet.|A veces voy en autobús cuando llueve.|
+selten|Wir gehen *selten*, höchstens zweimal im Jahr, ins Kino.|Rara vez vamos al cine, como mucho dos veces al año.|rara vez
+meistens|Ich esse *meistens* zu Hause, nur freitags im Büro.|Como casi siempre en casa, solo los viernes en la oficina.|
+immer|Ich trage beim Velofahren *immer* einen Helm.|Siempre llevo casco cuando voy en bici.|
+nie|Ich trinke *nie* Kaffee, nur Tee.|Nunca tomo café, solo té.|
+oft|Sie besucht uns *oft*, fast jeden Tag.|Nos visita a menudo, casi todos los días.|
+häufig|Hier schneit es im Winter *häufig*.|Aquí nieva con frecuencia en invierno.|
+normalerweise|Ich stehe *normalerweise* um sieben auf.|Normalmente me levanto a las siete.|
+regelmässig|Ich trainiere *regelmässig*, jeden zweiten Tag.|Entreno con regularidad, un día sí y otro no.|
+sonst|Heute fahre ich Auto, *sonst* nehme ich den Zug.|Hoy voy en coche. Normalmente cojo el tren.|normalmente, en otros casos
+gelegentlich|Wir sehen uns *gelegentlich* beim Einkaufen.|De vez en cuando nos vemos al hacer la compra.|de vez en cuando
+inzwischen|Anfangs war ich neu, *inzwischen* kenne ich alle.|Antes era nuevo. Ahora ya conozco a todos.|ahora ya
+erneut|Die Zahlung ging nicht durch. Bitte *erneut* versuchen.|El pago falló. Inténtalo de nuevo.|
+gründlich|Bitte wasch das Gemüse *gründlich*.|Lava bien las verduras.|
+einzeln|Wir bezahlen *einzeln*, jeder für sich.|Pagamos por separado, cada uno lo suyo.|
+vorab|Kannst du mir die Fragen *vorab* schicken?|¿Puedes mandarme las preguntas con antelación?|con antelación
+sorgfältig|Lies den Vertrag *sorgfältig* durch.|Lee el contrato con atención.|con atención
+schrittweise|Ich erkläre dir die Anmeldung *schrittweise*.|Te explico el registro paso a paso.|
+zusätzlich|Wir brauchen *zusätzlich* zwei Stühle.|Además, necesitamos dos sillas.|
+abschliessend|Ich möchte mich *abschliessend* bei allen bedanken.|Para terminar, quiero dar las gracias a todos.|para terminar
+zwischendurch|Bei der Arbeit mache ich *zwischendurch* kurze Pausen.|Mientras trabajo hago pequeñas pausas de vez en cuando.|
+rechtzeitig|Wir sind *rechtzeitig* am Bahnhof und erreichen den Zug.|Llegamos a tiempo a la estación y cogemos el tren.|
+unverzüglich|Bitte melden Sie den Verlust *unverzüglich* bei der Polizei.|Comunique la pérdida a la policía sin demora.|
+weitgehend|Die Wohnung ist *weitgehend* fertig. Nur die Küche fehlt.|El piso está casi terminado. Solo falta la cocina.|en gran parte
+zweifelsfrei|Mit dem Foto liess sich der Mann *zweifelsfrei* erkennen.|La foto permitió identificar al hombre sin ninguna duda.|sin ninguna duda
+uneingeschränkt|Nach der Reparatur funktioniert das Gerät wieder *uneingeschränkt*.|Tras la reparación, el aparato vuelve a funcionar sin limitaciones.|sin limitaciones
+annähernd|Die Zimmer sind *annähernd* gleich gross.|Las habitaciones tienen casi el mismo tamaño.|
+nachweislich|Er war *nachweislich* dort. Es gibt ein Video.|Está demostrado que estuvo allí. Hay un vídeo.|de forma comprobable
+vordergründig|Es geht *vordergründig* um Geld, eigentlich um Vertrauen.|En apariencia se trata de dinero, pero en realidad se trata de confianza.|
+augenscheinlich|Die Tür ist *augenscheinlich* kaputt. Sie hängt schief.|La puerta parece rota a simple vista. Está torcida.|
+wohl|Sie kommt *wohl* später. Ihr Zug hat Verspätung.|Seguramente llegue más tarde. Su tren lleva retraso.|probablemente
+offenkundig|Hier fehlt *offenkundig* eine Seite. Die Nummerierung springt.|Está claro que falta una página. La numeración da un salto.|
+mutmasslich|Der Brand begann *mutmasslich* in der Küche.|Se cree que el incendio empezó en la cocina.|presuntamente
+unstrittig|Dass wir Hilfe brauchen, ist *unstrittig*.|Nadie discute que necesitamos ayuda.|fuera de duda
+schlussendlich|Wir haben uns *schlussendlich* für Bern entschieden.|Al final nos decidimos por Berna.|al final
+Essig|Haben wir noch *Essig* für die Küche?|¿Nos queda vinagre en la cocina?|
+Olivenöl|Ich mische *Olivenöl* und Essig für den Salat.|Mezclo aceite de oliva y vinagre para la ensalada.|
+Muskatnuss|Für dieses Rezept brauche ich etwas *Muskatnuss*.|Para esta receta necesito un poco de nuez moscada.|
+Dill|Zu Lachs passt frischer *Dill*.|El eneldo fresco va bien con el salmón.|
+Schnittlauch|Die Köchin würzt die Suppe mit *Schnittlauch*.|La cocinera condimenta la sopa con cebollino.|
+Koriander|Ohne *Koriander* schmeckt die Sosse ganz anders.|Sin cilantro la salsa sabe muy diferente.|
+Basilikum|Ich gebe etwas *Basilikum* in die Pfanne.|Echo un poco de albahaca en la sartén.|
+Zitronensaft|Für die Limonade mische ich *Zitronensaft* mit Wasser.|Para la limonada mezclo zumo de limón con agua.|
+Tomatenmark|Wir kaufen *Tomatenmark* für das Abendessen.|Compramos concentrado de tomate para la cena.|
+Sojasauce|Du findest *Sojasauce* neben den Gewürzen.|Encontrarás salsa de soja junto a las especias.|
+Mayonnaise|Auf meiner Einkaufsliste fehlt noch *Mayonnaise*.|Me falta apuntar mayonesa en la lista de la compra.|
+Meerrettich|Ein Löffel *Meerrettich* reicht für diese Menge.|Una cucharada de rábano picante basta para esta cantidad.|
+Kümmel|Die Köchin würzt die Suppe mit *Kümmel*.|La cocinera condimenta la sopa con alcaravea.|
+Kreuzkümmel|Ohne *Kreuzkümmel* schmeckt die Sosse ganz anders.|Sin comino la salsa sabe muy diferente.|
+Zimt|Ich streue *Zimt* über den Milchreis.|Espolvoreo canela sobre el arroz con leche.|
+Safran|Gib bitte noch etwas *Safran* dazu.|Añade un poco más de azafrán, por favor.|
+Kokosmilch|Wir kaufen *Kokosmilch* für das Abendessen.|Compramos leche de coco para la cena.|
+Backpulver|Mit *Backpulver* geht der Kuchen auf.|Con levadura química el pastel sube.|
+Hefe|Kannst du mir bitte *Hefe* aus dem Laden mitbringen?|¿Me puedes traer levadura de la tienda?|
+Weizenmehl|Auf meiner Einkaufsliste fehlt noch *Weizenmehl*.|Me falta apuntar harina de trigo en la lista de la compra.|
+Roggenmehl|Haben wir noch *Roggenmehl* für die Küche?|¿Nos queda harina de centeno en la cocina?|
+Puderzucker|Gib bitte noch etwas *Puderzucker* dazu.|Añade un poco más de azúcar glas, por favor.|
+Eiweiss|Ich schlage das *Eiweiss* steif.|Bato la clara de huevo a punto de nieve.|
+Eigelb|Ich bestreiche den Zopf mit *Eigelb*.|Pinto el pan trenzado con yema de huevo.|
+Vanille|Ohne *Vanille* schmeckt die Sosse ganz anders.|Sin vainilla la salsa sabe muy diferente.|
+Quark|Wir kaufen *Quark* für das Abendessen.|Compramos queso fresco batido para la cena.|
+Speisestärke|Für dieses Rezept brauche ich etwas *Speisestärke*.|Para esta receta necesito un poco de almidón.|
+Vollkornmehl|Haben wir noch *Vollkornmehl* für die Küche?|¿Nos queda harina integral en la cocina?|
+Blätterteig|Ich rolle den *Blätterteig* auf dem Blech aus.|Extiendo el hojaldre en la bandeja.|
+Mürbeteig|Für die Guetzli kneten wir einen *Mürbeteig*.|Para las galletas amasamos una masa quebrada.|
+Teigruhe|Während der *Teigruhe* decke ich die Schüssel ab.|Durante el reposo de la masa tapo el cuenco.|reposo de la masa
+Gärzeit|Nach der *Gärzeit* ist der Teig deutlich grösser.|Después de la fermentación, la masa ha crecido mucho.|
+Konsistenz|Die Sauce hat die *Konsistenz* von Honig.|La salsa tiene la consistencia de la miel.|
+Backzeit|Die *Backzeit* für das Brot beträgt vierzig Minuten.|El pan necesita cuarenta minutos de horno.|
+Oberhitze|Mit *Oberhitze* wird der Käse oben braun.|Con el calor de arriba se dora el queso.|calor de arriba del horno
+Unterhitze|Die *Unterhitze* macht den Pizzaboden knusprig.|El calor de abajo deja crujiente la base de la pizza.|calor de abajo del horno
+Umluft|Bei *Umluft* verteilt ein Ventilator die heisse Luft.|Con la función de aire, un ventilador reparte el calor.|aire del horno con ventilador
+Restwärme|Der Ofen ist aus. Die *Restwärme* hält alles warm.|El horno está apagado. El calor que queda mantiene la comida caliente.|calor que queda al apagar el horno
+Bitternote|Der Kaffee hat eine leichte *Bitternote*.|El café tiene un ligero toque amargo.|toque amargo
+Säurenote|Die Zitrone gibt der Sosse eine *Säurenote*.|El limón da un toque ácido a la salsa.|
+Fruchtnote|Ich schmecke eine *Fruchtnote* im Tee.|Noto un toque afrutado en el té.|
+Würze|Der Suppe fehlt die *Würze*. Gib noch Kräuter dazu.|A la sopa le falta sabor. Añade más hierbas.|sabor, sazón
+Herbe|Die *Herbe* des Hopfens schmeckt man im Bier.|En la cerveza se nota el amargor del lúpulo.|
+Süsse|Die *Süsse* kommt von den reifen Bananen.|El dulzor viene de los plátanos maduros.|
+Schärfe|Die Chili gibt dem Gericht seine *Schärfe*.|La guindilla da al plato su toque picante.|
+Vollmundigkeit|Der Wein überrascht durch seine *Vollmundigkeit*.|El vino sorprende por la intensidad de su sabor.|
+Geschmacksnuance|Ich entdecke bei jedem Schluck eine andere *Geschmacksnuance*.|En cada sorbo descubro un matiz de sabor distinto.|
+Gärung|Bei der *Gärung* entstehen kleine Blasen.|Durante la fermentación se forman burbujas.|
+Reifung|Während der *Reifung* bekommt der Käse mehr Geschmack.|Durante la maduración el queso gana sabor.|
+Pasteurisierung|Bei der *Pasteurisierung* wird die Milch kurz erhitzt.|Durante la pasteurización se calienta la leche brevemente.|
+Kühlkette|Der Kühlwagen hält die *Kühlkette* aufrecht.|El camión frigorífico mantiene la cadena de frío.|
+Haltbarkeit|Wie lange bleibt das Brot frisch? Ich prüfe die *Haltbarkeit*.|¿Cuánto tiempo se conserva el pan? Compruebo su duración.|tiempo de conservación
+Säuerung|Durch die *Säuerung* schmeckt die Milch säuerlich.|Al acidificarse, la leche adquiere un sabor agrio.|
+Keimbelastung|Im Labor messen wir die *Keimbelastung* im Wasser.|En el laboratorio medimos la cantidad de microbios en el agua.|
+Räucherung|Bei der *Räucherung* bekommt der Fisch sein Raucharoma.|Al ahumar el pescado, este adquiere sabor a humo.|
+Trocknung|Zur *Trocknung* hängen wir die Kräuter auf.|Colgamos las hierbas para que se sequen.|
+Abfüllung|Bei der *Abfüllung* fliesst der Saft in Flaschen.|Durante el embotellado, el zumo pasa a las botellas.|embotellado, envasado
+Röstung|Bei der *Röstung* werden die Kaffeebohnen braun.|Durante el tostado, los granos de café se vuelven marrones.|
+froh|Ich bin *froh*, dass du da bist.|Me alegra que estés aquí.|
+wütend|Das macht mich *wütend*!|¡Eso me da rabia!|furioso
+wach|Ich bin seit sechs Uhr *wach*.|Llevo despierto desde las seis.|
+hungrig|Ich bin *hungrig*. Gibt es noch Brot?|Tengo hambre. ¿Queda pan?|
+durstig|Nach dem Sport bin ich *durstig* und brauche Wasser.|Después de hacer deporte tengo sed y necesito agua.|
+allein|Ich wohne *allein*, ohne Mitbewohner.|Vivo solo, sin compañeros de piso.|
+gestresst|Vor der Abgabe bin ich oft *gestresst*.|Antes de una entrega suelo estar estresado.|
+verliebt|Ich bin in meine Nachbarin *verliebt*.|Estoy enamorado de mi vecina.|
+böse|Bist du noch *böse* auf mich?|¿Sigues enfadado conmigo?|
+neugierig|Ich bin *neugierig*. Was ist im Paket?|Tengo curiosidad. ¿Qué hay en el paquete?|
+leise|Bitte sei *leise*. Das Baby schläft.|Por favor, no hagas ruido. El bebé duerme.|silencioso
+sonnig|Heute ist es *sonnig*. Brauchst du eine Sonnenbrille?|Hoy hace sol. ¿Necesitas gafas de sol?|
+windig|Am See ist es *windig*. Mein Hut fliegt weg.|Hace viento junto al lago. Se me vuela el sombrero.|
+bewölkt|Der Himmel ist *bewölkt*. Man sieht keine Sonne.|El cielo está nublado. No se ve el sol.|
+neblig|Es ist so *neblig*, dass ich kaum etwas sehe.|Hay tanta niebla que apenas veo nada.|
+kühl|Der Abend ist *kühl*. Nimm eine Jacke mit.|La tarde es fresca. Llévate una chaqueta.|
+heiss|Der Tee ist noch zu *heiss* zum Trinken.|El té todavía está demasiado caliente para beberlo.|caliente, caluroso
+nass|Meine Schuhe sind vom Regen *nass*.|Tengo los zapatos mojados por la lluvia.|
+trocken|Die Wäsche ist *trocken*. Du kannst sie zusammenlegen.|La ropa está seca. Puedes doblarla.|
+dunkel|Es wird *dunkel*. Mach bitte das Licht an.|Está oscureciendo. Enciende la luz, por favor.|
+hell|Durch die grossen Fenster ist das Zimmer *hell*.|La habitación es luminosa gracias a las grandes ventanas.|luminoso
+eisig|Der Wind ist *eisig*. Meine Hände frieren.|El viento es helado. Se me congelan las manos.|
+regenreich|Der Mai war *regenreich*. Es regnete fast täglich.|Mayo fue lluvioso. Llovió casi todos los días.|
+Wind|Der *Wind* bewegt die Blätter.|El viento mueve las hojas.|
+Sturm|Beim *Sturm* fiel ein Baum auf die Strasse.|Durante la tormenta cayó un árbol en la carretera.|
+Hagel|Der *Hagel* hat Dellen im Autodach hinterlassen.|El granizo dejó abolladuras en el techo del coche.|
+Frost|Bei *Frost* gefriert das Wasser im Eimer.|Cuando hiela, se congela el agua del cubo.|helada
+Sonnenschein|Bei *Sonnenschein* frühstücken wir auf dem Balkon.|Cuando hace sol desayunamos en el balcón.|
+Nieselregen|Trotz *Nieselregen* gehe ich ohne Schirm los.|Aunque llovizna, salgo sin paraguas.|
+Regenfall|Nach starkem *Regenfall* steht der Keller unter Wasser.|Tras la fuerte lluvia, el sótano está inundado.|
+Hitze|Bei dieser *Hitze* bleibe ich im Schatten.|Con este calor me quedo a la sombra.|
+Kälte|Meine Hände zittern vor *Kälte*.|Me tiemblan las manos de frío.|
+Abkühlung|Nach der Hitze bringt der Regen *Abkühlung*.|Después del calor, la lluvia refresca el ambiente.|bajada de temperatura
+Dauerregen|Seit drei Tagen haben wir *Dauerregen*.|Lleva tres días lloviendo sin parar.|
+Dunst|Durch den *Dunst* sehen wir die Berge kaum.|Apenas vemos las montañas por la bruma.|
+Starkregen|Bei *Starkregen* läuft Wasser in die Garage.|Cuando llueve mucho entra agua en el garaje.|lluvia intensa
+Schneeregen|Bei *Schneeregen* fallen Regen und Schnee zusammen.|Con el aguanieve caen lluvia y nieve a la vez.|
+Glatteis|Wegen *Glatteis* rutschen die Autos.|Los coches resbalan porque hay hielo en la calzada.|
+Bodenfrost|Bei *Bodenfrost* friert die Erde über Nacht.|Con las heladas a ras de suelo, la tierra se congela por la noche.|
+Hochwasser|Wegen *Hochwasser* ist der Weg am Fluss gesperrt.|El camino junto al río está cerrado por la crecida.|crecida, inundación
+Platzregen|Ein kurzer *Platzregen* macht uns völlig nass.|Un breve aguacero nos deja empapados.|
+Schneematsch|Meine Schuhe stecken im *Schneematsch*.|Tengo los zapatos hundidos en la nieve medio derretida.|nieve medio derretida
+Rutschgefahr|Auf dem nassen Boden besteht *Rutschgefahr*.|En el suelo mojado hay riesgo de resbalar.|
+Nachtfrost|Wegen *Nachtfrost* deckt er die Tomaten ab.|Cubre los tomates por las heladas nocturnas.|
+Gegenwind|Bei *Gegenwind* muss ich stärker in die Pedale treten.|Con viento de frente tengo que pedalear más fuerte.|
+Seitenwind|Der *Seitenwind* drückt mein Velo nach rechts.|El viento lateral empuja mi bici hacia la derecha.|
+Hitzschlag|Nach dem Lauf wurde er wegen *Hitzschlag* behandelt.|Tras la carrera lo atendieron por un golpe de calor.|golpe de calor
+Windgeschwindigkeit|Die *Windgeschwindigkeit* beträgt heute 40 Kilometer pro Stunde.|Hoy el viento sopla a 40 kilómetros por hora.|
+Luftfeuchtigkeit|Nach dem Duschen steigt die *Luftfeuchtigkeit* im Bad.|Después de la ducha aumenta la humedad del baño.|
+Niederschlagsmenge|Das Messgerät zeigt die *Niederschlagsmenge* in Millimetern an.|El aparato indica en milímetros la cantidad de precipitación.|cantidad de precipitación
+Sonnenscheindauer|Die *Sonnenscheindauer* betrug gestern sieben Stunden.|Ayer tuvimos siete horas de sol.|
+Schneehöhe|Im Skigebiet beträgt die *Schneehöhe* einen Meter.|En la estación de esquí hay un metro de nieve.|
+Wassertemperatur|Vor dem Baden prüfe ich die *Wassertemperatur* im See.|Antes de bañarme compruebo la temperatura del agua del lago.|
+Höchsttemperatur|Heute erreichen wir eine *Höchsttemperatur* von 28 Grad.|Hoy llegaremos a una temperatura máxima de 28 grados.|
+Tiefsttemperatur|Die *Tiefsttemperatur* lag nachts bei minus drei Grad.|La mínima durante la noche fue de tres grados bajo cero.|
+Inversionslage|Bei einer *Inversionslage* ist es oben wärmer als unten.|Con una inversión térmica hace más calor arriba que abajo.|
+Nullgradgrenze|Die *Nullgradgrenze* liegt heute bei 2000 Metern.|Hoy hay cero grados a 2.000 metros de altura.|
+Kaltfront|Die *Kaltfront* bringt deutlich kühlere Luft.|El frente frío trae aire mucho más fresco.|
+Warmfront|Mit der *Warmfront* steigen die Temperaturen.|Con el frente cálido suben las temperaturas.|
+Druckverteilung|Die Karte zeigt die *Druckverteilung* über Europa.|El mapa muestra cómo se reparte la presión sobre Europa.|
+Gewitterzelle|Eine *Gewitterzelle* zieht mit Blitz und Donner über Bern.|Un núcleo de tormenta pasa sobre Berna con rayos y truenos.|
+Windströmung|Die *Windströmung* trägt Rauch Richtung See.|La corriente de aire lleva el humo hacia el lago.|
+Wetterlage|Wegen der unsicheren *Wetterlage* verschieben wir die Wanderung.|Como el tiempo es incierto, aplazamos la excursión.|estado del tiempo
+Fussball|Wir spielen *Fussball* auf dem Rasen.|Jugamos al fútbol en el césped.|
+Tennis|Zum *Tennis* brauche ich einen Schläger und Bälle.|Para jugar al tenis necesito una raqueta y pelotas.|
+Schach|Beim *Schach* ziehe ich zuerst einen Bauern.|En el ajedrez muevo primero un peón.|
+Basketball|Beim *Basketball* werfen wir den Ball in den Korb.|En el baloncesto lanzamos la pelota a la canasta.|
+Volleyball|Am Strand spielen wir *Volleyball* über ein Netz.|En la playa jugamos al voleibol con una red.|
+Badminton|Für *Badminton* brauchst du einen Federball.|Para jugar al bádminton necesitas un volante.|
+Tischtennis|Wir spielen *Tischtennis* auf der Platte im Park.|Jugamos al tenis de mesa en la mesa del parque.|
+Eishockey|Für *Eishockey* brauche ich Schlittschuhe.|Para jugar al hockey sobre hielo necesito patines.|
+Handball|Beim *Handball* werfen wir den Ball aufs Tor.|En el balonmano lanzamos el balón a portería.|
+Minigolf|Beim *Minigolf* muss der Ball durch die Windmühle.|En el minigolf la pelota tiene que pasar por el molino.|
+Hammer|Mit dem *Hammer* schlage ich den Nagel ein.|Clavo el clavo con el martillo.|
+Nagel|An diesem *Nagel* hängt das Bild.|El cuadro cuelga de este clavo.|
+Schraubenzieher|Mit dem *Schraubenzieher* löse ich die Schraube.|Aflojo el tornillo con el destornillador.|
+Bohrer|Für das Loch brauche ich einen dünnen *Bohrer*.|Necesito una broca fina para el agujero.|
+Draht|Ich biege den *Draht* mit einer Zange.|Doblo el alambre con unos alicates.|
+Schlauch|Mit dem *Schlauch* giesse ich den Garten.|Riego el jardín con la manguera.|
+Werkzeugkasten|Die Zange liegt im *Werkzeugkasten*.|Los alicates están en la caja de herramientas.|
+Schraubenschlüssel|Mit dem *Schraubenschlüssel* ziehe ich die Mutter fest.|Aprieto la tuerca con la llave.|llave para tuercas
+ausschlafen|Am Sonntag klingelt kein Wecker. Ich kann *ausschlafen*.|El domingo no suena el despertador. Puedo dormir hasta tarde.|dormir hasta descansar
+zeigen|Kannst du mir den Weg *zeigen*?|¿Puedes enseñarme el camino?|
+geben|Kannst du mir bitte das Salz *geben*?|¿Me das la sal, por favor?|
+bringen|Können Sie uns die Rechnung *bringen*?|¿Nos trae la cuenta?|
+sagen|Was möchtest du mir *sagen*?|¿Qué quieres decirme?|
+schicken|Ich kann dir das Foto per Mail *schicken*.|Puedo enviarte la foto por correo.|
+holen|Ich gehe Brot *holen*.|Voy a buscar pan.|
+vorlesen|Soll ich dir eine Geschichte *vorlesen*?|¿Quieres que te lea un cuento en voz alta?|
+mitbringen|Soll ich etwas zur Party *mitbringen*?|¿Llevo algo a la fiesta?|llevar o traer algo
+leihen|Kannst du mir deinen Schirm *leihen*?|¿Puedes prestarme tu paraguas?|
+planen|Wir *planen* eine Reise ins Tessin.|Planeamos un viaje al Tesino.|
+ändern|Kann ich meine Buchung noch *ändern*?|¿Todavía puedo cambiar mi reserva?|
+notieren|Darf ich Ihre Nummer *notieren*?|¿Puedo apuntar su número?|
+prüfen|Bitte *prüfen* Sie die Adresse auf dem Paket.|Compruebe la dirección del paquete, por favor.|
+festlegen|Wir müssen das Datum der Hochzeit *festlegen*.|Tenemos que fijar la fecha de la boda.|
+eintragen|Kannst du den Termin im Kalender *eintragen*?|¿Puedes anotar la cita en el calendario?|
+buchen|Ich möchte ein Zimmer für zwei Nächte *buchen*.|Quiero reservar una habitación para dos noches.|
+organisieren|Wer kann das Schulfest *organisieren*?|¿Quién puede organizar la fiesta del colegio?|
+abschicken|Ich muss die Bewerbung heute noch *abschicken*.|Tengo que enviar la solicitud hoy mismo.|
+einwerfen|Kannst du den Brief auf dem Heimweg *einwerfen*?|¿Puedes echar la carta al buzón de camino a casa?|
+übersetzen|Kannst du das ins Spanische *übersetzen*?|¿Puedes traducir esto al español?|
+falten|Zum Einstecken musst du das Blatt *falten*.|Tienes que doblar la hoja para meterla dentro.|
+kopieren|Ich möchte meinen Pass zweimal *kopieren*.|Quiero sacar dos copias de mi pasaporte.|
+scannen|Bitte den Code mit dem Handy *scannen*.|Escanea el código con el móvil.|
+ausdrucken|Wo kann ich mein Billett *ausdrucken*?|¿Dónde puedo imprimir mi billete?|
+weiterleiten|Kannst du die Mail an Anna *weiterleiten*?|¿Puedes reenviarle el correo a Anna?|
+beantworten|Ich kann die Frage nicht *beantworten*.|No sé responder a la pregunta.|responder
+mitnehmen|Darf ich den Schirm *mitnehmen*?|¿Puedo llevarme el paraguas?|
+aufheben|Soll ich die Quittung für später *aufheben*?|¿Guardo el recibo para más tarde?|guardar, conservar
+zerreissen|Bitte das Papier in kleine Stücke *zerreissen*.|Rompe el papel en trocitos.|
+überprüfen|Bitte die Adresse vor dem Versand *überprüfen*.|Comprueba la dirección antes del envío.|
+begleichen|Bis wann muss ich die Rechnung *begleichen*?|¿Hasta cuándo puedo pagar la factura?|
+aufteilen|Wir können die Pizza unter uns *aufteilen*.|Podemos repartirnos la pizza.|repartir
+korrigieren|Kannst du den Fehler *korrigieren*?|¿Puedes corregir el error?|
+beanstanden|Der Betrag ist falsch. Ich möchte die Rechnung *beanstanden*.|El importe es incorrecto. Quiero reclamar por la factura.|presentar una queja
+aufbewahren|Bitte den Beleg für die Garantie *aufbewahren*.|Guarda el recibo para la garantía.|
+weitergeben|Kannst du die Nachricht an Paul *weitergeben*?|¿Puedes pasarle el mensaje a Paul?|
+anfordern|Wo kann ich eine Kopie *anfordern*?|¿Dónde puedo pedir una copia?|
+abheften|Ich muss die Rechnung im Ordner *abheften*.|Tengo que archivar la factura en la carpeta.|
+besichtigen|Wann können wir die freie Wohnung *besichtigen*?|¿Cuándo podemos visitar el piso disponible?|
+räumen|Bis Freitag müssen wir den Keller *räumen*.|Tenemos que vaciar el sótano antes del viernes.|vaciar, desocupar
+renovieren|Wir wollen unser altes Bad *renovieren*.|Queremos renovar nuestro viejo baño.|
+streichen|Wir *streichen* die Wände hellblau.|Pintamos las paredes de azul claro.|
+lüften|Nach dem Kochen möchte ich die Küche *lüften*.|Después de cocinar quiero ventilar la cocina.|
+heizen|Im Winter *heizen* wir mit Holz.|En invierno calentamos la casa con leña.|
+untervermieten|Darf ich mein Zimmer im Sommer *untervermieten*?|¿Puedo subalquilar mi habitación en verano?|subalquilar
+übernehmen|Möchtest du die Möbel vom Vormieter *übernehmen*?|¿Quieres quedarte con los muebles del inquilino anterior?|
+einrichten|Wie sollen wir das leere Zimmer *einrichten*?|¿Cómo vamos a amueblar la habitación vacía?|
+tauschen|Wollen wir die Plätze *tauschen*?|¿Nos cambiamos de sitio?|intercambiar
+verkaufen|Wir *verkaufen* unser altes Auto.|Vendemos nuestro coche viejo.|
+vermessen|Vor dem Kauf müssen wir die Küche *vermessen*.|Antes de comprar tenemos que medir la cocina.|
+überarbeiten|Der Text hat Fehler. Ich muss ihn *überarbeiten*.|El texto tiene errores. Tengo que revisarlo.|
+annehmen|Möchten Sie das Angebot *annehmen*?|¿Quiere aceptar la oferta?|
+besprechen|Können wir das Problem morgen *besprechen*?|¿Podemos hablar del problema mañana?|hablar de algo
+vorstellen|Darf ich euch meine Kollegin *vorstellen*?|¿Puedo presentaros a mi compañera?|
+bewerten|Wie würden Sie unseren Service *bewerten*?|¿Cómo valoraría nuestro servicio?|valorar
+konkretisieren|Können Sie den Plan mit Zahlen *konkretisieren*?|¿Puede concretar el plan con cifras?|
+ergänzen|Die Adresse fehlt. Kannst du sie *ergänzen*?|Falta la dirección. ¿Puedes añadirla?|añadir lo que falta
+zurückziehen|Ich möchte meine Bewerbung *zurückziehen*.|Quiero retirar mi candidatura.|
+ausarbeiten|Wir müssen noch die Details *ausarbeiten*.|Aún tenemos que preparar los detalles.|elaborar en detalle
+unterstützen|Wir *unterstützen* dich beim Umzug.|Te ayudamos con la mudanza.|
+weiterentwickeln|Wir möchten den Prototyp *weiterentwickeln*.|Queremos seguir mejorando el prototipo.|seguir desarrollando
+zusammenfassen|Kannst du den Text in zwei Sätzen *zusammenfassen*?|¿Puedes resumir el texto en dos frases?|
+verbessern|Ich möchte mein Deutsch *verbessern*.|Quiero mejorar mi alemán.|
+senken|Weniger Stromverbrauch kann die Kosten *senken*.|Gastar menos electricidad puede reducir los costes.|
+begrenzen|Wir wollen die Ausgaben auf 50 Franken *begrenzen*.|Queremos limitar los gastos a 50 francos.|
+decken|Reicht das Geld, um die Miete zu *decken*?|¿Alcanza el dinero para cubrir el alquiler?|
+schätzen|Kannst du die Reparaturkosten ungefähr *schätzen*?|¿Puedes calcular más o menos cuánto costará la reparación?|
+ermitteln|Wir müssen zuerst die genaue Summe *ermitteln*.|Primero tenemos que averiguar el importe exacto.|averiguar, determinar
+abrechnen|Wie kann ich meine Reisekosten *abrechnen*?|¿Cómo presento mis gastos de viaje para que me los paguen?|liquidar gastos
+aufschlüsseln|Bitte die Kosten nach Monaten *aufschlüsseln*.|Desglosa los gastos por meses.|
+verteilen|Wir *verteilen* die Kosten auf drei Familien.|Repartimos los gastos entre tres familias.|
+einsparen|Mit dem Abo kann ich monatlich Geld *einsparen*.|Con el abono puedo ahorrar dinero cada mes.|
+reduzieren|Wir wollen den Verbrauch um zehn Prozent *reduzieren*.|Queremos reducir el consumo un diez por ciento.|
+erstatten|Können Sie mir die Fahrtkosten *erstatten*?|¿Pueden devolverme el dinero del viaje?|devolver el importe
+tragen|Wer muss die Kosten für den Schaden *tragen*?|¿Quién tiene que asumir los gastos de los daños?|
+beilegen|Können wir den Streit heute *beilegen*?|¿Podemos resolver hoy la disputa?|
+entschärfen|Eine Entschuldigung kann die Lage *entschärfen*.|Una disculpa puede calmar la situación.|calmar una situación
+eindämmen|Wie lässt sich das Feuer *eindämmen*?|¿Cómo se puede contener el fuego?|
+verhindern|Ein Schloss kann einen Diebstahl *verhindern*.|Un candado puede evitar un robo.|evitar
+schlichten|Die Lehrerin will den Streit der Kinder *schlichten*.|La profesora quiere mediar en la pelea de los niños.|
+ansprechen|Darf ich ein Problem *ansprechen*?|¿Puedo mencionar un problema?|sacar un tema
+einordnen|Ohne Datum kann ich das Foto kaum *einordnen*.|Sin fecha me cuesta situar la foto en su contexto.|poner en contexto
+aufarbeiten|Wir wollen die Fehler der Vergangenheit *aufarbeiten*.|Queremos analizar a fondo los errores del pasado.|
+benennen|Kannst du das Problem genau *benennen*?|¿Puedes decir exactamente cuál es el problema?|nombrar con precisión
+erkennen|Kannst du mich auf dem Foto *erkennen*?|¿Puedes reconocerme en la foto?|
+verschweigen|Du darfst dem Käufer den Schaden nicht *verschweigen*.|No puedes ocultarle el daño al comprador.|
+bagatellisieren|Es ist ernst. Bitte nicht *bagatellisieren*!|Es grave. No le quites importancia.|quitar importancia
+herunterspielen|Er will den Fehler als Kleinigkeit *herunterspielen*.|Quiere restar importancia al error diciendo que es una tontería.|restar importancia
+dramatisieren|Es ist nur ein Kratzer. Bitte nicht *dramatisieren*!|Solo es un rasguño. No exageres.|exagerar la gravedad
+vernachlässigen|Wir dürfen die Kinder wegen der Arbeit nicht *vernachlässigen*.|No podemos descuidar a los niños por el trabajo.|descuidar
+ausblenden|Beim Lernen kann ich den Lärm *ausblenden*.|Cuando estudio consigo ignorar el ruido.|
+verdrängen|Sie versucht, die schlimme Erinnerung zu *verdrängen*.|Intenta apartar de su mente el mal recuerdo.|
+leugnen|Wie kann er den Diebstahl trotz Video *leugnen*?|¿Cómo puede negar el robo si hay un vídeo?|
+verzerren|Filter können die Farben *verzerren*.|Los filtros pueden distorsionar los colores.|
+unterschätzen|Wir dürfen den Aufstieg nicht *unterschätzen*. Er dauert Stunden.|No hay que subestimar la subida. Dura horas.|
+überbewerten|Man sollte einen einzigen Sieg nicht *überbewerten*.|No hay que dar demasiada importancia a una sola victoria.|dar demasiada importancia
+übersehen|Ich habe die letzte Frage *übersehen*.|Se me pasó la última pregunta.|
+steil|Der Aufstieg ist *steil*. Ich brauche eine Pause.|La subida es empinada. Necesito descansar.|
+flach|Hier ist das Land *flach*, ohne Hügel.|Aquí el terreno es llano, sin colinas.|
+schmal|Der Weg ist zu *schmal* für zwei Velos.|El camino es demasiado estrecho para dos bicis.|
+breit|Die Brücke ist drei Meter *breit*.|El puente mide tres metros de ancho.|
+glatt|Auf dem Eis ist es *glatt*. Pass auf!|El hielo resbala. ¡Ten cuidado!|
+rutschig|Nach dem Regen ist die Treppe *rutschig*.|Después de la lluvia la escalera está resbaladiza.|
+sandig|Der Boden ist *sandig*. Meine Schuhe sind voller Sand.|El suelo es arenoso. Tengo los zapatos llenos de arena.|
+steinig|Der Pfad ist *steinig*. Ich ziehe feste Schuhe an.|El sendero es lleno de piedras. Me pongo calzado resistente.|lleno de piedras
+gerade|Die Strasse ist ganz *gerade*, ohne Kurven.|La carretera es completamente recta, sin curvas.|
+kurvig|Die Bergstrasse ist eng und *kurvig*.|La carretera de montaña es estrecha y tiene muchas curvas.|con muchas curvas
+gesperrt|Der Tunnel ist *gesperrt*. Wir fahren aussen herum.|El túnel está cerrado. Damos un rodeo.|
+anstrengend|Der Aufstieg war *anstrengend*. Jetzt bin ich müde.|La subida fue agotadora. Ahora estoy cansado.|
+angenehm|Im Schatten ist es *angenehm* kühl.|A la sombra hace un fresco agradable.|
+feucht|Das Handtuch ist noch *feucht*.|La toalla todavía está húmeda.|
+eben|Hier ist der Boden *eben* und ohne Löcher.|Aquí el suelo es plano y no tiene agujeros.|plano, liso
+schattig|Unter den Bäumen ist es schön *schattig*.|Bajo los árboles hay una sombra muy agradable.|con sombra
+ausführlich|Der Arzt erklärt mir alles *ausführlich* und mit Beispielen.|El médico me lo explica todo en detalle y con ejemplos.|detallado, en detalle
+aussagekräftig|Ohne Datum sind die Zahlen wenig *aussagekräftig*.|Sin fecha, las cifras dicen poco.|que aporta información útil
+sachlich|Bleiben wir *sachlich* und sprechen über die Fakten.|Seamos objetivos y hablemos de los hechos.|
+irreführend|Die Werbung ist *irreführend*. Das Abo kostet doch etwas.|La publicidad es engañosa. La suscripción sí cuesta dinero.|
+präzise|Die Uhr geht sehr *präzise*, auf die Sekunde genau.|El reloj es muy preciso, hasta el segundo.|
+aufschlussreich|Das Gespräch war *aufschlussreich*. Jetzt verstehe ich das Problem.|La conversación fue esclarecedora. Ahora entiendo el problema.|
+tendenziös|Der Artikel ist *tendenziös*. Er zeigt nur eine Seite.|El artículo es parcial. Solo muestra una versión.|parcial, tendencioso
+unvollständig|Der Antrag ist *unvollständig*. Die Unterschrift fehlt.|La solicitud está incompleta. Falta la firma.|
+oberflächlich|Wir haben das Thema nur *oberflächlich* behandelt.|Solo tratamos el tema por encima.|
+nachprüfbar|Dank der Belege ist jede Ausgabe *nachprüfbar*.|Gracias a los recibos se puede comprobar cada gasto.|que se puede comprobar
+strukturiert|Der Vortrag ist klar *strukturiert* und leicht verständlich.|La charla está bien organizada y se entiende fácilmente.|organizado
+vertraulich|Der Brief ist *vertraulich*. Zeig ihn bitte niemandem.|La carta es confidencial. No se la enseñes a nadie.|
+missverständlich|Die Anleitung ist *missverständlich*. Jeder versteht sie anders.|Las instrucciones se prestan a confusión. Cada uno las entiende de otra manera.|que se presta a confusión
+haltlos|Der Vorwurf ist *haltlos*. Es gibt keine Beweise.|La acusación no tiene fundamento. No hay pruebas.|sin fundamento
+nachrangig|Sicherheit geht vor. Der Preis ist *nachrangig*.|La seguridad es lo primero. El precio es secundario.|secundario
+gegenstandslos|Der Antrag ist zurückgezogen. Der Einspruch ist damit *gegenstandslos*.|Se retiró la solicitud. La objeción ya no tiene sentido.|que ya no tiene sentido
+belanglos|Für die Entscheidung ist die Farbe *belanglos*.|El color no importa para la decisión.|sin importancia
+berechtigt|Die Kritik ist *berechtigt*. Wir haben einen Fehler gemacht.|La crítica está justificada. Cometimos un error.|justificado
+unbegründet|Die Angst war *unbegründet*. Alles ging gut.|El miedo era infundado. Todo salió bien.|infundado
+einleuchtend|Dein Vorschlag ist *einleuchtend*. Das spart uns Zeit.|Tu propuesta tiene sentido. Nos ahorra tiempo.|fácil de entender
+bedenkenswert|Die Idee ist *bedenkenswert*. Wir prüfen sie morgen.|La idea merece atención. La estudiaremos mañana.|que merece consideración
+treffend|Der Vergleich ist *treffend*. Beide Fälle sind fast gleich.|La comparación es acertada. Los dos casos son casi iguales.|acertado
+spitzfindig|Der Einwand ist mir zu *spitzfindig*. Es geht um Wortwahl.|La objeción me parece rebuscada. Solo se discute una palabra.|rebuscado
+fadenscheinig|Seine Ausrede ist *fadenscheinig*. Niemand glaubt ihm.|Su excusa es poco convincente. Nadie le cree.|
+sachdienlich|Welche Hinweise sind für die Suche *sachdienlich*?|¿Qué pistas son útiles para la búsqueda?|útil para el caso
+verfehlt|Die Kritik ist *verfehlt*. Sie trifft die falsche Person.|La crítica está mal dirigida. Va contra la persona equivocada.|desacertado
+Schnupperlehre|Bei der *Schnupperlehre* probiere ich den Beruf aus.|En las prácticas de orientación pruebo cómo es el oficio.|
+abkläre|Ich mues zerscht *abkläre*, wer zahlt.|Primero tengo que aclarar quién paga.|
+überprüefe|Chasch d Adrässe nomal *überprüefe*?|¿Puedes volver a comprobar la dirección?|
+bespräche|Mir *bespräche* de Plan am Määntig.|Comentamos el plan el lunes.|
+ufteile|Wämmer d Rechnig *ufteile*?|¿Dividimos la cuenta?|
+iischätze|Chasch du s Risiko *iischätze*?|¿Puedes evaluar el riesgo?|
+überdenke|Ich mues min Entscheid nomal *überdenke*.|Tengo que reconsiderar mi decisión.|
+vergliiche|Mir *vergliiche* d Priise vor em Chauf.|Comparamos los precios antes de comprar.|
+festhalte|Mir sötted das schriftlich *festhalte*.|Deberíamos dejarlo por escrito.|
+begründe|Chasch du din Entscheid *begründe*?|¿Puedes justificar tu decisión?|
+verschwiige|Du dörfsch de Schade nöd *verschwiige*.|No puedes ocultar el daño.|
+verharmlose|Mir dörfed de Unfall nöd *verharmlose*.|No debemos quitar importancia al accidente.|quitar importancia
+verdränge|Sie probiert, d Erinnerig z *verdränge*.|Intenta apartar el recuerdo de su mente.|apartar de la mente
+verzerre|Filter chönd d Farbe *verzerre*.|Los filtros pueden distorsionar los colores.|
+übertriibe|Du muesch nöd *übertriibe*. Es sind nur fünf Minute.|No exageres. Solo son cinco minutos.|
+unterschätze|Mir dörfed de Ufstiig nöd *unterschätze*.|No debemos subestimar la subida.|
+beschönige|Mir sötted d Lag nöd *beschönige*.|No deberíamos hacer que la situación parezca mejor de lo que es.|presentar algo mejor de lo que es
+verallgemeinere|Ein Fall längt nöd. Mir dörfed nöd *verallgemeinere*.|Un caso no basta. No debemos generalizar.|
+Kauffrau|Als *Kauffrau* bearbeitet sie Bestellungen.|Como empleada comercial, tramita pedidos.|
+Friseurin|Meine *Friseurin* schneidet mir die Haare.|Mi peluquera me corta el pelo.|
+Malerin|Die *Malerin* streicht die Küche weiss.|La pintora pinta la cocina de blanco.|
+Gärtnerin|Die *Gärtnerin* pflanzt Rosen vor dem Haus.|La jardinera planta rosas delante de la casa.|
+Architektin|Die *Architektin* zeichnet den Plan für unser Haus.|La arquitecta dibuja el plano de nuestra casa.|
+Ingenieurin|Die *Ingenieurin* prüft die neue Maschine.|La ingeniera revisa la nueva máquina.|
+Zahnärztin|Meine *Zahnärztin* kontrolliert meine Zähne.|Mi dentista me revisa los dientes.|
+Studentin|Als *Studentin* wohnt Lea in einer WG.|Lea es estudiante y vive en un piso compartido.|
+Journalistin|Die *Journalistin* schreibt für die Lokalzeitung.|La periodista escribe para el periódico local.|
+Fotografin|Die *Fotografin* macht unsere Hochzeitsbilder.|La fotógrafa hace las fotos de nuestra boda.|
+Musikerin|Sie ist *Musikerin* und spielt im Orchester.|Es música profesional y toca en la orquesta.|música profesional
+Sängerin|Die *Sängerin* hat eine schöne Stimme.|La cantante tiene una voz bonita.|
+Tierärztin|Die *Tierärztin* untersucht unsere Katze.|La veterinaria examina a nuestra gata.|
+Sekretärin|Die *Sekretärin* vereinbart einen Termin für mich.|La secretaria me da una cita.|
+Kassiererin|Ich gebe der *Kassiererin* einen Zwanziger.|Le doy a la cajera un billete de veinte.|
+Kaufmann|Der *Kaufmann* schreibt Angebote für Kunden.|El empleado comercial prepara ofertas para los clientes.|
+Architekt|Unser *Architekt* plant den Umbau.|Nuestro arquitecto diseña la reforma.|
+Ingenieur|Ein *Ingenieur* berechnet die Belastung der Brücke.|Un ingeniero calcula la carga del puente.|
+Zahnarzt|Bei Zahnschmerzen gehe ich zum *Zahnarzt*.|Cuando me duele una muela voy al dentista.|
+Student|Der *Student* lernt für seine Prüfung.|El estudiante estudia para su examen.|
+Journalist|Ein *Journalist* stellt der Ministerin Fragen.|Un periodista hace preguntas a la ministra.|
+Fotograf|Der *Fotograf* bittet uns zu lächeln.|El fotógrafo nos pide que sonriamos.|
+Musiker|Der *Musiker* stimmt seine Gitarre.|El músico afina su guitarra.|
+Sänger|Der *Sänger* steht mit dem Mikrofon auf der Bühne.|El cantante está en el escenario con el micrófono.|
+Tierarzt|Mein Hund muss zum *Tierarzt*.|Tengo que llevar a mi perro al veterinario.|
+Sekretär|Bitte verbinden Sie mich mit dem *Sekretär*.|Páseme con el secretario, por favor.|
+Busfahrer|Der *Busfahrer* öffnet die hintere Tür.|El conductor del autobús abre la puerta de atrás.|
+Taxifahrer|Ich nenne dem *Taxifahrer* die Adresse.|Le digo la dirección al taxista.|
+Bauer|Der *Bauer* melkt morgens die Kühe.|El granjero ordeña las vacas por la mañana.|granjero
+Elektriker|Ein *Elektriker* repariert die Steckdose.|Un electricista arregla el enchufe.|
+Lockvogelwerbung|Das billige Angebot gibt es gar nicht. Reine *Lockvogelwerbung*!|La oferta barata ni siquiera existe. ¡Es publicidad gancho!|
+Mogelpackung|Die Schachtel ist fast leer. Was für eine *Mogelpackung*!|La caja está casi vacía. ¡Qué envase tan engañoso!|
+Preistäuschung|Der falsche Rabatt ist eine *Preistäuschung*.|Ese descuento falso es un engaño en el precio.|
+Schleichwerbung|Im Film machen sie versteckt Werbung. Das ist *Schleichwerbung*.|Anuncian algo a escondidas en la película. Es publicidad encubierta.|
+Irreführung|Das falsche Etikett führt zur *Irreführung* der Kunden.|La etiqueta falsa engaña a los clientes.|
+Verkaufsmasche|«Nur heute» ist oft eine *Verkaufsmasche*.|«Solo hoy» es a menudo un truco de venta.|
+Abofalle|Plötzlich muss ich monatlich zahlen. Eine *Abofalle*!|De pronto tengo que pagar cada mes. ¡Me han suscrito sin saberlo!|trampa de suscripción
+Preistreiberei|Doppelt so teuer über Nacht? Das ist *Preistreiberei*!|¿El doble de caro de un día para otro? ¡Qué subida tan abusiva!|
+stark|Sie ist sehr *stark* und hebt den Tisch allein.|Es muy fuerte y levanta la mesa sola.|
+schwach|Nach der Krankheit bin ich noch *schwach*.|Después de la enfermedad todavía estoy débil.|
+einsam|Ich kenne hier niemanden und fühle mich *einsam*.|Aquí no conozco a nadie y me siento solo.|solo, sin compañía
+super|Das Essen schmeckt *super*. Darf ich mehr haben?|La comida está genial. ¿Puedo repetir?|
+wunderbar|Die Blumen duften *wunderbar*.|Las flores huelen de maravilla.|
+fit|Durch das Training bleibe ich *fit*.|Me mantengo en forma entrenando.|
+leer|Die Flasche ist *leer*. Hol bitte Wasser.|La botella está vacía. Trae agua, por favor.|
+fremd|Diese Gegend ist mir *fremd*. Ich kenne mich nicht aus.|Esta zona me resulta desconocida. No me oriento.|desconocido
+schlapp|Ich bin zu *schlapp* zum Aufstehen.|No tengo fuerzas para levantarme.|
+klasse|Deine Idee ist *klasse*. Machen wir das!|Tu idea es estupenda. ¡Hagámoslo!|
+lustig|Der Film ist *lustig*. Alle lachen.|La película es divertida. Todos se ríen.|divertido
+ernst|Er lacht nicht. Er meint es *ernst*.|No se ríe. Lo dice en serio.|serio
+unruhig|Das Baby ist *unruhig* und schläft kaum.|El bebé está inquieto y casi no duerme.|inquieto
+ängstlich|Bei jedem Geräusch schaut sie *ängstlich* zur Tür.|Con cada ruido mira asustada hacia la puerta.|asustado
+blass|Du bist ganz *blass*. Geht es dir gut?|Estás muy pálido. ¿Te encuentras bien?|pálido
+fröhlich|Die Kinder singen *fröhlich* auf dem Heimweg.|Los niños cantan alegres de camino a casa.|
+sauer|Er ist *sauer*, weil ich zu spät komme.|Está enfadado porque llego tarde.|enfadado
+grimmig|Er schaut *grimmig* und sagt kein Wort.|Tiene mala cara y no dice nada.|de mal humor
+friedlich|Das Baby schläft *friedlich*.|El bebé duerme plácidamente.|tranquilo
+eifersüchtig|Sie ist *eifersüchtig* auf meine neue Freundin.|Está celosa de mi nueva amiga.|celoso
+neidisch|Ich bin *neidisch* auf deine langen Ferien.|Me dan envidia tus largas vacaciones.|envidioso
+arrogant|Er wirkt *arrogant*, weil er alle anderen auslacht.|Parece arrogante porque se burla de todos.|
+mürrisch|Vor dem ersten Kaffee bin ich oft *mürrisch*.|Antes del primer café suelo estar de mal humor.|malhumorado
+schweigsam|Er ist heute *schweigsam* und sagt fast nichts.|Hoy está callado y casi no habla.|callado
+aufmerksam|Beim Kurs höre ich *aufmerksam* zu.|En clase escucho con atención.|atento
+Begeisterung|Die Kinder klatschen vor *Begeisterung*.|Los niños aplauden de entusiasmo.|
+Frustration|Nach zehn Versuchen steigt meine *Frustration*.|Después de diez intentos aumenta mi frustración.|
+Skepsis|Die hohen Gewinnversprechen wecken meine *Skepsis*.|Las promesas de grandes ganancias me generan dudas.|duda, desconfianza
+Nervosität|Vor dem Gespräch zittern meine Hände vor *Nervosität*.|Antes de la entrevista me tiemblan las manos de los nervios.|
+Freundlichkeit|Vielen Dank für Ihre *Freundlichkeit*!|¡Muchas gracias por su amabilidad!|
+Panik|Als der Alarm losging, geriet ich in *Panik*.|Cuando sonó la alarma entré en pánico.|
+Reaktion|Seine erste *Reaktion* war ein Lächeln.|Su primera reacción fue una sonrisa.|
+Traurigkeit|Beim Abschied spürte ich grosse *Traurigkeit*.|Al despedirme sentí una gran tristeza.|
+Gehirnerschütterung|Nach der *Gehirnerschütterung* konnte ich wieder arbeiten.|Después de la conmoción cerebral pude volver a trabajar.|
+Sehnenscheidenentzündung|Im Befund steht «*Sehnenscheidenentzündung* am Handgelenk».|El informe dice «inflamación de la vaina del tendón en la muñeca».|inflamación de la vaina del tendón
+Herzrhythmusstörung|Mein Arzt erklärt den Kindern die *Herzrhythmusstörung*.|Mi médico explica la arritmia a los niños.|
+Niereninsuffizienz|Meine Ärztin erklärt mir die *Niereninsuffizienz*.|Mi médica me explica en qué consiste la insuficiencia renal.|
+Schilddrüsenunterfunktion|Bei einer *Schilddrüsenunterfunktion* arbeitet die Schilddrüse zu wenig.|En el hipotiroidismo, la tiroides trabaja menos de lo normal.|
+Blutvergiftung|Ich war wegen der *Blutvergiftung* im Spital.|Estuve en el hospital por la septicemia.|
+Hirnblutung|Wir haben im Spital über die *Hirnblutung* gesprochen.|En el hospital hablamos de la hemorragia cerebral.|
+Mangelerscheinung|Der Arzt vermutet eine *Mangelerscheinung*.|El médico cree que es un síntoma de una carencia.|
+Netzhautablösung|Der Augenarzt erklärt mir die *Netzhautablösung*.|El oftalmólogo me explica qué es un desprendimiento de retina.|
+verchänne|Mir dörfed de Ärnscht vo de Lag nöd *verchänne*.|No podemos dejar de ver la gravedad de la situación.|no reconocer
+verneine|Die Frag chan ich klar *verneine*.|A esa pregunta puedo responder claramente que no.|responder que no
+überbewärte|Mir sötted dä Sieg nöd *überbewärte*.|No deberíamos dar demasiada importancia a esa victoria.|
+vergässe|Ich ha de Schlüssel dihei *vergässe*.|Me he olvidado la llave en casa.|
+vernachlässige|Mir dörfed d Chind nöd *vernachlässige*.|No debemos descuidar a los niños.|
+bagatellisiere|Das isch ärnscht. Bitte nöd *bagatellisiere*!|Es grave. No le quites importancia.|quitar importancia
+leugne|Wie chasch du das no *leugne*?|¿Cómo puedes seguir negándolo?|
+verwiische|Er will sini Spure *verwiische*.|Quiere borrar sus huellas.|borrar huellas
+usblände|Bim Läse chan ich de Lärm *usblände*.|Cuando leo consigo ignorar el ruido.|
+Nichtanhandnahmeverfügung|Die *Nichtanhandnahmeverfügung* bedeutet hier, dass kein Verfahren eröffnet wird.|La resolución indica que no se abrirá un procedimiento.|decisión de no abrir un procedimiento
+Januar|Im *Januar* beginnt das neue Jahr.|En enero empieza el año nuevo.|
+Februar|Der *Februar* hat meistens 28 Tage.|Febrero suele tener 28 días.|
+März|Im *März* beginnt der Frühling.|En marzo empieza la primavera.|
+April|Im *April* regnet es oft.|En abril llueve a menudo.|
+Mai|Unsere Hochzeit ist am dritten *Mai*.|Nos casamos el tres de mayo.|
+Juni|Im *Juni* sind die Tage lang.|En junio los días son largos.|
+Juli|Wir fahren im *Juli* an den See.|En julio vamos al lago.|
+August|Am ersten *August* feiert die Schweiz ihren Nationalfeiertag.|El uno de agosto es la fiesta nacional de Suiza.|
+September|Die Schule organisiert im *September* eine Wanderung.|En septiembre el colegio organiza una excursión.|
+Oktober|Im *Oktober* werden die Blätter bunt.|En octubre las hojas cambian de color.|
+November|Unser Mietvertrag endet im *November*.|Nuestro contrato de alquiler termina en noviembre.|
+Dezember|Im *Dezember* besuchen wir den Weihnachtsmarkt.|En diciembre visitamos el mercado navideño.|
+derzeit|Ich wohne *derzeit* in Basel.|Actualmente vivo en Basilea.|actualmente
+meist|Im Winter trage ich *meist* eine Mütze.|En invierno suelo llevar gorro.|
+übrigens|Ich habe *übrigens* morgen frei.|Por cierto, mañana tengo el día libre.|
+solange|Ich bleibe hier, *solange* du mich brauchst.|Me quedo aquí mientras me necesites.|mientras
+diesmal|Letztes Mal hast du bezahlt, *diesmal* zahle ich.|La última vez pagaste tú. Esta vez pago yo.|
+tatsächlich|Er hat *tatsächlich* gewonnen! Ich kann es kaum glauben.|¡De verdad ha ganado! Apenas me lo puedo creer.|de verdad
+wieder|Schön, dich *wieder* zu sehen!|¡Qué alegría volver a verte!|
+ebenfalls|Anna kommt mit. Ihr Bruder kommt *ebenfalls*.|Anna viene. Su hermano también.|
+auch|Ich möchte *auch* einen Kaffee.|Yo también quiero un café.|
+noch|Bist du *noch* im Büro?|¿Sigues en la oficina?|
+gewöhnlich|Ich frühstücke *gewöhnlich* um acht.|Normalmente desayuno a las ocho.|
+voraussichtlich|Der Zug kommt *voraussichtlich* um zehn an.|Se espera que el tren llegue a las diez.|según lo previsto
+planmässig|Der Flug startet *planmässig* um sieben.|El vuelo sale a las siete, tal como estaba previsto.|según el horario
+absichtlich|Das war kein Unfall. Er tat es *absichtlich*.|No fue un accidente. Lo hizo a propósito.|
+notfalls|Verpassen wir den Bus, nehmen wir *notfalls* ein Taxi.|Si perdemos el autobús, tomaremos un taxi si hace falta.|
+häufiger|Seit dem Umzug sehe ich meine Eltern *häufiger*.|Desde la mudanza veo a mis padres más a menudo.|
+tagsüber|Ich arbeite nachts und schlafe *tagsüber*.|Trabajo de noche y duermo de día.|
+versuchsweise|Wir öffnen *versuchsweise* auch am Samstag.|Abrimos también el sábado a modo de prueba.|
+künftig|Bitte schick die Rechnungen *künftig* per Mail.|En adelante, envía las facturas por correo electrónico.|
+demnächst|Hier eröffnet *demnächst* eine Bäckerei.|Aquí abrirá pronto una panadería.|pronto
+anschliessend|Wir essen zuerst und gehen *anschliessend* ins Kino.|Primero comemos y después vamos al cine.|después
+bedingt|Das stimmt nur *bedingt*. Es gibt Ausnahmen.|Eso solo es cierto en parte. Hay excepciones.|con limitaciones
+eingeschränkt|Der Lift funktioniert nur *eingeschränkt*. Er fährt nicht hoch.|El ascensor funciona con limitaciones. No sube.|
+teilweise|Die Strasse ist *teilweise* gesperrt. Eine Spur bleibt offen.|La carretera está cerrada en parte. Queda un carril abierto.|
+ansatzweise|Ich verstehe den Text erst *ansatzweise*.|De momento solo entiendo lo básico del texto.|de forma muy básica
+durchaus|Das ist *durchaus* möglich. Wir haben genug Zeit.|Eso es perfectamente posible. Tenemos tiempo suficiente.|perfectamente, sin duda
+näherungsweise|Wir kennen die Kosten nur *näherungsweise*.|Solo conocemos el coste aproximado.|
+unmittelbar|Der Bus hält *unmittelbar* vor dem Eingang.|El autobús para justo delante de la entrada.|justo, directamente
+mittelbar|Ich erfuhr es nur *mittelbar*, über einen Freund.|Me enteré indirectamente, por un amigo.|
+unversehens|Im Nebel war der Weg *unversehens* verschwunden.|De repente, el camino desapareció entre la niebla.|
+unbeabsichtigt|Ich habe dich *unbeabsichtigt* geweckt.|Te he despertado sin querer.|
+irrtümlich|Wir haben *irrtümlich* zweimal bezahlt.|Hemos pagado dos veces por error.|
+versehentlich|Ich habe *versehentlich* die falsche Datei gelöscht.|Por descuido borré el archivo equivocado.|
+stillschweigend|Niemand widersprach. Alle stimmten *stillschweigend* zu.|Nadie se opuso. Todos aceptaron sin decir nada.|sin decir nada
+zwangsläufig|Ohne Ersatzbus müssen wir *zwangsläufig* laufen.|Sin autobús de sustitución, tendremos que ir andando sí o sí.|
+schlagartig|Als der Strom ausfiel, wurde es *schlagartig* dunkel.|Al irse la luz, todo quedó a oscuras de golpe.|
+unwiderruflich|Die Daten sind *unwiderruflich* gelöscht.|Los datos se han borrado para siempre.|de forma definitiva
+eigenständig|Sie löst die Aufgabe *eigenständig* und ohne Hilfe.|Resuelve el ejercicio por su cuenta, sin ayuda.|por su cuenta
+wiederholt|Ich habe *wiederholt* angerufen, aber niemand antwortet.|He llamado varias veces, pero nadie contesta.|
+unverhofft|Ich bekam *unverhofft* zwei Konzertkarten geschenkt.|Me regalaron dos entradas para un concierto sin esperarlo.|sin esperarlo
+wissentlich|Er hat *wissentlich* falsche Angaben gemacht.|Dio datos falsos sabiendo que lo eran.|
+unwissentlich|Sie hat *unwissentlich* eine Fälschung gekauft.|Compró una falsificación sin saberlo.|
+vorsätzlich|Er hat die Scheibe *vorsätzlich* zerbrochen.|Rompió el cristal a propósito.|
+fahrlässig|Er handelte *fahrlässig*, als er die Tür offenliess.|Actuó de forma negligente al dejar la puerta abierta.|de forma negligente
+bleiben|Können wir noch eine Stunde *bleiben*?|¿Podemos quedarnos una hora más?|
+sitzen|Im Zug möchte ich am Fenster *sitzen*.|En el tren quiero sentarme junto a la ventana.|
+stehen|Alle Plätze sind besetzt. Wir müssen *stehen*.|Todos los asientos están ocupados. Tenemos que ir de pie.|
+halten|Kann der Bus hier *halten*?|¿Puede parar aquí el autobús?|
+parken|Wo darf ich mein Auto *parken*?|¿Dónde puedo aparcar el coche?|
+übernachten|Wir *übernachten* heute bei Freunden.|Esta noche dormimos en casa de unos amigos.|
+bestellen|Ich möchte einen Kaffee *bestellen*.|Quiero pedir un café.|
+beginnen|Wann können wir mit der Arbeit *beginnen*?|¿Cuándo podemos empezar a trabajar?|
+feiern|Wir *feiern* heute meinen Geburtstag.|Hoy celebramos mi cumpleaños.|
+trainieren|Wir *trainieren* zweimal pro Woche im Stadion.|Entrenamos dos veces por semana en el estadio.|
+studieren|Ich will in Zürich Medizin *studieren*.|Quiero estudiar Medicina en Zúrich.|
+fotografieren|Darf ich die Berge vom Balkon aus *fotografieren*?|¿Puedo fotografiar las montañas desde el balcón?|
+mitkommen|Ich gehe einkaufen. Willst du *mitkommen*?|Voy a hacer la compra. ¿Quieres venir conmigo?|
+wiederkommen|Können Sie morgen *wiederkommen*? Heute sind wir geschlossen.|¿Puede volver mañana? Hoy estamos cerrados.|
+aufstehen|Morgen muss ich um fünf *aufstehen*.|Mañana tengo que levantarme a las cinco.|
+mitspielen|Wir brauchen noch jemanden. Willst du *mitspielen*?|Nos falta una persona. ¿Quieres jugar con nosotros?|
+aufpassen|Kannst du kurz auf mein Kind *aufpassen*?|¿Puedes cuidar un momento de mi hijo?|cuidar, estar atento
+zuhören|Kannst du mir bitte kurz *zuhören*?|¿Puedes escucharme un momento, por favor?|
+anrufen|Ich möchte meine Mutter *anrufen*.|Quiero llamar a mi madre.|
+weitermachen|Nach der Pause können wir *weitermachen*.|Después del descanso podemos continuar.|
+anfangen|Wann soll ich mit der Aufgabe *anfangen*?|¿Cuándo empiezo el ejercicio?|
+eintreten|Darf ich *eintreten* oder soll ich draussen warten?|¿Puedo entrar o espero fuera?|
+aufhören|Kannst du bitte mit dem Lärm *aufhören*?|¿Puedes dejar de hacer ruido?|
+putzen|Ich muss nach dem Regen die Schuhe *putzen*.|Después de la lluvia tengo que limpiar los zapatos.|
+waschen|Ich möchte mir die Hände *waschen*.|Quiero lavarme las manos.|
+flicken|Kannst du den kaputten Reifen *flicken*?|¿Puedes arreglar el neumático pinchado?|reparar, poner un parche
+schieben|Hier müssen wir die Velos *schieben*.|Aquí tenemos que ir empujando las bicis.|
+abschliessen|Bitte die Tür beim Gehen *abschliessen*.|Cierra la puerta con llave al salir.|
+anschliessen|Ich möchte das Velo am Zaun *anschliessen*.|Quiero atar la bicicleta a la valla con el candado.|
+abstellen|Wo kann ich mein Velo *abstellen*?|¿Dónde puedo dejar aparcada la bici?|
+zurückbringen|Ich muss das Buch zur Bibliothek *zurückbringen*.|Tengo que devolver el libro a la biblioteca.|
+ausleihen|Kann ich hier einen Helm *ausleihen*?|¿Me pueden prestar un casco aquí?|pedir prestado
+verleihen|Wir *verleihen* unsere Werkzeuge an Nachbarn.|Prestamos nuestras herramientas a los vecinos.|
+testen|Vor der Fahrt will ich die Bremsen *testen*.|Quiero probar los frenos antes de salir.|
+treffen|Wir *treffen* uns vor dem Bahnhof.|Nos encontramos delante de la estación.|
+verabreden|Wollen wir uns für Freitag *verabreden*?|¿Quedamos para el viernes?|
+unterhalten|Wir *unterhalten* uns über den neuen Film.|Charlamos sobre la nueva película.|
+erholen|Ich möchte mich vom Stress *erholen*.|Quiero recuperarme del estrés.|recuperarse
+anmelden|Wo kann ich mich für den Kurs *anmelden*?|¿Dónde puedo inscribirme en el curso?|
+abmelden|Ich möchte mich vom Newsletter *abmelden*.|Quiero darme de baja del boletín.|darse de baja
+entschuldigen|Ich möchte mich für die Verspätung *entschuldigen*.|Quiero disculparme por el retraso.|
+verabschieden|Wir müssen uns jetzt *verabschieden*. Der Zug kommt.|Tenemos que despedirnos. Llega el tren.|
+entspannen|Beim Lesen kann ich mich *entspannen*.|Leer me ayuda a relajarme.|
+herunterladen|Hier kannst du das Formular als PDF *herunterladen*.|Aquí puedes descargar el formulario en PDF.|
+hochladen|Bitte ein Foto vom Handy *hochladen*.|Sube una foto desde el móvil.|
+speichern|Vor dem Schliessen bitte die Änderungen *speichern*.|Guarda los cambios antes de cerrar.|
+löschen|Kann ich diese alten Fotos *löschen*?|¿Puedo borrar estas fotos antiguas?|
+umbenennen|Ich möchte den Ordner in «Ferien» *umbenennen*.|Quiero cambiar el nombre de la carpeta a «Vacaciones».|cambiar el nombre
+verschicken|Wir *verschicken* die Rechnung per E-Mail.|Enviamos la factura por correo electrónico.|
+komprimieren|Das Video ist zu gross. Wir müssen es *komprimieren*.|El vídeo es demasiado grande. Tenemos que comprimirlo.|
+bearbeiten|Mit dieser App kannst du Fotos *bearbeiten*.|Con esta aplicación puedes editar fotos.|
+entpacken|Du musst die ZIP-Datei vor dem Öffnen *entpacken*.|Tienes que descomprimir el archivo ZIP antes de abrirlo.|
+sichern|Ich möchte meine Fotos auf einer Festplatte *sichern*.|Quiero guardar una copia de mis fotos en un disco duro.|hacer una copia de seguridad
+anhängen|Kannst du den Lebenslauf an die E-Mail *anhängen*?|¿Puedes adjuntar el currículum al correo?|
+teilen|Ich möchte meinen Bildschirm mit euch *teilen*.|Quiero compartir mi pantalla con vosotros.|
+aktualisieren|Die App ist veraltet. Bitte jetzt *aktualisieren*.|La aplicación está desactualizada. Actualízala ahora.|
+einstellen|Wir wollen im Mai zwei Fahrer *einstellen*.|Queremos contratar a dos conductores en mayo.|
+einarbeiten|Kannst du die neue Kollegin *einarbeiten*?|¿Puedes enseñar a la nueva compañera a hacer su trabajo?|enseñar el trabajo a alguien
+ausbilden|Unser Betrieb will Lehrlinge *ausbilden*.|Nuestra empresa quiere formar aprendices.|formar
+anwerben|Die Klinik will im Ausland Pflegekräfte *anwerben*.|La clínica quiere contratar personal de enfermería en el extranjero.|reclutar
+beschäftigen|Wir *beschäftigen* zehn Personen in Teilzeit.|Empleamos a diez personas a tiempo parcial.|
+fördern|Wir *fördern* junge Talente mit Stipendien.|Apoyamos a jóvenes talentos con becas.|
+schulen|Wir *schulen* das Team im Umgang mit der Software.|Enseñamos al equipo a usar el programa.|
+gewinnen|Wie können wir neue Kunden *gewinnen*?|¿Cómo podemos atraer a nuevos clientes?|
+betreuen|Zwei Personen *betreuen* die Kinder nach der Schule.|Dos personas cuidan a los niños después del colegio.|cuidar, atender
+integrieren|Wir wollen ihn schnell ins Team *integrieren*.|Queremos integrarlo pronto en el equipo.|
+qualifizieren|Der Kurs soll mich für die Stelle *qualifizieren*.|El curso debe prepararme para el puesto.|
+aufzeigen|Die Karte soll sichere Wege zur Schule *aufzeigen*.|El mapa debe mostrar rutas seguras al colegio.|
+herstellen|In dieser Fabrik können wir Schokolade *herstellen*.|En esta fábrica podemos producir chocolate.|fabricar, producir
+verdeutlichen|Ein Beispiel kann die Regel *verdeutlichen*.|Un ejemplo puede aclarar la regla.|
+beleuchten|Wir wollen beide Seiten des Konflikts *beleuchten*.|Queremos analizar las dos caras del conflicto.|
+aufdecken|Die Prüfung soll Fehler in der Rechnung *aufdecken*.|La revisión busca detectar errores en la factura.|sacar a la luz
+beschreiben|Können Sie den verlorenen Koffer *beschreiben*?|¿Puede describir la maleta perdida?|
+schildern|Können Sie mir den Unfall genau *schildern*?|¿Puede contarme exactamente cómo ocurrió el accidente?|contar con detalle
+klären|Wir müssen noch *klären*, wer bezahlt.|Aún tenemos que aclarar quién paga.|
+aufklären|Die Polizei will den Diebstahl *aufklären*.|La policía quiere esclarecer el robo.|
+untersuchen|Das Labor soll das Wasser auf Keime *untersuchen*.|El laboratorio va a analizar el agua en busca de microbios.|examinar, investigar
+beweisen|Kannst du mit Fotos *beweisen*, dass du dort warst?|¿Puedes demostrar con fotos que estuviste allí?|demostrar
+bestreiten|Die beiden *bestreiten*, das Geld genommen zu haben.|Los dos niegan haber cogido el dinero.|
+bestimmen|Mit dem Thermometer können wir die Temperatur *bestimmen*.|Con el termómetro podemos determinar la temperatura.|
+vereinfachen|Mit weniger Fragen wollen wir das Formular *vereinfachen*.|Con menos preguntas queremos simplificar el formulario.|
+optimieren|Wir wollen die Route *optimieren* und Benzin sparen.|Queremos mejorar la ruta para ahorrar gasolina.|optimizar, mejorar
+vereinheitlichen|Wir *vereinheitlichen* die Preise in allen Filialen.|Unificamos los precios en todas las sucursales.|
+straffen|Wir wollen die Sitzung auf eine Stunde *straffen*.|Queremos acortar la reunión para que dure una hora.|acortar
+überdenken|Nach der Absage muss ich meinen Plan *überdenken*.|Tras el rechazo tengo que replantearme el plan.|
+umstellen|Wir müssen die Uhren auf Sommerzeit *umstellen*.|Tenemos que cambiar los relojes al horario de verano.|cambiar, adaptar
+dokumentieren|Bitte alle Schäden mit Fotos *dokumentieren*.|Documenta todos los daños con fotos.|
+automatisieren|Wir wollen den Versand der Rechnungen *automatisieren*.|Queremos que las facturas se envíen automáticamente.|
+digitalisieren|Wir scannen alte Briefe, um sie zu *digitalisieren*.|Escaneamos cartas antiguas para digitalizarlas.|
+bündeln|Wir *bündeln* drei Bestellungen in einem Paket.|Agrupamos tres pedidos en un paquete.|
+koordinieren|Wer kann die Termine der Teams *koordinieren*?|¿Quién puede coordinar los horarios de los equipos?|
+überwachen|Kameras *überwachen* den Eingang.|Unas cámaras vigilan la entrada.|vigilar, supervisar
+offenlegen|Die Firma muss alle Kosten *offenlegen*.|La empresa tiene que mostrar todos los gastos.|hacer público
+umgehen|Mit dem Velo kann ich den Stau *umgehen*.|En bici puedo evitar el atasco.|evitar
+zerstreuen|Diese Zahlen sollen die Zweifel *zerstreuen*.|Estas cifras buscan disipar las dudas.|
+ignorieren|Du kannst den Alarm nicht einfach *ignorieren*.|No puedes ignorar la alarma sin más.|
+unterdrücken|Ich musste ein Lachen *unterdrücken*.|Tuve que contener la risa.|contener, reprimir
+rechtfertigen|Wie lässt sich dieser hohe Preis *rechtfertigen*?|¿Cómo se justifica un precio tan alto?|
+verallgemeinern|Ein Fall reicht nicht. Wir dürfen nicht *verallgemeinern*.|Un caso no basta. No debemos generalizar.|
+unterbinden|Die Schule will das Mobbing *unterbinden*.|El colegio quiere poner fin al acoso.|poner fin a algo
+kommentieren|Möchten Sie das Ergebnis *kommentieren*?|¿Quiere comentar el resultado?|
+versachlichen|Fakten können die Diskussion *versachlichen*.|Los hechos pueden hacer más objetivo el debate.|dar un enfoque más objetivo
+heraufbeschwören|Mit solchen Worten kann man Streit *heraufbeschwören*.|Esas palabras pueden provocar una pelea.|
+hinnehmen|Das muss ich nicht einfach *hinnehmen*.|No tengo por qué aceptarlo sin más.|
+eingehen|Ich möchte kein Risiko *eingehen*.|No quiero correr ningún riesgo.|
+vergrössern|Kannst du das Foto *vergrössern*?|¿Puedes ampliar la foto?|ampliar, aumentar
+verniedlichen|Man sollte die Gefahr nicht *verniedlichen*.|No conviene quitar importancia al peligro.|quitar importancia
+abwälzen|Die Firma will die Kosten auf Kunden *abwälzen*.|La empresa quiere cargar los gastos a los clientes.|pasar una carga a otros
+verheimlichen|Er wollte den Fehler vor uns *verheimlichen*.|Quiso ocultarnos el error.|ocultar
+verleugnen|Sie will ihre Herkunft nicht *verleugnen*.|No quiere negar sus orígenes.|renegar de, negar
+verwechseln|Die Zwillinge sind leicht zu *verwechseln*.|Es fácil confundir a los gemelos.|
+geräumig|Das Zimmer ist *geräumig*. Zwei Betten passen problemlos hinein.|La habitación es amplia. Caben dos camas sin problema.|amplio
+unordentlich|Mein Schreibtisch ist *unordentlich*. Überall liegt Papier.|Mi escritorio está desordenado. Hay papeles por todas partes.|desordenado
+preiswert|Das Zimmer ist *preiswert*: nur 40 Franken pro Nacht.|La habitación es económica. Solo cuesta 40 francos por noche.|económico
+modern|Die Küche ist *modern* und hat neue Geräte.|La cocina es moderna y tiene electrodomésticos nuevos.|moderno
+hübsch|Dein Garten ist *hübsch* mit all den Blumen.|Tu jardín está muy bonito con tantas flores.|bonito
+winzig|Das Bad ist *winzig*. Nur eine Person hat Platz.|El baño es diminuto. Solo cabe una persona.|diminuto
+gemietet|Das Auto gehört uns nicht. Es ist *gemietet*.|El coche no es nuestro. Es alquilado.|alquilado
+möbliert|Das Zimmer ist *möbliert*. Bett und Tisch sind da.|La habitación está amueblada. Tiene cama y mesa.|amueblado
+renoviert|Die Wohnung ist frisch *renoviert*. Alles sieht neu aus.|El piso está recién reformado. Todo parece nuevo.|reformado
+freiwillig|Die Teilnahme ist *freiwillig*. Niemand muss kommen.|La participación es voluntaria. Nadie tiene que venir.|
+kostenpflichtig|Der Parkplatz ist *kostenpflichtig*. Eine Stunde kostet zwei Franken.|El aparcamiento es de pago. Una hora cuesta dos francos.|
+interessant|Ich finde die Geschichte der Stadt *interessant*.|La historia de la ciudad me parece interesante.|
+langweilig|Der Film ist *langweilig*. Ich schlafe fast ein.|La película es aburrida. Casi me duermo.|
+spannend|Das Spiel bleibt bis zum Schluss *spannend*.|El partido sigue emocionante hasta el final.|
+beliebt|Der See ist bei Familien sehr *beliebt*.|El lago es muy popular entre las familias.|
+intensiv|Der Kurs ist *intensiv*: täglich sechs Stunden.|El curso es intensivo. Son seis horas al día.|
+hilfreich|Die Karte war bei der Suche sehr *hilfreich*.|El mapa fue muy útil para la búsqueda.|
+lehrreich|Der Besuch war *lehrreich*. Ich habe viel gelernt.|La visita fue instructiva. Aprendí mucho.|
+vielfältig|Das Angebot ist *vielfältig*: Sport, Musik und Tanz.|La oferta es variada. Hay deporte, música y baile.|
+praxisnah|Der Unterricht ist *praxisnah*. Wir üben echte Gespräche.|Las clases son prácticas. Ensayamos conversaciones reales.|
+befristet|Der Vertrag ist auf sechs Monate *befristet*.|El contrato tiene una duración limitada de seis meses.|de duración limitada
+unverbindlich|Die Anfrage ist *unverbindlich*. Du musst nichts kaufen.|La consulta es sin compromiso. No tienes que comprar nada.|
+begrenzt|Die Zahl der Plätze ist *begrenzt*: nur zwölf.|El número de plazas es limitado. Solo hay doce.|limitado
+attraktiv|Der kurze Arbeitsweg macht die Stelle *attraktiv*.|La cercanía al trabajo hace que el puesto sea atractivo.|atractivo
+einmalig|Die Gebühr fällt nur *einmalig* an.|La tasa se paga una sola vez.|una sola vez
+erschwinglich|Mit dem Rabatt ist das Velo *erschwinglich*.|Con el descuento, la bici está a mi alcance.|
+grosszügig|Die Spende war *grosszügig*. Sie reicht für zehn Familien.|La donación fue generosa. Alcanza para diez familias.|generoso
+flexibel|Meine Arbeitszeit ist *flexibel*. Ich kann später anfangen.|Tengo un horario flexible. Puedo empezar más tarde.|
+lohnend|Der Ausflug ist *lohnend*. Die Aussicht ist herrlich.|La excursión merece la pena. Las vistas son preciosas.|que merece la pena
+vorteilhaft|Für Vielfahrer ist das Abo *vorteilhaft*.|El abono resulta ventajoso para quienes viajan mucho.|ventajoso
+unseriös|Der Anbieter wirkt *unseriös*. Seine Adresse fehlt.|El vendedor parece poco fiable. Falta su dirección.|
+anspruchsvoll|Die Prüfung ist *anspruchsvoll*. Ich muss viel lernen.|El examen es exigente. Tengo que estudiar mucho.|
+zeitaufwendig|Das Sortieren ist *zeitaufwendig*. Es dauert Stunden.|Ordenarlo todo lleva mucho tiempo. Tardo horas.|que lleva mucho tiempo
+komplex|Das Problem ist *komplex*. Viele Faktoren spielen mit.|El problema es complejo. Influyen muchos factores.|complejo
+vielschichtig|Das Thema ist *vielschichtig*. Es hat viele Seiten.|El tema tiene muchas facetas.|con muchas facetas
+dringlich|Die Reparatur ist *dringlich*. Das Wasser läuft aus.|La reparación es urgente. Se está saliendo el agua.|
+überschaubar|Die Gruppe ist *überschaubar*: nur sechs Kinder.|El grupo es manejable. Solo hay seis niños.|
+bewältigbar|Zu zweit ist der Umzug *bewältigbar*.|Entre dos podemos hacer la mudanza.|que se puede hacer
+reizvoll|Die Stelle ist *reizvoll* wegen der kurzen Arbeitswege.|El puesto es atractivo porque queda cerca de casa.|atractivo
+lösbar|Das Problem ist *lösbar*. Ich habe eine Idee.|El problema tiene solución. Tengo una idea.|con solución
+unaufschiebbar|Die Operation ist *unaufschiebbar*. Sie muss heute stattfinden.|La operación no puede esperar. Hay que hacerla hoy.|que no puede esperar
+aussergewöhnlich|Schnee im Juli ist hier *aussergewöhnlich*.|Aquí es excepcional que nieve en julio.|
+heikel|Über Geld zu reden ist bei uns *heikel*.|El dinero es un tema delicado en nuestra familia.|delicado
+mehrdeutig|Das Wort «Bank» ist *mehrdeutig*: Sitzbank oder Geldinstitut?|La palabra «Bank» es ambigua. Puede ser un asiento o un banco.|ambiguo
+vage|«Irgendwann» ist zu *vage*. Nenne bitte ein Datum.|«Algún día» es demasiado impreciso. Dime una fecha.|impreciso
+verworren|Seine Geschichte ist so *verworren*, dass niemand mitkommt.|Su historia es tan confusa que nadie consigue seguirla.|confuso
+doppeldeutig|Der Witz ist *doppeldeutig*. Kinder verstehen nur eine Bedeutung.|El chiste tiene doble sentido. Los niños solo entienden uno.|
+treffsicher|Die Zeichnung zeigt seine Mimik *treffsicher*.|El dibujo refleja su expresión con acierto.|acertado
+prägnant|Die Botschaft ist kurz und *prägnant*.|El mensaje es breve y claro.|breve y claro
+schwammig|Die Antwort ist *schwammig*. Es fehlen genaue Zahlen.|La respuesta es vaga. Faltan cifras concretas.|vago
+holprig|Der Satz klingt *holprig*. Ich schreibe ihn neu.|La frase suena poco natural. Voy a reescribirla.|poco fluido
+ausschweifend|Seine Rede war *ausschweifend*. Er sprach zwei Stunden.|Su discurso se alargó demasiado. Habló dos horas.|demasiado extenso
+verschnörkelt|Die Schrift ist so *verschnörkelt*, dass ich kaum etwas erkenne.|La letra tiene tantos adornos que apenas la entiendo.|recargado
+umständlich|Warum so *umständlich*? Sag einfach «Danke».|¿Por qué dar tantas vueltas? Di simplemente «gracias».|complicado, con rodeos
+elegant|Sie löst das Problem mit wenigen Worten sehr *elegant*.|Resuelve el problema con mucha elegancia y pocas palabras.|
+gekünstelt|Sein Lächeln wirkt *gekünstelt*, fast wie im Theater.|Su sonrisa parece forzada, casi de teatro.|forzado
+Birnensaft|Darf ich dir ein Glas *Birnensaft* anbieten?|¿Te apetece un vaso de zumo de pera?|
+Traubensaft|Zum Frühstück gibt es Brot und *Traubensaft*.|Para desayunar hay pan y zumo de uva.|
+Ananassaft|Für unterwegs fülle ich *Ananassaft* in meine Flasche.|Para el camino lleno mi botella de zumo de piña.|
+Tomatensaft|Ich trinke *Tomatensaft* ohne Zucker.|Tomo zumo de tomate sin azúcar.|
+Karottensaft|Wir bestellen zweimal *Karottensaft*.|Pedimos dos vasos de zumo de zanahoria.|
+Grapefruitsaft|Möchtest du Wasser oder *Grapefruitsaft*?|¿Quieres agua o zumo de pomelo?|
+Pfirsichsaft|Hier steht noch ein Glas *Pfirsichsaft* für dich.|Aquí queda un vaso de zumo de melocotón para ti.|
+Fruchtsaft|In der Kanne ist noch *Fruchtsaft*.|En la jarra queda zumo de fruta.|
+Mangosaft|Darf ich dir ein Glas *Mangosaft* anbieten?|¿Te apetece un vaso de zumo de mango?|
+Multivitaminsaft|Zum Frühstück gibt es Brot und *Multivitaminsaft*.|Para desayunar hay pan y zumo de varias frutas.|
+Kartoffelsalat|Möchtest du noch etwas *Kartoffelsalat*?|¿Quieres un poco más de ensalada de patata?|
+Nudelsalat|Ich nehme die kleine Portion *Nudelsalat*.|Me quedo con la ración pequeña de ensalada de pasta.|
+Tomatensalat|Zur Vorspeise bestelle ich *Tomatensalat*.|De primero pido ensalada de tomate.|
+Gurkensalat|Kannst du mir das Rezept für *Gurkensalat* geben?|¿Me das la receta de la ensalada de pepino?|
+Reissalat|Eine Schüssel *Reissalat* steht auf dem Tisch.|Hay un cuenco de ensalada de arroz en la mesa.|
+Bohnensalat|Heute gibt es in der Kantine *Bohnensalat*.|Hoy hay ensalada de judías en el comedor.|
+Linsensalat|Wie hast du den *Linsensalat* gewürzt?|¿Cómo has condimentado la ensalada de lentejas?|
+Krautsalat|Ich mache *Krautsalat* für vier Personen.|Preparo ensalada de col para cuatro personas.|
+Karottensalat|Wir haben noch *Karottensalat* von gestern.|Nos queda ensalada de zanahoria de ayer.|
+Blattsalat|Was kostet eine Portion *Blattsalat*?|¿Cuánto cuesta una ración de ensalada de hojas verdes?|
+Fruchtsalat|Meine Oma macht den besten *Fruchtsalat*.|Mi abuela prepara la mejor macedonia de frutas.|macedonia de frutas
+Obstsalat|Ich schneide Äpfel und Birnen für den *Obstsalat*.|Corto manzanas y peras para la ensalada de frutas.|
+Wurstsalat|Ich teile den *Wurstsalat* mit Anna.|Comparto la ensalada de salchicha con Anna.|
+Thunfischsalat|Bitte den *Thunfischsalat* ohne Zwiebeln.|La ensalada de atún, sin cebolla, por favor.|
+Kichererbsensalat|Für den *Kichererbsensalat* fehlt mir nur noch Petersilie.|Para la ensalada de garbanzos solo me falta perejil.|
+Maissalat|Im Kühlschrank ist noch etwas *Maissalat*.|En la nevera queda un poco de ensalada de maíz.|
+Eiersalat|Ich probiere zum ersten Mal *Eiersalat*.|Es la primera vez que pruebo la ensalada de huevo.|
+Birnenkuchen|Wir essen ein Stück *Birnenkuchen* zum Kaffee.|Tomamos un trozo de pastel de pera con el café.|
+Schokoladenkuchen|Kannst du den *Schokoladenkuchen* in acht Stücke schneiden?|¿Puedes cortar el pastel de chocolate en ocho trozos?|
+Zitronenkuchen|In der Bäckerei duftet es nach *Zitronenkuchen*.|En la panadería huele a pastel de limón.|
+Karottenkuchen|Der *Karottenkuchen* muss noch zehn Minuten backen.|El pastel de zanahoria necesita diez minutos más de horno.|
+Käsekuchen|Für den *Käsekuchen* brauche ich eine runde Form.|Para la tarta de queso necesito un molde redondo.|tarta de queso
+Pflaumenkuchen|Nach dem Essen gibt es *Pflaumenkuchen*.|De postre hay pastel de ciruela.|
+Kirschkuchen|Wer hat den *Kirschkuchen* gebacken?|¿Quién ha hecho el pastel de cereza?|
+Nusskuchen|Enthält der *Nusskuchen* auch Mandeln?|¿El pastel de nueces también lleva almendras?|
+Aprikosenkuchen|Den *Aprikosenkuchen* nehme ich mit ins Büro.|Me llevo el pastel de albaricoque a la oficina.|
+Rhabarberkuchen|Ich hätte gern ein Stück *Rhabarberkuchen* mit Rahm.|Quisiera un trozo de pastel de ruibarbo con nata.|
+Mandelkuchen|Der *Mandelkuchen* ist noch warm.|El pastel de almendras todavía está caliente.|
+Bananenkuchen|Unsere reifen Bananen reichen für einen *Bananenkuchen*.|Con nuestros plátanos maduros podemos hacer un pastel de plátano.|
+Erdbeerkuchen|Ich bestelle einen *Erdbeerkuchen* zum Geburtstag.|Encargo un pastel de fresa para el cumpleaños.|
+Obstkuchen|Für den *Obstkuchen* schneide ich Äpfel klein.|Para el pastel de fruta corto manzanas en trocitos.|
+Zwetschgenkuchen|Vom *Zwetschgenkuchen* ist nur ein Stück übrig.|Solo queda un trozo del pastel de ciruela.|
+Kartoffelsuppe|Eine Schüssel *Kartoffelsuppe* steht auf dem Tisch.|Hay un cuenco de sopa de patata en la mesa.|
+Kürbissuppe|Möchtest du noch etwas *Kürbissuppe*?|¿Quieres un poco más de sopa de calabaza?|
+Linsensuppe|Ich nehme die kleine Portion *Linsensuppe*.|Me quedo con la ración pequeña de sopa de lentejas.|
+Erbsensuppe|Zur Vorspeise bestelle ich *Erbsensuppe*.|De primero pido sopa de guisantes.|
+Hühnersuppe|Kannst du mir das Rezept für *Hühnersuppe* geben?|¿Me das la receta de la sopa de pollo?|
+Tomatensuppe|Heute gibt es in der Kantine *Tomatensuppe*.|Hoy hay sopa de tomate en el comedor.|
+Nudelsuppe|Wie hast du die *Nudelsuppe* gewürzt?|¿Cómo has condimentado la sopa de fideos?|
+Fischsuppe|Ich mache *Fischsuppe* für vier Personen.|Preparo sopa de pescado para cuatro personas.|
+Zwiebelsuppe|Wir haben noch *Zwiebelsuppe* von gestern.|Nos queda sopa de cebolla de ayer.|
+Bohnensuppe|Was kostet eine Portion *Bohnensuppe*?|¿Cuánto cuesta una ración de sopa de judías?|
+Pilzsuppe|Meine Oma macht die beste *Pilzsuppe*.|Mi abuela prepara la mejor sopa de setas.|
+Gerstensuppe|Wer möchte *Gerstensuppe* statt Brot?|¿Quién quiere sopa de cebada en vez de pan?|
+Karottensuppe|Zum Mittagessen teile ich die *Karottensuppe* mit Anna.|A mediodía comparto la sopa de zanahoria con Anna.|
+Lauchsuppe|Bitte die *Lauchsuppe* ohne Zwiebeln.|La sopa de puerro, sin cebolla, por favor.|
+Knoblauchsuppe|Für die *Knoblauchsuppe* fehlen mir nur noch Kräuter.|Para la sopa de ajo solo me faltan hierbas.|
+Spargelsuppe|Im Frühling koche ich gern *Spargelsuppe*.|En primavera me gusta preparar sopa de espárragos.|
+Kamillentee|Darf ich dir ein Glas *Kamillentee* anbieten?|¿Te apetece un vaso de infusión de manzanilla?|
+Pfefferminztee|Ich trinke *Pfefferminztee* ohne Zucker.|Tomo infusión de menta piperita sin azúcar.|infusión de menta piperita
+Fencheltee|Zum Frühstück gibt es Brot und *Fencheltee*.|Para desayunar hay pan y infusión de hinojo.|
+Kräutertee|Möchtest du Wasser oder *Kräutertee*?|¿Quieres agua o infusión de hierbas?|
+Ingwertee|Für unterwegs fülle ich *Ingwertee* in meine Flasche.|Para el camino lleno mi botella de infusión de jengibre.|
+Früchtetee|Wir bestellen zweimal *Früchtetee*.|Pedimos dos vasos de infusión de frutas.|
+Lindenblütentee|In der Kanne ist noch *Lindenblütentee*.|En la jarra queda infusión de tila.|
+Salbeitee|Ich mag den Geschmack von *Salbeitee*.|Me gusta el sabor de la infusión de salvia.|
+Minztee|Probier den *Minztee* mit etwas Zitrone.|Prueba la infusión de menta con un poco de limón.|
+Hagebuttentee|Hier steht noch ein Glas *Hagebuttentee* für dich.|Aquí queda un vaso de infusión de escaramujo para ti.|
+Zitronentee|Im Winter mache ich mir oft *Zitronentee*.|En invierno me preparo infusión de limón a menudo.|
+Melissentee|Ich lasse den *Melissentee* fünf Minuten ziehen.|Dejo reposar la infusión de melisa cinco minutos.|
+Brennnesseltee|Das Café bietet auch *Brennnesseltee* an.|La cafetería también ofrece infusión de ortiga.|
+Sonnenblumenöl|Im Schrank steht noch eine Flasche *Sonnenblumenöl*.|En el armario queda una botella de aceite de girasol.|
+Rapsöl|Ohne *Rapsöl* schmeckt die Sosse ganz anders.|Sin aceite de colza la salsa sabe muy diferente.|
+Kokosöl|Für dieses Rezept brauche ich etwas *Kokosöl*.|Para esta receta necesito un poco de aceite de coco.|
+Sesamöl|Gib bitte noch etwas *Sesamöl* dazu.|Añade un poco más de aceite de sésamo, por favor.|
+Erdnussöl|Wir kaufen *Erdnussöl* für das Abendessen.|Compramos aceite de cacahuete para la cena.|
+Avocadoöl|Ich gebe etwas *Avocadoöl* in die Pfanne.|Echo un poco de aceite de aguacate en la sartén.|
+Maiskeimöl|Du findest *Maiskeimöl* neben den Gewürzen.|Encontrarás aceite de maíz junto a las especias.|
+Pflanzenöl|Haben wir noch *Pflanzenöl* für die Küche?|¿Nos queda aceite de origen vegetal en la cocina?|
+Sojaöl|Kannst du mir bitte *Sojaöl* aus dem Laden mitbringen?|¿Me puedes traer aceite de soja de la tienda?|
+Traubenkernöl|Auf meiner Einkaufsliste fehlt noch *Traubenkernöl*.|Me falta apuntar aceite de semillas de uva en la lista de la compra.|
+Walnussöl|Ein Löffel *Walnussöl* reicht für diese Menge.|Una cucharada de aceite de nuez basta para esta cantidad.|
+Dinkelmehl|Ich backe Brot mit *Dinkelmehl*.|Hago pan con harina de espelta.|
+Maismehl|Kannst du mir bitte *Maismehl* aus dem Laden mitbringen?|¿Me puedes traer harina de maíz de la tienda?|
+Reismehl|Für dieses Rezept brauche ich etwas *Reismehl*.|Para esta receta necesito un poco de harina de arroz.|
+Buchweizenmehl|Gib bitte noch etwas *Buchweizenmehl* dazu.|Añade un poco más de harina de trigo sarraceno, por favor.|
+Hafermehl|Auf meiner Einkaufsliste fehlt noch *Hafermehl*.|Me falta apuntar harina de avena en la lista de la compra.|
+Mandelmehl|Für diese Guetzli brauche ich *Mandelmehl*.|Para estas galletas necesito harina de almendra.|
+Kichererbsenmehl|Wir kaufen *Kichererbsenmehl* für das Abendessen.|Compramos harina de garbanzo para la cena.|
+Kartoffelmehl|Etwas *Kartoffelmehl* macht die Sosse dicker.|Un poco de fécula de patata espesa la salsa.|fécula de patata
+Kokosmehl|Für dieses Rezept brauche ich etwas *Kokosmehl*.|Para esta receta necesito un poco de harina de coco.|
+Sojamehl|Auf meiner Einkaufsliste fehlt noch *Sojamehl*.|Me falta apuntar harina de soja en la lista de la compra.|
+Pouletfilet|Ich schneide das *Pouletfilet* in Streifen.|Corto el filete de pollo en tiras.|
+Hähnchenfilet|Zum *Hähnchenfilet* gibt es Reis.|El filete de pollo viene con arroz.|
+Schweinsfilet|Beim Metzger kaufe ich ein *Schweinsfilet*.|Compro un solomillo de cerdo en la carnicería.|solomillo de cerdo
+Kalbsfilet|Ich bestelle das *Kalbsfilet* mit Gemüse.|Pido el solomillo de ternera con verduras.|solomillo de ternera
+Rindsfilet|Was kostet das *Rindsfilet* pro Kilo?|¿Cuánto cuesta el kilo de solomillo de vacuno?|solomillo de vacuno
+Forellenfilet|Das *Forellenfilet* kommt aus dem See nebenan.|El filete de trucha viene del lago de al lado.|
+Fischfilet|Hat das *Fischfilet* noch Gräten?|¿El filete de pescado aún tiene espinas?|
+Zanderfilet|Die Köchin serviert das *Zanderfilet* mit Kartoffeln.|La cocinera sirve el filete de lucioperca con patatas.|
+Dorschfilet|Ich gebe Zitrone auf das *Dorschfilet*.|Le echo limón al filete de bacalao.|
+Thunfischfilet|Wir grillieren das *Thunfischfilet* im Garten.|Hacemos el filete de atún a la parrilla en el jardín.|
+Alkoholgehalt|Der *Alkoholgehalt* steht auf der Weinflasche.|El contenido de alcohol figura en la botella de vino.|
+Wassergehalt|Gurken haben einen hohen *Wassergehalt*.|Los pepinos contienen mucha agua.|
+Koffeingehalt|Wie hoch ist der *Koffeingehalt* im Tee?|¿Cuánta cafeína tiene el té?|
+Eisengehalt|Wir vergleichen den *Eisengehalt* von Linsen und Bohnen.|Comparamos cuánto hierro tienen las lentejas y las judías.|
+Calciumgehalt|Die Tabelle zeigt den *Calciumgehalt* verschiedener Käsesorten.|La tabla indica cuánto calcio tiene cada tipo de queso.|
+Kaloriengehalt|Ich prüfe den *Kaloriengehalt* pro Portion.|Miro cuántas calorías tiene cada ración.|cantidad de calorías
+Vitamingehalt|Der *Vitamingehalt* hängt auch von der Lagerung ab.|La cantidad de vitaminas también depende de cómo se guarda el alimento.|
+Nährstoffgehalt|Das Labor prüft den *Nährstoffgehalt* im Boden.|El laboratorio analiza los nutrientes del suelo.|cantidad de nutrientes
+Kakaogehalt|Diese Schokolade hat einen *Kakaogehalt* von 80 Prozent.|Este chocolate tiene un 80 por ciento de cacao.|
+Fruchtgehalt|Der *Fruchtgehalt* dieser Konfitüre beträgt 60 Prozent.|Esta mermelada contiene un 60 por ciento de fruta.|
+Proteingehalt|Wie hoch ist der *Proteingehalt* in diesem Joghurt?|¿Cuánta proteína tiene este yogur?|
+Mineralstoffgehalt|Beim Mineralwasser achte ich auf den *Mineralstoffgehalt*.|Cuando compro agua mineral me fijo en los minerales que contiene.|
+Kohlenhydratgehalt|Die App zeigt den *Kohlenhydratgehalt* pro Mahlzeit.|La aplicación indica cuántos carbohidratos tiene cada comida.|
+Natriumgehalt|Auf der Flasche steht der *Natriumgehalt* pro Liter.|La botella indica la cantidad de sodio por litro.|
+Feuchtigkeitsgehalt|Wir messen den *Feuchtigkeitsgehalt* im Holz.|Medimos la humedad de la madera.|
+Küchentisch|Am *Küchentisch* essen wir zusammen.|Comemos juntos en la mesa de la cocina.|
+Gartentisch|Der *Gartentisch* passt genau in die Ecke.|La mesa de jardín cabe justo en la esquina.|
+Balkontisch|Auf dem *Balkontisch* stehen zwei Tassen.|Hay dos tazas sobre la mesa del balcón.|
+Wohnzimmertisch|Die Tassen stehen auf dem *Wohnzimmertisch*.|Las tazas están sobre la mesa del salón.|
+Arbeitstisch|Wir bauen den *Arbeitstisch* zusammen.|Montamos la mesa de trabajo.|
+Holztisch|Der *Holztisch* passt genau in die Ecke.|La mesa de madera cabe justo en la esquina.|
+Glastisch|Wir müssen den *Glastisch* ins Büro tragen.|Tenemos que llevar la mesa de cristal a la oficina.|
+Kaffeetisch|Im *Kaffeetisch* ist noch Platz.|Todavía hay sitio en la mesa de café.|
+Wohnungstür|Die *Wohnungstür* fällt hinter mir zu.|La puerta de la vivienda se cierra detrás de mí.|
+Zimmertür|Ich öffne die *Zimmertür* mit beiden Händen.|Abro la puerta de la habitación con las dos manos.|
+Kellertür|Die *Kellertür* klemmt seit gestern.|La puerta del sótano se atasca desde ayer.|
+Garagentür|Hast du die *Garagentür* schon geschlossen?|¿Ya has cerrado la puerta del garaje?|
+Eingangstür|Wir lassen die *Eingangstür* nicht offen.|No dejamos abierta la puerta de entrada.|
+Terrassentür|Nach dem Duschen öffne ich die *Terrassentür*.|Después de ducharme abro la puerta de la terraza.|
+Badtür|Die *Badtür* braucht einen neuen Griff.|La puerta del baño necesita un tirador nuevo.|
+Gartentür|Durch die *Gartentür* kommt kalte Luft.|Entra aire frío por la puerta del jardín.|
+Schlafzimmertür|Leise öffne ich die *Schlafzimmertür*.|Abro la puerta del dormitorio en silencio.|
+Glastür|Durch die *Glastür* sehe ich die Kinder.|Veo a los niños por la puerta de cristal.|
+Küchenschrank|Das Geschirr steht im *Küchenschrank*.|La vajilla está en el armario de cocina.|
+Badschrank|Die Handtücher liegen im *Badschrank*.|Las toallas están en el armario de baño.|
+Spiegelschrank|Die Zahnbürste liegt im *Spiegelschrank*.|El cepillo de dientes está en el armario con espejo.|
+Bücherschrank|Meine Romane stehen im *Bücherschrank*.|Mis novelas están en la estantería.|estantería para libros
+Wandschrank|Die Mäntel hängen im *Wandschrank*.|Los abrigos están colgados en el armario empotrado.|armario empotrado
+Vorratsschrank|Im *Vorratsschrank* stehen Reis und Mehl.|En la despensa hay arroz y harina.|armario de la despensa
+Werkzeugschrank|Der Hammer liegt im *Werkzeugschrank*.|El martillo está en el armario de herramientas.|
+Aktenschrank|Wir müssen den *Aktenschrank* ins Büro tragen.|Tenemos que llevar el armario de archivos a la oficina.|
+Hängeschrank|Wie breit ist der *Hängeschrank*?|¿Cuánto mide de ancho el armario colgante?|armario colgante
+Eckschrank|Wir bauen den *Eckschrank* zusammen.|Montamos el armario de esquina.|
+Hausschlüssel|Hast du den *Hausschlüssel* dabei?|¿Llevas la llave de casa?|
+Wohnungsschlüssel|Beim Auszug gebe ich den *Wohnungsschlüssel* zurück.|Al mudarme devuelvo la llave de la vivienda.|
+Zimmerschlüssel|Der *Zimmerschlüssel* liegt an der Rezeption.|La llave de la habitación está en recepción.|
+Kellerschlüssel|Ohne *Kellerschlüssel* komme ich nicht in den Keller.|Sin la llave del sótano no puedo bajar al sótano.|
+Garagenschlüssel|Der *Garagenschlüssel* steckt noch im Schloss.|La llave del garaje sigue en la cerradura.|
+Briefkastenschlüssel|Ich brauche den *Briefkastenschlüssel*, um die Post zu holen.|Necesito la llave del buzón para recoger el correo.|
+Ersatzschlüssel|Den *Ersatzschlüssel* hat meine Nachbarin.|Mi vecina tiene la llave de repuesto.|
+Autoschlüssel|Der *Autoschlüssel* liegt neben dem Lenkrad.|La llave del coche está junto al volante.|
+Türschlüssel|Ich habe den *Türschlüssel* im Zug verloren.|He perdido la llave de la puerta en el tren.|
+Fahrradschlüssel|Wo ist der *Fahrradschlüssel*? Ich muss los.|¿Dónde está la llave de la bicicleta? Tengo que irme.|
+Büroschlüssel|Ich gebe meinem Kollegen den *Büroschlüssel*.|Le doy a mi compañero la llave de la oficina.|
+Hotelschlüssel|Beim Auschecken gebe ich den *Hotelschlüssel* ab.|Al salir del hotel devuelvo la llave del hotel.|
+Fussbodenheizung|Die *Fussbodenheizung* hält meine Füsse warm.|La calefacción por suelo radiante me mantiene los pies calientes.|
+Zentralheizung|Der Vermieter bezahlt die *Zentralheizung*.|El propietario paga la calefacción central.|
+Ölheizung|Wir bestellen Heizöl für die *Ölheizung*.|Pedimos gasóleo para la calefacción.|
+Gasheizung|Unsere *Gasheizung* verbraucht im Winter mehr Gas.|Nuestra calefacción de gas consume más gas en invierno.|
+Holzheizung|Für die *Holzheizung* stapeln wir Holz im Keller.|Para la calefacción de leña apilamos madera en el sótano.|
+Elektroheizung|Die *Elektroheizung* braucht viel Strom.|La calefacción eléctrica consume mucha luz.|
+Fernheizung|Mein Nachbar erzählt mir von seiner *Fernheizung*.|Mi vecino me habla de su calefacción urbana.|
+Pelletheizung|Die *Pelletheizung* verbrennt kleine Holzpellets.|La calefacción de pellets quema pequeños cilindros de madera.|
+Wandheizung|Für die *Wandheizung* brauchen wir einen Fachmann.|Para la calefacción de pared necesitamos a un especialista.|
+Infrarotheizung|Wir rechnen die Kosten für die *Infrarotheizung* aus.|Calculamos los gastos de la calefacción por infrarrojos.|
+Dachfenster|Durch das *Dachfenster* sehe ich die Sterne.|Veo las estrellas por la ventana del tejado.|
+Badfenster|Nach dem Duschen öffne ich das *Badfenster*.|Después de ducharme abro la ventana del baño.|
+Holzfenster|Ich öffne das *Holzfenster* mit beiden Händen.|Abro la ventana de madera con las dos manos.|
+Kunststofffenster|Das *Kunststofffenster* braucht einen neuen Griff.|La ventana de PVC necesita un tirador nuevo.|
+Schlafzimmerfenster|Durch das *Schlafzimmerfenster* kommt kalte Luft.|Entra aire frío por la ventana del dormitorio.|
+Wohnzimmerfenster|Das *Wohnzimmerfenster* klemmt seit gestern.|La ventana del salón se atasca desde ayer.|
+Bürofenster|Vom *Bürofenster* aus sehe ich den Bahnhof.|Desde la ventana de la oficina veo la estación.|
+Treppenhausfenster|Wir lassen das *Treppenhausfenster* nicht offen.|No dejamos abierta la ventana de la escalera.|
+Dachsanierung|Wir vergleichen Angebote für die *Dachsanierung*.|Comparamos presupuestos para la renovación del tejado.|
+Fassadensanierung|Die Gemeinde berät uns zur *Fassadensanierung*.|El ayuntamiento nos asesora sobre la renovación de la fachada.|
+Heizungssanierung|Im Herbst planen wir die *Heizungssanierung*.|En otoño planificamos la renovación de la calefacción.|
+Altbausanierung|Für die *Altbausanierung* brauchen wir einen Fachmann.|Para la renovación de edificios antiguos necesitamos a un especialista.|
+Gebäudesanierung|Wir haben uns für die *Gebäudesanierung* entschieden.|Nos hemos decidido por la renovación del edificio.|
+Kellersanierung|Mein Nachbar erzählt mir von seiner *Kellersanierung*.|Mi vecino me habla de su renovación del sótano.|
+Fenstersanierung|Wer übernimmt die Kosten für die *Fenstersanierung*?|¿Quién paga la renovación de las ventanas?|
+Badsanierung|Wir rechnen die Kosten für die *Badsanierung* aus.|Calculamos los gastos de la renovación del baño.|
+Leitungssanierung|Wie viel kostet die *Leitungssanierung* für das ganze Haus?|¿Cuánto cuesta la renovación de las tuberías de toda la casa?|
+Innensanierung|Der Vermieter bezahlt die *Innensanierung*.|El propietario paga la renovación del interior.|
+Bauherrenhaftpflichtversicherung|Vor dem Hausbau frage ich nach einer *Bauherrenhaftpflichtversicherung*.|Antes de construir la casa pregunto por el seguro del promotor.|
+Arbeitszeitmodell|Unser *Arbeitszeitmodell* erlaubt einen freien Freitag.|Nuestro modelo de horario laboral permite tener el viernes libre.|
+Teilzeitmodell|Mit dem *Teilzeitmodell* arbeite ich drei Tage pro Woche.|Con el modelo de jornada parcial trabajo tres días por semana.|
+Schichtmodell|Das *Schichtmodell* wechselt zwischen Frühdienst und Spätdienst.|El sistema de turnos alterna mañanas y tardes.|sistema de turnos
+Arbeitsmodell|Unser *Arbeitsmodell* verbindet Büro und Homeoffice.|Nuestro modelo de trabajo combina oficina y teletrabajo.|
+Lohnmodell|Das *Lohnmodell* sieht einen festen Grundlohn vor.|El sistema salarial incluye un sueldo base fijo.|sistema salarial
+Zeitmodell|Bei diesem *Zeitmodell* wählen wir den Arbeitsbeginn selbst.|Con este horario podemos elegir a qué hora empezamos.|sistema de horarios
+Geschäftsmodell|Unser *Geschäftsmodell* basiert auf monatlichen Abos.|Nuestro modelo de negocio se basa en suscripciones mensuales.|
+Organisationsmodell|Im neuen *Organisationsmodell* arbeiten wir in kleinen Teams.|Con la nueva organización trabajamos en equipos pequeños.|
+Finanzierungsmodell|Das *Finanzierungsmodell* kombiniert Kredite und eigene Mittel.|El modelo de financiación combina préstamos y fondos propios.|
+Führungsmodell|Bei diesem *Führungsmodell* entscheiden die Teams selbst.|Con este estilo de dirección, los equipos toman sus propias decisiones.|estilo de dirección
+Vertriebsmodell|Unser *Vertriebsmodell* setzt auf den Verkauf ohne Zwischenhändler.|Nuestro modelo de distribución se basa en vender sin intermediarios.|
+Schulungsbedarf|Viele kennen das Programm nicht. Es gibt *Schulungsbedarf*.|Muchos no conocen el programa. Hace falta formación.|
+Weiterbildungsbedarf|Neue Maschinen erhöhen den *Weiterbildungsbedarf*.|Las máquinas nuevas hacen necesaria más formación.|
+Handlungsbedarf|Das Dach ist undicht. Es besteht *Handlungsbedarf*.|Hay goteras en el tejado. Hay que actuar.|
+Investitionsbedarf|Die alten Gleise zeigen den hohen *Investitionsbedarf*.|Las vías antiguas muestran que hace falta invertir mucho.|
+Finanzierungsbedarf|Wie hoch ist der *Finanzierungsbedarf* für den Neubau?|¿Cuánto dinero hace falta para el nuevo edificio?|
+Beratungsbedarf|Bei Versicherungen habe ich noch *Beratungsbedarf*.|Todavía necesito asesoramiento sobre seguros.|
+Materialbedarf|Vor dem Bau berechnen wir den *Materialbedarf*.|Antes de construir calculamos cuánto material necesitamos.|
+Platzbedarf|Ein zweites Kind erhöht unseren *Platzbedarf*.|Con un segundo hijo necesitamos más espacio.|
+Energiebedarf|Mit besserer Dämmung sinkt der *Energiebedarf*.|Con un mejor aislamiento se necesita menos energía.|
+Entwicklungsbedarf|Der erste Test zeigt noch *Entwicklungsbedarf*.|La primera prueba indica que aún queda trabajo de desarrollo.|
+Unterstützungsbedarf|Wer hat beim Lesen besonderen *Unterstützungsbedarf*?|¿Quién necesita ayuda extra para leer?|
+Informationsbedarf|Viele Rückfragen zeigen, dass noch *Informationsbedarf* besteht.|Tantas preguntas indican que falta información.|
+Anpassungsbedarf|Neue Regeln führen zu *Anpassungsbedarf* bei den Formularen.|Las nuevas normas obligan a adaptar los formularios.|
+Koordinationsbedarf|Bei fünf Teams ist der *Koordinationsbedarf* gross.|Con cinco equipos hace falta mucha coordinación.|
+Geheimhaltungsklausel|Die *Geheimhaltungsklausel* verbietet uns, Kundendaten weiterzugeben.|La cláusula de confidencialidad nos prohíbe compartir datos de clientes.|
+Kündigungsklausel|Laut *Kündigungsklausel* muss ich drei Monate vorher kündigen.|Según la cláusula de rescisión, debo avisar con tres meses de antelación.|
+Wettbewerbsklausel|Die *Wettbewerbsklausel* betrifft Jobs bei der Konkurrenz.|La cláusula de competencia afecta a los empleos en empresas rivales.|
+Haftungsklausel|In der *Haftungsklausel* steht, wer für Schäden zahlt.|La cláusula de responsabilidad dice quién paga los daños.|
+Schutzklausel|Die *Schutzklausel* schützt uns vor starken Preiserhöhungen.|La cláusula de protección nos protege de grandes subidas de precio.|
+Ausschlussklausel|Die *Ausschlussklausel* nimmt Wasserschäden von der Deckung aus.|La cláusula de exclusión deja fuera los daños por agua.|
+Öffnungsklausel|Eine *Öffnungsklausel* erlaubt Ausnahmen von der Regel.|Una cláusula permite hacer excepciones a la regla.|
+Rückzahlungsklausel|Die *Rückzahlungsklausel* erklärt, wann ich Geld zurückzahlen muss.|La cláusula de devolución aclara cuándo debo devolver dinero.|
+Verlängerungsklausel|Laut *Verlängerungsklausel* läuft das Abo ein Jahr weiter.|Según la cláusula de prórroga, el abono continúa un año más.|
+Anpassungsklausel|Die *Anpassungsklausel* erlaubt eine Änderung des Preises.|La cláusula de ajuste permite modificar el precio.|cláusula de ajuste
+Schiedsklausel|Dank der *Schiedsklausel* entscheidet ein Schiedsgericht den Streit.|Por la cláusula de arbitraje, unos árbitros resuelven la disputa.|
+Blutuntersuchung|Für die *Blutuntersuchung* nimmt mir die Ärztin Blut ab.|La médica me saca sangre para el análisis de sangre.|análisis de sangre
+Urinuntersuchung|Für die *Urinuntersuchung* brauche ich einen Becher.|Necesito un bote para el análisis de orina.|análisis de orina
+Röntgenuntersuchung|Bei der *Röntgenuntersuchung* sehe ich meinen Knochen auf dem Bild.|En la radiografía veo mi hueso en la imagen.|radiografía
+Ultraschalluntersuchung|Bei der *Ultraschalluntersuchung* sehe ich das Baby.|En la ecografía veo al bebé.|ecografía
+Kontrolluntersuchung|Im Mai gehe ich wieder zur *Kontrolluntersuchung*.|En mayo vuelvo a la revisión médica.|revisión médica
+Nachuntersuchung|Nach der Operation vereinbaren wir eine *Nachuntersuchung*.|Después de la operación concertamos una revisión de seguimiento.|revisión de seguimiento
+Voruntersuchung|Die *Voruntersuchung* findet vor dem Eingriff statt.|El examen previo se hace antes de la intervención.|examen previo
+Augenuntersuchung|Bei der *Augenuntersuchung* lese ich kleine Buchstaben.|En la revisión de la vista leo letras pequeñas.|revisión de la vista
+Herzuntersuchung|Morgen habe ich einen Termin zur *Herzuntersuchung*.|Mañana tengo cita para el examen del corazón.|
+Laboruntersuchung|Die Probe geht zur *Laboruntersuchung*.|La muestra se envía para el análisis de laboratorio.|análisis de laboratorio
+Routineuntersuchung|Die *Routineuntersuchung* dauert nur zwanzig Minuten.|La revisión rutinaria dura solo veinte minutos.|revisión rutinaria
+Hautentzündung|Die Ärztin untersucht die *Hautentzündung* an meinem Arm.|La médica examina la inflamación de la piel de mi brazo.|
+Gelenkentzündung|Nach der *Gelenkentzündung* konnte ich wieder arbeiten.|Después de la inflamación de una articulación pude volver a trabajar.|inflamación de una articulación
+Magenentzündung|Morgen habe ich einen Termin wegen der *Magenentzündung*.|Mañana tengo cita por la inflamación del estómago.|inflamación del estómago
+Magenschleimhautentzündung|Meine Ärztin erklärt mir die *Magenschleimhautentzündung*.|Mi médica me explica en qué consiste la gastritis.|gastritis
+Rachenentzündung|Meine Schwester erzählt mir von ihrer *Rachenentzündung*.|Mi hermana me cuenta su experiencia con la inflamación de la garganta.|
+Zahnfleischentzündung|Der Zahnarzt zeigt mir die *Zahnfleischentzündung* im Spiegel.|El dentista me enseña en el espejo la inflamación de las encías.|
+Bindehautentzündung|Wir haben im Spital über die *Bindehautentzündung* gesprochen.|En el hospital hablamos de la conjuntivitis.|conjuntivitis
+Sehnenentzündung|Wir sprechen beim nächsten Termin über die *Sehnenentzündung*.|En la próxima cita hablaremos de la tendinitis.|tendinitis
+Darmentzündung|Mein Arzt erklärt den Kindern die *Darmentzündung*.|Mi médico explica la inflamación del intestino a los niños.|
+Mittelohrentzündung|Ich war wegen der *Mittelohrentzündung* im Spital.|Estuve en el hospital por la otitis media.|otitis media
+Nasennebenhöhlenentzündung|Die Ärztin beantwortet meine Fragen zur *Nasennebenhöhlenentzündung*.|La médica responde a mis preguntas sobre la sinusitis.|sinusitis
+Mandelentzündung|Was sagt die Ärztin zur *Mandelentzündung*?|¿Qué dice la médica sobre la inflamación de las amígdalas?|
+Bewegungstherapie|Bei der *Bewegungstherapie* bewege ich das Knie langsam.|En la terapia de movimiento muevo la rodilla despacio.|terapia mediante el movimiento
+Atemtherapie|In der *Atemtherapie* üben wir, ruhig zu atmen.|En la terapia respiratoria practicamos cómo respirar con calma.|
+Verhaltenstherapie|Im Arztbrief steht etwas über die *Verhaltenstherapie*.|El informe médico menciona la terapia de conducta.|
+Gesprächstherapie|In der *Gesprächstherapie* rede ich über meine Ängste.|En la terapia hablo de mis miedos.|terapia basada en el diálogo
+Gruppentherapie|In der *Gruppentherapie* hören wir einander zu.|En la terapia de grupo nos escuchamos unos a otros.|
+Einzeltherapie|In der *Einzeltherapie* spreche ich allein mit der Therapeutin.|En la terapia individual hablo a solas con la terapeuta.|
+Ergotherapie|In der *Ergotherapie* übe ich, Knöpfe zu schliessen.|En terapia ocupacional practico cómo abrocharme los botones.|
+Physiotherapie|Nach dem Unfall gehe ich zur *Physiotherapie*.|Después del accidente voy a fisioterapia.|fisioterapia
+Immuntherapie|Wir haben im Spital über die *Immuntherapie* gesprochen.|En el hospital hablamos de la inmunoterapia.|inmunoterapia
+Strahlentherapie|Ich war wegen der *Strahlentherapie* im Spital.|Estuve en el hospital por la radioterapia.|radioterapia
+Musiktherapie|In der *Musiktherapie* spielen wir Trommeln.|En la musicoterapia tocamos tambores.|musicoterapia
+Kunsttherapie|In der *Kunsttherapie* male ich meine Gefühle.|En la terapia artística dibujo lo que siento.|terapia artística
+Familientherapie|An der *Familientherapie* nimmt die ganze Familie teil.|En la terapia familiar participa toda la familia.|
+Paartherapie|Wir gehen zusammen zur *Paartherapie*.|Vamos juntos a terapia de pareja.|
+Vitaminmangel|Der Arzt vermutet einen *Vitaminmangel*.|El médico sospecha que hay falta de vitaminas.|
+Sauerstoffmangel|In grosser Höhe spürte ich den *Sauerstoffmangel*.|A gran altura noté la falta de oxígeno.|
+Kaliummangel|Die Ärztin erklärt mir den *Kaliummangel*.|La médica me explica en qué consiste la falta de potasio.|
+Magnesiummangel|Der Bluttest zeigt einen *Magnesiummangel*.|El análisis de sangre indica que hay falta de magnesio.|
+Calciummangel|Ich frage die Ärztin nach dem *Calciummangel*.|Pregunto a la médica sobre la falta de calcio.|
+Eiweissmangel|Im Bericht steht nichts von einem *Eiweissmangel*.|El informe no menciona ninguna falta de proteínas.|
+Jodmangel|Im Unterricht sprechen wir über *Jodmangel*.|En clase hablamos de la falta de yodo.|
+Zinkmangel|Das Labor hat keinen *Zinkmangel* festgestellt.|El laboratorio no ha detectado falta de zinc.|
+Folsäuremangel|Die Ärztin möchte einen *Folsäuremangel* ausschliessen.|La médica quiere descartar una falta de ácido fólico.|
+Nährstoffmangel|Wir besprechen mögliche Gründe für den *Nährstoffmangel*.|Hablamos de las posibles causas de la falta de nutrientes.|
+Natriummangel|Was bedeutet *Natriummangel* in meinem Befund?|¿Qué significa «falta de sodio» en mi informe médico?|
+Schuhladen|Im *Schuhladen* probiere ich Stiefel an.|Me pruebo unas botas en la zapatería.|zapatería
+Buchladen|Der *Buchladen* bestellt mir den Roman.|La librería encarga la novela para mí.|librería
+Blumenladen|Im *Blumenladen* kaufe ich Rosen.|Compro rosas en la floristería.|floristería
+Spielzeugladen|Im *Spielzeugladen* sucht Mia eine Puppe.|Mia busca una muñeca en la juguetería.|juguetería
+Sportladen|Der *Sportladen* verkauft auch Skier.|La tienda de deportes también vende esquís.|tienda de deportes
+Kleiderladen|Ich suche im *Kleiderladen* eine Jacke.|Busco una chaqueta en la tienda de ropa.|
+Möbelladen|Im *Möbelladen* testen wir ein Sofa.|Probamos un sofá en la tienda de muebles.|
+Lebensmittelladen|Der *Lebensmittelladen* hat noch Brot und Milch.|En la tienda de alimentación aún quedan pan y leche.|
+Gemüseladen|Im *Gemüseladen* kaufe ich frische Tomaten.|Compro tomates frescos en la verdulería.|verdulería
+Fahrradladen|Der *Fahrradladen* repariert auch Bremsen.|En la tienda de bicicletas también arreglan frenos.|
+Weinladen|Im *Weinladen* probieren wir einen Rotwein.|Probamos un vino tinto en la tienda de vinos.|
+Teeladen|Im *Teeladen* riecht es nach Minze.|En la tienda de té huele a menta.|
+Einkaufstasche|Ich lege die Äpfel in meine *Einkaufstasche*.|Meto las manzanas en la bolsa de la compra.|
+Stofftasche|Die *Stofftasche* kann ich oft benutzen.|Puedo usar la bolsa de tela muchas veces.|
+Papiertasche|Im Regen wird die *Papiertasche* weich.|La bolsa de papel se ablanda con la lluvia.|
+Plastiktasche|Ich brauche keine *Plastiktasche*. Ich habe eine Tasche dabei.|No necesito bolsa de plástico. Ya llevo una.|
+Reisetasche|Ich packe die *Reisetasche* für das Wochenende.|Preparo la bolsa de viaje para el fin de semana.|
+Sporttasche|Mein Trikot steckt in der *Sporttasche*.|Mi camiseta está en la bolsa de deporte.|
+Ledertasche|Der Schuhmacher repariert meine *Ledertasche*.|El zapatero arregla mi bolso de cuero.|bolso de cuero
+Strandtasche|In der *Strandtasche* sind Sonnencreme und Badehose.|En la bolsa de playa hay crema solar y un bañador.|
+Baumwolltasche|Die *Baumwolltasche* lässt sich waschen.|La bolsa de algodón se puede lavar.|
+Kühltasche|In der *Kühltasche* bleiben die Getränke kalt.|Las bebidas se mantienen frías en la bolsa térmica.|bolsa térmica
+Expressversand|Mit *Expressversand* kommt das Paket schon morgen.|Con envío urgente el paquete llega mañana mismo.|
+Standardversand|Der *Standardversand* dauert drei Tage.|El envío normal tarda tres días.|
+Paketversand|Was kostet der *Paketversand* nach Genf?|¿Cuánto cuesta enviar un paquete a Ginebra?|
+Postversand|Ich wähle *Postversand* statt Abholung.|Elijo el envío por correo en lugar de la recogida.|
+Direktversand|Beim *Direktversand* liefert der Hersteller selbst.|En el envío directo, el propio fabricante hace la entrega.|
+Auslandsversand|Ist *Auslandsversand* nach Spanien möglich?|¿Hacen envíos al extranjero, a España?|
+Rückversand|Wer zahlt den *Rückversand* der Schuhe?|¿Quién paga el envío de vuelta de los zapatos?|envío de vuelta
+Briefversand|Für den *Briefversand* brauche ich Briefmarken.|Necesito sellos para enviar las cartas.|
+Gratisversand|Ab fünfzig Franken gibt es *Gratisversand*.|A partir de cincuenta francos el envío es gratis.|
+Einkaufspreis|Wir verkaufen die Ware unter dem *Einkaufspreis*.|Vendemos la mercancía por debajo del precio de compra.|precio de compra
+Listenpreis|Der *Listenpreis* steht im Katalog, ohne Rabatt.|En el catálogo figura el precio sin descuento.|
+Angebotspreis|Der *Angebotspreis* gilt nur bis Samstag.|El precio de oferta solo se aplica hasta el sábado.|precio en oferta
+Sonderpreis|Für Kinder gibt es einen *Sonderpreis*.|Hay un precio especial para niños.|
+Durchschnittspreis|Der *Durchschnittspreis* für ein Zimmer beträgt 120 Franken.|El precio medio de una habitación es de 120 francos.|
+Marktpreis|Wir verkaufen das Gold zum aktuellen *Marktpreis*.|Vendemos el oro al precio de mercado actual.|
+Kilogrammpreis|Der *Kilogrammpreis* hilft beim Vergleich verschiedener Packungen.|El precio por kilo ayuda a comparar envases de distintos tamaños.|
+Literpreis|An der Tankstelle sehe ich den *Literpreis* für Benzin.|En la gasolinera veo el precio del litro de gasolina.|
+Einzelpreis|Bei zehn Stück sinkt der *Einzelpreis*.|Si compras diez, baja el precio por unidad.|precio por unidad
+Festpreis|Der Maler nennt einen *Festpreis* für das ganze Zimmer.|El pintor da un precio fijo por toda la habitación.|
+Mindestpreis|Unter dem *Mindestpreis* verkaufe ich das Velo nicht.|No vendo la bici por debajo del precio mínimo.|
+Höchstpreis|Unser *Höchstpreis* liegt bei 500 Franken.|Como máximo podemos pagar 500 francos.|
+Normalpreis|Nach der Aktion gilt wieder der *Normalpreis*.|Después de la oferta vuelve el precio habitual.|
+Einführungspreis|Das neue Abo gibt es zum *Einführungspreis*.|La nueva suscripción se ofrece a precio de lanzamiento.|
+Aktionspreis|Der *Aktionspreis* steht auf dem roten Schild.|El cartel rojo indica el precio de la promoción.|
+Liefervertrag|Wir vereinbaren die Termine im *Liefervertrag*.|Acordamos las fechas en el contrato de suministro.|
+Servicevertrag|Der *Servicevertrag* enthält zwei Reparaturen pro Jahr.|El contrato de mantenimiento incluye dos reparaciones al año.|contrato de mantenimiento
+Ratenkaufvertrag|Im *Ratenkaufvertrag* stehen zwölf monatliche Raten.|El contrato de compra a plazos indica doce cuotas mensuales.|
+Leasingvertrag|Nach dem *Leasingvertrag* gebe ich das Auto zurück.|Cuando termina el contrato de alquiler con financiación, devuelvo el coche.|
+Mobilfunkvertrag|Mein *Mobilfunkvertrag* enthält zehn Gigabyte Daten.|Mi contrato de telefonía móvil incluye diez gigas de datos.|
+Abonnementsvertrag|Mein *Abonnementsvertrag* verlängert sich im Mai.|Mi contrato de suscripción se renueva en mayo.|
+Kreditvertrag|Der *Kreditvertrag* gilt für das nächste Jahr.|El contrato de crédito se aplica al año que viene.|
+Finanzierungsvertrag|Die Bank prüft den *Finanzierungsvertrag*.|El banco revisa el contrato de financiación.|
+Rahmenvertrag|Wir einigen uns auf einen neuen *Rahmenvertrag*.|Acordamos un nuevo contrato de carácter general.|
+Darlehensvertrag|Im *Darlehensvertrag* steht die monatliche Rate.|El contrato de préstamo indica la cuota mensual.|
+Informationspflicht|Besteht eine *Informationspflicht*? Müssen wir die Kunden informieren?|¿Tenemos la obligación de informar a los clientes?|
+Aufklärungspflicht|Die Ärztin erklärt die Risiken. Das gehört zur *Aufklärungspflicht*.|La médica explica los riesgos. Es parte de su deber de informar.|deber de explicar los riesgos
+Kennzeichnungspflicht|Gilt die *Kennzeichnungspflicht* auch für kleine Packungen?|¿También es obligatorio etiquetar los envases pequeños?|
+Deklarationspflicht|Wegen der *Deklarationspflicht* geben wir alle Zutaten an.|Indicamos todos los ingredientes porque es obligatorio declararlos.|
+Preisbekanntgabepflicht|Die *Preisbekanntgabepflicht* betrifft die Preise im Schaufenster.|La obligación de indicar el precio afecta al escaparate.|
+Rücknahmepflicht|Gibt es für alte Geräte eine *Rücknahmepflicht*?|¿Es obligatorio recoger los aparatos viejos?|obligación de aceptar la devolución
+Meldepflicht|Besteht für diesen Umzug eine *Meldepflicht*?|¿Hay que comunicar esta mudanza?|obligación de comunicar un hecho
+Prüfpflicht|Wer muss die Ware prüfen? Wer hat die *Prüfpflicht*?|¿A quién le corresponde comprobar la mercancía?|
+Nachweispflicht|Welche Belege brauche ich für die *Nachweispflicht*?|¿Qué documentos necesito para cumplir la obligación de presentar pruebas?|
+Dokumentationspflicht|Die *Dokumentationspflicht* verlangt, jeden Schritt festzuhalten.|Hay que dejar constancia de cada paso por escrito.|obligación de dejar constancia
+Auskunftspflicht|Haben wir eine *Auskunftspflicht* oder dürfen wir schweigen?|¿Estamos obligados a dar información o podemos guardar silencio?|
+Aufbewahrungspflicht|Wie lange gilt die *Aufbewahrungspflicht* für Rechnungen?|¿Durante cuánto tiempo es obligatorio guardar las facturas?|
+Anzeigepflicht|Besteht bei diesem Unfall eine *Anzeigepflicht*?|¿Es obligatorio dar parte de este accidente?|obligación de dar parte
+Zugkarte|Am Automaten kaufe ich eine *Zugkarte* nach Bern.|Compro en la máquina un billete de tren a Berna.|
+Buskarte|Der Fahrer kontrolliert meine *Buskarte*.|El conductor comprueba mi billete de autobús.|
+Tageskarte|Mit der *Tageskarte* kann ich den ganzen Tag fahren.|Con el billete de un día puedo viajar todo el día.|
+Wochenkarte|Die *Wochenkarte* gilt sieben Tage.|El abono semanal vale siete días.|abono semanal
+Monatskarte|Ich brauche eine *Monatskarte* für den ganzen Mai.|Necesito un abono mensual para todo mayo.|abono mensual
+Jahreskarte|Mit der *Jahreskarte* fahre ich zwölf Monate lang.|Con el abono anual viajo durante doce meses.|abono anual
+Einzelkarte|Ich fahre nur einmal und kaufe eine *Einzelkarte*.|Solo viajo una vez y compro un billete sencillo.|billete sencillo
+Rückfahrkarte|Hast du die *Rückfahrkarte* für morgen schon gekauft?|¿Ya has comprado el billete de vuelta para mañana?|
+Lastwagenfahrer|Der *Lastwagenfahrer* lädt die Kisten vom Lastwagen ab.|El camionero descarga las cajas del camión.|camionero
+Lieferwagenfahrer|Der *Lieferwagenfahrer* bringt ein Paket zur Haustür.|El conductor de la furgoneta trae un paquete a la puerta.|
+Tramfahrer|Der *Tramfahrer* klingelt vor der Haltestelle.|El conductor del tranvía toca la campana antes de la parada.|
+Autofahrer|Der *Autofahrer* hält am Zebrastreifen.|El conductor del coche se detiene en el paso de peatones.|
+Motorradfahrer|Der *Motorradfahrer* setzt seinen Helm auf.|El motorista se pone el casco.|motorista
+Rollerfahrer|Der *Rollerfahrer* parkt seinen Roller vor dem Haus.|El conductor del escúter aparca delante de casa.|
+Velotaxifahrer|Der *Velotaxifahrer* tritt kräftig in die Pedale.|El conductor del bicitaxi pedalea con fuerza.|
+Reisebusfahrer|Der *Reisebusfahrer* fährt unsere Gruppe nach Luzern.|El conductor del autocar lleva a nuestro grupo a Lucerna.|
+Pendlerverkehr|Morgens um acht ist der *Pendlerverkehr* besonders stark.|A las ocho hay mucho tráfico de gente que va a trabajar.|
+Lieferverkehr|Hier ist nur *Lieferverkehr* erlaubt.|Aquí solo pueden circular vehículos de reparto.|circulación de vehículos de reparto
+Schwerverkehr|Die Brücke ist für den *Schwerverkehr* gesperrt.|El puente está cerrado a los vehículos pesados.|tráfico de vehículos pesados
+Durchgangsverkehr|Die Umfahrung hält den *Durchgangsverkehr* aus dem Dorf.|El desvío evita que el tráfico de paso cruce el pueblo.|
+Zugverkehr|Nach dem Sturm ruht der *Zugverkehr*.|Tras la tormenta los trenes no circulan.|circulación de trenes
+Busverkehr|Der Streik unterbricht den *Busverkehr*.|La huelga interrumpe el servicio de autobuses.|servicio de autobuses
+Veloverkehr|Ein neuer Weg macht den *Veloverkehr* sicherer.|Un carril nuevo facilita que las bicis circulen con seguridad.|
+Fussgängerverkehr|Die Brücke ist nur für den *Fussgängerverkehr* offen.|Por el puente solo pueden pasar peatones.|paso de peatones
+Autoverkehr|Am Sonntag bleibt das Zentrum für den *Autoverkehr* geschlossen.|El domingo el centro está cerrado a los coches.|
+Personenverkehr|Diese Bahn dient dem *Personenverkehr*, nicht dem Gütertransport.|Este tren transporta pasajeros, no mercancías.|transporte de pasajeros
+Regionalverkehr|Im *Regionalverkehr* halten die Züge auch in kleinen Dörfern.|Los trenes regionales también paran en pueblos pequeños.|transporte regional
+Fernverkehr|Im *Fernverkehr* fahren Züge zwischen grossen Städten.|Los trenes de larga distancia conectan grandes ciudades.|transporte de larga distancia
+Nahverkehr|Mein Abo gilt nur im *Nahverkehr*.|Mi abono solo sirve para el transporte local.|transporte local
+Strassenverkehr|Dichter Nebel erschwert den *Strassenverkehr*.|La niebla densa dificulta el tráfico por carretera.|
+Strassennetz|Auf der Karte siehst du das ganze *Strassennetz*.|En el mapa ves toda la red de carreteras.|
+Bahnnetz|Das *Bahnnetz* verbindet Städte und Dörfer.|La red de ferrocarril conecta ciudades y pueblos.|
+Busnetz|Das *Busnetz* bekommt zwei neue Linien.|La red de autobuses tendrá dos líneas nuevas.|
+Velowegnetz|Dank dem *Velowegnetz* fahren wir sicher zur Schule.|Gracias a la red de vías ciclistas vamos al colegio con seguridad.|
+Wanderwegnetz|Im *Wanderwegnetz* sind alle Routen markiert.|En la red de senderos todas las rutas están señalizadas.|
+Liniennetz|Den Plan für das *Liniennetz* findest du online.|Puedes consultar el mapa de la red de líneas en internet.|
+Autobahnnetz|Der neue Tunnel ergänzt das *Autobahnnetz*.|El nuevo túnel amplía la red de autopistas.|
+Tramnetz|Das *Tramnetz* reicht bis zum Bahnhof.|La red de tranvías llega hasta la estación.|
+Streckennetz|Wir wollen das *Streckennetz* auf der Karte zeigen.|Queremos mostrar la red de rutas en el mapa.|
+Radwegnetz|Die Gemeinde baut das *Radwegnetz* aus.|El ayuntamiento amplía la red de carriles bici.|
+Parkverbot|Hier gilt *Parkverbot*. Wir müssen woanders parkieren.|Aquí está prohibido aparcar. Tenemos que buscar otro sitio.|
+Halteverbot|Bei *Halteverbot* darf ich nicht einmal kurz anhalten.|Si está prohibido parar, no puedo detenerme ni un momento.|prohibición de parar
+Durchfahrtsverbot|Hier gilt ein *Durchfahrtsverbot*. Wir müssen umkehren.|No podemos pasar y tenemos que dar la vuelta.|
+Nachtfahrverbot|Das *Nachtfahrverbot* gilt ab zehn Uhr abends.|La prohibición de circular de noche empieza a las diez.|
+Sonntagsfahrverbot|Das *Sonntagsfahrverbot* betrifft hier Lastwagen.|Aquí los camiones tienen prohibido circular los domingos.|
+Linksabbiegeverbot|Hier gilt ein *Linksabbiegeverbot*. Wir fahren geradeaus.|Como no se puede girar a la izquierda, seguimos recto.|
+Einfahrtsverbot|Das *Einfahrtsverbot* gilt nur aus dieser Richtung.|Solo está prohibido entrar desde esta dirección.|
+Wendeverbot|Hier ist *Wendeverbot*. Wir drehen erst später um.|Aquí está prohibido dar la vuelta. Giramos más adelante.|
+Schulfest|Wann beginnt das *Schulfest*?|¿Cuándo empieza la fiesta de la escuela?|
+Dorffest|Beim *Dorffest* spielt die Band im Freien.|En la fiesta del pueblo la banda toca al aire libre.|
+Geburtstagsfest|Ich lade dich zum *Geburtstagsfest* ein.|Te invito a la fiesta de cumpleaños.|
+Weihnachtsfest|Wir proben seit Wochen für das *Weihnachtsfest*.|Llevamos semanas ensayando para la fiesta de Navidad.|
+Hochzeitsfest|Zum *Hochzeitsfest* kommen alle Verwandten.|A la fiesta de boda vienen todos los familiares.|
+Kinderfest|Die Kinder tanzen beim *Kinderfest* auf der Bühne.|Los niños bailan en el escenario de la fiesta de los niños.|
+Gartenfest|Ich helfe beim Aufbau für das *Gartenfest*.|Ayudo con los preparativos de la fiesta en el jardín.|fiesta en el jardín
+Abschlussfest|Am *Abschlussfest* feiern wir das Ende der Schulzeit.|En la fiesta de graduación celebramos el fin de los estudios.|
+Nachbarschaftsfest|Wir treffen uns vor dem *Nachbarschaftsfest* am Bahnhof.|Antes de la fiesta del barrio nos vemos en la estación.|
+Silvesterfest|Beim *Silvesterfest* gibt es Musik und Tanz.|En la fiesta de fin de año hay música y baile.|
+Schwimmkurs|Im *Schwimmkurs* lernt Mia, im Wasser zu atmen.|En el curso de natación Mia aprende a respirar en el agua.|
+Musikkurs|Meine Tochter ist neu im *Musikkurs*.|Mi hija acaba de entrar en el curso de música.|
+Englischkurs|Im *Englischkurs* habe ich Freunde gefunden.|He hecho amigos en el curso de inglés.|
+Französischkurs|Wie viel kostet die Teilnahme am *Französischkurs*?|¿Cuánto cuesta participar en el curso de francés?|
+Italienischkurs|Wie kann ich mich für den *Italienischkurs* anmelden?|¿Cómo puedo apuntarme al curso de italiano?|
+Zeichenkurs|Im *Zeichenkurs* zeichnen wir Gesichter.|En el curso de dibujo dibujamos caras.|
+Malkurs|Kann ich beim *Malkurs* einmal mitmachen?|¿Puedo participar un día en el curso de pintura?|
+Nähkurs|Im *Nähkurs* nähe ich meine erste Tasche.|En el curso de costura hago mi primera bolsa.|
+Sommerkurs|Im Juli besuche ich einen *Sommerkurs* in Bern.|En julio hago un curso de verano en Berna.|
+Theaterkurs|Der *Theaterkurs* trifft sich zweimal pro Woche.|El curso de teatro se reúne dos veces por semana.|
+Ferienkurs|Im *Ferienkurs* lernen die Kinder schwimmen.|Los niños aprenden a nadar en el curso de vacaciones.|
+Tenniskurs|Wir fahren zusammen zum *Tenniskurs*.|Vamos juntos al curso de tenis.|
+Reitkurs|Im *Reitkurs* lerne ich, ein Pferd zu satteln.|En el curso de equitación aprendo a ensillar un caballo.|
+Computerkurs|Wie viel kostet die Teilnahme am *Computerkurs*?|¿Cuánto cuesta participar en el curso de informática?|
+Betreuungsbeitrag|Den *Betreuungsbeitrag* zahlen wir jeden Monat an die Kita.|Cada mes pagamos a la guardería la cuota por el cuidado infantil.|
+Elternbeitrag|Wie hoch ist der *Elternbeitrag* für die Kita?|¿Cuánto pagan las familias por la guardería?|cuota que pagan las familias
+Familienrecht|Bei Fragen zum Sorgerecht hilft die Anwältin für *Familienrecht*.|La abogada de derecho de familia responde dudas sobre la custodia.|
+Erbrecht|Wer erbt das Haus? Das ist eine Frage zum *Erbrecht*.|¿Quién hereda la casa? Es una cuestión de derecho sucesorio.|derecho sucesorio
+Umgangsrecht|Das *Umgangsrecht* regelt die Besuche beim Kind.|El derecho de visitas regula las visitas al menor.|
+Eherecht|Im *Eherecht* geht es um Rechte von Ehepartnern.|El derecho matrimonial trata de los derechos de los cónyuges.|derecho matrimonial
+Adoptionsrecht|Welche Regeln gelten laut *Adoptionsrecht* für Adoptiveltern?|¿Qué normas de adopción se aplican a los padres adoptivos?|normas sobre adopción
+Namensrecht|Im *Namensrecht* geht es auch um Nachnamen nach der Heirat.|Las normas sobre nombres también regulan los apellidos tras la boda.|normas sobre nombres y apellidos
+Unterhaltsrecht|Im *Unterhaltsrecht* geht es auch um Zahlungen für Kinder.|Las normas de manutención también tratan los pagos para los hijos.|normas de manutención
+Kindsrecht|Das *Kindsrecht* behandelt die Beziehung zwischen Eltern und Kindern.|El derecho de menores trata la relación entre padres e hijos.|
+Scheidungsrecht|Die Anwältin für *Scheidungsrecht* erklärt die Trennung.|La abogada especialista en divorcios explica la separación.|
+Aufenthaltsrecht|Darf ich hier bleiben? Es geht um mein *Aufenthaltsrecht*.|¿Puedo quedarme aquí? Se trata de mi derecho de residencia.|
+Scheidungsverfahren|Im *Scheidungsverfahren* teilen wir unser Vermögen auf.|Durante el divorcio repartimos nuestros bienes.|proceso de divorcio
+Adoptionsverfahren|Wie lange dauert das *Adoptionsverfahren*, bis wir Eltern werden?|¿Cuánto dura el proceso de adopción hasta que seamos padres?|proceso de adopción
+Obhutsverfahren|Im *Obhutsverfahren* geht es darum, wo das Kind lebt.|En el proceso de custodia se decide dónde vive el niño.|proceso de custodia
+Unterhaltsverfahren|Im *Unterhaltsverfahren* besprechen wir die monatlichen Zahlungen.|En el proceso de manutención hablamos de los pagos mensuales.|proceso de manutención
+Vermittlungsverfahren|Im *Vermittlungsverfahren* suchen beide Seiten eine Einigung.|En el proceso de conciliación ambas partes buscan un acuerdo.|proceso de conciliación
+Mediationsverfahren|Im *Mediationsverfahren* hilft uns eine neutrale Person.|En la mediación nos ayuda una persona neutral.|proceso de mediación
+Einbürgerungsverfahren|Für das *Einbürgerungsverfahren* sammle ich meine Dokumente.|Reúno los documentos para solicitar la nacionalidad.|trámite de nacionalización
+Familiennachzugsverfahren|Im *Familiennachzugsverfahren* beantrage ich den Nachzug meiner Familie.|En el trámite de reagrupación familiar solicito que venga mi familia.|trámite de reagrupación familiar
+Erbschaftsverfahren|Im *Erbschaftsverfahren* klären wir, wer das Haus erbt.|En el trámite de herencia aclaramos quién hereda la casa.|trámite de herencia
+Eheschutzverfahren|Im *Eheschutzverfahren* klären wir, wer in der Wohnung bleibt.|Al separarnos, aclaramos ante el juez quién se queda en el piso.|proceso judicial de separación matrimonial
+Sportverein|Wie kann ich mich für den *Sportverein* anmelden?|¿Cómo puedo apuntarme al club deportivo?|club deportivo
+Fussballverein|Meine Tochter ist neu im *Fussballverein*.|Mi hija acaba de entrar en el club de fútbol.|
+Tennisverein|Im *Tennisverein* habe ich Freunde gefunden.|He hecho amigos en el club de tenis.|
+Schwimmverein|Im *Schwimmverein* trainieren wir im Hallenbad.|En el club de natación entrenamos en la piscina cubierta.|
+Turnverein|Wie viel kostet die Teilnahme am *Turnverein*?|¿Cuánto cuesta participar en el club de gimnasia?|
+Musikverein|Ich spiele Trompete im *Musikverein*.|Toco la trompeta en el grupo musical.|grupo musical
+Schachverein|Im *Schachverein* lerne ich neue Züge.|En el club de ajedrez aprendo nuevas jugadas.|
+Gesangsverein|Im *Gesangsverein* singen wir jeden Dienstag zusammen.|En el grupo de canto cantamos juntos cada martes.|grupo de canto
+Reitverein|Ich suche einen *Reitverein* für Anfänger.|Busco un club de equitación para principiantes.|
+Handballverein|Der *Handballverein* trifft sich zweimal pro Woche.|El club de balonmano se reúne dos veces por semana.|
+Ruderverein|Meine Schwester leitet den *Ruderverein*.|Mi hermana dirige el club de remo.|
+Segelverein|Ich gehe nach der Arbeit zum *Segelverein*.|Después del trabajo voy al club de vela.|
+Theaterverein|Der *Theaterverein* probt ein neues Stück.|El grupo de teatro ensaya una obra nueva.|grupo de teatro
+Tanzverein|Wir fahren zusammen zum *Tanzverein*.|Vamos juntos al club de baile.|
+Wanderverein|Im *Wanderverein* planen wir eine Tour durch die Alpen.|En el club de senderismo planeamos una excursión por los Alpes.|
+Gartenverein|Im *Gartenverein* lernen wir, Tomaten zu pflanzen.|En el club de jardinería aprendemos a plantar tomates.|
+Tennisplatz|Auf dem *Tennisplatz* spannen wir das Netz.|Tensamos la red en la pista de tenis.|
+Fussballplatz|Auf dem *Fussballplatz* stehen zwei Tore.|En el campo de fútbol hay dos porterías.|campo de fútbol
+Sportplatz|Die Schule hat einen *Sportplatz* mit Laufbahn.|La escuela tiene un campo de deportes con pista de atletismo.|campo de deportes
+Reitplatz|Auf dem *Reitplatz* üben wir mit den Pferden.|Practicamos con los caballos en la pista de equitación.|
+Golfplatz|Der *Golfplatz* hat achtzehn Löcher.|El campo de golf tiene dieciocho hoyos.|campo de golf
+Volleyballplatz|Am See gibt es einen *Volleyballplatz* mit Sand.|Junto al lago hay una pista de voleibol de arena.|
+Basketballplatz|Der *Basketballplatz* hat zwei Körbe.|La cancha de baloncesto tiene dos canastas.|cancha de baloncesto
+Trainingsplatz|Die Mannschaft läuft zum *Trainingsplatz*.|El equipo corre hacia el campo de entrenamiento.|campo de entrenamiento
+Filmfestival|Beim *Filmfestival* sehen wir drei neue Filme.|En el festival de cine vemos tres películas nuevas.|
+Musikfestival|Wann beginnt das *Musikfestival*?|¿Cuándo empieza el festival de música?|
+Jazzfestival|Beim *Jazzfestival* spielt die Band im Freien.|En el festival de jazz la banda toca al aire libre.|
+Theaterfestival|Wir proben seit Wochen für das *Theaterfestival*.|Llevamos semanas ensayando para el festival de teatro.|
+Tanzfestival|Die Kinder tanzen beim *Tanzfestival* auf der Bühne.|Los niños bailan en el escenario del festival de danza.|
+Literaturfestival|Auf dem *Literaturfestival* lese ich aus meinem Buch.|En el festival de literatura leo un fragmento de mi libro.|
+Kinderfestival|Ich helfe beim Aufbau für das *Kinderfestival*.|Ayudo con los preparativos del festival infantil.|festival infantil
+Kulturfestival|Für das *Kulturfestival* kommen Gäste aus ganz Europa.|Al festival de cultura vienen invitados de toda Europa.|
+Sommerfestival|Ich lade dich zum *Sommerfestival* ein.|Te invito al festival de verano.|
+Dokumentarfilmfestival|Wir treffen uns vor dem *Dokumentarfilmfestival* am Bahnhof.|Antes del festival de documentales nos vemos en la estación.|
+Strassenkunstfestival|Beim *Strassenkunstfestival* gibt es Musik und Tanz.|En el festival de arte callejero hay música y baile.|
+Literaturpreis|Für ihren Roman erhält sie den *Literaturpreis*.|Recibe el premio de literatura por su novela.|
+Publikumspreis|Die Zuschauer stimmen über den *Publikumspreis* ab.|Los espectadores votan para elegir al ganador del premio del público.|
+Förderpreis|Mit dem *Förderpreis* bezahlt er sein erstes Projekt.|Con el premio de apoyo a nuevos talentos paga su primer proyecto.|premio de apoyo a nuevos talentos
+Kulturpreis|Die Stadt verleiht ihr den *Kulturpreis*.|La ciudad le concede el premio de cultura.|
+Nachwuchspreis|Der *Nachwuchspreis* geht an eine junge Sängerin.|Una joven cantante gana el premio de jóvenes talentos.|
+Filmpreis|Der Regisseur gewinnt seinen ersten *Filmpreis*.|El director gana su primer premio de cine.|
+Musikpreis|Die Band ist für den *Musikpreis* nominiert.|El grupo está nominado al premio de música.|
+Kunstpreis|Die Malerin freut sich über den *Kunstpreis*.|La pintora celebra haber ganado el premio de arte.|
+Ehrenpreis|Für sein Lebenswerk bekommt er den *Ehrenpreis*.|Recibe el premio de honor por toda su trayectoria.|
+Kritikerpreis|Die Kritiker vergeben den *Kritikerpreis* an das Theaterstück.|Los críticos otorgan el premio de la crítica a la obra de teatro.|
+Fotografiepreis|Mit diesem Bild gewann sie den *Fotografiepreis*.|Con esta imagen ganó el premio de fotografía.|
+Nordwind|Der *Nordwind* kommt heute aus Richtung Deutschland.|El viento del norte viene hoy de Alemania.|
+Südwind|Der *Südwind* bringt warme Luft aus Italien.|El viento del sur trae aire cálido de Italia.|
+Ostwind|Bei *Ostwind* zieht der Rauch nach Westen.|Con viento del este el humo va hacia el oeste.|
+Westwind|Der *Westwind* treibt Wolken Richtung Osten.|El viento del oeste empuja las nubes hacia el este.|
+Bergwind|Abends weht der *Bergwind* ins Tal.|Al atardecer el viento de montaña baja al valle.|
+Talwind|Der *Talwind* weht vom Tal den Hang hinauf.|El viento del valle sube por la ladera.|
+Fahrtwind|Beim Velofahren spüre ich den *Fahrtwind* im Gesicht.|Al ir en bici siento el aire en la cara.|aire que se siente al avanzar
+Fallwind|Ein *Fallwind* fegt den Hang hinunter.|Una ráfaga de viento baja por la ladera.|viento que baja por una ladera
+Wirbelwind|Der *Wirbelwind* wirbelt Blätter durch die Luft.|El remolino de viento levanta hojas por el aire.|remolino de viento
+Sturmwarnung|Wegen der *Sturmwarnung* bleiben die Boote im Hafen.|Por la alerta por tormenta los barcos se quedan en el puerto.|
+Unwetterwarnung|Ich habe gerade eine *Unwetterwarnung* auf dem Handy erhalten.|Acabo de recibir una alerta por temporal en el móvil.|
+Hitzewarnung|Die *Hitzewarnung* kündigt über 35 Grad an.|La alerta por calor anuncia más de 35 grados.|
+Frostwarnung|Nach der *Frostwarnung* hole ich die Pflanzen rein.|Tras la alerta por heladas meto las plantas en casa.|
+Lawinenwarnung|Wegen der *Lawinenwarnung* gehen wir nicht in die Berge.|Por la alerta de aludes no vamos a la montaña.|
+Hochwasserwarnung|Nach starkem Regen gibt es eine *Hochwasserwarnung*.|Tras las fuertes lluvias hay una alerta por inundaciones.|
+Gewitterwarnung|Die App zeigt eine *Gewitterwarnung* für morgen.|La aplicación muestra una alerta por tormenta eléctrica para mañana.|
+Starkregenwarnung|Wegen der *Starkregenwarnung* ist der Weg gesperrt.|El camino está cerrado por la alerta por lluvias intensas.|
+Hagelwarnung|Nach der *Hagelwarnung* stelle ich das Auto unters Dach.|Tras la alerta por granizo pongo el coche bajo techo.|
+Glatteiswarnung|Die Polizei informiert uns über die *Glatteiswarnung*.|La policía nos informa sobre la alerta por hielo en la calzada.|
+Windwarnung|Trotz der *Windwarnung* fahren die Züge noch.|Pese a la alerta por viento los trenes siguen circulando.|
+Waldbrandwarnung|Im trockenen Sommer gab es eine *Waldbrandwarnung*.|Durante el verano seco hubo una alerta por incendios forestales.|
+Hochwassergefahr|Nach dem Dauerregen steigt die *Hochwassergefahr* am Fluss.|Tras la lluvia constante aumenta el riesgo de inundación junto al río.|
+Überschwemmungsgefahr|Wegen *Überschwemmungsgefahr* bleibt die Unterführung zu.|El paso subterráneo sigue cerrado por riesgo de inundación.|
+Erdrutschgefahr|Am steilen Hang besteht *Erdrutschgefahr*.|En la ladera empinada hay riesgo de desprendimiento de tierra.|
+Steinschlaggefahr|Das Schild warnt vor *Steinschlaggefahr* an der Felswand.|La señal advierte del riesgo de caída de piedras junto a la pared de roca.|
+Unfallgefahr|Schlechte Sicht erhöht die *Unfallgefahr*.|La mala visibilidad aumenta el riesgo de accidente.|
+Einsturzgefahr|Wegen *Einsturzgefahr* ist das alte Haus gesperrt.|La casa antigua está cerrada por riesgo de derrumbe.|
+Sturzgefahr|Nasse Treppen erhöhen die *Sturzgefahr*.|Las escaleras mojadas aumentan el riesgo de caída.|
+Aquaplaninggefahr|Bei viel Wasser auf der Fahrbahn besteht *Aquaplaninggefahr*.|Si hay mucha agua en la calzada, el coche puede perder agarre.|
+Grenzwert|Der Lärm liegt über dem erlaubten *Grenzwert*.|El ruido supera el límite permitido.|
+Höchstwert|Der *Höchstwert* heute lag bei 32 Grad.|Hoy la temperatura máxima fue de 32 grados.|
+Tiefstwert|Nachts fiel die Temperatur auf einen *Tiefstwert* von minus acht.|Por la noche la temperatura bajó a un mínimo de ocho grados bajo cero.|
+Durchschnittswert|Der *Durchschnittswert* liegt bei fünf Stunden pro Tag.|La media es de cinco horas al día.|
+Messwert|Ich trage den *Messwert* vom Gerät ins Formular ein.|Anoto en el formulario el valor que marca el aparato.|
+Spitzenwert|Am Mittag erreichte der Stromverbrauch seinen *Spitzenwert*.|Al mediodía el consumo de electricidad alcanzó su punto máximo.|valor más alto
+Mittelwert|Der *Mittelwert* von zwei und vier ist drei.|La media de dos y cuatro es tres.|media
+Rekordwert|So hoch war der Pegel noch nie. Ein *Rekordwert*!|El nivel del agua nunca había sido tan alto. ¡Un récord!|
+Vergleichswert|Als *Vergleichswert* nehmen wir die Zahl vom Vorjahr.|Usamos la cifra del año pasado como referencia.|
+Richtwert|Die zehn Minuten sind nur ein *Richtwert*.|Los diez minutos son solo una referencia aproximada.|
+Zimmerlicht|Vor dem Schlafen lösche ich das *Zimmerlicht*.|Antes de dormir apago la luz de la habitación.|
+Küchenlicht|Das *Küchenlicht* brennt noch. Kochst du?|La luz de la cocina sigue encendida. ¿Estás cocinando?|
+Badlicht|Das *Badlicht* geht beim Eintreten automatisch an.|La luz del baño se enciende sola al entrar.|
+Deckenlicht|Zum Lesen ist das *Deckenlicht* zu schwach.|La luz del techo es demasiado débil para leer.|
+Fahrlicht|Beim Losfahren geht das *Fahrlicht* automatisch an.|Al arrancar, las luces del coche se encienden solas.|luces del vehículo
+Rücklicht|Das rote *Rücklicht* am Velo ist kaputt.|La luz roja trasera de la bicicleta está rota.|luz trasera
+Fernlicht|Bei Gegenverkehr schalte ich das *Fernlicht* aus.|Cuando viene otro coche de frente apago las luces largas.|luces largas
+Abblendlicht|Ich wechsle vom Fernlicht zum *Abblendlicht*.|Cambio de las luces largas a las de cruce.|luces de cruce
+Flurlicht|Das *Flurlicht* geht nach einer Minute aus.|La luz del pasillo se apaga al cabo de un minuto.|
+Turnbeutel|Meine Turnschuhe sind im *Turnbeutel*.|Mis zapatillas están en la bolsa de gimnasia.|
+Stoffbeutel|Ich wasche den *Stoffbeutel* nach dem Einkauf.|Lavo la bolsa de tela después de la compra.|
+Papierbeutel|Das Brot steckt in einem *Papierbeutel*.|El pan está en una bolsa de papel.|
+Plastikbeutel|Der *Plastikbeutel* reisst am Griff.|La bolsa de plástico se rompe por el asa.|
+Müllbeutel|Der *Müllbeutel* ist voll. Ich bringe ihn raus.|La bolsa de basura está llena. La saco.|
+Wäschebeutel|Die schmutzigen Socken kommen in den *Wäschebeutel*.|Los calcetines sucios van a la bolsa de la ropa.|
+Gefrierbeutel|Ich friere die Beeren im *Gefrierbeutel* ein.|Congelo las bayas en la bolsa de congelación.|
+Teebeutel|Nimm den *Teebeutel* aus der Tasse.|Saca la bolsita de té de la taza.|bolsita de té
+Staubsaugerbeutel|Der *Staubsaugerbeutel* ist voll. Ich wechsle ihn.|La bolsa de la aspiradora está llena. La cambio.|
+Waschbeutel|Meine Zahnbürste ist im *Waschbeutel*.|Mi cepillo de dientes está en el neceser.|neceser
+Einkaufsbeutel|Den *Einkaufsbeutel* nehme ich mit zum Markt.|Me llevo la bolsa de la compra al mercado.|
+Jahresbericht|Im *Jahresbericht* stehen die Zahlen der letzten zwölf Monate.|El informe anual recoge las cifras de los últimos doce meses.|informe anual
+Monatsbericht|Ich schreibe den *Monatsbericht* für April.|Estoy redactando el informe mensual de abril.|informe mensual
+Wochenbericht|Freitags schicken wir den *Wochenbericht* ans Team.|Los viernes enviamos el informe semanal al equipo.|informe semanal
+Quartalsbericht|Der erste *Quartalsbericht* umfasst Januar bis März.|El primer informe trimestral abarca de enero a marzo.|informe trimestral
+Geschäftsbericht|Den *Geschäftsbericht* finden Sie auf der Firmenwebsite.|Encontrará el informe de gestión en la web de la empresa.|
+Finanzbericht|Der *Finanzbericht* zeigt Einnahmen und Ausgaben.|El informe financiero muestra los ingresos y los gastos.|informe financiero
+Abschlussbericht|Nach dem Projekt schreiben wir den *Abschlussbericht*.|Al terminar el proyecto redactamos el informe final.|informe final
+Prüfbericht|Im *Prüfbericht* stehen die Mängel am Gebäude.|El informe de inspección enumera los defectos del edificio.|informe de inspección
+Forschungsbericht|Der *Forschungsbericht* beschreibt den Versuch und seine Ergebnisse.|El informe de investigación describe el experimento y sus resultados.|
+Erfahrungsbericht|Ihr *Erfahrungsbericht* erzählt vom ersten Arbeitstag.|En su relato cuenta cómo fue su primer día de trabajo.|relato de una experiencia
+Reisebericht|Ich zeige im *Reisebericht* Fotos aus dem Tessin.|En mi relato de viaje incluyo fotos del Tesino.|relato de viaje
+Umweltbericht|Im *Umweltbericht* lesen wir, wie sauber der See ist.|El informe ambiental nos dice lo limpia que está el agua del lago.|informe ambiental
+Polizeibericht|Laut *Polizeibericht* wurde ein rotes Velo gestohlen.|Según el informe policial, robaron una bici roja.|informe policial
+Unfallbericht|Bitte zeichnen Sie die Autos im *Unfallbericht* ein.|Dibuje los coches en el parte de accidente, por favor.|parte de accidente
+Tätigkeitsbericht|Der Verein nennt im *Tätigkeitsbericht* alle Veranstaltungen.|La asociación enumera todos los eventos en su informe de actividades.|
+Investitionsplan|Im *Investitionsplan* fehlen noch die Beträge.|En el plan de inversiones aún faltan los importes.|
+Massnahmenplan|Der *Massnahmenplan* gilt für das nächste Jahr.|El plan de medidas se aplica al año que viene.|
+Entwicklungsplan|Ich brauche eine Kopie vom *Entwicklungsplan*.|Necesito una copia del plan de desarrollo.|
+Personalplan|Im *Personalplan* sehe ich, wer am Samstag arbeitet.|En el plan de personal veo quién trabaja el sábado.|
+Notfallplan|Der *Notfallplan* liegt auf meinem Schreibtisch.|El plan de emergencia está sobre mi escritorio.|
+Sanierungsplan|Die Bank prüft den *Sanierungsplan*.|El banco revisa el plan de saneamiento.|
+Umsetzungsplan|Wir besprechen den *Umsetzungsplan* morgen mit der Chefin.|Mañana comentamos el plan de ejecución con la jefa.|
+Aktionsplan|Wir einigen uns auf einen neuen *Aktionsplan*.|Acordamos un nuevo plan de acción.|
+Projektplan|Im *Projektplan* steht, wer welche Aufgabe übernimmt.|El plan del proyecto indica quién se encarga de cada tarea.|plan del proyecto
+Sparplan|Mit meinem *Sparplan* spare ich monatlich hundert Franken.|Con mi plan de ahorro guardo cien francos al mes.|
+Zahlungsplan|Mit dem *Zahlungsplan* zahlen wir jeden Monat etwas zurück.|Con el plan de pagos devolvemos una parte cada mes.|
+Lift|De *Lift* fahrt bis i de dritt Stock.|El ascensor llega hasta el tercer piso.|
+Rolllade|Ich lah de *Rolllade* abe. Es isch z hell.|Bajo la persiana. Hay demasiada luz.|
+Briefchaschte|Im *Briefchaschte* hät s en Brief für dich.|Hay una carta para ti en el buzón.|
+Zuun|De Hund springt über de *Zuun*.|El perro salta la valla.|
+Liechtschalter|De *Liechtschalter* isch näbed de Tür.|El interruptor de la luz está junto a la puerta.|interruptor de la luz
+Wasserhahne|De *Wasserhahne* tropft scho wieder.|El grifo vuelve a gotear.|
+Staubsuuger|Mit em *Staubsuuger* putz ich de Teppich.|Limpio la alfombra con la aspiradora.|
+Gleisnummere|Uf em Billet find ich d *Gleisnummere*.|En el billete encuentro el número de vía.|
+Abfahrtsziit|D *Abfahrtsziit* isch halbi nüün.|La hora de salida es a las ocho y media.|
+Dursag|Häsch d *Dursag* am Bahnhof ghört?|¿Has oído el aviso en la estación?|aviso por megafonía
+Zugnummere|Vergliich d *Zugnummere* mit em Billet.|Compara el número del tren con el del billete.|
+Wagereihig|D *Wagereihig* zeigt, wo de Speiswage isch.|El orden de los vagones indica dónde está el coche restaurante.|
+Fahrtrichtig|Ich sitze am liebschte i *Fahrtrichtig*.|Prefiero sentarme en el sentido de la marcha.|sentido de la marcha
+Aachunftsziit|D *Aachunftsziit* staht im Fahrplan.|La hora de llegada figura en el horario.|
+Lohnfortzahlig|Ich bi chrank. Wie lang gilt d *Lohnfortzahlig*?|Estoy de baja. ¿Cuánto tiempo me siguen pagando el sueldo?|
+Ziiterfassig|Für d *Ziiterfassig* trag ich mini Stunde ii.|Para registrar la jornada anoto mis horas.|registro de horas
+Spesereglig|D *Spesereglig* seit, wer s Billet zahlt.|Las normas de gastos indican quién paga el billete.|normas de gastos
+Arbetserlaubnis|Für die Stell bruuche ich e *Arbetserlaubnis*.|Para este puesto necesito un permiso de trabajo.|
+Lohniistufig|D *Lohniistufig* bestimmt, wie vil ich verdiene.|Mi categoría salarial determina cuánto gano.|
+Überstundereglig|D *Überstundereglig* erklärt, wie mir Überstunde abbaued.|Las normas indican cómo compensamos las horas extra.|normas sobre horas extra
+Probeziitduur|D *Probeziitduur* staht im Vertrag.|La duración del periodo de prueba figura en el contrato.|
+Büsi|S *Büsi* schlaft uf em Sofa.|El gato duerme en el sofá.|
+Hündli|S *Hündli* bellt, wenn öpper chunnt.|El perrito ladra cuando llega alguien.|
+Meitli|S *Meitli* spielt mit ere Puppe.|La niña juega con una muñeca.|
+Gotti|Mis *Gotti* schenkt mir es Buech.|Mi madrina me regala un libro.|
+Vögeli|Es *Vögeli* singt uf em Baum.|Un pajarito canta en el árbol.|
+Ross|S *Ross* frisst Heu im Stall.|El caballo come heno en el establo.|
+Häsli|S *Häsli* knabbert am Rüebli.|El conejito mordisquea la zanahoria.|
+komisch|D Milch schmöckt *komisch*. Isch sie no guet?|La leche sabe rara. ¿Todavía está buena?|
+gspässig|Das isch *gspässig*. De Schlüssel isch plötzlich weg.|Qué extraño. La llave ha desaparecido de repente.|
+gschickt|Er isch *gschickt* mit de Händ.|Es hábil con las manos.|
+gfährlich|Uf em Iis isch es *gfährlich*. Pass uf!|El hielo es peligroso. ¡Ten cuidado!|
+müehsam|Jede Tag umstiige isch *müehsam*.|Tener que hacer transbordo cada día es pesado.|
+schwirig|Die Ufgab isch *schwirig*. Ich bruuche Hilf.|El ejercicio es difícil. Necesito ayuda.|
+gwöhnlich|Das isch bi üs ganz *gwöhnlich*.|Eso es muy normal aquí.|normal, habitual
+hälfe|Chasch mer bim Zügle *hälfe*?|¿Puedes ayudarme con la mudanza?|
+aalüüte|Chasch mer hüt Abig *aalüüte*?|¿Me puedes llamar esta tarde?|llamar por teléfono
+schriibe|Ich mues no es Mail *schriibe*.|Todavía tengo que escribir un correo.|
+antworte|Ich cha nöd grad *antworte*. Ich bi am Schaffe.|No puedo contestar ahora. Estoy trabajando.|
+zuelose|Chasch mer bitte en Momänt *zuelose*?|¿Puedes escucharme un momento?|
+vertraue|Du chasch mir *vertraue*. Ich säg nüüt.|Puedes confiar en mí. No diré nada.|
+nachelaufe|Mir müend em Bus *nachelaufe*!|¡Tenemos que correr detrás del autobús!|correr detrás de alguien o algo
+Hafe|Im *Hafe* chöchelet d Suppe.|La sopa se cuece a fuego lento en la olla.|
+Chochherd|Mach de *Chochherd* us, s Ässe isch fertig.|Apaga el fogón. La comida está lista.|
+Riis|Zum Poulet git s *Riis*.|El pollo viene con arroz.|
+Te|Wotsch Honig i de *Te*?|¿Quieres miel en el té?|
+Kafi|Ich trinke min *Kafi* mit Milch.|Tomo el café con leche.|
+Härdöpfelstock|Zur Bratwurscht git s *Härdöpfelstock*.|La salchicha viene con puré de patatas.|
+Bäse|Mit em *Bäse* wüsch ich de Bode.|Barro el suelo con la escoba.|
+Chübel|Ich fülle de *Chübel* mit Wasser.|Lleno el cubo de agua.|
+Lumpe|Mit em *Lumpe* putz ich de Tisch.|Limpio la mesa con el trapo.|
+Schwumm|De *Schwumm* isch ganz nass.|La esponja está empapada.|
+Abfallchübel|De *Abfallchübel* isch voll. Ich leer en.|El cubo de basura está lleno. Lo vacío.|
+Händsche|Ich ha de link *Händsche* verlore.|He perdido el guante izquierdo.|
+Lieferfrischt|D *Lieferfrischt* isch drei Täg.|El plazo de entrega es de tres días.|
+Zahligsart|Als *Zahligsart* wähl ich d Charte.|Elijo la tarjeta como forma de pago.|
+Lieferbedingig|Gratis ab hundert Franke. Das isch d *Lieferbedingig*.|Gratis a partir de cien francos. Esa es la condición de entrega.|
+Grössitabelle|I de *Grössitabelle* find ich mini Grössi.|Busco mi talla en la tabla de tallas.|
+Bstellnummere|D *Bstellnummere* staht im Mail.|El número de pedido aparece en el correo.|
+Chundebewärtig|Ich läse d *Chundebewärtig* vor em Chauf.|Leo la opinión del cliente antes de comprar.|
+Garantieschiin|Uf em *Garantieschiin* staht, wie lang d Garantie gilt.|El certificado indica cuánto dura la garantía.|
+Chaufbeleg|Häsch de *Chaufbeleg* no? Ich wott s umtuusche.|¿Aún tienes el comprobante de compra? Quiero cambiarlo.|
+Lieferschiin|De *Lieferschiin* liit im Paket.|El albarán está dentro del paquete.|
+Zahligsbeleg|Ich schick dir de *Zahligsbeleg* per Mail.|Te envío el justificante de pago por correo.|
+Chratzer|S Display hät en tüüfe *Chratzer*.|La pantalla tiene un arañazo profundo.|
+Transportschade|S Glas isch kaputt. Ich mälde de *Transportschade*.|El cristal está roto. Aviso del daño durante el transporte.|
+Chüssi|S *Chüssi* isch z hart zum Schlaafe.|La almohada es demasiado dura para dormir.|
+Täschli|Mis Handy passt grad is *Täschli*.|El móvil cabe justo en el bolsito.|
+Jäggli|Zieh es *Jäggli* aa. Es isch chalt.|Ponte una chaqueta. Hace frío.|
+Chärtli|Ich schriib dir es *Chärtli* us de Ferie.|Te escribo una postal desde mis vacaciones.|tarjeta, postal
+Büechli|Ich läse em Chind es *Büechli* vor.|Le leo un librito al niño.|
+Nastüechli|Häsch es *Nastüechli*? Mini Nase lauft.|¿Tienes un pañuelo? Me gotea la nariz.|
+Truube|D *Truube* hangt am Rebstock.|El racimo cuelga de la vid.|uva, racimo de uvas
+Schoggi|D *Schoggi* schmilzt i de Sunne.|El chocolate se derrite al sol.|
+Pfluume|D *Pfluume* isch no nöd riif.|La ciruela todavía no está madura.|
+Fiige|Ich schniide d *Fiige* i zwei Hälfte.|Corto el higo en dos.|
+Waffle|Uf mini *Waffle* chunnt Rahm.|A mi gofre le pongo nata.|
+Wäcker|De *Wäcker* lüütet am sächsi.|El despertador suena a las seis.|
+Choffer|Ich packe de *Choffer* für d Ferie.|Preparo la maleta para las vacaciones.|
+Ruggsack|De *Ruggsack* isch voll und schwär.|La mochila está llena y pesa mucho.|
+Chorb|Im *Chorb* hät s frisches Obst.|Hay fruta fresca en la cesta.|
+Wöschchorb|D Socke ghöred i de *Wöschchorb*.|Los calcetines van al cesto de la ropa.|
+Chnobli|D Sosse schmöckt nach *Chnobli*.|La salsa sabe a ajo.|
+Pfäffer|Gib no chli *Pfäffer* i d Suppe.|Pon un poco más de pimienta en la sopa.|
+Chürbis|Mir mached e Suppe us em *Chürbis*.|Hacemos una sopa de calabaza.|
+Späck|Ich brötle de *Späck* i de Pfanne.|Frío el tocino en la sartén.|
+Blumechohl|Zum Fisch git s *Blumechohl*.|El pescado viene con coliflor.|
+Schturm|De *Schturm* hät en Baum umgheit.|La tormenta ha derribado un árbol.|
+Schneesturm|Im *Schneesturm* gseh ich d Strass nüme.|Con la tormenta de nieve ya no veo la carretera.|
+Gwitter|Nach em *Gwitter* hört mer no Donner.|Tras la tormenta aún se oyen truenos.|
+Starchräge|Bi *Starchräge* lauft Wasser i de Chäller.|Cuando llueve mucho entra agua en el sótano.|
+Froscht|Bi *Froscht* gfriert s Wasser im Chübel.|Cuando hiela se congela el agua del cubo.|helada
+Chinderbetreuig|Wer übernimmt morn d *Chinderbetreuig*?|¿Quién se encarga mañana de cuidar a los niños?|
+Iischuelig|Vor de *Iischuelig* chauft sie en Schuelthek.|Antes de empezar el colegio compra una mochila escolar.|
+Tauf|S Gotti chunnt au a d *Tauf*.|La madrina también viene al bautizo.|
+Hochziitsfiir|A de *Hochziitsfiir* tanzed alli.|Todos bailan en la fiesta de boda.|
+Heireis|Für d *Heireis* nähmed mir de Zug.|Para el viaje de vuelta cogemos el tren.|

@@ -110,3 +110,22 @@ test('la ampliación aporta ejemplos breves y pronunciación en los seis niveles
   assert.match(p.ej,/\*[^*]+\*/);
  }
 });
+
+test('los ejemplos revisados se publican con su traducción y sirven para rellenar el hueco',()=>{
+ const rows=readFileSync(new URL('../content/ejemplos33.txt',import.meta.url),'utf8').trim().split(/\r?\n/);
+ const byWord=new Map(words.map(p=>[p.w,p]));
+ const seen=new Set();
+ for(const row of rows){
+  const [word,de,es,meaning]=row.split('|');
+  const p=byWord.get(word);
+  assert.ok(p&&!seen.has(word),word);
+  seen.add(word);
+  assert.ok(de.includes('*'+word+'*')&&de.split(/\s+/).length<=10,word);
+  assert.ok(es&&es.split(/\s+/).length<=15,word);
+  assert.doesNotMatch(de+es,/[_~#@%ß]/u,word);
+  assert.equal(p.ej,de,word);
+  assert.equal(p.ejEs,es,word);
+  if(meaning)assert.equal(p.es,meaning,word);
+  assert.ok(eligible('hueco',p),word);
+ }
+});
