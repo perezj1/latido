@@ -1,6 +1,6 @@
 import {createClient} from 'npm:@supabase/supabase-js@2.103.2';
 import push from 'npm:web-push@3.6.7';
-import {dueAlerts,words} from './catalog.js';
+import {dueAlerts,words,notificationIcon} from './catalog.js';
 const env=(name:string)=>Deno.env.get(name)!;
 const db=createClient(env('SUPABASE_URL'),env('SUPABASE_SERVICE_ROLE_KEY'),{auth:{persistSession:false,autoRefreshToken:false}});
 const publicKey=env('DICCIO_PUBLIC_KEY');
@@ -90,7 +90,7 @@ Deno.serve(async req=>{
    if(action==='status')return reply({ok:true,active});
    const p=words.find(p=>p.id===word);
    if(!active||!p||!allowed(row.subscription))return reply({},400);
-   const test=prepare(row.subscription,{title:p.w,body:p.es,id:p.id,slot:'test'});
+   const test=prepare(row.subscription,{title:p.w,body:p.es,id:p.id,slot:'test',icon:notificationIcon(p)});
    const response=await fetch(test.endpoint,{method:'POST',headers:test.headers,body:test.body,redirect:'error',signal:AbortSignal.timeout(8000)});
    await response.body?.cancel();
    return reply({ok:response.ok},response.ok?200:502);
