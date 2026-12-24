@@ -37,7 +37,9 @@ try{
  const signed=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',serviceWorkers:'block'});
  await mockAccounts(signed,{authenticated:true,state:{v3:1,onb:1,pista:1,favs:['See'],perfil:{nombre:'Ana',nivel:'C2',dia:99,fondo:'oscuro'}}});
  const profile=await signed.newPage();await profile.goto(base+'/yo');await profile.locator('#barra').waitFor({state:'visible'});await profile.locator('#carga').waitFor({state:'detached'});
- await profile.getByText('Nivel C2',{exact:true}).last().click();
+ profile.setDefaultTimeout(7000);
+ await profile.getByText('Nivel C2',{exact:true}).last().waitFor();
+ await profile.locator('.yt[data-a=test]').click();
  assert.equal(await profile.locator('#quiz .cnt').innerText(),'1/24');
  await profile.locator('#quiz [data-a=cerrar]').click();
  await profile.locator('#barra [data-v=descubre]').click();
@@ -53,13 +55,16 @@ try{
  assert.equal(await profile.locator('[data-a=chuleta]').count(),8);
  await profile.locator('#barra [data-v=juegos]').click();
  await profile.locator('.weeklyc').waitFor();
+ await profile.locator('[data-a=testCompleto]').click();
+ assert.equal(await profile.locator('#quiz .cnt').innerText(),'1/48');
+ await profile.locator('#quiz [data-a=cerrar]').click();
  await profile.locator('#barra [data-v=descubre]').click();
  await profile.locator('.selpal [data-a=spSitu]').click();
  await profile.locator('[data-a=sitElegir][data-v=medico]').click();
  assert.equal(await profile.locator('[data-a=spSitu]').getAttribute('aria-pressed'),'true');
  await profile.locator('#barra [data-v=yo]').click();
  await profile.locator('.medallasc').click();
- assert.equal(await profile.locator('.medg .med').count(),13);
+ assert.equal(await profile.locator('.medg .med').count(),14);
  await signed.close();
  assert.deepEqual(errors,[]);console.log('Producción diccio.latido.ch: HTTPS, acceso obligatorio, cabeceras, worker, iconos, banner publicado y vídeo con Range 206 correctos; sin crear cuentas de prueba.');
 }finally{await browser.close()}
