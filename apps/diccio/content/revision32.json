@@ -1,0 +1,1459 @@
+{
+ "Stross": {
+  "estandar": "Strasse"
+ },
+ "Öpfel": {
+  "extra": "Öpfel"
+ },
+ "Chabis": {
+  "extra": "Chabis"
+ },
+ "Schoggi": {
+  "extra": "Schoggene"
+ },
+ "Höckerli": {
+  "extra": "Höckerli"
+ },
+ "Gascht": {
+  "extra": "Gescht"
+ },
+ "Eichhörnli": {
+  "extra": "Eichhörnli"
+ },
+ "Chnobli": {
+  "extra": "Chnobli"
+ },
+ "Sparpäckli": {
+  "extra": "Sparpäckli"
+ },
+ "Brötli": {
+  "extra": "Brötli"
+ },
+ "Guetzli": {
+  "extra": "Guetzli"
+ },
+ "Chueche": {
+  "extra": "Chüeche"
+ },
+ "Härdöpfel": {
+  "extra": "Härdöpfel"
+ },
+ "Hündli": {
+  "extra": "Hündli"
+ },
+ "Meitli": {
+  "extra": "Meitli"
+ },
+ "Vögeli": {
+  "extra": "Vögeli"
+ },
+ "Häsli": {
+  "extra": "Häsli"
+ },
+ "Täschli": {
+  "extra": "Täschli"
+ },
+ "Jäggli": {
+  "extra": "Jäggli"
+ },
+ "Chärtli": {
+  "extra": "Chärtli"
+ },
+ "Büechli": {
+  "extra": "Büechli"
+ },
+ "Nastüechli": {
+  "extra": "Nastüechli"
+ },
+ "Schüsseli": {
+  "extra": "Schüsseli"
+ },
+ "Brettli": {
+  "extra": "Brettli"
+ },
+ "Heftli": {
+  "extra": "Heftli"
+ },
+ "Mäppli": {
+  "extra": "Mäppli"
+ },
+ "Chuchi": {
+  "extra": "Chuchene"
+ },
+ "Chüelschrank": {
+  "extra": "Chüelschränk"
+ },
+ "Bähnli": {
+  "extra": "Bähnli"
+ },
+ "Zügli": {
+  "extra": "Zügli"
+ },
+ "Schneeflöckli": {
+  "extra": "Schneeflöckli"
+ },
+ "Wulche": {
+  "extra": "Wulche"
+ },
+ "Bärg": {
+  "extra": "Bärge"
+ },
+ "Bächli": {
+  "extra": "Bächli"
+ },
+ "Seilbähnli": {
+  "extra": "Seilbähnli"
+ },
+ "Chrankmäldig": {
+  "extra": "Chrankmäldige"
+ },
+ "Voraamäldig": {
+  "extra": "Voraamäldige"
+ },
+ "Wasserleitig": {
+  "extra": "Wasserleitige"
+ },
+ "Heizchoschteabrechnig": {
+  "extra": "Heizchoschteabrechnige"
+ },
+ "Dichtig": {
+  "extra": "Dichtige"
+ },
+ "Leitig": {
+  "extra": "Leitige"
+ },
+ "Tagesordnig": {
+  "extra": "Tagesordnige"
+ },
+ "Zämefassig": {
+  "extra": "Zämefassige"
+ },
+ "Schwellig": {
+  "extra": "Schwellige"
+ },
+ "Lungeentzündig": {
+  "extra": "Lungeentzündige"
+ },
+ "Blaseentzündig": {
+  "extra": "Blaseentzündige"
+ },
+ "Störig": {
+  "extra": "Störige"
+ },
+ "Wagereihig": {
+  "extra": "Wagereihige"
+ },
+ "Fahrtrichtig": {
+  "extra": "Fahrtrichtige"
+ },
+ "Lieferbedingig": {
+  "extra": "Lieferbedingige"
+ },
+ "Chundebewärtig": {
+  "extra": "Chundebewärtige"
+ },
+ "Iischuelig": {
+  "extra": "Iischuelige"
+ },
+ "Füehrig": {
+  "extra": "Füehrige"
+ },
+ "Stellebeschriibig": {
+  "extra": "Stellebeschriibige"
+ },
+ "Lohnvorstellig": {
+  "extra": "Lohnvorstellige"
+ },
+ "Stellvertretig": {
+  "extra": "Stellvertretige"
+ },
+ "Chundebefragig": {
+  "extra": "Chundebefragige"
+ },
+ "Fählbstellig": {
+  "extra": "Fählbstellige"
+ },
+ "Abstimmig": {
+  "extra": "Abstimmige"
+ },
+ "Stüürerhöchig": {
+  "extra": "Stüürerhöchige"
+ },
+ "Bürgerversammlig": {
+  "extra": "Bürgerversammlige"
+ },
+ "Iibürgerig": {
+  "extra": "Iibürgerige"
+ },
+ "Spendequittig": {
+  "extra": "Spendequittige"
+ },
+ "Stüürrechnig": {
+  "extra": "Stüürrechnige"
+ },
+ "Dachisolierig": {
+  "extra": "Dachisolierige"
+ },
+ "Bauzeichnig": {
+  "extra": "Bauzeichnige"
+ },
+ "Nachbehandlig": {
+  "extra": "Nachbehandlige"
+ },
+ "Ziitverschiebig": {
+  "extra": "Ziitverschiebige"
+ },
+ "Fahrbahnmarkierig": {
+  "extra": "Fahrbahnmarkierige"
+ },
+ "Begabig": {
+  "extra": "Begabige"
+ },
+ "Schuelordnig": {
+  "extra": "Schuelordnige"
+ },
+ "Überschwemmig": {
+  "extra": "Überschwemmige"
+ },
+ "Bsetzig": {
+  "extra": "Bsetzige"
+ },
+ "Umstrukturierig": {
+  "extra": "Umstrukturierige"
+ },
+ "Nachfolgereglig": {
+  "extra": "Nachfolgereglige"
+ },
+ "Kapitalerhöchig": {
+  "extra": "Kapitalerhöchige"
+ },
+ "Uuslagerig": {
+  "extra": "Uuslagerige"
+ },
+ "Neuusrichtig": {
+  "extra": "Neuusrichtige"
+ },
+ "Abschriibig": {
+  "extra": "Abschriibige"
+ },
+ "Spesereglig": {
+  "extra": "Spesereglige"
+ },
+ "Lohniistufig": {
+  "extra": "Lohniistufige"
+ },
+ "Überstundereglig": {
+  "extra": "Überstundereglige"
+ },
+ "Urteilsbegründig": {
+  "extra": "Urteilsbegründige"
+ },
+ "Fristsetzig": {
+  "extra": "Fristsetzige"
+ },
+ "Vorladig": {
+  "extra": "Vorladige"
+ },
+ "Gsetzesänderig": {
+  "extra": "Gsetzesänderige"
+ },
+ "Verfassigsänderig": {
+  "extra": "Verfassigsänderige"
+ },
+ "Volksabstimmig": {
+  "extra": "Volksabstimmige"
+ },
+ "Vorerchrankig": {
+  "extra": "Vorerchrankige"
+ },
+ "Iiverständniserklärig": {
+  "extra": "Iiverständniserklärige"
+ },
+ "Bewegigsiischränkig": {
+  "extra": "Bewegigsiischränkige"
+ },
+ "Durchbluetigsstörig": {
+  "extra": "Durchbluetigsstörige"
+ },
+ "Abholzig": {
+  "extra": "Abholzige"
+ },
+ "Rückstellig": {
+  "extra": "Rückstellige"
+ },
+ "Wärtberichtigig": {
+  "extra": "Wärtberichtigige"
+ },
+ "Gwünnverschiebig": {
+  "extra": "Gwünnverschiebige"
+ },
+ "Überbewärtig": {
+  "extra": "Überbewärtige"
+ },
+ "Choschteüberschriitig": {
+  "extra": "Choschteüberschriitige"
+ },
+ "Pauschalisierig": {
+  "extra": "Pauschalisierige"
+ },
+ "Begriffsverwächslig": {
+  "extra": "Begriffsverwächslige"
+ },
+ "Bedüütigsschattierig": {
+  "extra": "Bedüütigsschattierige"
+ },
+ "Verfremdig": {
+  "extra": "Verfremdige"
+ },
+ "Überzeichnig": {
+  "extra": "Überzeichnige"
+ },
+ "Umchehrig": {
+  "extra": "Umchehrige"
+ },
+ "Wortschöpfig": {
+  "extra": "Wortschöpfige"
+ },
+ "Wiederholig": {
+  "extra": "Wiederholige"
+ },
+ "Ungliichbehandlig": {
+  "extra": "Ungliichbehandlige"
+ },
+ "Abwiichig": {
+  "extra": "Abwiichige"
+ },
+ "Fählentwicklig": {
+  "extra": "Fählentwicklige",
+  "ejemplo": "D Krise zeigt d’*Fählentwicklig* düütlich.",
+  "ejemploEs": "La crisis deja claro que la situación ha empeorado."
+ },
+ "Rächtsverletzig": {
+  "extra": "Rächtsverletzige"
+ },
+ "Unterlassigsverfüegig": {
+  "extra": "Unterlassigsverfüegige"
+ },
+ "Rächtsordnig": {
+  "extra": "Rächtsordnige"
+ },
+ "Choffer": {
+  "extra": "Choffer"
+ },
+ "Schüeler": {
+  "extra": "Schüeler"
+ },
+ "Tiiger": {
+  "extra": "Tiiger"
+ },
+ "Chällerfänschter": {
+  "extra": "Chällerfänschter"
+ },
+ "Liechtschalter": {
+  "extra": "Liechtschalter"
+ },
+ "Fiebermässer": {
+  "extra": "Fiebermässer"
+ },
+ "Sackmässer": {
+  "extra": "Sackmässer"
+ },
+ "Fäldstächer": {
+  "extra": "Fäldstächer"
+ },
+ "Schuelleiter": {
+  "extra": "Schuelleiter"
+ },
+ "Huusmeischter": {
+  "extra": "Huusmeischter"
+ },
+ "Pöschtler": {
+  "extra": "Pöschtler"
+ },
+ "Gwitter": {
+  "extra": "Gwitter"
+ },
+ "Wohnzimmer": {
+  "extra": "Wohnzimmer"
+ },
+ "Chinderzimmer": {
+  "extra": "Chinderzimmer"
+ },
+ "Badzimmer": {
+  "extra": "Badzimmer"
+ },
+ "Abteiligsleiter": {
+  "extra": "Abteiligsleiter"
+ },
+ "Aabieter": {
+  "extra": "Aabieter",
+  "ejemplo": "Bim Onlinechauf prüefi de *Aabieter*.",
+  "ejemploEs": "Al comprar por internet compruebo quién vende el producto."
+ },
+ "Produktionsfähler": {
+  "extra": "Produktionsfähler"
+ },
+ "Chratzer": {
+  "extra": "Chratzer"
+ },
+ "Unwätter": {
+  "extra": "Unwätter"
+ },
+ "Verfahrensfähler": {
+  "extra": "Verfahrensfähler"
+ },
+ "Logikfähler": {
+  "extra": "Logikfähler"
+ },
+ "Uusriisser": {
+  "extra": "Uusriisser"
+ },
+ "Mässer": {
+  "extra": "Mässer"
+ },
+ "Täller": {
+  "extra": "Täller"
+ },
+ "Staubsuuger": {
+  "extra": "Staubsuuger"
+ },
+ "Gschirrspüeler": {
+  "extra": "Gschirrspüeler"
+ },
+ "Chäller": {
+  "extra": "Chäller"
+ },
+ "Fänschter": {
+  "extra": "Fänschter"
+ },
+ "Eisamkeit": {
+  "extra": "—"
+ },
+ "Frömdefiindlichkeit": {
+  "extra": "—"
+ },
+ "Usländerfiindlichkeit": {
+  "extra": "—"
+ },
+ "Verfassigsmässigkeit": {
+  "extra": "—"
+ },
+ "Befangeheit": {
+  "extra": "—"
+ },
+ "Zuelässigkeit": {
+  "extra": "—"
+ },
+ "Zuerechebarkeit": {
+  "extra": "—"
+ },
+ "Vetterewirtschaft": {
+  "extra": "—"
+ },
+ "Verachtig": {
+  "extra": "—"
+ },
+ "Verzwiiflig": {
+  "extra": "—"
+ },
+ "Filmmusig": {
+  "extra": "—"
+ },
+ "Stromerzüügig": {
+  "extra": "—"
+ },
+ "Bluetgrinnig": {
+  "extra": "—"
+ },
+ "Mangelernährig": {
+  "extra": "—"
+ },
+ "Erschöpfig": {
+  "extra": "—"
+ },
+ "zügle": {
+  "extra": "isch züglet",
+  "ejemplo": "Mir *zügle* im Mai uf Züri.",
+  "ejemploEs": "En mayo nos mudamos a Zúrich."
+ },
+ "iipacke": {
+  "extra": "hät iipackt",
+  "ejemplo": "Söll ich d Jacke au *iipacke*?",
+  "ejemploEs": "¿Meto también la chaqueta en la maleta?",
+  "es": "meter en la maleta"
+ },
+ "schaffe": {
+  "extra": "hät gschaffet",
+  "ejemplo": "Ich mues am Samschtig *schaffe*.",
+  "ejemploEs": "El sábado tengo que trabajar."
+ },
+ "zuelose": {
+  "extra": "hät zuegloset"
+ },
+ "abmache": {
+  "extra": "hät abgmacht",
+  "ejemplo": "Wämmer für de Friitig *abmache*?",
+  "ejemploEs": "¿Quedamos para el viernes?"
+ },
+ "hälfe": {
+  "extra": "hät ghulfe"
+ },
+ "laufe": {
+  "extra": "isch gloffe",
+  "ejemplo": "Mir *laufe* zum Bahnhof.",
+  "ejemploEs": "Vamos andando a la estación."
+ },
+ "schriibe": {
+  "extra": "hät gschribe"
+ },
+ "ässe": {
+  "extra": "hät ggässe",
+  "ejemplo": "Was wotsch zum Znacht *ässe*?",
+  "ejemploEs": "¿Qué quieres comer para cenar?"
+ },
+ "trinke": {
+  "extra": "hät trunke",
+  "ejemplo": "Wotsch öppis *trinke*?",
+  "ejemploEs": "¿Quieres tomar algo?"
+ },
+ "vergässe": {
+  "extra": "hät vergässe"
+ },
+ "ufruume": {
+  "extra": "hät ufgruumt",
+  "ejemplo": "Ich mues mis Zimmer *ufruume*.",
+  "ejemploEs": "Tengo que ordenar mi habitación."
+ },
+ "abwäsche": {
+  "extra": "hät abgwäsche",
+  "ejemplo": "Wer tuet nach em Znacht *abwäsche*?",
+  "ejemploEs": "¿Quién lava los platos después de cenar?"
+ },
+ "schpile": {
+  "extra": "hät gschpilt",
+  "ejemplo": "D Chind *schpile* im Garte.",
+  "ejemploEs": "Los niños juegan en el jardín."
+ },
+ "luege": {
+  "extra": "hät glueget",
+  "ejemplo": "Chasch du schnell *luege*, wer da isch?",
+  "ejemploEs": "¿Puedes mirar un momento quién está ahí?"
+ },
+ "wandere": {
+  "extra": "isch gwanderet",
+  "ejemplo": "Am Sunntig gönd mir i d Bärge go *wandere*.",
+  "ejemploEs": "El domingo vamos a hacer senderismo por la montaña."
+ },
+ "schlafe": {
+  "extra": "hät gschlafe",
+  "ejemplo": "Ich cha nöd *schlafe*.",
+  "ejemploEs": "No puedo dormir."
+ },
+ "nachelaufe": {
+  "extra": "isch nachegloffe"
+ },
+ "festhalte": {
+  "extra": "hät festghalte"
+ },
+ "ufstah": {
+  "extra": "isch ufgstande",
+  "ejemplo": "Morn mues ich früeh *ufstah*.",
+  "ejemploEs": "Mañana tengo que levantarme temprano."
+ },
+ "zruggcho": {
+  "extra": "isch zruggcho",
+  "ejemplo": "Wenn chasch du *zruggcho*?",
+  "ejemploEs": "¿Cuándo puedes volver?"
+ },
+ "ufpasse": {
+  "extra": "hät ufpasst",
+  "ejemplo": "Do muesch *ufpasse*, de Bode isch nass.",
+  "ejemploEs": "Aquí hay que tener cuidado, el suelo está mojado."
+ },
+ "aalüüte": {
+  "extra": "hät aaglüütet"
+ },
+ "verteile": {
+  "extra": "hät verteilt",
+  "ejemplo": "Mir *verteile* d Ufgabe im Team.",
+  "ejemploEs": "Repartimos las tareas entre el equipo."
+ },
+ "vertraue": {
+  "extra": "hät vertraut"
+ },
+ "rot": {
+  "ejemplo": "Die Ampel ist *rot*. Wir warten.",
+  "ejemploEs": "El semáforo está en rojo. Esperamos."
+ },
+ "blau": {
+  "ejemplo": "Heute ist der Himmel ganz *blau*.",
+  "ejemploEs": "Hoy el cielo está completamente azul."
+ },
+ "grün": {
+  "ejemplo": "Im Frühling wird die Wiese wieder *grün*.",
+  "ejemploEs": "En primavera el prado vuelve a ponerse verde."
+ },
+ "gelb": {
+  "ejemplo": "Unsere Postautos sind *gelb*.",
+  "ejemploEs": "Nuestros autobuses de correos son amarillos."
+ },
+ "schwarz": {
+  "ejemplo": "Ich trinke meinen Kaffee *schwarz*.",
+  "ejemploEs": "Tomo el café solo."
+ },
+ "weiss": {
+  "ejemplo": "Nach dem Schneefall sind alle Dächer *weiss*.",
+  "ejemploEs": "Después de la nevada, todos los tejados están blancos."
+ },
+ "braun": {
+  "ejemplo": "Im Herbst werden die Blätter *braun*.",
+  "ejemploEs": "En otoño las hojas se vuelven marrones."
+ },
+ "grau": {
+  "ejemplo": "Der Himmel ist *grau*. Es regnet bald.",
+  "ejemploEs": "El cielo está gris. Pronto va a llover."
+ },
+ "rosa": {
+  "ejemplo": "Meine Tochter streicht ihr Zimmer *rosa*.",
+  "ejemploEs": "Mi hija pinta su habitación de rosa."
+ },
+ "lila": {
+  "ejemplo": "Der Lavendel blüht *lila*.",
+  "ejemploEs": "Las flores de la lavanda son moradas."
+ },
+ "bunt": {
+  "ejemplo": "An der Fasnacht ist alles *bunt*.",
+  "ejemploEs": "En carnaval todo está lleno de color.",
+  "es": "de muchos colores"
+ },
+ "weich": {
+  "ejemplo": "Das Kissen ist schön *weich*.",
+  "ejemploEs": "La almohada es muy suave."
+ },
+ "kurz": {
+  "ejemplo": "Kannst du mir *kurz* helfen?",
+  "ejemploEs": "¿Puedes ayudarme un momento?",
+  "es": "corto, breve"
+ },
+ "lang": {
+  "ejemplo": "Wie *lang* ist der Tunnel?",
+  "ejemploEs": "¿Qué longitud tiene el túnel?"
+ },
+ "eng": {
+  "ejemplo": "Die Schuhe sind mir zu *eng*.",
+  "ejemploEs": "Los zapatos me aprietan."
+ },
+ "weit": {
+  "ejemplo": "Die Hose ist mir zu *weit*.",
+  "ejemploEs": "El pantalón me queda demasiado ancho."
+ },
+ "dick": {
+  "ejemplo": "Wie *dick* ist das Eis?",
+  "ejemploEs": "¿Qué grosor tiene el hielo?"
+ },
+ "dünn": {
+  "ejemplo": "Schneide das Brot bitte ganz *dünn*.",
+  "ejemploEs": "Corta el pan en rebanadas muy finas, por favor."
+ },
+ "schön": {
+  "ejemplo": "Der Blick auf den See ist *schön*.",
+  "ejemploEs": "La vista del lago es bonita."
+ },
+ "schwimmen": {
+  "ejemplo": "Im Sommer gehen wir im See *schwimmen*.",
+  "ejemploEs": "En verano vamos a nadar al lago."
+ },
+ "singen": {
+  "ejemplo": "Wir *singen* im Chor.",
+  "ejemploEs": "Cantamos en un coro."
+ },
+ "tanzen": {
+  "ejemplo": "Willst du mit mir *tanzen*?",
+  "ejemploEs": "¿Quieres bailar conmigo?"
+ },
+ "laufen": {
+  "ejemplo": "Kannst du fünf Kilometer am Stück *laufen*?",
+  "ejemploEs": "¿Puedes correr cinco kilómetros seguidos?"
+ },
+ "spielen": {
+  "ejemplo": "Die Kinder *spielen* im Garten.",
+  "ejemploEs": "Los niños juegan en el jardín."
+ },
+ "musizieren": {
+  "ejemplo": "Jeden Freitag *musizieren* wir zusammen.",
+  "ejemploEs": "Todos los viernes tocamos música juntos."
+ },
+ "malen": {
+  "ejemplo": "Wir *malen* mit Wasserfarben.",
+  "ejemploEs": "Pintamos con acuarelas."
+ },
+ "zeichnen": {
+  "ejemplo": "Kannst du mir den Weg *zeichnen*?",
+  "ejemploEs": "¿Puedes dibujarme el camino?"
+ },
+ "backen": {
+  "ejemplo": "Wir *backen* am Sonntag einen Zopf.",
+  "ejemploEs": "El domingo horneamos un pan trenzado."
+ },
+ "üben": {
+  "ejemplo": "Ich muss die Aussprache noch *üben*.",
+  "ejemploEs": "Todavía tengo que practicar la pronunciación."
+ },
+ "reisen": {
+  "ejemplo": "Wir *reisen* mit dem Zug nach Bern.",
+  "ejemploEs": "Viajamos a Berna en tren."
+ },
+ "duschen": {
+  "ejemplo": "Nach dem Sport gehe ich *duschen*.",
+  "ejemploEs": "Después de hacer deporte voy a ducharme."
+ },
+ "telefonieren": {
+  "ejemplo": "Können wir morgen kurz *telefonieren*?",
+  "ejemploEs": "¿Podemos hablar un momento por teléfono mañana?"
+ },
+ "grillen": {
+  "ejemplo": "Dürfen wir hier am See *grillen*?",
+  "ejemploEs": "¿Podemos hacer una barbacoa aquí junto al lago?"
+ },
+ "frühstücken": {
+  "ejemplo": "Um wie viel Uhr möchtest du *frühstücken*?",
+  "ejemploEs": "¿A qué hora quieres desayunar?"
+ },
+ "aufräumen": {
+  "ejemplo": "Vor dem Besuch muss ich die Wohnung *aufräumen*.",
+  "ejemploEs": "Antes de que lleguen las visitas tengo que ordenar la casa."
+ },
+ "ausschlafen": {
+  "ejemplo": "Am Samstag kann ich endlich *ausschlafen*.",
+  "ejemploEs": "El sábado por fin puedo dormir hasta tarde.",
+  "es": "dormir hasta despertarse sin alarma"
+ },
+ "spazieren": {
+  "ejemplo": "Gehen wir nach dem Essen *spazieren*?",
+  "ejemploEs": "¿Damos un paseo después de comer?"
+ },
+ "allerdings": {
+  "ejemplo": "Die Wohnung gefällt mir, ist *allerdings* zu teuer.",
+  "ejemploEs": "Me gusta el piso, pero es demasiado caro."
+ },
+ "ausserdem": {
+  "ejemplo": "Ich brauche *ausserdem* eine Kopie vom Pass.",
+  "ejemploEs": "Además necesito una copia del pasaporte."
+ },
+ "vielleicht": {
+  "ejemplo": "Hast du *vielleicht* einen Stift für mich?",
+  "ejemploEs": "¿Tienes un bolígrafo que me puedas prestar?"
+ },
+ "wahrscheinlich": {
+  "ejemplo": "Der Zug kommt *wahrscheinlich* später.",
+  "ejemploEs": "Probablemente el tren llegue más tarde."
+ },
+ "vermutlich": {
+  "ejemplo": "Der Laden ist *vermutlich* schon zu.",
+  "ejemploEs": "Probablemente la tienda ya esté cerrada.",
+  "es": "probablemente"
+ },
+ "deshalb": {
+  "ejemplo": "Es schneit, *deshalb* fahre ich mit dem Bus.",
+  "ejemploEs": "Nieva, por eso voy en autobús."
+ },
+ "trotzdem": {
+  "ejemplo": "Es regnet. Wir gehen *trotzdem* raus.",
+  "ejemploEs": "Llueve. Aun así, salimos."
+ },
+ "daher": {
+  "ejemplo": "Ich arbeite heute, *daher* komme ich später.",
+  "ejemploEs": "Hoy trabajo, por eso llego más tarde."
+ },
+ "eigentlich": {
+  "ejemplo": "Was kostet das *eigentlich*?",
+  "ejemploEs": "En realidad, ¿cuánto cuesta eso?"
+ },
+ "zunächst": {
+  "ejemplo": "Bitte füllen Sie *zunächst* dieses Formular aus.",
+  "ejemploEs": "Primero rellene este formulario, por favor.",
+  "es": "primero, al principio"
+ },
+ "momentan": {
+  "ejemplo": "Wir haben *momentan* keine freien Zimmer.",
+  "ejemploEs": "De momento no tenemos habitaciones libres."
+ },
+ "leider": {
+  "ejemplo": "Der letzte Bus ist *leider* schon weg.",
+  "ejemploEs": "Por desgracia, el último autobús ya se ha ido."
+ },
+ "jedenfalls": {
+  "ejemplo": "Ich komme *jedenfalls* zur Sitzung.",
+  "ejemploEs": "En cualquier caso, iré a la reunión."
+ },
+ "offenbar": {
+  "ejemplo": "Niemand öffnet. Es ist *offenbar* keiner da.",
+  "ejemploEs": "Nadie abre. Al parecer no hay nadie."
+ },
+ "sicherlich": {
+  "ejemplo": "Das hilft dir *sicherlich* beim Lernen.",
+  "ejemploEs": "Seguro que eso te ayuda a estudiar."
+ },
+ "insgesamt": {
+  "ejemplo": "Wie viel kostet das *insgesamt*?",
+  "ejemploEs": "¿Cuánto cuesta todo en total?"
+ },
+ "zukünftig": {
+  "ejemplo": "Wir schicken Rechnungen *zukünftig* per E-Mail.",
+  "ejemploEs": "En adelante enviaremos las facturas por correo electrónico.",
+  "es": "en adelante"
+ },
+ "Gluten": {
+  "ejemplo": "Ist dieses Brot ohne *Gluten*?",
+  "ejemploEs": "¿Este pan es sin gluten?"
+ },
+ "Laktose": {
+  "ejemplo": "Ich vertrage keine *Laktose*.",
+  "ejemploEs": "No tolero la lactosa."
+ },
+ "Milchzucker": {
+  "ejemplo": "Laktose ist ein anderes Wort für *Milchzucker*.",
+  "ejemploEs": "Lactosa es otro nombre para el azúcar de la leche.",
+  "es": "azúcar de la leche"
+ },
+ "Milcheiweiss": {
+  "ejemplo": "Enthält der Riegel *Milcheiweiss*?",
+  "ejemploEs": "¿La barrita contiene proteína de leche?"
+ },
+ "Sesam": {
+  "ejemplo": "Auf dem Brötchen ist *Sesam*.",
+  "ejemploEs": "El panecillo lleva sésamo."
+ },
+ "Soja": {
+  "ejemplo": "Tofu wird aus *Soja* gemacht.",
+  "ejemploEs": "El tofu se hace con soja."
+ },
+ "Weizen": {
+  "ejemplo": "Für dieses Mehl mahlen wir *Weizen*.",
+  "ejemploEs": "Para esta harina molemos trigo."
+ },
+ "Roggen": {
+  "ejemplo": "Dieses Brot besteht zur Hälfte aus *Roggen*.",
+  "ejemploEs": "La mitad de este pan es de centeno."
+ },
+ "Hafer": {
+  "ejemplo": "Zum Frühstück esse ich *Hafer* mit Obst.",
+  "ejemploEs": "Desayuno avena con fruta."
+ },
+ "Gerste": {
+  "ejemplo": "Für die Bündner Suppe brauchen wir *Gerste*.",
+  "ejemploEs": "Para la sopa de los Grisones necesitamos cebada."
+ },
+ "Dinkel": {
+  "ejemplo": "Ich backe gern mit *Dinkel*.",
+  "ejemploEs": "Me gusta hacer pan con espelta."
+ },
+ "Molke": {
+  "ejemplo": "Beim Käsemachen bleibt *Molke* übrig.",
+  "ejemploEs": "Al hacer queso sobra suero de leche."
+ },
+ "Gelatine": {
+  "ejemplo": "Für das Dessert brauche ich *Gelatine*.",
+  "ejemploEs": "Para el postre necesito gelatina."
+ },
+ "Palmöl": {
+  "ejemplo": "Ich suche einen Aufstrich ohne *Palmöl*.",
+  "ejemploEs": "Busco una crema para untar sin aceite de palma."
+ },
+ "Fruchtzucker": {
+  "ejemplo": "Äpfel enthalten *Fruchtzucker*.",
+  "ejemploEs": "Las manzanas contienen fructosa."
+ },
+ "Süssstoff": {
+  "ejemplo": "Möchten Sie Zucker oder *Süssstoff* zum Kaffee?",
+  "ejemploEs": "¿Quiere azúcar o edulcorante para el café?"
+ },
+ "Farbstoff": {
+  "ejemplo": "Dieser *Farbstoff* macht die Glasur blau.",
+  "ejemploEs": "Este colorante tiñe el glaseado de azul."
+ },
+ "Konservierungsstoff": {
+  "ejemplo": "Welcher *Konservierungsstoff* ist hier drin?",
+  "ejemploEs": "¿Qué conservante lleva esto?"
+ },
+ "sinnvoll": {
+  "ejemplo": "Ein Helm ist beim Skifahren *sinnvoll*.",
+  "ejemploEs": "Es sensato llevar casco para esquiar.",
+  "es": "sensato"
+ },
+ "überzeugend": {
+  "ejemplo": "Ihre Erklärung war kurz und *überzeugend*.",
+  "ejemploEs": "Su explicación fue breve y convincente."
+ },
+ "vernünftig": {
+  "ejemplo": "Bei Glatteis ist es *vernünftig*, langsamer zu fahren.",
+  "ejemploEs": "Con hielo en la carretera es razonable conducir más despacio."
+ },
+ "realistisch": {
+  "ejemplo": "Ist dieser Zeitplan *realistisch*?",
+  "ejemploEs": "¿Es realista este calendario?"
+ },
+ "durchführbar": {
+  "ejemplo": "Ohne Personal ist der Plan nicht *durchführbar*.",
+  "ejemploEs": "Sin personal, el plan no es viable."
+ },
+ "ungewöhnlich": {
+  "ejemplo": "Schnee im Mai ist hier *ungewöhnlich*.",
+  "ejemploEs": "Aquí es poco habitual que nieve en mayo."
+ },
+ "fragwürdig": {
+  "ejemplo": "Ob die Zahlen stimmen, ist *fragwürdig*.",
+  "ejemploEs": "Es dudoso que las cifras sean correctas.",
+  "es": "dudoso"
+ },
+ "einseitig": {
+  "ejemplo": "Der Bericht zeigt den Konflikt sehr *einseitig*.",
+  "ejemploEs": "El informe da una visión muy parcial del conflicto."
+ },
+ "verlockend": {
+  "ejemplo": "Das Angebot klingt *verlockend*, aber ich brauche Bedenkzeit.",
+  "ejemploEs": "La oferta es tentadora, pero necesito pensarlo.",
+  "es": "tentador"
+ },
+ "vielversprechend": {
+  "ejemplo": "Die ersten Ergebnisse sind *vielversprechend*.",
+  "ejemploEs": "Los primeros resultados son prometedores.",
+  "es": "prometedor"
+ },
+ "bedenklich": {
+  "ejemplo": "Der Anstieg der Mieten ist *bedenklich*.",
+  "ejemploEs": "La subida de los alquileres es preocupante."
+ },
+ "überflüssig": {
+  "ejemplo": "Dank der App ist das Papierformular *überflüssig*.",
+  "ejemploEs": "Con la aplicación ya no hace falta el formulario en papel.",
+  "es": "innecesario"
+ },
+ "nützlich": {
+  "ejemplo": "Diese Karte ist beim Wandern *nützlich*.",
+  "ejemploEs": "Este mapa es útil para hacer senderismo."
+ },
+ "aussichtsreich": {
+  "ejemplo": "Die Anwältin hält die Beschwerde für *aussichtsreich*.",
+  "ejemploEs": "La abogada cree que el recurso tiene buenas posibilidades.",
+  "es": "con buenas posibilidades de éxito"
+ },
+ "kompliziert": {
+  "ejemplo": "Das Formular sieht *kompliziert* aus.",
+  "ejemploEs": "El formulario parece complicado.",
+  "es": "complicado"
+ },
+ "kostspielig": {
+  "ejemplo": "Die Reparatur des Dachs wird *kostspielig*.",
+  "ejemploEs": "La reparación del tejado saldrá cara.",
+  "es": "costoso"
+ },
+ "praktisch": {
+  "ejemplo": "Ein Rucksack ist im Zug *praktisch*.",
+  "ejemploEs": "Una mochila resulta práctica en el tren.",
+  "es": "práctico"
+ },
+ "hilfsbereit": {
+  "ejemplo": "Meine Nachbarn sind sehr *hilfsbereit*.",
+  "ejemploEs": "Mis vecinos siempre están dispuestos a ayudar.",
+  "es": "dispuesto a ayudar"
+ },
+ "ehrlich": {
+  "ejemplo": "Sei bitte *ehrlich* mit mir.",
+  "ejemploEs": "Por favor, sé sincero conmigo."
+ },
+ "fleissig": {
+  "ejemplo": "Sie lernt jeden Abend *fleissig* Deutsch.",
+  "ejemploEs": "Estudia alemán con dedicación todas las noches.",
+  "es": "aplicado"
+ },
+ "fair": {
+  "ejemplo": "Alle zahlen gleich viel. Das finde ich *fair*.",
+  "ejemploEs": "Todos pagan lo mismo. Me parece justo."
+ },
+ "kreativ": {
+  "ejemplo": "Beim Basteln können Kinder *kreativ* sein.",
+  "ejemploEs": "Los niños pueden ser creativos haciendo manualidades."
+ },
+ "ordentlich": {
+  "ejemplo": "Bitte hinterlassen Sie die Küche *ordentlich*.",
+  "ejemploEs": "Por favor, deje la cocina ordenada."
+ },
+ "sympathisch": {
+  "ejemplo": "Die neue Ärztin ist mir *sympathisch*.",
+  "ejemploEs": "La nueva médica me cae bien."
+ },
+ "sportlich": {
+  "ejemplo": "Mein Vater ist mit siebzig noch sehr *sportlich*.",
+  "ejemploEs": "A sus setenta años, mi padre sigue haciendo mucho deporte."
+ },
+ "mutig": {
+  "ejemplo": "Es war *mutig*, vor allen zu sprechen.",
+  "ejemploEs": "Fue valiente hablar delante de todos."
+ },
+ "vorsichtig": {
+  "ejemplo": "Sei auf der Treppe *vorsichtig*.",
+  "ejemploEs": "Ten cuidado en la escalera."
+ },
+ "gesellig": {
+  "ejemplo": "Sie ist *gesellig* und lädt oft Freunde ein.",
+  "ejemploEs": "Es sociable y suele invitar a sus amigos."
+ },
+ "schüchtern": {
+  "ejemplo": "Bei Fremden bin ich anfangs *schüchtern*.",
+  "ejemploEs": "Al principio soy tímido con los desconocidos."
+ },
+ "humorvoll": {
+  "ejemplo": "Der Lehrer erklärt die Grammatik *humorvoll*.",
+  "ejemploEs": "El profesor explica la gramática con humor.",
+  "es": "con sentido del humor"
+ },
+ "sparsam": {
+  "ejemplo": "Wir gehen *sparsam* mit Wasser um.",
+  "ejemploEs": "Usamos el agua sin malgastarla."
+ },
+ "streng": {
+  "ejemplo": "Die Trainerin ist *streng*, aber gerecht.",
+  "ejemploEs": "La entrenadora es estricta, pero justa."
+ },
+ "nett": {
+  "ejemplo": "Das ist sehr *nett* von dir.",
+  "ejemploEs": "Es muy amable de tu parte."
+ },
+ "charmant": {
+  "ejemplo": "Das kleine Hotel wirkt *charmant*.",
+  "ejemploEs": "El pequeño hotel tiene encanto."
+ },
+ "zielstrebig": {
+  "ejemplo": "Sie verfolgt ihr Ziel *zielstrebig*.",
+  "ejemploEs": "Persigue su objetivo con determinación.",
+  "es": "decidido"
+ },
+ "begeistert": {
+  "ejemplo": "Die Kinder sind vom Zoo *begeistert*.",
+  "ejemploEs": "Los niños están entusiasmados con el zoológico."
+ },
+ "verwirrt": {
+  "ejemplo": "Zwei verschiedene Adressen? Jetzt bin ich *verwirrt*.",
+  "ejemploEs": "¿Dos direcciones distintas? Ahora estoy confundido."
+ },
+ "verärgert": {
+  "ejemplo": "Über die lange Wartezeit bin ich *verärgert*.",
+  "ejemploEs": "Me molesta haber tenido que esperar tanto."
+ },
+ "dankbar": {
+  "ejemplo": "Für deine Hilfe bin ich dir *dankbar*.",
+  "ejemploEs": "Te agradezco tu ayuda."
+ },
+ "aufgeregt": {
+  "ejemplo": "Vor der Prüfung bin ich immer *aufgeregt*.",
+  "ejemploEs": "Antes del examen siempre estoy nervioso."
+ },
+ "entspannt": {
+  "ejemplo": "Nach dem Spaziergang fühle ich mich *entspannt*.",
+  "ejemploEs": "Después del paseo me siento relajado."
+ },
+ "verletzt": {
+  "ejemplo": "Nach diesem Kommentar war ich *verletzt*.",
+  "ejemploEs": "Ese comentario me dolió."
+ },
+ "motiviert": {
+  "ejemplo": "Seit dem Kurs bin ich wieder *motiviert*.",
+  "ejemploEs": "Desde el curso vuelvo a estar motivado."
+ },
+ "unsicher": {
+  "ejemplo": "Bei der Aussprache bin ich noch *unsicher*.",
+  "ejemploEs": "Todavía tengo dudas con la pronunciación."
+ },
+ "nachdenklich": {
+  "ejemplo": "Der Film macht mich *nachdenklich*.",
+  "ejemploEs": "La película me deja pensativo."
+ },
+ "beruhigt": {
+  "ejemplo": "Jetzt weiss ich, dass alle sicher sind. Ich bin *beruhigt*.",
+  "ejemploEs": "Ahora sé que todos están a salvo. Me quedo tranquilo."
+ },
+ "genervt": {
+  "ejemplo": "Vom ständigen Lärm bin ich *genervt*.",
+  "ejemploEs": "Me irrita el ruido constante."
+ },
+ "gelangweilt": {
+  "ejemplo": "Die Kinder warten *gelangweilt* auf den Bus.",
+  "ejemploEs": "Los niños esperan aburridos el autobús."
+ },
+ "gespannt": {
+  "ejemplo": "Ich bin *gespannt*, wie die Geschichte endet.",
+  "ejemploEs": "Tengo curiosidad por saber cómo acaba la historia.",
+  "es": "con curiosidad"
+ },
+ "erschrocken": {
+  "ejemplo": "Ich bin über den Knall *erschrocken*.",
+  "ejemploEs": "El estruendo me asustó."
+ },
+ "Unterlassungsverfügung": {
+  "ejemplo": "Wegen der *Unterlassungsverfügung* muss die Firma die Werbung stoppen.",
+  "ejemploEs": "Por orden judicial, la empresa tiene que retirar la publicidad.",
+  "es": "orden de dejar de hacer algo"
+ },
+ "Verzeigung": {
+  "ejemplo": "Die Polizei droht mit einer *Verzeigung*.",
+  "ejemploEs": "La policía advierte que puede presentar una denuncia."
+ },
+ "grundsätzlich": {
+  "ejemplo": "Ich trinke abends *grundsätzlich* keinen Kaffee.",
+  "ejemploEs": "Por norma, no tomo café por la noche.",
+  "es": "por norma"
+ },
+ "üblicherweise": {
+  "ejemplo": "Wann öffnet die Praxis *üblicherweise*?",
+  "ejemploEs": "¿A qué hora suele abrir la consulta?",
+  "es": "normalmente"
+ },
+ "weiterhin": {
+  "ejemplo": "Die Strasse bleibt *weiterhin* gesperrt.",
+  "ejemploEs": "La calle sigue cortada.",
+  "es": "todavía"
+ },
+ "mittlerweile": {
+  "ejemplo": "Früher wohnte sie in Bern, *mittlerweile* in Basel.",
+  "ejemploEs": "Antes vivía en Berna y ahora vive en Basilea.",
+  "es": "ahora, a estas alturas"
+ },
+ "anscheinend": {
+  "ejemplo": "Das Licht brennt. Er ist *anscheinend* zu Hause.",
+  "ejemploEs": "Hay luz. Al parecer está en casa."
+ },
+ "ausnahmsweise": {
+  "ejemplo": "Heute darfst du *ausnahmsweise* länger aufbleiben.",
+  "ejemploEs": "Hoy, por una vez, puedes acostarte más tarde.",
+  "es": "por una vez"
+ },
+ "möglicherweise": {
+  "ejemplo": "Der Flug wird *möglicherweise* gestrichen.",
+  "ejemploEs": "Es posible que cancelen el vuelo."
+ },
+ "zweifellos": {
+  "ejemplo": "Das war *zweifellos* die beste Lösung.",
+  "ejemploEs": "Sin duda, esa fue la mejor solución."
+ },
+ "theoretisch": {
+  "ejemplo": "Das geht *theoretisch*, aber uns fehlt die Zeit.",
+  "ejemploEs": "En teoría se puede, pero nos falta tiempo."
+ },
+ "gegebenenfalls": {
+  "ejemplo": "Bringen Sie *gegebenenfalls* Ihren Mietvertrag mit.",
+  "ejemploEs": "Si hace falta, traiga su contrato de alquiler.",
+  "es": "si hace falta"
+ },
+ "bekanntlich": {
+  "ejemplo": "Zürich liegt *bekanntlich* an einem See.",
+  "ejemploEs": "Como es sabido, Zúrich está junto a un lago."
+ },
+ "neuerdings": {
+  "ejemplo": "Der Bus hält *neuerdings* auch beim Spital.",
+  "ejemploEs": "Desde hace poco, el autobús también para en el hospital."
+ },
+ "erfahrungsgemäss": {
+  "ejemplo": "Freitags ist hier *erfahrungsgemäss* viel Verkehr.",
+  "ejemploEs": "Por experiencia, sé que aquí los viernes hay mucho tráfico."
+ },
+ "erwartungsgemäss": {
+  "ejemplo": "Der Zug war *erwartungsgemäss* voll.",
+  "ejemploEs": "Como era de esperar, el tren estaba lleno."
+ },
+ "unbestritten": {
+  "ejemplo": "Sein Talent ist *unbestritten*.",
+  "ejemploEs": "Su talento es indiscutible.",
+  "es": "indiscutible"
+ },
+ "folglich": {
+  "ejemplo": "Der Lift ist kaputt, *folglich* nehmen wir die Treppe.",
+  "ejemploEs": "El ascensor está averiado, así que usamos las escaleras.",
+  "es": "por lo tanto"
+ },
+ "Chind": {
+  "extra": "Chind"
+ },
+ "Fründin": {
+  "extra": "Fründinne"
+ },
+ "Bueb": {
+  "extra": "Buebe"
+ },
+ "Fründ": {
+  "extra": "Fründe"
+ },
+ "Mueter": {
+  "extra": "Müetere"
+ },
+ "Huus": {
+  "extra": "Hüüser"
+ },
+ "Ruggsack": {
+  "extra": "Ruggseck"
+ },
+ "Wulldecki": {
+  "extra": "Wulldeckene"
+ },
+ "Choch": {
+  "extra": "Chöch"
+ },
+ "Chöchin": {
+  "extra": "Chöchinne"
+ },
+ "Schüelerin": {
+  "extra": "Schüelerine"
+ },
+ "Schuelleiterin": {
+  "extra": "Schuelleiterine"
+ },
+ "Polizischtin": {
+  "extra": "Polizischtinne"
+ },
+ "Pöschtlerin": {
+  "extra": "Pöschtlerine"
+ },
+ "Verchäuferin": {
+  "extra": "Verchäuferine"
+ },
+ "Träppehuus": {
+  "extra": "Träppehüüser"
+ },
+ "Gartehuus": {
+  "extra": "Gartehüüser"
+ },
+ "Notizbuech": {
+  "extra": "Notizbüecher"
+ },
+ "Wörterbuech": {
+  "extra": "Wörterbüecher"
+ },
+ "Iibauchuchi": {
+  "extra": "Iibauchuchene"
+ },
+ "Lohnklass": {
+  "extra": "Lohnklasse"
+ },
+ "Iinahmeziitpunkt": {
+  "extra": "Iinahmeziitpünkt"
+ },
+ "Rächtfertigungsgrund": {
+  "extra": "Rächtfertigungsgründ"
+ },
+ "Briefchaschte": {
+  "extra": "Briefchäschte"
+ },
+ "Chleiderchaschte": {
+  "extra": "Chleiderchäschte"
+ },
+ "Holzbode": {
+  "extra": "Holzböde"
+ },
+ "Balkonbode": {
+  "extra": "Balkonböde"
+ },
+ "Chuchibode": {
+  "extra": "Chuchiböde"
+ },
+ "Öpfelchueche": {
+  "extra": "Öpfelchüeche"
+ },
+ "Rüeblichueche": {
+  "extra": "Rüeblichüeche"
+ },
+ "Öpfelsaft": {
+  "extra": "Öpfelsäft"
+ },
+ "Hueschtesaft": {
+  "extra": "Hueschtesäft"
+ },
+ "Orangesaft": {
+  "extra": "Orangesäft"
+ },
+ "Wienachtsmärt": {
+  "extra": "Wienachtsmärt"
+ },
+ "Gleiswächsel": {
+  "extra": "Gleiswächsel"
+ },
+ "Schuelwächsel": {
+  "extra": "Schuelwächsel"
+ },
+ "Standortwächsel": {
+  "extra": "Standortwächsel"
+ },
+ "Umsatzziil": {
+  "extra": "Umsatzziil"
+ },
+ "Familieträffe": {
+  "extra": "Familieträffe"
+ },
+ "Rundschriibe": {
+  "extra": "Rundschriibe"
+ },
+ "Guetachte": {
+  "extra": "Guetachte"
+ },
+ "Sachverständigeguetachte": {
+  "extra": "Sachverständigeguetachte"
+ },
+ "Ässtisch": {
+  "extra": "Ässtisch"
+ },
+ "Chälti": {
+  "extra": "—"
+ },
+ "Hitz": {
+  "extra": "—"
+ },
+ "Froscht": {
+  "extra": "—"
+ },
+ "Underricht": {
+  "extra": "—"
+ },
+ "Chliigäld": {
+  "extra": "—"
+ },
+ "Bettwösch": {
+  "extra": "—"
+ },
+ "Härdöpfelstock": {
+  "extra": "—"
+ },
+ "Pfäffer": {
+  "extra": "—"
+ },
+ "Peterli": {
+  "extra": "—"
+ },
+ "Sunneschutz": {
+  "extra": "—"
+ },
+ "Fiirabigverkehr": {
+  "extra": "—"
+ },
+ "Berufsverchehr": {
+  "extra": "—"
+ },
+ "Schneeräge": {
+  "extra": "—"
+ },
+ "Glätti": {
+  "extra": "—"
+ },
+ "Bodenäbel": {
+  "extra": "—"
+ },
+ "Duurräge": {
+  "extra": "—"
+ },
+ "Herzrase": {
+  "extra": "—"
+ },
+ "Flugverchehr": {
+  "extra": "—"
+ },
+ "Güeterverchehr": {
+  "extra": "—"
+ },
+ "Choleabbau": {
+  "extra": "—"
+ },
+ "Schlaafmangel": {
+  "extra": "—"
+ },
+ "Bewegigsmangel": {
+  "extra": "—"
+ },
+ "Sälbschtironie": {
+  "extra": "—"
+ },
+ "Verlägeheit": {
+  "extra": "—"
+ },
+ "Sälbschtüberschätzig": {
+  "extra": "—"
+ },
+ "Anke": {
+  "extra": "—"
+ },
+ "Öpfelmues": {
+  "extra": "—"
+ },
+ "Räge": {
+  "extra": "—"
+ },
+ "Näbel": {
+  "extra": "—"
+ },
+ "iichaufe": {
+  "ejemplo": "Mir gönd am Samschtig *iichaufe*.",
+  "ejemploEs": "El sábado vamos a hacer la compra."
+ },
+ "staubsuuge": {
+  "ejemplo": "Chasch du im Wohnzimmer *staubsuuge*?",
+  "ejemploEs": "¿Puedes pasar la aspiradora en el salón?"
+ },
+ "abschliesse": {
+  "ejemplo": "Chasch du bitte d Tür *abschliesse*?",
+  "ejemploEs": "¿Puedes cerrar la puerta con llave?"
+ },
+ "schwümme": {
+  "ejemplo": "Im Summer gönd mir im See *schwümme*.",
+  "ejemploEs": "En verano vamos a nadar al lago."
+ },
+ "tanze": {
+  "ejemplo": "Wotsch mit mir *tanze*?",
+  "ejemploEs": "¿Quieres bailar conmigo?"
+ },
+ "plaudere": {
+  "ejemplo": "Mir *plaudere* no es bitzli.",
+  "ejemploEs": "Charlamos un rato más."
+ },
+ "senke": {
+  "ejemplo": "Wie chönd mir d Heizchoschte *senke*?",
+  "ejemploEs": "¿Cómo podemos reducir los gastos de calefacción?"
+ },
+ "ufschlüssle": {
+  "ejemplo": "Chönd Sie d Chöschte bitte einzeln *ufschlüssle*?",
+  "ejemploEs": "¿Puede desglosar los gastos, por favor?"
+ },
+ "übernäh": {
+  "ejemplo": "Wer cha mini Schicht *übernäh*?",
+  "ejemploEs": "¿Quién puede hacerse cargo de mi turno?",
+  "es": "hacerse cargo de"
+ },
+ "abrechne": {
+  "ejemplo": "Ich mues mini Spese no *abrechne*.",
+  "ejemploEs": "Todavía tengo que presentar mis gastos.",
+  "es": "liquidar cuentas"
+ },
+ "begränze": {
+  "ejemplo": "Mir müend d Zahl vo de Plätz *begränze*.",
+  "ejemploEs": "Tenemos que limitar el número de plazas."
+ },
+ "zämezelle": {
+  "ejemplo": "Chasch die Beträg *zämezelle*?",
+  "ejemploEs": "¿Puedes sumar esos importes?"
+ },
+ "iiplane": {
+  "ejemplo": "Mir müend gnueg Ziit *iiplane*.",
+  "ejemploEs": "Tenemos que prever suficiente tiempo.",
+  "es": "prever"
+ },
+ "spaare": {
+  "ejemplo": "Mir *spaare* für d Ferie.",
+  "ejemploEs": "Ahorramos para las vacaciones."
+ },
+ "berechne": {
+  "ejemplo": "Chasch de Priis pro Person *berechne*?",
+  "ejemploEs": "¿Puedes calcular el precio por persona?"
+ },
+ "Car": {
+  "enAlemania": "Reisebus"
+ },
+ "Glace": {
+  "enAlemania": "Eis"
+ }
+}

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {LEVELS,levelPool,assessVocabulary} from '../src/levels.js';
-import {buildLevelTest,buildQuestion} from '../src/game-rules.js';
+import {buildLevelTest,buildQuestion,nextQuestion} from '../src/game-rules.js';
 const raw=JSON.parse(await readFile(new URL('../src/data/palabras.json',import.meta.url),'utf8')).palabras;
 const words=raw.map(p=>({id:p.id,cat:p.tema,tipo:p.tipo,w:p.palabra,niv:p.nivel,es:p.es,ex:p.extra,ej:p.ejemplo}));
 test('banco A1–C2: al menos 200 entradas por nivel, IDs únicos y ejemplos traducidos',()=>{
@@ -24,4 +24,30 @@ test('24 preguntas distintas y cuatro por tramo con distractores del mismo nivel
  }
  assert.equal(assessVocabulary(Array(24).fill(true)),'C2');
  for(let fail=0;fail<6;fail++){const answers=Array(24).fill(true);answers[fail*4]=answers[fail*4+1]=false;assert.equal(assessVocabulary(answers),fail?LEVELS[fail-1]:'A0')}
+});
+
+test('evaluación ampliada: ocho por nivel, dos direcciones y seis aciertos para avanzar',()=>{
+ const order=buildLevelTest(words,Math.random,8);
+ assert.equal(order.length,48);
+ assert.equal(new Set(order.map(p=>p.id)).size,48);
+ const game={test:1,modo:'significa',perLevel:8,orden:order,pool:order,usadas:[]};
+ for(const [i,p] of order.entries()){
+  game.i=i;
+  const q=nextQuestion(game,words);
+  assert.equal(q.w,p);
+  assert.equal(q.w.niv,LEVELS[Math.floor(i/8)]);
+  assert.notEqual(q.w.cat,'suizo');
+  assert.equal(q.modo,i%2?'dice':'significa');
+  assert.equal(new Set(q.ops).size,3);
+  assert.ok(q.ops.includes(q.ok));
+  if(q.lemmas)for(const x of q.lemmas.values()){
+   assert.equal(x.niv,p.niv);
+   assert.notEqual(x.cat,'suizo');
+  }
+ }
+ const answers=order.map((_,i)=>i%8<6);
+ assert.equal(assessVocabulary(answers,8),'C2');
+ answers[16]=false;
+ assert.equal(assessVocabulary(answers,8),'A2');
+ assert.equal(assessVocabulary(answers.slice(0,7),8),'A0');
 });

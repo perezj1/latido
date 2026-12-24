@@ -36,9 +36,9 @@ export function buildQuestion(mode,p,bank,random=Math.random,regional=false){
  return q.ops?.length===3&&new Set(q.ops.map(normalize)).size===3?q:null;
 }
 export function nextQuestion(game,bank,voice=true,random=Math.random){
- const combined=[...game.pool,...bank];
+ const combined=game.test?bank.filter(p=>p.cat!=='suizo'):[...game.pool,...bank];
  const pool=game.orden?[game.orden[game.i]]:shuffle(game.pool,random);
- const choices=game.modo==='mezcla'?shuffle(modes,random):[game.modo==='escucha'&&!voice?'significa':game.modo];
+ const choices=game.test?[testMode(game.perLevel,game.i)]:game.modo==='mezcla'?shuffle(modes,random):[game.modo==='escucha'&&!voice?'significa':game.modo];
  // Regional decks wrap in the supplied order. Skip incompatible prompts, e.g. verbs for articles.
  if(game.rs){
   const start=game.cursor||0;
@@ -83,13 +83,14 @@ export function nextQuestion(game,bank,voice=true,random=Math.random){
 }
 export function gameFinished(game){if(game.test)return game.i>=game.n;if(game.reto==='reloj')return game.seg<=0;if(game.reto==='racha')return !!game.fallo;return game.vidas<=0||game.i>=game.n}
 export const levelFromAnswers=assessVocabulary;
-export function buildLevelTest(bank,random=Math.random){
+const testMode=(perLevel,index)=>perLevel===8&&index%2?'dice':'significa';
+export function buildLevelTest(bank,random=Math.random,perLevel=4){
  return LEVELS.flatMap(level=>{
   const words=shuffle(bank.filter(p=>p.niv===level&&p.cat!=='suizo'),random);
   const selected=[];
   for(const p of alternateTopics(words,[],random)){
-   if(buildQuestion('significa',p,words,random))selected.push(p);
-   if(selected.length===4)break;
+   if(buildQuestion(testMode(perLevel,selected.length),p,words,random))selected.push(p);
+   if(selected.length===perLevel)break;
   }
   return selected;
  });

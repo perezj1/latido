@@ -4,7 +4,15 @@ export const LEVEL_DESCRIPTIONS={A0:'Empiezas de cero. Empieza con las palabras 
 export const learningLevel=level=>LEVELS.includes(level)?level:'A1';
 export const atLevel=(word,level)=>!word.niv||word.niv===learningLevel(level);
 export function levelPool(words,level){return words.filter(word=>atLevel(word,level))}
-export function assessVocabulary(answers){let result='A0';for(const [i,level]of LEVELS.entries()){const block=answers.slice(i*4,i*4+4);if(block.length!==4||block.filter(Boolean).length<3)break;result=level}return result}
+export function assessVocabulary(answers,perLevel=4){
+ let result='A0';
+ for(const [i,level] of LEVELS.entries()){
+  const block=answers.slice(i*perLevel,(i+1)*perLevel);
+  if(block.length!==perLevel||block.filter(Boolean).length<Math.ceil(perLevel*0.75))break;
+  result=level;
+ }
+ return result;
+}
 
 // Keep eligible easier words. Only borrow harder ones to fill a short deck.
 export function practicePool(words,level,minimum=12){

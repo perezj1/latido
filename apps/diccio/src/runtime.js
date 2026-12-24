@@ -14,7 +14,7 @@ import {checkSubscription,alertsEnabled,deliverLocal,toggleAlerts,remotePush,dis
 import { guide } from './guide.js';
 import { createDiscoverBack } from './discover-back.js';
 import { wordLine, singleWord, esc, esCH, altTxt, lema, renderLema, renderTitle, noun as esSust, spoken, titleSize, sheetTitleSize, sheetSpeech, toggleExample } from './lema.js';
-import { chooseNotification, formatTime, notificationSettings, notificationTimes } from './notifications.js';
+import { notificationIcon, chooseNotification, formatTime, notificationSettings, notificationTimes } from './notifications.js';
 import { comparison, correctCount, obtenerReparto, recordCorrect } from './comparison.js';
 import { topo } from './topography.js';
 import { invite, shareMessage, whatsappUrl, emailUrl } from './share.js';
@@ -565,7 +565,8 @@ function vJuegosB(){
  <div class="g2"><button class="card tile" data-a="tarjetas">${il('tarjetas')}<b>Tarjetas</b><small>${rep?rep+' por repasar':'Repasa a tu ritmo'}</small></button>
  <button class="card tile" data-a="fallos">${il('significa')}<b>Tus fallos</b><small>${fal?fal+(fal===1?' se te resiste':' se te resisten'):'Sin fallos todavía'}</small></button></div>
  <div class="grupo" style="margin-top:14px">${filaSitus()}<button class="aj" data-a="explorar">${il('basicos','mi')}<div><b>Juega con un tema</b><small>Vivienda, trabajo, salud…</small></div>${ic('sig')}</button>
- <button class="aj" data-a="test">${il('test','mi')}<div><b>${S.test?'Repetir el test de nivel':'Test de nivel'}</b><small>${S.test?'Practicas '+nivJug():'24 preguntas de A1 a C2'}</small></div>${ic('sig')}</button></div></div>`;
+ <button class="aj" data-a="test">${il('test','mi')}<div><b>${S.test?'Repetir el test de nivel':'Test de nivel'}</b><small>${S.test?'Practicas '+nivJug():'24 preguntas de A1 a C2'}</small></div>${ic('sig')}</button>
+ <button class="aj" data-a="testCompleto">${il('test','mi')}<div><b>Evaluación ampliada</b><small>48 preguntas de A1 a C2 · En los dos idiomas</small></div>${ic('sig')}</button></div></div>`;
 }
 let subR='ruta';
 try{if(localStorage.getItem('diccio.route')==='suiza')subR='suiza'}catch{}
@@ -805,10 +806,11 @@ function fin(){
  <div style="margin-top:auto;display:grid;gap:12px">${replay?`<button class="btn" data-a="otra">${sin?'Reintentar':'Otra ronda'}</button>`:''}<button class="btn ${replay?'sec':''}" data-a="finQ">${(Q.cap||Q.rs)&&!sin?'Continuar':'Terminar'}</button></div></div>`;
 }
 const DESC_NIVEL=LEVEL_DESCRIPTIONS;
-function abrirTest(previous=[]){
+function abrirTest(previous=[],perLevel=4){
  const used=new Set(previous.map(p=>p.id));
- const orden=buildLevelTest(PAL.filter(p=>!used.has(p.id)));
- nuevaPartida({modo:'significa',pool:orden,orden,vidas:99,test:1});
+ const orden=buildLevelTest(PAL.filter(p=>!used.has(p.id)),Math.random,perLevel);
+ if(orden.length!==LEVELS.length*perLevel)return aviso('Faltan palabras para completar el test. Vuelve a intentarlo.');
+ nuevaPartida({modo:'significa',pool:orden,orden,vidas:99,test:1,perLevel});
 }
 const listaColores=a=>{const t=a.map(x=>'el '+NIVNOM[x]);return t.length>1?t.slice(0,-1).join(', ')+' y '+t[t.length-1]:t[0]};
 function aplicarNivel(n){
@@ -822,12 +824,12 @@ function aplicarNivel(n){
 }
 function finTest(){
  avisoEl.classList.remove('on');
- const r=Q.res,blocks=LEVELS.map((level,i)=>[level,r.slice(i*4,i*4+4).filter(Boolean).length]);
- const n=levelFromAnswers(r);
+ const r=Q.res,k=Q.perLevel,blocks=LEVELS.map((level,i)=>[level,r.slice(i*k,(i+1)*k).filter(Boolean).length]);
+ const n=levelFromAnswers(r,k);
  Q.nivel=n;const ant=nivActual(),mas=aplicarNivel(n);
  const result=ant&&n<ant?'Conservas tu nivel '+ant+' y todos tus colores.':nivActual()?'Dominas hasta '+nivActual()+'.':'Empiezas desde cero.';
- $('#quiz').innerHTML=`<div class="fin assessment-result">${IL[n==='A0'?'A1':n]?il(n==='A0'?'test':n):il('test')}<h1>${result}</h1><p class="mut">${courseMessage()} ${DESC_NIVEL[nivJug()]}</p><p class="mut assessment-note">Estimación de vocabulario de Diccio, sin validez oficial.</p>${mas}
- <div class="grupo" style="text-align:left;margin-top:24px">${blocks.map(([t,c])=>`<div class="aj"><b style="width:44px">${t}</b><div><div class="pbar" style="margin:0"><b style="width:${c/4*100}%"></b></div></div><span class="mut">${c}/4</span></div>`).join('')}</div>
+ $('#quiz').innerHTML=`<div class="fin assessment-result">${IL[n==='A0'?'A1':n]?il(n==='A0'?'test':n):il('test')}<h1>${result}</h1><p class="mut">${courseMessage()} ${DESC_NIVEL[nivJug()]}</p><p class="mut assessment-note">${ant&&n<ant?'Resultado de hoy: '+(n==='A0'?'inicial':n)+'. ':''}Necesitas ${k*0.75} de ${k} aciertos en cada nivel consecutivo. Estimación de vocabulario de Diccio, sin validez oficial.</p>${mas}
+ <div class="grupo" style="text-align:left;margin-top:24px">${blocks.map(([t,c])=>`<div class="aj"><b style="width:44px">${t}</b><div><div class="pbar" style="margin:0"><b style="width:${c/k*100}%"></b></div></div><span class="mut">${c}/${k}</span></div>`).join('')}</div>
  <div style="margin-top:auto;display:grid;gap:12px"><button class="btn" data-a="finQ">${nivSig()?'Aprender ':'Practicar '}${nivJug()}</button><button class="btn sec" data-a="otra">Repetir el test</button></div></div>`;
 
 }
@@ -981,7 +983,7 @@ const DIAS_ES=['domingo','lunes','martes','miércoles','jueves','viernes','sába
 function palNoti(previousId,profile){
  return chooseNotification(PAL,profile?{perfil:profile,w:S.w}:S,previousId);
 }
-const notiHTML=p=>`<div class="noti"><span class="noti-ic"><img src="/marca/diccio-icono.svg" alt=""></span><div><small><b>Diccio</b> · ahora</small><strong lang="de">${wordLine(p.w)}</strong><span>${esc(p.es)}</span></div></div>`;
+const notiHTML=p=>`<div class="noti"><span class="noti-ic"><img src="${notificationIcon(p)}" alt="${esCH(p)?'Palabra de Suiza':''}"></span><div><small><b>Diccio</b> · ahora</small><strong lang="de">${wordLine(p.w)}</strong><span>${esc(p.es)}</span></div></div>`;
 let NOTI_P=null,ONB_P=null;
 function htmlBloqueo(){const f=background(S.perfil.fondo),d=new Date(),p=NOTI_P||(NOTI_P=palNoti());
  return `<div class="bloqueo ${f.claro?'claro':''}" aria-label="Así se verá en tu móvil"><div class="bgw">${escena(f.id)}</div><div class="bl-h" aria-hidden="true"><b>${formatTime(d.getHours()*60+d.getMinutes())}</b><span>${DIAS_ES[d.getDay()]} ${d.getDate()} de ${MESES_ES[d.getMonth()]}</span></div><button class="bl-n" data-a="otraNoti" aria-label="Ejemplo: ${esc(p.w)}, ${esc(p.es)}. Toca para ver otra palabra">${notiHTML(p)}</button></div>`}
@@ -1623,12 +1625,13 @@ const A={
  tarjetas:()=>{const r=paraRepasar();abrirTarjetas(r.length?r:discoveryOrder(mezclar(pool()),nivJug(),S.w,[],extraReview()),{orden:!r.length,titulo:r.length?'Para repasar':'Tarjetas'})},
  fallos:()=>{const f=fallos();if(!f.length)return aviso('Todavía no tienes fallos. ¡Sigue así!');nuevaPartida({modo:'mezcla',pool:f,n:Math.min(10,Math.max(5,f.length)),vidas:3})},
  test:()=>{cerrarHoja();abrirTest()},
+ testCompleto:()=>{cerrarHoja();abrirTest([],8)},
 
  reto:v=>nuevaPartida({modo:'mezcla',pool:gamePool('mezcla'),targetLevel:nivJug(),reto:v,n:v==='cero'?15:1e9,vidas:v==='cero'?1:3}),
  modo:v=>nuevaPartida({modo:v,pool:gamePool(v),targetLevel:nivJug(),n:10,vidas:3}),
  resp:v=>responder(+v),
  sigQ:()=>{const f=$('#quiz .fb');if(f)f.remove();siguiente()},
- otra:()=>{const c=Q?Q.cfg:null;cerrar();if(c)c.test?abrirTest(c.orden):c.practiceLevel?A.practicarNivel():nuevaPartida(c)},
+ otra:()=>{const c=Q?Q.cfg:null;cerrar();if(c)c.test?abrirTest(c.orden,c.perLevel):c.practiceLevel?A.practicarNivel():nuevaPartida(c)},
  finQ:()=>cerrar(),
  girar:()=>{const c=$('#tarj .cara');if(c)c.classList.toggle('vuelta')},
  tarjSi:()=>{if(!T)return;const p=T.ps[T.i];if(!p)return;const w=ws(p.id);w.c=Math.min(5,w.c+1);w.ok++;w.d=correctDays(w.d,[hoy()]);T.sabe++;T.i++;guardar();pintaTarj()},

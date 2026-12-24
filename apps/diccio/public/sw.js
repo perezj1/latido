@@ -42,7 +42,7 @@ self.addEventListener('push',event=>{
  const alert=event.data?.json();
  if(!alert?.title||!alert.body)return;
  event.waitUntil(self.registration.showNotification(alert.title,{
-  body:alert.body,icon:'/marca/icon-192.png',tag:'diccio-'+alert.slot,
+  body:alert.body,icon:alert.icon==='/marca/icon-ch-192.png'?alert.icon:'/marca/icon-192.png',tag:'diccio-'+alert.slot,
   data:{word:alert.id}
  }));
 });

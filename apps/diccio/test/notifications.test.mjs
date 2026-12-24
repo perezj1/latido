@@ -1,4 +1,6 @@
 import test from 'node:test';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
 import assert from 'node:assert/strict';
 import { migrateNotifications, notificationSettings, notificationTimes, chooseNotification } from '../src/notifications.js';
 import { comparison, correctCount, obtenerReparto, recordCorrect } from '../src/comparison.js';
@@ -106,4 +108,31 @@ test('el aviso y la vista previa usan el curso siguiente al mejor color',()=>{
  const words=[{id:1,niv:'A2',cat:'casa'},{id:2,niv:'B1',cat:'viajes'}];
  assert.equal(chooseNotification(words,state).id,2);
  assert.equal(dueAlerts(words,state,new Date(2026,11,14,9),'2026-12-14',{})[0].id,2);
+});
+
+test('el icono de los avisos coincide con la marca suiza de la tarjeta',()=>{
+ const day='2026-12-14',now=new Date(2026,11,14,9);
+ const state={perfil:{nivel:'A0',aviso:{pal:3,desde:'09:00',hasta:'21:00'}}};
+ for(const [word,swiss] of [
+  [{cat:'suizo'},true],[{cat:'helvetismos'},true],[{cat:'comida',alt:'DE:Karotte'},true],
+  [{cat:'comida',swiss:true},true],[{cat:'comida',enAlemania:'Karotte'},true],[{cat:'comida'},false]
+ ]){
+  const [alert]=dueAlerts([{id:'example',w:'Test',es:'prueba',niv:'A1',...word}],state,now,day,{});
+  assert.equal(alert.icon,swiss?'/marca/icon-ch-192.png':'/marca/icon-192.png');
+  assert.equal(alert.title,'Test');
+  assert.equal(alert.body,'prueba');
+ }
+});
+
+test('el service worker conserva el logo normal en recordatorios y avisos antiguos',async()=>{
+ const handlers={},seen=[];
+ const self={addEventListener:(name,fn)=>{handlers[name]=fn},registration:{
+  showNotification:async(title,options)=>seen.push(options.icon)
+ }};
+ runInNewContext(readFileSync(new URL('../public/sw.js',import.meta.url),'utf8'),{self});
+ const standard='/marca/icon-192.png',swiss='/marca/icon-ch-192.png';
+ for(const icon of [swiss,standard,undefined,'https://example.com/img.png']){
+  await handlers.push({data:{json:()=>({title:'Diccio',body:'Prueba',icon})},waitUntil:p=>p});
+ }
+ assert.deepEqual(seen,[swiss,standard,standard,standard]);
 });

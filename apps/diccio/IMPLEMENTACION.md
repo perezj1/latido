@@ -1081,3 +1081,17 @@ La tarjeta Tus sellos aparece justo debajo de las pestañas. Los sellos obtenido
 En pantallas estrechas se reduce el margen para conservar seis objetivos de 44 × 52 px. A 600 px de alto o menos se compactan los espacios para que Jugar no tape el acceso al test. Se conserva el botón de repaso de las 40 palabras, ausente en la referencia. No se han modificado los datos ni el progreso.
 
 Para comprobarlo con Vite en el puerto 5280, ejecutar `node scripts/swiss-browser.mjs --passport` y, para el recorrido de las seis etapas, `node scripts/swiss-browser.mjs`. Los estados de los sellos y las pistas se prueban en `test/route.test.mjs`. Capturas en `output/diccio/31/`, con detalles de las iniciales en `detalles/` y muestras del prototipo en `referencia/`. Se usaron cuentas simuladas en Chromium a 320 × 568, 375 × 812, 390 × 844 y 1280 × 900 en Día y Noche.
+
+### Icono suizo en notificaciones
+
+Se quitó la sombra de la diagonal roja de la ficha. La vista previa, los avisos locales y el envío push usan el icono suizo en palabras dialectales y helvetismos. Los recordatorios y las palabras estándar conservan el logo normal. El service worker solo acepta los dos recursos locales. Para regenerar el PNG de 192 px desde la marca original se ejecuta `node scripts/swiss-icon.mjs`. Para publicar, desplegar la web y el service worker, regenerar el catálogo con `node scripts/push-catalog.mjs` y desplegar `diccio-push`. Las capturas de prueba están en `output/diccio/31/iconos/`.
+
+## 32 · Revisión de lanzamiento del 24 de diciembre de 2026
+
+En Juegos se conserva el test rápido de 24 preguntas. La evaluación ampliada alterna las dos direcciones de traducción, con ocho preguntas por nivel y opciones del mismo tramo. Para avanzar hacen falta seis aciertos de ocho en cada tramo consecutivo. Al repetir se mantiene el formato y se excluyen las palabras del intento anterior. El resultado es orientativo y se conservan los colores alcanzados.
+
+El catálogo conserva sus 5.389 entradas. Se añadieron 200 transcripciones IPA seleccionadas de Wiktionary mediante Kaikki y se revisaron 227 sustantivos suizos (183 plurales y 44 usos normalmente sin plural) y 25 perfectos. Las formas regulares y compuestas siguen los patrones de voCHabular y la grafía del lema. Son variantes de uso, sin pretensión de cubrir todos los dialectos. Stross remite a Strasse. Se revisaron 174 pares de ejemplos y 32 significados. Las fuentes figuran en Yo y en `public/fuentes-vocabulario.txt`.
+
+`content/revision32.json` conserva las correcciones editoriales. El generador separa la Ruta suiza antes de filtrar expresiones y conserva los identificadores y el orden. Se comprobó la reconstrucción en una copia. `node scripts/validate-words.mjs` sigue avisando de 1.629 IPA, 435 plurales y 42 perfectos pendientes de verificación. La guía sencilla de pronunciación se mantiene. El informe local `output/diccio/revision/Pendientes-Diccio.csv` señala también los ejemplos cuyo patrón aparece al menos ocho veces para revisión humana. La frecuencia por sí sola no implica un error.
+
+Verificación con lint, 127 pruebas, build y la evaluación ampliada en Chromium y WebKit con sesiones simuladas. Para verificar el aviso en el teléfono, abrir la versión actualizada, permitir las notificaciones y comparar una palabra suiza con una estándar. La presentación del icono depende del sistema.

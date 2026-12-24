@@ -16,6 +16,11 @@ https://www.goethe.de/de/spr/prf/ueb/pc2.html
 Transcripciones y plurales del recurso independiente lexikon26.json
 © Colaboradores de Wiktionary, devio-at, Open Dictionary Data y colaboradores de german-nouns.
 https://de.wiktionary.org/
+Transcripciones complementarias de Wiktionary en alemán e inglés extraídas por Wiktextract (Tatu Ylönen, Kaikki.org), con selección por lema, categoría y género.
+https://kaikki.org/dewiktionary/rawdata.html
+https://kaikki.org/dictionary/German/
+Consulta de formas del alemán de Suiza
+https://vochabular.ch/unsere-angebote/buecher/
 https://github.com/devio-at/german-ipa-dict
 https://github.com/open-dict-data/ipa-dict/blob/master/data/de.txt
 https://github.com/gambolputty/german-nouns/blob/main/german_nouns/nouns.csv
@@ -23,4 +28,4 @@ https://github.com/gambolputty/german-nouns/blob/main/german_nouns/nouns.csv
 El conjunto de formas adaptado se ofrece con licencia Creative Commons Atribución-CompartirIgual 4.0.
 https://creativecommons.org/licenses/by-sa/4.0/
 Descarga del conjunto adaptado en https://diccio.latido.ch/lexikon26.json
-Se seleccionó una pronunciación por lema, se normalizó la escritura suiza y se formaron plurales de compuestos a partir del último sustantivo. Revisión del 18 de diciembre de 2026.
+Se seleccionó una pronunciación por lema, se normalizó la escritura suiza y se formaron plurales de compuestos a partir del último sustantivo. Revisión del 24 de diciembre de 2026.

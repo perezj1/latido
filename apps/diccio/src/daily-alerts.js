@@ -1,6 +1,6 @@
 import {adaptLevel} from './rewards.js';
 import {applicationServerKey} from './push-key.js';
-import {notificationSettings,notificationTimes,chooseNotification,formatTime} from './notifications.js';
+import {notificationIcon,notificationSettings,notificationTimes,chooseNotification,formatTime} from './notifications.js';
 
 export function dueAlerts(words,state,date,day,sent){
  const settings=notificationSettings(state.perfil.aviso);
@@ -15,7 +15,7 @@ export function dueAlerts(words,state,date,day,sent){
   const word=chooseNotification(bank.filter(p=>!taken.has(p.id)),state,null,Math.random,recent);
   if(!word)return;
   taken.add(word.id);recent.push(word.cat);
-  alerts.push({slot,id:word.id,title:word.w,body:word.es});
+  alerts.push({slot,id:word.id,title:word.w,body:word.es,icon:notificationIcon(word)});
  });
  if(settings.on&&settings.hora===now&&settings.dias.includes((date.getDay()+6)%7)&&!sent.reminder&&!state.dias?.includes(day)){
   alerts.push({slot:'reminder',id:'',title:'Diccio',body:'Practica hoy para mantener tu racha.'});
@@ -75,7 +75,7 @@ export async function deliverLocal(words,state,id,date,day){
   const last=JSON.parse(localStorage.getItem(storage)||'{}');
   const sent=last.day===day?last.sent:{};
   for(const alert of dueAlerts(words,state,date,day,sent)){
-   await reg.showNotification(alert.title,{body:alert.body,icon:'/marca/icon-192.png',tag:'diccio-'+day+'-'+alert.slot,data:{word:alert.id}});
+   await reg.showNotification(alert.title,{body:alert.body,icon:alert.icon||notificationIcon(),tag:'diccio-'+day+'-'+alert.slot,data:{word:alert.id}});
    sent[alert.slot]=alert.id||true;
    localStorage.setItem(storage,JSON.stringify({day,sent}));
   }

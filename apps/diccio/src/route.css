@@ -69,7 +69,7 @@
 .rs-meta .f-ficha{margin:0 0 10px}
 .rs-meta>b{display:block;font-size:20px;line-height:1.25}
 .rs-meta>span{display:block;color:var(--mut);font-size:14px;line-height:1.45;margin-top:6px}
-.ficha.ch{border-color:transparent;background:linear-gradient(135deg,#F4383F 0%,#E5262D 15%,#C81E25 28%,rgba(110,16,22,.24) 28%,rgba(110,16,22,0) 30%) border-box,linear-gradient(#fff,#fff) padding-box,linear-gradient(var(--bg),var(--bg)) border-box}
+.ficha.ch{border-color:transparent;background:linear-gradient(135deg,#F4383F 0%,#E5262D 15%,#C81E25 28%,transparent 28%) border-box,linear-gradient(#fff,#fff) padding-box,linear-gradient(var(--bg),var(--bg)) border-box}
 .ficha .fch{position:absolute;inset:-3px;z-index:2;pointer-events:none}
 .ficha.xl .fch{inset:0}
 /* la cruz, en la misma proporción que la esquina de las tarjetas de Descubre (16 px de cruz en 72 px de esquina) */

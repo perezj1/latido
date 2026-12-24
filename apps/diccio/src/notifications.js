@@ -1,4 +1,6 @@
+import {esCH} from './lema.js';
 import {adaptLevel} from './rewards.js';
+export const notificationIcon=word=>word&&esCH(word)?'/marca/icon-ch-192.png':'/marca/icon-192.png';
 const validTime = (value, fallback) => /^([01]\d|2[0-3]):[0-5]\d$/.test(value) ? value : fallback;
 const minutes = time => Number(time.slice(0,2))*60 + Number(time.slice(3));
 export const formatTime = m => [Math.floor(m/60),m%60].map(x=>String(x).padStart(2,'0')).join(':');

@@ -35,6 +35,12 @@
   "extra": "Abflüsse",
   "ipa": "ˈapˌflʊs"
  },
+ "Abflussmenge": {
+  "ipa": "ˈapflʊsˌmɛŋə"
+ },
+ "Abfüllung": {
+  "ipa": "ˈapˌfʏlʊŋ"
+ },
  "Abgang": {
   "ipa": "ˈapˌɡaŋ"
  },
@@ -196,7 +202,8 @@
   "ipa": "amt"
  },
  "Amtsmissbrauch": {
-  "extra": "Amtsmissbräuche"
+  "extra": "Amtsmissbräuche",
+  "ipa": "ˈamt͡smɪsˌbʁaʊ̯x"
  },
  "Analogieschluss": {
   "extra": "Analogieschlüsse"
@@ -236,6 +243,9 @@
  },
  "Angebot": {
   "ipa": "ˈanɡəˌboːt"
+ },
+ "Anhalteweg": {
+  "ipa": "ˈanhaltəˌveːk"
  },
  "Anhang": {
   "ipa": "ˈanhaŋ"
@@ -322,7 +332,8 @@
   "ipa": "ˈanˌt͡saːlʊŋ"
  },
  "Anzeigetafel": {
-  "extra": "Anzeigetafeln"
+  "extra": "Anzeigetafeln",
+  "ipa": "ˈant͡saɪ̯ɡəˌtaːfl̩"
  },
  "Anzug": {
   "extra": "Anzüge",
@@ -393,6 +404,9 @@
  "Arbeitszeit": {
   "ipa": "ˈaʁbaɪ̯t͡sˌt͡saɪ̯t"
  },
+ "Arbeitszeitmodell": {
+  "ipa": "ˈaʁbaɪ̯t͡st͡saɪ̯tmoˌdɛl"
+ },
  "Arbeitszeugnis": {
   "ipa": "ˈaʁbaɪ̯tsˌt͡sɔɪ̯knɪs"
  },
@@ -441,6 +455,9 @@
  "Atemnot": {
   "ipa": "ˈaːtəmˌnoːt"
  },
+ "Atemtherapie": {
+  "ipa": "ˈaːtəmteʁaˌpiː"
+ },
  "Atmung": {
   "ipa": "ˈaːtmʊŋ"
  },
@@ -461,6 +478,9 @@
  "Aufgabenbereich": {
   "extra": "Aufgabenbereiche",
   "ipa": "ˈaʊ̯fɡaːbn̩bəˌʁaɪ̯ç"
+ },
+ "Aufgabenliste": {
+  "ipa": "ˈaʊ̯fɡaːbn̩ˌlɪstə"
  },
  "Aufgabenteilung": {
   "extra": "Aufgabenteilungen"
@@ -680,6 +700,9 @@
  "Banane": {
   "ipa": "baˈnaːnə"
  },
+ "Bananenkuchen": {
+  "ipa": "baˈnaːnənˌkuːxən"
+ },
  "Bancomat": {
   "ipa": "ˈbaŋkoˌmaːt"
  },
@@ -694,10 +717,12 @@
   "ipa": "baŋk"
  },
  "Bankauszug": {
-  "extra": "Bankauszüge"
+  "extra": "Bankauszüge",
+  "ipa": "ˈbaŋkʔaʊ̯sˌt͡suːk"
  },
  "Bankguthaben": {
-  "extra": "Bankguthaben"
+  "extra": "Bankguthaben",
+  "ipa": "ˈbaŋkˌɡuːthaːbn̩"
  },
  "Bankkarte": {
   "extra": "Bankkarten",
@@ -711,6 +736,9 @@
  },
  "Basketball": {
   "ipa": "ˈbaskətˌbal"
+ },
+ "Basketballplatz": {
+  "ipa": "ˈbaːskətbalˌplat͡s"
  },
  "Batterie": {
   "ipa": "batəˈʁiː"
@@ -733,6 +761,9 @@
  },
  "Baumstamm": {
   "ipa": "ˈbaʊ̯mˌʃtam"
+ },
+ "Baumwolltasche": {
+  "ipa": "ˈbaʊ̯mvɔlˌtaʃə"
  },
  "Bauprojekt": {
   "extra": "Bauprojekte",
@@ -821,6 +852,9 @@
  "Begründung": {
   "ipa": "bəˈɡʁʏndʊŋ"
  },
+ "Begrünung": {
+  "ipa": "bəˈɡʁyːnʊŋ"
+ },
  "Behandlung": {
   "ipa": "bəˈhandlʊŋ"
  },
@@ -889,6 +923,9 @@
   "extra": "Bergtouren",
   "ipa": "ˈbɛʁkˌtuːɐ̯"
  },
+ "Bergwind": {
+  "ipa": "ˈbɛʁkˌvɪnt"
+ },
  "Berichtigung": {
   "ipa": "bəˈʁɪçtɪɡʊŋ"
  },
@@ -939,6 +976,9 @@
  "Besichtigung": {
   "ipa": "bəˈzɪçtɪɡʊŋ"
  },
+ "Besichtigungstermin": {
+  "ipa": "bəˈzɪçtɪɡʊŋstɛʁˌmiːn"
+ },
  "Besonnenheit": {
   "ipa": "bəˈzɔnənhaɪ̯t"
  },
@@ -947,6 +987,9 @@
  },
  "Bestandsaufnahme": {
   "ipa": "bəˈʃtant͡sʔaʊ̯fˌnaːmə"
+ },
+ "Bestandserhaltung": {
+  "ipa": "bəˈʃtants.ɛɐ̯ˌhaltʊŋ"
  },
  "Besteck": {
   "extra": "Bestecke",
@@ -1007,6 +1050,9 @@
   "extra": "Bettwäschen",
   "ipa": "ˈbɛtˌvɛʃə"
  },
+ "Betulichkeit": {
+  "ipa": "bəˈtuːlɪçkaɪ̯t"
+ },
  "Bevormundung": {
   "ipa": "bəˈfoːɐ̯mʊndʊŋ"
  },
@@ -1038,7 +1084,8 @@
   "ipa": "bəˈvaɪ̯sˌmɪtl̩"
  },
  "Beweiswürdigung": {
-  "extra": "Beweiswürdigungen"
+  "extra": "Beweiswürdigungen",
+  "ipa": "bəˈvaɪ̯sˌvʏʁdɪɡʊŋ"
  },
  "Bewerbung": {
   "ipa": "bəˈvɛʁbʊŋ"
@@ -1051,7 +1098,8 @@
   "ipa": "bəˈvɛʁbʊŋsɡəˌʃpʁɛːç"
  },
  "Bewerbungsmappe": {
-  "extra": "Bewerbungsmappen"
+  "extra": "Bewerbungsmappen",
+  "ipa": "bəˈvɛʁbʊŋsˌmapə"
  },
  "Bewertung": {
   "ipa": "bəˈveːɐ̯tʊŋ"
@@ -1061,6 +1109,9 @@
  },
  "Bewilligungspflicht": {
   "extra": "Bewilligungspflichten"
+ },
+ "Bewusstseinsstörung": {
+  "ipa": "bəˈvʊstzaɪ̯nsˌʃtøːʁʊŋ"
  },
  "Bewältigung": {
   "ipa": "bəˈvɛltɪɡʊŋ"
@@ -1086,6 +1137,12 @@
   "extra": "Bildschirme",
   "ipa": "ˈbɪltˌʃɪʁm"
  },
+ "Bildsprache": {
+  "ipa": "ˈbɪltˌʃpʁaːxə"
+ },
+ "Bildungsgerechtigkeit": {
+  "ipa": "ˈbɪldʊŋsɡəˌʁɛçtɪçkaɪ̯t"
+ },
  "Bildunterschrift": {
   "ipa": "ˈbɪltʔʊntɐˌʃʁɪft"
  },
@@ -1107,6 +1164,9 @@
  },
  "Biodiversität": {
   "ipa": "ˌbiodivɛʁziˈtɛːt"
+ },
+ "Birchermüesli": {
+  "ipa": "ˈbɪrçərˌmyə̯slɪ"
  },
  "Birne": {
   "ipa": "ˈbɪʁnə"
@@ -1164,6 +1224,9 @@
  "Blutdruck": {
   "ipa": "ˈbluːtˌdʁʊk"
  },
+ "Blutgerinnung": {
+  "ipa": "ˈbluːtɡəˌʁɪnʊŋ"
+ },
  "Blutgruppe": {
   "extra": "Blutgruppen",
   "ipa": "ˈbluːtˌɡʁʊpə"
@@ -1190,7 +1253,8 @@
   "ipa": "ˈboːdn̩bəˌlaːk"
  },
  "Bodenerosion": {
-  "extra": "Bodenerosionen"
+  "extra": "Bodenerosionen",
+  "ipa": "ˈboːdn̩ʔeʁoˌzi̯oːn"
  },
  "Bodenfrost": {
   "extra": "Bodenfröste",
@@ -1205,6 +1269,9 @@
  "Bodenversiegelung": {
   "extra": "Bodenversiegelungen",
   "ipa": "ˈboːdn̩fɐˌziːɡəlʊŋ"
+ },
+ "Bohnensalat": {
+  "ipa": "ˈboːnənzaˌlaːt"
  },
  "Bohnensuppe": {
   "ipa": "ˈboːnənˌzʊpə"
@@ -1281,6 +1348,9 @@
  },
  "Broccoli": {
   "ipa": "ˈbʁɔkoli"
+ },
+ "Brocki": {
+  "ipa": "ˈbʁɔki"
  },
  "Brokkoli": {
   "ipa": "ˈbʁɔkoli"
@@ -1378,6 +1448,9 @@
  "Büro": {
   "ipa": "byˈʁoː"
  },
+ "Bürofenster": {
+  "ipa": "byˈʁoːˌfɛnstɐ"
+ },
  "Bürste": {
   "ipa": "ˈbʏʁstə"
  },
@@ -1421,6 +1494,9 @@
   "extra": "Computermäuse",
   "ipa": "kɔmˈpjuːtɐˌmaʊ̯s"
  },
+ "Confiserie": {
+  "ipa": "kɔnfizəˈriː"
+ },
  "Coupon": {
   "ipa": "kuˈpɔ̃ː"
  },
@@ -1445,6 +1521,9 @@
  "Dachfenster": {
   "ipa": "ˈdaxˌfɛnstɐ"
  },
+ "Dachform": {
+  "ipa": "ˈdaxˌfɔʁm"
+ },
  "Dachisolierung": {
   "extra": "Dachisolierungen"
  },
@@ -1458,6 +1537,9 @@
  "Dankbarkeit": {
   "extra": "Dankbarkeiten",
   "ipa": "ˈdaŋkbaːɐ̯kaɪ̯t"
+ },
+ "Darmentzündung": {
+  "ipa": "ˈdaʁmʔɛntˌtsʏndʊŋ"
  },
  "Darstellung": {
   "ipa": "ˈdaːɐ̯ˌʃtɛlʊŋ"
@@ -1487,9 +1569,15 @@
  "Decke": {
   "ipa": "ˈdɛkə"
  },
+ "Deckenlicht": {
+  "ipa": "ˈdɛkn̩ˌlɪçt"
+ },
  "Delle": {
   "extra": "Dellen",
   "ipa": "ˈdɛlə"
+ },
+ "Denkansatz": {
+  "ipa": "ˈdɛŋkˌanzat͡s"
  },
  "Denkfehler": {
   "ipa": "ˈdɛŋkˌfeːlɐ"
@@ -1557,6 +1645,9 @@
  "Diskrepanz": {
   "ipa": "ˌdɪskʁeˈpant͡s"
  },
+ "Disziplinarverfahren": {
+  "ipa": "dɪst͡sipliˈnaːɐ̯fɛɐ̯ˌfaːʁən"
+ },
  "Dokument": {
   "ipa": "ˌdokuˈmɛnt"
  },
@@ -1581,6 +1672,9 @@
  },
  "Dorf": {
   "ipa": "dɔʁf"
+ },
+ "Dorffest": {
+  "ipa": "ˈdɔʁfˌfɛst"
  },
  "Dosierung": {
   "ipa": "doˈziːʁʊŋ"
@@ -1742,6 +1836,9 @@
  "Einkauf": {
   "ipa": "ˈaɪ̯nˌkaʊ̯f"
  },
+ "Einkaufsbeutel": {
+  "ipa": "ˈaɪ̯nkaʊ̯fsˌbɔɪ̯tl̩"
+ },
  "Einkaufskorb": {
   "extra": "Einkaufskörbe",
   "ipa": "ˈaɪ̯nkaʊ̯fsˌkɔʁp"
@@ -1792,6 +1889,9 @@
  "Eintrittskarte": {
   "ipa": "ˈaɪ̯ntʁɪt͡sˌkaʁtə"
  },
+ "Einvernahme": {
+  "ipa": "ˈaɪ̯nfɛɐ̯ˌnaːmə"
+ },
  "Einverständniserklärung": {
   "extra": "Einverständniserklärungen",
   "ipa": "ˈaɪ̯nfɛɐ̯ʃtɛntnɪsʔɛɐ̯ˌklɛːʁʊŋ"
@@ -1804,6 +1904,9 @@
  },
  "Einzelkarte": {
   "ipa": "ˈaɪ̯nt͡sl̩ˌkaʁtə"
+ },
+ "Einzeltherapie": {
+  "ipa": "ˈaɪ̯nt͡sl̩teʁaˈpiː"
  },
  "Einzelzimmer": {
   "ipa": "ˈaɪ̯nt͡sl̩ˌt͡sɪmɐ"
@@ -1858,6 +1961,9 @@
  },
  "Elternzeit": {
   "ipa": "ˈɛltɐnˌt͡saɪ̯t"
+ },
+ "Emissionsminderung": {
+  "ipa": "emɪˈsi̯oːnsˌmɪndəʁʊŋ"
  },
  "Empathie": {
   "ipa": "ɛmpaˈtiː"
@@ -1978,6 +2084,9 @@
   "extra": "Erbschaftssteuern",
   "ipa": "ˈɛʁpʃaft͡sˌʃtɔɪ̯ɐ"
  },
+ "Erbsensuppe": {
+  "ipa": "ˈɛʁpsn̩ˌzʊpə"
+ },
  "Erbverzicht": {
   "extra": "Erbverzichte"
  },
@@ -2051,6 +2160,12 @@
  },
  "Errungenschaftsbeteiligung": {
   "extra": "Errungenschaftsbeteiligungen"
+ },
+ "Ersatzbus": {
+  "ipa": "ɛɐ̯ˈzat͡sˌbʊs"
+ },
+ "Ersatzfahrplan": {
+  "ipa": "ʔɛɐ̯ˈzat͡sˌfaːɐ̯ˌplaːn"
  },
  "Ersatzschlüssel": {
   "ipa": "ɛɐ̯ˈzat͡sˌʃlʏsl̩"
@@ -2185,6 +2300,9 @@
  "Familienausweis": {
   "extra": "Familienausweise"
  },
+ "Familienbild": {
+  "ipa": "faˈmiːli̯ənˌbɪlt"
+ },
  "Familienfest": {
   "ipa": "faˈmiːli̯ənˌfɛst"
  },
@@ -2201,6 +2319,9 @@
  },
  "Familienstand": {
   "ipa": "faˈmiːliənʃtant"
+ },
+ "Familientherapie": {
+  "ipa": "faˈmiːli̯ənteʁaˌpiː"
  },
  "Familientreffen": {
   "extra": "Familientreffen",
@@ -2220,6 +2341,9 @@
   "extra": "Fassaden",
   "ipa": "faˈsaːdə"
  },
+ "Fassadensanierung": {
+  "ipa": "faˈsaːdn̩zaˌniːʁʊŋ"
+ },
  "Fassungslosigkeit": {
   "ipa": "ˈfasʊŋsloːzɪkkaɪ̯t"
  },
@@ -2232,6 +2356,9 @@
  },
  "Fehlbestellung": {
   "extra": "Fehlbestellungen"
+ },
+ "Fehlbildung": {
+  "ipa": "ˈfeːlˌbɪldʊŋ"
  },
  "Fehldiagnose": {
   "extra": "Fehldiagnosen",
@@ -2314,6 +2441,9 @@
   "extra": "Fersen",
   "ipa": "ˈfɛʁzə"
  },
+ "Festpreis": {
+  "ipa": "ˈfɛstˌpʁaɪ̯s"
+ },
  "Fettgehalt": {
   "extra": "Fettgehalte",
   "ipa": "ˈfɛtɡəˌhalt"
@@ -2334,6 +2464,9 @@
  },
  "Film": {
   "ipa": "fɪlm"
+ },
+ "Filmfestival": {
+  "ipa": "ˈfɪlmˌfɛstivl̩"
  },
  "Filmpreis": {
   "ipa": "ˈfɪlmˌpʁaɪ̯s"
@@ -2379,6 +2512,9 @@
  "Fischsuppe": {
   "ipa": "ˈfɪʃzʊpə"
  },
+ "Fixleintuch": {
+  "ipa": "ˈfɪkslaɪ̯nˌtuːx"
+ },
  "Flasche": {
   "ipa": "ˈflaʃə"
  },
@@ -2403,7 +2539,8 @@
   "ipa": "ˈflɛçn̩fɛɐ̯ˌbʁaʊ̯x"
  },
  "Flüssigkeitsmangel": {
-  "extra": "Flüssigkeitsmängel"
+  "extra": "Flüssigkeitsmängel",
+  "ipa": "ˈflʏsɪçkaɪ̯t͡sˌmaŋl̩"
  },
  "Folge": {
   "ipa": "ˈfɔlɡə"
@@ -2494,7 +2631,8 @@
   "ipa": "fʁɪst"
  },
  "Fristsetzung": {
-  "extra": "Fristsetzungen"
+  "extra": "Fristsetzungen",
+  "ipa": "ˈfʁɪstˌzɛt͡sʊŋ"
  },
  "Fristverlängerung": {
   "ipa": "ˈfʁɪstfɛɐ̯ˌlɛŋəʁʊŋ"
@@ -2508,6 +2646,9 @@
  },
  "Fruchtgehalt": {
   "extra": "Fruchtgehalte"
+ },
+ "Fruchtnote": {
+  "ipa": "ˈfʁʊxtˌnoːtə"
  },
  "Fruchtsaft": {
   "extra": "Fruchtsäfte",
@@ -2628,6 +2769,9 @@
   "extra": "Garagentore",
   "ipa": "ɡaˈʁaːʒn̩ˌtoːɐ̯"
  },
+ "Garagentür": {
+  "ipa": "ɡaˈʁaːʒn̩ˌtyːɐ̯"
+ },
  "Garantie": {
   "ipa": "ɡaʁanˈtiː"
  },
@@ -2639,6 +2783,9 @@
  },
  "Garten": {
   "ipa": "ˈɡaʁtn̩"
+ },
+ "Gartenanteil": {
+  "ipa": "ˈɡaʁtənˌʔantaɪ̯l"
  },
  "Gartenarbeit": {
   "extra": "Gartenarbeiten",
@@ -2711,6 +2858,9 @@
   "extra": "Gebäcke",
   "ipa": "ɡəˈbɛk"
  },
+ "Gebäudesanierung": {
+  "ipa": "ɡəˈbɔɪ̯dəzaˌniːʁʊŋ"
+ },
  "Gebühr": {
   "ipa": "ɡəˈbyːɐ̯"
  },
@@ -2778,15 +2928,22 @@
  "Gelegenheit": {
   "ipa": "ɡəˈleːɡn̩haɪ̯t"
  },
+ "Geltungsbereich": {
+  "ipa": "ˈɡɛltʊŋsbəˌʁaɪ̯ç"
+ },
  "Gemeinderat": {
   "extra": "Gemeinderäte",
   "ipa": "ɡəˈmaɪ̯ndəˌʁaːt"
+ },
+ "Gemeindeverwaltung": {
+  "ipa": "ɡəˈmaɪ̯ndəfɛɐ̯ˌvaltʊŋ"
  },
  "Gemeinsamkeit": {
   "ipa": "ɡəˈmaɪ̯nzaːmkaɪ̯t"
  },
  "Gemeinschaftsgefühl": {
-  "extra": "Gemeinschaftsgefühle"
+  "extra": "Gemeinschaftsgefühle",
+  "ipa": "ɡəˈmaɪ̯nʃaft͡sɡəˌfyːl"
  },
  "Gemüse": {
   "extra": "Gemüse",
@@ -2832,11 +2989,15 @@
   "extra": "Gersten",
   "ipa": "ˈɡɛʁstə"
  },
+ "Gerstensuppe": {
+  "ipa": "ˈɡɛʁstn̩ˌzʊpə"
+ },
  "Geruchsbelästigung": {
   "ipa": "ɡəˈʁuːxsbəˌlɛstɪɡʊŋ"
  },
  "Gesamtpreis": {
-  "extra": "Gesamtpreise"
+  "extra": "Gesamtpreise",
+  "ipa": "ɡəˈzamtˌpʁaɪ̯s"
  },
  "Gesangsverein": {
   "ipa": "ɡəˈzaŋsfɛɐ̯ˌʔaɪ̯n"
@@ -2864,6 +3025,9 @@
   "extra": "Geschwindigkeitskontrollen",
   "ipa": "ɡəˈʃvɪndɪçkaɪ̯t͡skɔnˌtʁɔlə"
  },
+ "Geschwindigkeitsüberschreitung": {
+  "ipa": "ɡəˈʃvɪndɪçkaɪ̯tsʔyːbɐˌʃʁaɪ̯tʊŋ"
+ },
  "Geschäftsmodell": {
   "ipa": "ɡəˈʃɛft͡smoˌdɛl"
  },
@@ -2875,7 +3039,8 @@
   "ipa": "ɡəˈzɛt͡səsˌlʏkə"
  },
  "Gesetzesänderung": {
-  "extra": "Gesetzesänderungen"
+  "extra": "Gesetzesänderungen",
+  "ipa": "ɡəˈzɛt͡səsˌʔɛndəʁʊŋ"
  },
  "Gesicht": {
   "ipa": "ɡəˈzɪçt"
@@ -2914,10 +3079,14 @@
   "extra": "Gewinnverschiebungen"
  },
  "Gewinnverteilung": {
-  "extra": "Gewinnverteilungen"
+  "extra": "Gewinnverteilungen",
+  "ipa": "ɡəˈvɪnfɛɐ̯ˌtaɪ̯lʊŋ"
  },
  "Gewitter": {
   "ipa": "ɡəˈvɪtɐ"
+ },
+ "Gewitterfront": {
+  "ipa": "ɡəˈvɪtɐˌfʁɔnt"
  },
  "Gewitterwarnung": {
   "ipa": "ɡəˈvɪtɐˌvaʁnʊŋ"
@@ -2998,6 +3167,9 @@
   "extra": "Gondeln",
   "ipa": "ˈɡɔndl̩"
  },
+ "Grapefruitsaft": {
+  "ipa": "ˈɡʁɛɪ̯pˌfʁuːtˌzaft"
+ },
  "Grenzabstand": {
   "extra": "Grenzabstände"
  },
@@ -3033,6 +3205,9 @@
  "Grundbucheintrag": {
   "extra": "Grundbucheinträge",
   "ipa": "ˈɡʁʊntbuːxˌʔaɪ̯ntʁaːk"
+ },
+ "Grundlast": {
+  "ipa": "ˈɡʁʊntˌlast"
  },
  "Grundpreis": {
   "ipa": "ˈɡʁʊntˌpʁaɪ̯s"
@@ -3120,7 +3295,8 @@
   "ipa": "ˈɡyːtɐˌtʁɛnʊŋ"
  },
  "Güterumschlag": {
-  "extra": "Güterumschläge"
+  "extra": "Güterumschläge",
+  "ipa": "ˈɡyːtɐˌʔʊmʃlaːk"
  },
  "Güterverkehr": {
   "extra": "Güterverkehre",
@@ -3133,8 +3309,14 @@
   "extra": "Hafer",
   "ipa": "ˈhaːfɐ"
  },
+ "Hafermehl": {
+  "ipa": "ˈhaːfɐˌmeːl"
+ },
  "Haftung": {
   "ipa": "ˈhaftʊŋ"
+ },
+ "Haftungsausschluss": {
+  "ipa": "ˈhaftʊŋsˌaʊ̯sʃlʊs"
  },
  "Hagebuttentee": {
   "ipa": "ˈhaːɡəbʊtn̩ˌteː"
@@ -3270,6 +3452,9 @@
  "Hautarzt": {
   "ipa": "ˈhaʊ̯tʔaːɐ̯t͡st"
  },
+ "Hautentzündung": {
+  "ipa": "ˈhaʊ̯tʔɛntˌt͡sʏndʊŋ"
+ },
  "Headset": {
   "ipa": "ˈhɛdˌsɛt"
  },
@@ -3296,6 +3481,9 @@
  "Heiratsurkunde": {
   "extra": "Heiratsurkunden",
   "ipa": "ˈhaɪ̯ʁaːt͡sˌʔuːɐ̯kʊndə"
+ },
+ "Heiserkeit": {
+  "ipa": "ˈhaɪ̯zɐkaɪ̯t"
  },
  "Heizanlage": {
   "extra": "Heizanlagen",
@@ -3428,6 +3616,9 @@
  "Hochwassergefahr": {
   "ipa": "ˈhoːxvasɐɡəˌfaːɐ̯"
  },
+ "Hochwasserwarnung": {
+  "ipa": "ˈhoːxvasɐˌvaʁnʊŋ"
+ },
  "Hochzeit": {
   "ipa": "ˈhoːxˌt͡saɪ̯t"
  },
@@ -3462,6 +3653,9 @@
  "Hose": {
   "ipa": "ˈhoːzə"
  },
+ "Hotelschlüssel": {
+  "ipa": "hoˈtɛlˌʃlʏsl̩"
+ },
  "Huhn": {
   "ipa": "huːn"
  },
@@ -3483,6 +3677,9 @@
  },
  "Hähnchen": {
   "ipa": "ˈhɛːnçən"
+ },
+ "Hähnchenfilet": {
+  "ipa": "ˈhɛːnçənfiˌleː"
  },
  "Häkchen": {
   "ipa": "ˈhɛːkçən"
@@ -3515,12 +3712,16 @@
  "Hühnersuppe": {
   "ipa": "ˈhyːnɐˌzʊpə"
  },
+ "Identitätskarte": {
+  "ipa": "idɛntiˈtɛːt͡sˌkaʁtə"
+ },
  "Igel": {
   "extra": "Igel",
   "ipa": "ˈiːɡl̩"
  },
  "Immunschwäche": {
-  "extra": "Immunschwächen"
+  "extra": "Immunschwächen",
+  "ipa": "ɪˈmuːnˌʃvɛçə"
  },
  "Immuntherapie": {
   "ipa": "ɪˈmuːnteʁaˌpiː"
@@ -3633,6 +3834,9 @@
  "Jodmangel": {
   "extra": "Jodmängel"
  },
+ "Joghurt": {
+  "ipa": "ˈjoːɡʊʁt"
+ },
  "Journalist": {
   "ipa": "ʒʊʁnaˈlɪst"
  },
@@ -3677,7 +3881,8 @@
   "ipa": "kaˈlɛndɐ"
  },
  "Kaliummangel": {
-  "extra": "Kaliummängel"
+  "extra": "Kaliummängel",
+  "ipa": "ˈkaːli̯ʊmˌmaŋl̩"
  },
  "Kaloriengehalt": {
   "extra": "Kaloriengehalte"
@@ -3718,7 +3923,8 @@
   "ipa": "kapiˈtaːlʔɛɐ̯ˌhøːʊŋ"
  },
  "Kapitalflucht": {
-  "extra": "Kapitalfluchten"
+  "extra": "Kapitalfluchten",
+  "ipa": "kapiˈtaːlˌflʊxt"
  },
  "Karikatur": {
   "extra": "Karikaturen",
@@ -3727,9 +3933,15 @@
  "Karotte": {
   "ipa": "kaˈʁɔtə"
  },
+ "Karottenkuchen": {
+  "ipa": "kaˈʁɔtn̩ˌkuːxn̩"
+ },
  "Karottensaft": {
   "extra": "Karottensäfte",
   "ipa": "kaˈʁɔtn̩ˌzaft"
+ },
+ "Karottensalat": {
+  "ipa": "kaˈʁɔtənzaˌlaːt"
  },
  "Karte": {
   "ipa": "ˈkaʁtə"
@@ -3787,6 +3999,9 @@
  "Kausalität": {
   "ipa": "kaʊ̯zaliˈtɛːt"
  },
+ "Kausalzusammenhang": {
+  "ipa": "kaʊ̯ˈzaːlt͡suˌzamənhaŋ"
+ },
  "Kehricht": {
   "ipa": "ˈkeːʁɪçt"
  },
@@ -3811,6 +4026,9 @@
   "extra": "Kellerräume",
   "ipa": "ˈkɛlɐˌʁaʊ̯m"
  },
+ "Kellerschlüssel": {
+  "ipa": "ˈkɛlɐˌʃlʏsl̩"
+ },
  "Kellertür": {
   "ipa": "ˈkɛlɐˌtyːɐ̯"
  },
@@ -3823,8 +4041,14 @@
  "Kennzeichnungspflicht": {
   "ipa": "ˈkɛnt͡saɪ̯çnʊŋsˌp͡flɪçt"
  },
+ "Kernaussage": {
+  "ipa": "ˈkɛʁnʔaʊ̯sˌzaːɡə"
+ },
  "Kerze": {
   "ipa": "ˈkɛʁt͡sə"
+ },
+ "Kichererbsensalat": {
+  "ipa": "ˈkɪçɐʔɛʁpsn̩zaˌlaːt"
  },
  "Kiefer": {
   "ipa": "ˈkiːfɐ"
@@ -3884,7 +4108,8 @@
   "extra": "Klageschriften"
  },
  "Klangfarbe": {
-  "extra": "Klangfarben"
+  "extra": "Klangfarben",
+  "ipa": "ˈklaŋˌfaʁbə"
  },
  "Klassenfahrt": {
   "ipa": "ˈklasn̩ˌfaːɐ̯t"
@@ -3911,6 +4136,9 @@
  },
  "Kleingeld": {
   "ipa": "ˈklaɪ̯nˌɡɛlt"
+ },
+ "Kleinlichkeit": {
+  "ipa": "ˈklaɪ̯nlɪçˌkaɪ̯t"
  },
  "Klettersteig": {
   "ipa": "ˈklɛtɐˌʃtaɪ̯k"
@@ -4070,7 +4298,8 @@
   "ipa": "ˈkʁaŋkn̩fɛɐ̯ˌzɪçəʁʊŋ"
  },
  "Krankheitsursache": {
-  "extra": "Krankheitsursachen"
+  "extra": "Krankheitsursachen",
+  "ipa": "ˈkʁaŋkhaɪ̯t͡sˌʔuːɐ̯ˌzaxə"
  },
  "Krankheitsverlauf": {
   "ipa": "ˈkʁaŋkhaɪ̯t͡sfɛɐ̯ˌlaʊ̯f"
@@ -4100,6 +4329,9 @@
  },
  "Kreislauf": {
   "ipa": "ˈkʁaɪ̯sˌlaʊ̯f"
+ },
+ "Kreislaufwirtschaft": {
+  "ipa": "ˈkʁaɪ̯slaʊ̯fˌvɪʁtʃaft"
  },
  "Kreisverkehr": {
   "extra": "Kreisverkehre",
@@ -4187,7 +4419,8 @@
   "ipa": "ˈkʊʁsbəˌɡɪn"
  },
  "Kursverlust": {
-  "extra": "Kursverluste"
+  "extra": "Kursverluste",
+  "ipa": "ˈkʊʁsfɛɐ̯ˌlʊst"
  },
  "Kurzschluss": {
   "ipa": "ˈkʊʁt͡sˌʃlʊs"
@@ -4256,6 +4489,12 @@
  },
  "Kürbissuppe": {
   "ipa": "ˈkʏʁbɪsˌzʊpə"
+ },
+ "Laborbefund": {
+  "ipa": "laˈboːɐ̯bəˌfʊnt"
+ },
+ "Laboruntersuchung": {
+  "ipa": "laˈboːɐ̯ʔʊntɐˌzuːxʊŋ"
  },
  "Ladegerät": {
   "extra": "Ladegeräte",
@@ -4335,6 +4574,9 @@
  "Lebensgefühl": {
   "extra": "Lebensgefühle",
   "ipa": "ˈleːbn̩sɡəˌfyːl"
+ },
+ "Lebensgemeinschaft": {
+  "ipa": "ˈleːbn̩sɡəˌmaɪ̯nʃaft"
  },
  "Lebensgestaltung": {
   "ipa": "ˈleːbn̩sɡəˌʃtaltʊŋ"
@@ -4456,6 +4698,9 @@
  "Lineal": {
   "ipa": "lineˈaːl"
  },
+ "Linsensalat": {
+  "ipa": "ˈlɪnzn̩zaˌlaːt"
+ },
  "Linsensuppe": {
   "ipa": "ˈlɪnzn̩ˌzʊpə"
  },
@@ -4475,6 +4720,9 @@
  "Literaturangabe": {
   "extra": "Literaturangaben",
   "ipa": "lɪtəʁaˈtuːɐ̯ʔanˌɡaːbə"
+ },
+ "Literaturfestival": {
+  "ipa": "lɪtəʁaˈtuːɐ̯ˌfɛstivl̩"
  },
  "Literaturpreis": {
   "ipa": "lɪtəʁaˈtuːɐ̯ˌpʁaɪ̯s"
@@ -4541,9 +4789,15 @@
   "extra": "Machtansprüche",
   "ipa": "ˈmaxtʔanˌʃpʁʊx"
  },
+ "Machtgefälle": {
+  "ipa": "ˈmaxtɡəˌfɛlə"
+ },
  "Magen": {
   "extra": "Mägen",
   "ipa": "ˈmaːɡn̩"
+ },
+ "Magenentzündung": {
+  "ipa": "ˈmaːɡŋ̩ʔɛntˌtsʏndʊŋ"
  },
  "Magenschleimhautentzündung": {
   "ipa": "ˈmaːɡn̩ʃlaɪ̯mhaʊ̯tʔɛntˌt͡sʏndʊŋ"
@@ -4559,6 +4813,9 @@
  },
  "Mailadresse": {
   "ipa": "ˈmeːlʔaˌdʁɛsə"
+ },
+ "Maiskeimöl": {
+  "ipa": "ˈmaɪ̯skaɪ̯mˌʔøːl"
  },
  "Maismehl": {
   "extra": "Maismehle",
@@ -4580,6 +4837,9 @@
  "Mandelentzündung": {
   "ipa": "ˈmandl̩ʔɛntˌt͡sʏndʊŋ"
  },
+ "Mandelkuchen": {
+  "ipa": "ˈmandl̩ˌkuːxn̩"
+ },
  "Mangel": {
   "ipa": "ˈmaŋl̩"
  },
@@ -4587,8 +4847,14 @@
   "extra": "Mangelernährungen",
   "ipa": "ˈmaŋl̩ʔɛɐ̯ˌnɛːʁʊŋ"
  },
+ "Mangelerscheinung": {
+  "ipa": "ˈmaŋl̩ʔɛɐ̯ˌʃaɪ̯nʊŋ"
+ },
  "Mango": {
   "ipa": "ˈmaŋɡo"
+ },
+ "Mangosaft": {
+  "ipa": "ˈmaŋɡoˌzaft"
  },
  "Mann": {
   "ipa": "man"
@@ -4611,6 +4877,9 @@
  },
  "Marktanteil": {
   "ipa": "ˈmaʁktʔanˌtaɪ̯l"
+ },
+ "Marktpreis": {
+  "ipa": "ˈmaʁktˌpʁaɪ̯s"
  },
  "Marmelade": {
   "ipa": "ˌmaʁməˈlaːdə"
@@ -4696,10 +4965,14 @@
   "ipa": "ˈmɛldəˌp͡flɪçt"
  },
  "Meldezettel": {
-  "extra": "Meldezettel"
+  "extra": "Meldezettel",
+  "ipa": "ˈmɛldəˌt͡sɛtl̩"
  },
  "Melone": {
   "ipa": "meˈloːnə"
+ },
+ "Mengenangabe": {
+  "ipa": "ˈmɛŋənˌʔanɡaːbə"
  },
  "Messe": {
   "extra": "Messen",
@@ -4750,6 +5023,9 @@
   "extra": "Mikrofone",
   "ipa": "mikʁoˈfoːn"
  },
+ "Mikroklima": {
+  "ipa": "ˈmiːkʁoˌkliːma"
+ },
  "Milch": {
   "ipa": "mɪlç"
  },
@@ -4763,6 +5039,9 @@
  "Milchzucker": {
   "extra": "Milchzucker",
   "ipa": "ˈmɪlçˌt͡sʊkɐ"
+ },
+ "Mindestbestellwert": {
+  "ipa": "ˈmɪndəstbəˌʃtɛlveːɐ̯t"
  },
  "Mindesthaltbarkeitsdatum": {
   "ipa": "ˈmɪndəstˌhaltbaːɐ̯kaɪ̯t͡sˌdaːtʊm"
@@ -4785,6 +5064,9 @@
  "Minze": {
   "extra": "Minzen",
   "ipa": "ˈmɪnt͡sə"
+ },
+ "Minztee": {
+  "ipa": "ˈmɪnt͡sˌteː"
  },
  "Missbilligung": {
   "extra": "Missbilligungen",
@@ -4859,6 +5141,9 @@
  "Mitwirkungspflicht": {
   "ipa": "ˈmɪtvɪʁkʊŋsˌp͡flɪçt"
  },
+ "Mobilfunkvertrag": {
+  "ipa": "moˈbiːlfʊŋkfɛɐ̯ˌtʁaːk"
+ },
  "Mogelpackung": {
   "ipa": "ˈmoːɡl̩ˌpakʊŋ"
  },
@@ -4885,6 +5170,9 @@
  "Most": {
   "extra": "Moste",
   "ipa": "mɔst"
+ },
+ "Motivationsschreiben": {
+  "ipa": "motivaˈt͡si̯oːnsˌʃʁaɪ̯bn̩"
  },
  "Motorradfahrer": {
   "ipa": "moˈtoːɐ̯ʁaːtˌfaːʁɐ"
@@ -4918,6 +5206,9 @@
  },
  "Musikerin": {
   "ipa": "ˈmuːzɪkəʁɪn"
+ },
+ "Musikfestival": {
+  "ipa": "muˈziːkˌfɛstivl̩"
  },
  "Musikpreis": {
   "ipa": "muˈziːkˌpʁaɪ̯s"
@@ -5051,6 +5342,9 @@
  },
  "Nachweis": {
   "ipa": "ˈnaːxˌvaɪ̯s"
+ },
+ "Nachwuchspreis": {
+  "ipa": "ˈnaːxvuːksˌpʁaɪ̯s"
  },
  "Nacken": {
   "extra": "Nacken",
@@ -5350,6 +5644,12 @@
  "Papier": {
   "ipa": "paˈpiːɐ̯"
  },
+ "Papierbeutel": {
+  "ipa": "paˈpiːɐ̯ˌbɔɪ̯tl̩"
+ },
+ "Papiertasche": {
+  "ipa": "paˈpiːɐ̯ˌtaʃə"
+ },
  "Paprika": {
   "ipa": "ˈpapʁika"
  },
@@ -5384,6 +5684,9 @@
  "Passkopie": {
   "extra": "Passkopien"
  },
+ "Passnummer": {
+  "ipa": "ˈpasˌnʊmɐ"
+ },
  "Passwort": {
   "ipa": "ˈpasˌvɔʁt"
  },
@@ -5403,8 +5706,12 @@
  "Pegelstand": {
   "ipa": "ˈpeːɡl̩ˌʃtant"
  },
+ "Pelletheizung": {
+  "ipa": "ˈpɛlətˌhaɪ̯t͡sʊŋ"
+ },
  "Pendlerverkehr": {
-  "extra": "Pendlerverkehre"
+  "extra": "Pendlerverkehre",
+  "ipa": "ˈpɛndlɐfɛɐ̯ˌkeːɐ̯"
  },
  "Pensum": {
   "ipa": "ˈpɛnzʊm"
@@ -5514,6 +5821,9 @@
   "extra": "Pilzbefälle",
   "ipa": "ˈpɪlt͡sbəˌfal"
  },
+ "Pilzsuppe": {
+  "ipa": "ˈpɪlt͡sˌzʊpə"
+ },
  "Pinguin": {
   "extra": "Pinguine",
   "ipa": "ˈpɪŋɡuiːn"
@@ -5598,6 +5908,9 @@
  "Postleitzahl": {
   "ipa": "ˈpɔstlaɪ̯tˌt͡saːl"
  },
+ "Postversand": {
+  "ipa": "ˈpɔstfɛɐ̯ˌzant"
+ },
  "Praktikant": {
   "extra": "Praktikanten",
   "ipa": "pʁaktiˈkant"
@@ -5660,7 +5973,8 @@
   "ipa": "ˌpʁoˈɡnoːzə"
  },
  "Proteingehalt": {
-  "extra": "Proteingehalte"
+  "extra": "Proteingehalte",
+  "ipa": "pʁoteˈiːnɡəˌhalt"
  },
  "Protokoll": {
   "ipa": "pʁotoˈkɔl"
@@ -5675,11 +5989,17 @@
  "Prävention": {
   "ipa": "pʁɛvɛnˈt͡si̯oːn"
  },
+ "Prüfbericht": {
+  "ipa": "ˈpʁyːfbəʁɪçt"
+ },
  "Prüfung": {
   "ipa": "ˈpʁyːfʊŋ"
  },
  "Prüfungsangst": {
   "ipa": "ˈpʁyːfʊŋsˌʔaŋst"
+ },
+ "Publikumspreis": {
+  "ipa": "ˈpuːblikʊmsˌpʁaɪ̯s"
  },
  "Pudding": {
   "ipa": "ˈpʊdɪŋ"
@@ -5864,6 +6184,9 @@
   "extra": "Regionalverkehre",
   "ipa": "ʁeɡi̯oˈnaːlfɛɐ̯ˌkeːɐ̯"
  },
+ "Regionalzug": {
+  "ipa": "ʁeɡi̯oˈnaːlˌt͡suːk"
+ },
  "Reglement": {
   "ipa": "ʁeɡləˈmɑ̃ː"
  },
@@ -5878,6 +6201,9 @@
  },
  "Reifendruck": {
   "ipa": "ˈʁaɪ̯fn̩ˌdʁʊk"
+ },
+ "Reifung": {
+  "ipa": "ˈʁaɪ̯fʊŋ"
  },
  "Reihenfolge": {
   "ipa": "ˈʁaɪ̯ənˌfɔlɡə"
@@ -5956,12 +6282,18 @@
  "Richtwert": {
   "ipa": "ˈʁɪçtˌveːɐ̯t"
  },
+ "Rinderfilet": {
+  "ipa": "ˈʁɪndɐfiˌleː"
+ },
  "Rindfleisch": {
   "ipa": "ˈʁɪntˌflaɪ̯ʃ"
  },
  "Ring": {
   "extra": "Ringe",
   "ipa": "ʁɪŋ"
+ },
+ "Risikoeinschätzung": {
+  "ipa": "ˈʁiːzikoˌʔaɪ̯nʃɛt͡sʊŋ"
  },
  "Riss": {
   "extra": "Risse",
@@ -6125,6 +6457,9 @@
  },
  "Salbe": {
   "ipa": "ˈzalbə"
+ },
+ "Salbeitee": {
+  "ipa": "ˈzalbaɪ̯ˌteː"
  },
  "Salz": {
   "ipa": "zalt͡s"
@@ -6299,7 +6634,8 @@
   "ipa": "ˈʃlʊsˌfɔlɡəʁʊŋ"
  },
  "Schlusspointe": {
-  "extra": "Schlusspointen"
+  "extra": "Schlusspointen",
+  "ipa": "ˈʃlʊsˌpo̯ɛ̃ːtə"
  },
  "Schmerzmittel": {
   "extra": "Schmerzmittel",
@@ -6339,6 +6675,9 @@
   "extra": "Schneeschmelzen",
   "ipa": "ˈʃneːˌʃmɛlt͡sə"
  },
+ "Schneeschuhwanderung": {
+  "ipa": "ˈʃneːʃuːˌvandəʁʊŋ"
+ },
  "Schnellzug": {
   "ipa": "ˈʃnɛlˌt͡suːk"
  },
@@ -6367,6 +6706,9 @@
  },
  "Schraubenzieher": {
   "ipa": "ˈʃʁaʊ̯bənˌt͡siːɐ"
+ },
+ "Schreibstil": {
+  "ipa": "ˈʃʁaɪ̯pˌʃtiːl"
  },
  "Schreibtisch": {
   "ipa": "ˈʃʁaɪ̯pˌtɪʃ"
@@ -6405,10 +6747,12 @@
   "ipa": "ˈʃʊldn̩ˌdiːnst"
  },
  "Schuldspruch": {
-  "extra": "Schuldsprüche"
+  "extra": "Schuldsprüche",
+  "ipa": "ˈʃʊltˌʃpʁʊx"
  },
  "Schuldunfähigkeit": {
-  "extra": "Schuldunfähigkeiten"
+  "extra": "Schuldunfähigkeiten",
+  "ipa": "ˈʃʊltʔʊnˌfɛːɪçkaɪ̯t"
  },
  "Schule": {
   "ipa": "ˈʃuːlə"
@@ -6428,6 +6772,9 @@
  "Schulranzen": {
   "extra": "Schulranzen",
   "ipa": "ˈʃuːlˌʁant͡sn̩"
+ },
+ "Schulreise": {
+  "ipa": "ˈʃuːlˌʁaɪ̯zə"
  },
  "Schulter": {
   "ipa": "ˈʃʊltɐ"
@@ -6576,6 +6923,9 @@
  "Selbstbestimmung": {
   "ipa": "ˈzɛlpstbəˌʃtɪmʊŋ"
  },
+ "Selbstgefälligkeit": {
+  "ipa": "ˈzɛlpstɡəˌfɛlɪçkaɪ̯t"
+ },
  "Selbstgerechtigkeit": {
   "ipa": "ˈzɛlpstɡəˌʁɛçtɪkkaɪ̯t"
  },
@@ -6591,6 +6941,9 @@
  },
  "Selbstvertrauen": {
   "ipa": "ˈzɛlpstfɛɐ̯ˌtʁaʊ̯ən"
+ },
+ "Selbstwahrnehmung": {
+  "ipa": "ˈzɛlpstvaːɐ̯ˌneːmʊŋ"
  },
  "Selbstwiderspruch": {
   "extra": "Selbstwidersprüche"
@@ -6650,6 +7003,9 @@
  "Siedlung": {
   "ipa": "ˈziːdlʊŋ"
  },
+ "Silvesterfest": {
+  "ipa": "zɪlˈvɛstɐˌfɛst"
+ },
  "Singsang": {
   "ipa": "ˈzɪŋˌzaŋ"
  },
@@ -6702,7 +7058,8 @@
   "ipa": "zoˈlaːɐ̯ʔanˌlaːɡə"
  },
  "Solarenergie": {
-  "extra": "Solarenergien"
+  "extra": "Solarenergien",
+  "ipa": "zoˈlaːɐ̯ʔenɛʁˌɡiː"
  },
  "Sommer": {
   "extra": "Sommer",
@@ -6716,6 +7073,9 @@
  },
  "Sonderangebot": {
   "ipa": "ˈzɔndɐʔanɡəˌboːt"
+ },
+ "Sondergesetz": {
+  "ipa": "ˈzɔndɐɡəˌzɛt͡s"
  },
  "Sonderpreis": {
   "ipa": "ˈzɔndɐˌpʁaɪ̯s"
@@ -6733,7 +7093,8 @@
   "ipa": "ˈzɔnənˌkʁɛːm"
  },
  "Sonneneinstrahlung": {
-  "extra": "Sonneneinstrahlungen"
+  "extra": "Sonneneinstrahlungen",
+  "ipa": "ˈzɔnənˌʔaɪ̯nʃtʁaːlʊŋ"
  },
  "Sonnenschein": {
   "extra": "Sonnenscheine",
@@ -6761,6 +7122,9 @@
  },
  "Sorgerecht": {
   "ipa": "ˈzɔʁɡəˌʁɛçt"
+ },
+ "Sorgfaltspflicht": {
+  "ipa": "ˈzɔʁkfalt͡sˌpflɪçt"
  },
  "Sosse": {
   "ipa": "ˈzoːsə"
@@ -6830,6 +7194,9 @@
  },
  "Spielzeug": {
   "ipa": "ˈʃpiːlˌt͡sɔɪ̯k"
+ },
+ "Spielzeugladen": {
+  "ipa": "ˈʃpiːlt͡sɔɪ̯kˌlaːdn̩"
  },
  "Spielzimmer": {
   "ipa": "ˈʃpiːlˌt͡sɪmɐ"
@@ -7058,7 +7425,8 @@
   "ipa": "stɪɡmatiˈziːʁʊŋ"
  },
  "Stilbruch": {
-  "extra": "Stilbrüche"
+  "extra": "Stilbrüche",
+  "ipa": "ˈstiːlˌbʁʊx"
  },
  "Stimme": {
   "ipa": "ˈʃtɪmə"
@@ -7264,6 +7632,9 @@
   "extra": "Tagesordnungen",
   "ipa": "ˈtaːɡəsˌʔɔʁdnʊŋ"
  },
+ "Taillenumfang": {
+  "ipa": "ˈtaljənˌʔʊmfaŋ"
+ },
  "Tal": {
   "ipa": "taːl"
  },
@@ -7343,6 +7714,9 @@
  "Tee": {
   "ipa": "teː"
  },
+ "Teebeutel": {
+  "ipa": "ˈteːˌbɔɪ̯tl̩"
+ },
  "Teeladen": {
   "ipa": "ˈteːˌlaːdn̩"
  },
@@ -7401,6 +7775,9 @@
  "These": {
   "ipa": "ˈteːzə"
  },
+ "Thunfischsalat": {
+  "ipa": "ˈtuːnfɪʃzaˌlaːt"
+ },
  "Thymian": {
   "extra": "Thymiane",
   "ipa": "ˈtyːmi̯aːn"
@@ -7450,6 +7827,9 @@
  },
  "Tochter": {
   "ipa": "ˈtɔxtɐ"
+ },
+ "Toilette": {
+  "ipa": "toˈlɛtə"
  },
  "Tomate": {
   "ipa": "toˈmaːtə"
@@ -7536,7 +7916,8 @@
   "extra": "Treppenreinigungen"
  },
  "Trinkflasche": {
-  "extra": "Trinkflaschen"
+  "extra": "Trinkflaschen",
+  "ipa": "ˈtʁɪŋkˌflaʃə"
  },
  "Trinkgeld": {
   "ipa": "ˈtʁɪŋkˌɡelt"
@@ -7608,8 +7989,12 @@
   "extra": "Umgehungen",
   "ipa": "ʊmˈɡeːʊŋ"
  },
+ "Umkehrschluss": {
+  "ipa": "ˈʊmkeːɐ̯ˌʃlʊs"
+ },
  "Umkehrung": {
-  "extra": "Umkehrungen"
+  "extra": "Umkehrungen",
+  "ipa": "ˈʊmˌkeːʁʊŋ"
  },
  "Umleitung": {
   "ipa": "ˈʊmˌlaɪ̯tʊŋ"
@@ -7621,11 +8006,15 @@
   "ipa": "ˈʊmˌzat͡s"
  },
  "Umsatzeinbruch": {
-  "extra": "Umsatzeinbrüche"
+  "extra": "Umsatzeinbrüche",
+  "ipa": "ˈʊmzat͡sˌʔaɪ̯nbʁʊx"
  },
  "Umsatzrückgang": {
   "extra": "Umsatzrückgänge",
   "ipa": "ˈʊmzat͡sˌʁʏkɡaŋ"
+ },
+ "Umsatzziel": {
+  "ipa": "ˈʊmzat͡sˌt͡siːl"
  },
  "Umschlag": {
   "ipa": "ˈʊmʃlaːk"
@@ -7662,6 +8051,12 @@
  "Unbehagen": {
   "ipa": "ˈʊnbəˌhaːɡn̩"
  },
+ "Unbeirrbarkeit": {
+  "ipa": "ˌʊnbəˈʔɪʁbaːɐ̯kaɪ̯t"
+ },
+ "Unbekümmertheit": {
+  "ipa": "ˈʊnbəˌkʏmɐthaɪ̯t"
+ },
  "Undichtigkeit": {
   "ipa": "ˈʊndɪçtɪkkaɪ̯t"
  },
@@ -7688,7 +8083,8 @@
   "ipa": "ˈʊnɡənaʊ̯ɪkkaɪ̯t"
  },
  "Ungleichbehandlung": {
-  "extra": "Ungleichbehandlungen"
+  "extra": "Ungleichbehandlungen",
+  "ipa": "ˈʊnɡlaɪ̯çbəˌhandlʊŋ"
  },
  "Ungleichheit": {
   "ipa": "ˈʊnɡlaɪ̯çhaɪ̯t"
@@ -7731,7 +8127,8 @@
   "ipa": "ˈʊntɐˌlaːɡə"
  },
  "Untermiete": {
-  "extra": "Untermieten"
+  "extra": "Untermieten",
+  "ipa": "ˈʊntɐˌmiːtə"
  },
  "Unternehmensführung": {
   "ipa": "ʊntɐˈneːmənsˌfyːʁʊŋ"
@@ -7753,6 +8150,9 @@
  },
  "Unterton": {
   "ipa": "ˈʊntɐˌtoːn"
+ },
+ "Unvereinbarkeit": {
+  "ipa": "ˌʊnfɛɐ̯ˈʔaɪ̯nbaːɐ̯kaɪ̯t"
  },
  "Unverfrorenheit": {
   "ipa": "ˈʊnfɛɐ̯ˌfʁoːʁənhaɪ̯t"
@@ -7776,11 +8176,17 @@
  "Urheberschaft": {
   "ipa": "ˈuːɐ̯ˌheːbɐʃaft"
  },
+ "Urinuntersuchung": {
+  "ipa": "uˈʁiːnʔʊntɐˌzuːxʊŋ"
+ },
  "Urkundenbeweis": {
   "extra": "Urkundenbeweise"
  },
  "Urlaubsanspruch": {
   "extra": "Urlaubsansprüche"
+ },
+ "Urlaubsbild": {
+  "ipa": "ˈuːɐ̯laʊ̯psˌbɪlt"
  },
  "Uroma": {
   "ipa": "ˈuːɐ̯ˌʔoːma"
@@ -7795,7 +8201,11 @@
   "ipa": "ˈuːɐ̯ˌtaɪ̯l"
  },
  "Urteilsbegründung": {
-  "extra": "Urteilsbegründungen"
+  "extra": "Urteilsbegründungen",
+  "ipa": "ˈuːɐ̯taɪ̯lsbəˌɡʁʏndʊŋ"
+ },
+ "Urteilsfähigkeit": {
+  "ipa": "ˈʊʁtaɪ̯lsˌfɛːɪçkaɪ̯t"
  },
  "Vanille": {
   "ipa": "vaˈnɪljə"
@@ -7847,7 +8257,8 @@
   "ipa": "fɛɐ̯ˈbɪtəʁʊŋ"
  },
  "Verbotsirrtum": {
-  "extra": "Verbotsirrtümer"
+  "extra": "Verbotsirrtümer",
+  "ipa": "fɛɐ̯ˈboːt͡sˌɪʁtuːm"
  },
  "Verbrauch": {
   "ipa": "fɛɐ̯ˈbʁaʊ̯x"
@@ -7880,8 +8291,12 @@
  "Verfahrensablauf": {
   "extra": "Verfahrensabläufe"
  },
+ "Verfahrensdauer": {
+  "ipa": "fɛɐ̯ˈfaːʁənsˌdaʊ̯ɐ"
+ },
  "Verfahrensfehler": {
-  "extra": "Verfahrensfehler"
+  "extra": "Verfahrensfehler",
+  "ipa": "fɛɐ̯ˈfaːʁənsˌfeːlɐ"
  },
  "Verfahrensverstoss": {
   "extra": "Verfahrensverstösse"
@@ -7891,6 +8306,9 @@
  },
  "Verfassung": {
   "ipa": "fɛɐ̯ˈfasʊŋ"
+ },
+ "Verfassungsmässigkeit": {
+  "ipa": "fɛɐ̯ˈfasʊŋsˌmɛːsɪçkaɪ̯t"
  },
  "Verfassungsänderung": {
   "extra": "Verfassungsänderungen",
@@ -7944,19 +8362,22 @@
   "ipa": "fɛɐ̯ˈjɛːʁʊŋ"
  },
  "Verjährungsfrist": {
-  "extra": "Verjährungsfristen"
+  "extra": "Verjährungsfristen",
+  "ipa": "fɛɐ̯ˈjɛːʁʊŋsˌfʁɪst"
  },
  "Verkaufspreis": {
   "ipa": "fɛɐ̯ˈkaʊ̯fsˌpʁaɪ̯s"
  },
  "Verkaufsstrategie": {
-  "extra": "Verkaufsstrategien"
+  "extra": "Verkaufsstrategien",
+  "ipa": "fɛɐ̯ˈkaʊ̯fsʃtʁateˌɡiː"
  },
  "Verkehrsbehinderung": {
   "ipa": "fɛɐ̯ˈkeːɐ̯sbəˌhɪndəʁʊŋ"
  },
  "Verkehrsberuhigung": {
-  "extra": "Verkehrsberuhigungen"
+  "extra": "Verkehrsberuhigungen",
+  "ipa": "fɛɐ̯ˈkeːɐ̯sbəˌʁuːɪɡʊŋ"
  },
  "Verkehrsdichte": {
   "extra": "Verkehrsdichten",
@@ -8039,7 +8460,8 @@
   "ipa": "fɛɐ̯ˈʃʊldʊŋ"
  },
  "Versichertennummer": {
-  "extra": "Versichertennummern"
+  "extra": "Versichertennummern",
+  "ipa": "fɛɐ̯ˈzɪçɐtn̩ˌnʊmɐ"
  },
  "Versicherungsnachweis": {
   "extra": "Versicherungsnachweise"
@@ -8080,6 +8502,9 @@
  },
  "Vertrauensgrundsatz": {
   "extra": "Vertrauensgrundsätze"
+ },
+ "Vertrauensverhältnis": {
+  "ipa": "fɛɐ̯ˈtʁaʊ̯ənsfɛɐ̯ˌhɛltnɪs"
  },
  "Vertraulichkeit": {
   "ipa": "fɛɐ̯ˈtʁaʊ̯lɪçkaɪ̯t"
@@ -8200,6 +8625,9 @@
  "Vorname": {
   "ipa": "ˈfoːɐ̯ˌnaːmə"
  },
+ "Vorratsschrank": {
+  "ipa": "ˈfoːɐ̯ʁaːt͡sˌʃʁaŋk"
+ },
  "Vorsatz": {
   "ipa": "ˈfoːɐ̯ˌzat͡s"
  },
@@ -8218,6 +8646,9 @@
  },
  "Vorspeise": {
   "ipa": "ˈfoːɐ̯ˌʃpaɪ̯zə"
+ },
+ "Vorspeisenteller": {
+  "ipa": "ˈfoːɐ̯ʃpaɪ̯zn̩ˌtɛlɐ"
  },
  "Vorteil": {
   "ipa": "ˈfɔʁˌtaɪ̯l"
@@ -8291,6 +8722,12 @@
  "Wanderweg": {
   "ipa": "ˈvandɐˌveːk"
  },
+ "Wandheizung": {
+  "ipa": "ˈvantˌhaɪ̯t͡sʊŋ"
+ },
+ "Wandschrank": {
+  "ipa": "ˈvantˌʃʁaŋk"
+ },
  "Wange": {
   "extra": "Wangen",
   "ipa": "ˈvaŋə"
@@ -8355,6 +8792,9 @@
  "Wasserstand": {
   "ipa": "ˈvasɐˌʃtant"
  },
+ "Wassertemperatur": {
+  "ipa": "ˈvasɐtɛmpəʁaˌtuːɐ̯"
+ },
  "Wasserverbrauch": {
   "extra": "Wasserverbräuche",
   "ipa": "ˈvasɐfɛɐ̯ˌbʁaʊ̯x"
@@ -8377,6 +8817,9 @@
  },
  "Weg": {
   "ipa": "veːk"
+ },
+ "Wegbeschreibung": {
+  "ipa": "ˈveːkbəˌʃʁaɪ̯bʊŋ"
  },
  "Wegrecht": {
   "extra": "Wegrechte"
@@ -8420,6 +8863,9 @@
  },
  "Weiterbildungsbedarf": {
   "extra": "Weiterbildungsbedarfe"
+ },
+ "Weitschweifigkeit": {
+  "ipa": "ˈvaɪ̯tˌʃvaɪ̯fɪçkaɪ̯t"
  },
  "Weizen": {
   "extra": "Weizen",
@@ -8545,6 +8991,9 @@
   "extra": "Wirbelsäulen",
   "ipa": "ˈvɪʁbl̩zɔɪ̯lə"
  },
+ "Wirbelwind": {
+  "ipa": "ˈvɪʁbl̩ˌvɪnt"
+ },
  "Wirksamkeit": {
   "ipa": "ˈvɪʁkzaːmkaɪ̯t"
  },
@@ -8585,6 +9034,9 @@
  },
  "Wohlwollen": {
   "ipa": "ˈvoːlˌvɔlən"
+ },
+ "Wohnadresse": {
+  "ipa": "ˈvoːnaˌdʁɛsə"
  },
  "Wohngebäudeversicherung": {
   "ipa": "ˈvoːnɡəbɔɪ̯dəfɛɐ̯ˌzɪçəʁʊŋ"
@@ -8686,6 +9138,9 @@
  "Wärme": {
   "ipa": "ˈvɛʁmə"
  },
+ "Wärmedämmung": {
+  "ipa": "ˈvɛʁməˌdɛmʊŋ"
+ },
  "Wärmehaushalt": {
   "extra": "Wärmehaushalte"
  },
@@ -8743,6 +9198,9 @@
  "Zahnarzt": {
   "ipa": "ˈt͡saːnˌʔaʁt͡st"
  },
+ "Zahnarzttermin": {
+  "ipa": "ˈt͡saːnʔaːɐ̯t͡sttɛʁˌmiːn"
+ },
  "Zahnbürste": {
   "ipa": "ˈt͡saːnˌbʏʁstə"
  },
@@ -8787,7 +9245,8 @@
   "ipa": "ˈt͡saɪ̯lənˌʃpʁʊŋ"
  },
  "Zeiterfassung": {
-  "extra": "Zeiterfassungen"
+  "extra": "Zeiterfassungen",
+  "ipa": "ˈt͡saɪ̯tʔɛɐ̯ˌfasʊŋ"
  },
  "Zeitgeist": {
   "ipa": "ˈt͡saɪ̯tˌɡaɪ̯st"
@@ -8797,7 +9256,8 @@
   "ipa": "ˈt͡saɪ̯tˌplaːn"
  },
  "Zeitverschiebung": {
-  "extra": "Zeitverschiebungen"
+  "extra": "Zeitverschiebungen",
+  "ipa": "ˈt͡saɪ̯tfɛɐ̯ˌʃiːbʊŋ"
  },
  "Zelt": {
   "extra": "Zelte",
@@ -8839,6 +9299,12 @@
  "Zielsetzung": {
   "ipa": "ˈt͡siːlˌzɛt͡sʊŋ"
  },
+ "Zielvereinbarung": {
+  "ipa": "ˈt͡siːlfɛɐ̯ˌʔaɪ̯nbaːʁʊŋ"
+ },
+ "Zielvorgabe": {
+  "ipa": "ˈt͡siːlfoːɐ̯ɡaːbə"
+ },
  "Zimmer": {
   "ipa": "ˈt͡sɪmɐ"
  },
@@ -8878,8 +9344,15 @@
   "extra": "Zitronensäfte",
   "ipa": "t͡siˈtʁoːnənˌzaft"
  },
+ "Zitronentee": {
+  "ipa": "t͡siˈtʁoːnənˌteː"
+ },
+ "Zivilgesellschaft": {
+  "ipa": "t͡siˈviːlɡəˌzɛlʃaft"
+ },
  "Zivilstand": {
-  "extra": "Zivilstände"
+  "extra": "Zivilstände",
+  "ipa": "t͡siˈviːlʃtant"
  },
  "Zivilstandsamt": {
   "ipa": "t͡siˈviːlʃtant͡sˌʔamt"
@@ -8901,7 +9374,8 @@
   "ipa": "ˈt͡sʊkɐ"
  },
  "Zuckergehalt": {
-  "extra": "Zuckergehalte"
+  "extra": "Zuckergehalte",
+  "ipa": "ˈt͡sʊkɐɡəˌhalt"
  },
  "Zufahrt": {
   "extra": "Zufahrten",
@@ -8925,6 +9399,9 @@
  "Zugverkehr": {
   "extra": "Zugverkehre",
   "ipa": "ˈt͡suːkfɛɐ̯ˌkeːɐ̯"
+ },
+ "Zumutbarkeit": {
+  "ipa": "ˈt͡suːmuːtbaːɐ̯kaɪ̯t"
  },
  "Zuneigung": {
   "extra": "Zuneigungen",
@@ -8980,6 +9457,15 @@
  },
  "Zuwiderhandlung": {
   "ipa": "t͡suˈviːdɐˌhandlʊŋ"
+ },
+ "Zwangsläufigkeit": {
+  "ipa": "ˈt͡svaŋsˌlɔɪ̯fɪçkaɪ̯t"
+ },
+ "Zweckentfremdung": {
+  "ipa": "ˈtsvɛk.ɛntˌfrɛmdʊŋ"
+ },
+ "Zwetschgenkuchen": {
+  "ipa": "ˈt͡svɛt͡ʃɡn̩ˌkuːxn̩"
  },
  "Zwiebel": {
   "ipa": "ˈt͡sviːbl̩"
@@ -9052,6 +9538,9 @@
  },
  "abwägen": {
   "ipa": "ˈapˌvɛːɡn̩"
+ },
+ "abwälzen": {
+  "ipa": "ˈapˌvɛlt͡sn̩"
  },
  "abändern": {
   "ipa": "ˈapˌʔɛndɐn"
@@ -9311,6 +9800,9 @@
  "bedacht": {
   "ipa": "bəˈdaxt"
  },
+ "bedenkenswert": {
+  "ipa": "bəˈdɛŋkənsˌvɛʁt"
+ },
  "bedenklich": {
   "ipa": "bəˈdɛŋklɪç"
  },
@@ -9451,6 +9943,9 @@
  },
  "bewerten": {
   "ipa": "bəˈveːɐ̯tn̩"
+ },
+ "bewältigbar": {
+  "ipa": "bəˈvɛltɪçbaːɐ̯"
  },
  "bewältigen": {
   "ipa": "bəˈvɛltɪɡn̩"
@@ -9601,6 +10096,9 @@
  },
  "durchsetzen": {
   "ipa": "dʊʁçˈzɛt͡sn̩"
+ },
+ "durchsetzungsfähig": {
+  "ipa": "ˈdʊʁçzɛt͡sʊŋsˌfɛːɪç"
  },
  "durstig": {
   "ipa": "ˈdʊʁstɪk"
@@ -10340,6 +10838,9 @@
  "manchmal": {
   "ipa": "ˈmançmaːl"
  },
+ "manifest": {
+  "ipa": "maniˈfɛst"
+ },
  "massgeblich": {
   "ipa": "ˈmaːsˌɡeːplɪç"
  },
@@ -10916,6 +11417,9 @@
  "treffend": {
   "ipa": "ˈtʁɛfn̩t"
  },
+ "treffsicher": {
+  "ipa": "ˈtʁɛfˌzɪçər"
+ },
  "triftig": {
   "ipa": "ˈtʁɪftɪk"
  },
@@ -10999,6 +11503,9 @@
  },
  "ungültig": {
   "ipa": "ˈʊnˌɡʏltɪk"
+ },
+ "unhintergehbar": {
+  "ipa": "ʔʊnhɪntɐˈɡeːbaːɐ̯"
  },
  "unmissverständlich": {
   "ipa": "ʊnmɪsfɛɐ̯ˈʃtɛntlɪç"
@@ -11584,6 +12091,9 @@
  },
  "Ölheizung": {
   "ipa": "ˈøːlˌhaɪ̯t͡sʊŋ"
+ },
+ "Ölstand": {
+  "ipa": "ˈøːlˌʃtant"
  },
  "Übelkeit": {
   "ipa": "ˈyːbl̩kaɪ̯t"

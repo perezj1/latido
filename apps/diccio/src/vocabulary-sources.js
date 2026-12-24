@@ -15,11 +15,14 @@ export function vocabularySources(){
  </div>
  <h2 class="etq">La vida en Suiza</h2>
  <div class="grupo">
+  ${link('https://vochabular.ch/unsere-angebote/buecher/','voCHabular','Gramática y vocabulario de Suiza')}
   ${link('https://fide-info.ch/de/unterrichtshilfen/szenarien','fide','Situaciones cotidianas en Suiza')}
   ${link('https://www.sem.admin.ch/de/faq-integration','Secretaría de Estado de Migración','Integración en Suiza')}
  </div>
  <h2 class="etq">Pronunciación y plurales</h2>
  <div class="grupo">
+  ${link('https://kaikki.org/dewiktionary/rawdata.html','Kaikki.org · Wiktextract','Transcripciones de Wiktionary en alemán · Tatu Ylönen')}
+  ${link('https://kaikki.org/dictionary/German/','Kaikki.org · Alemán','Transcripciones de Wiktionary en inglés')}
   ${link('https://de.wiktionary.org/','Wiktionary','Diccionario en alemán')}
   ${link('https://github.com/devio-at/german-ipa-dict','devio-at','Transcripciones del alemán')}
   ${link('https://github.com/open-dict-data/ipa-dict/blob/master/data/de.txt','Open Dictionary Data','Pronunciación en alemán')}
@@ -32,5 +35,5 @@ export function vocabularySources(){
   <a class="aj" href="/lexikon26.json" download><div><b>Descargar los datos adaptados</b><small>lexikon26.json</small></div><span aria-hidden="true">↓</span></a>
  </div>
  <p class="mut">El archivo lexikon26.json se distribuye con licencia CC BY-SA 4.0. Se eligió una pronunciación por palabra, se adaptó la escritura al uso suizo y se formaron los plurales de los compuestos a partir del último sustantivo.</p>
- <p class="peque">Revisión del 18 de diciembre de 2026</p></div>`;
+ <p class="peque">Revisión del 24 de diciembre de 2026</p></div>`;
 }
