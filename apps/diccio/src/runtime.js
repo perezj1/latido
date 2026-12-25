@@ -1,3 +1,5 @@
+import './admin.css';
+import {showAdminEntry, mountDashboard} from './admin.js';
 import './route.css';
 import swissRoute from './data/ruta-suiza.json';
 import {visibleStage,stampStatus,swissHint,stageOpen,advanceSwiss,stamps,regionalRound} from './route.js';
@@ -770,7 +772,7 @@ function responder(k){
  const w=ws(q.w.id);S.stats.r++;Q.res.push(bien);
  if(bien){Q.ok++;S.stats.ok++;w.ok++;w.d=correctDays(w.d,[hoy()]);recordCorrect(w,q);w.c=Math.min(5,w.c+1)}
  else{w.ko++;w.c=0;Q.fallos.push(q.w.id);if(Q.reto==='racha')Q.fallo=1;else if(Q.reto!=='reloj'&&!Q.test)Q.vidas--}
- persistence.answer(q.w.id,bien); guardar();Q.i++;
+ persistence.answer(q.w.id,bien,q.modo); guardar();Q.i++;
  const v=$('#quiz .vidas');if(v)v.innerHTML=vidasHTML();
  if(Q.reto==='reloj'||Q.test||(Q.reto==='racha'&&bien)){const label=bien?'Correcto: ':'La respuesta era: ';
   aviso(label+q.ok);
@@ -880,6 +882,7 @@ function vYo(){
  <span class="yo-chip" tabindex="0" role="group" title="Racha" aria-label="${r?r+(r===1?' día seguido':' días seguidos'):'Aún sin racha'}">${ic('llama')}${r?r+(r===1?' día':' días'):'Sin racha'}</span></div></div>
  <button class="rb" data-a="ajustes" aria-label="Ajustes">${ic('ajustes')}</button></header>
  ${S.cuenta?'':`<button class="card yo-cta" data-a="crearCuenta"><i>${ic('escudo')}</i><div><b>Guarda tu progreso</b><span>Crea tu cuenta: no pierdes tus palabras ni tu racha.</span></div>${ic('sig')}</button>`}
+ ${adminVisible?`<button class="card da-entry" data-a="adminPanel">${ic('escudo')}<span>Panel de administración</span>${ic('sig')}</button>`:''}
  <h2 class="etq">Ajustes rápidos</h2><div class="yts">
  ${t('tarjetas','Objetivo',P.dia+' al día','ajDia','Objetivo diario: '+P.dia+' palabras al día')}
  ${t('temasSigues','Temas',themes==='Todos los temas'?'Todos':themes,'temasFeed','Temas de tus palabras: '+themes)}
@@ -1778,6 +1781,7 @@ function arranca(d){
 }
 
 // Adapter between the reference interaction engine, browser routes and real accounts.
+let adminVisible=false;
 let routing=false,accountReturn=sessionStorage.getItem('diccio:return')||'/descubre',sessionUser=null,sessionReady=false;
 // Only a session accepted by the account service can unlock the application.
 function welcome(){
@@ -1811,7 +1815,7 @@ verPalabra=function(word){
  announcer.innerHTML=`<span lang="de">${esc(spoken(word))}. ${esc(extra(word))}.</span> ${esc(word.es)}. ${esc(word.nota)} ${esc(altTxt(word))}`;
  [...document.querySelectorAll('#feed article')].forEach((node,index)=>{node.inert=index!==iVista;node.setAttribute('aria-hidden',String(index!==iVista))});
 };
-for(const [name,correct]of [['tarjSi',true],['tarjNo',false]]){const original=A[name];A[name]=()=>{if(T?.ps[T.i]){const p=T.ps[T.i];persistence.answer(p.id,correct);S.stats.r++;if(correct)S.stats.ok++;else ws(p.id).ko++;}original()};}
+for(const [name,correct]of [['tarjSi',true],['tarjNo',false]]){const original=A[name];A[name]=()=>{if(T?.ps[T.i]){const p=T.ps[T.i];persistence.answer(p.id,correct,'tarjetas');S.stats.r++;if(correct)S.stats.ok++;else ws(p.id).ko++;}original()};}
 const discoverBack=createDiscoverBack({
  warn:aviso,
  closeLayer(){
@@ -1832,6 +1836,11 @@ function navigate(path,replace=false){
  }
  route();
 }
+A.adminPanel=()=>{if(adminVisible)navigate('/admin')};
+function leaveAdmin(){
+ accountReturn='/yo';sessionStorage.setItem('diccio:return',accountReturn);
+ navigate('/yo',true);
+}
 function route(){
  if(routing)return;routing=true;
  try{
@@ -1845,6 +1854,15 @@ function route(){
     accountReturn=path;sessionStorage.setItem('diccio:return',path);
     history.replaceState(null,'','/entrar');capa.innerHTML='';originalEntry('entrar');return;
    }
+  }
+  if(path==='/admin'){
+   if(!sessionReady)return;
+   irTab('yo');
+   if(!adminVisible){history.replaceState(null,'','/yo');accountReturn='/yo';sessionStorage.setItem('diccio:return','/yo');return}
+   const refresh='<button class="rb" data-refresh aria-label="Actualizar panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10a8 8 0 1 0-1 6M20 4v6h-6"/></svg></button>';
+   const layer=abrir(tb('Administración',refresh)+'<div class="da-body"></div>','da-panel');
+   mountDashboard(layer,accounts.client,PAL,()=>{adminVisible=false;leaveAdmin();aviso('Acceso restringido')});
+   return;
   }
   if(path==='/yo/notificaciones'){irTab('yo');abrirAvisos();return}
   const section=sectionForPath(path);
@@ -1868,6 +1886,7 @@ cerrarAcceso=function(){if(!sessionUser){capa.innerHTML='';return navigate('/',t
 const referenceClose=cerrar;
 cerrar=function(){
  const top=capa.lastElementChild;
+ if(top?.classList.contains('da-panel'))return leaveAdmin();
  if(top?.querySelector('#avs'))return navigate('/yo',true);
  if(top?.classList.contains('acceso')){const path=location.pathname==='/recuperar-contrasena'?'/entrar/correo':location.pathname==='/auth/restablecer'?'/yo':ACC?.modo==='crear'?'/crear-cuenta':'/entrar';return navigate(path,true)}
  if(location.pathname==='/mi-cuenta')return navigate('/yo',true);
@@ -1893,8 +1912,12 @@ function checkAlerts(){
 }
 setInterval(checkAlerts,20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAlerts()});
-const accounts=createAccounts({onStatus:aviso,onSignedOut:()=>{FIESTAS=[];setPhoto(null);sessionUser=null;S.cuenta=null;persistence.logout();capa.innerHTML='';welcome();history.replaceState(null,'','/');},onSession:async(session,client)=>{
- const user=session.user,changed=user.id!==sessionUser?.id;sessionUser=user;sessionReady=false;
+const accounts=createAccounts({onStatus:aviso,onSignedOut:()=>{adminVisible=false;FIESTAS=[];setPhoto(null);sessionUser=null;S.cuenta=null;persistence.logout();capa.innerHTML='';welcome();history.replaceState(null,'','/');},onSession:async(session,client)=>{
+ const user=session.user,changed=user.id!==sessionUser?.id;sessionUser=user;sessionReady=false;adminVisible=false;
+ if(changed)capa.querySelector('.da-panel')?.remove();
+ const owner=await showAdminEntry(user).catch(()=>false);
+ if(sessionUser?.id!==user.id)return;
+ adminVisible=owner;
  if(changed){setPhoto(null);const stored=await photoStore(user.id).catch(()=>null);if(sessionUser?.id!==user.id)return;setPhoto(stored)}
  const identity={correo:user.email,formas:[...new Set((user.identities||[]).map(i=>i.provider==='email'?'correo':i.provider))],desde:(user.created_at||new Date().toISOString()).slice(0,10)};
  if(!identity.formas.length)identity.formas=['correo'];
@@ -1902,7 +1925,9 @@ const accounts=createAccounts({onStatus:aviso,onSignedOut:()=>{FIESTAS=[];setPho
  if(changed)checkSubscription(user.id,client).then(repAv).catch(()=>{});
  capa.querySelectorAll('.acceso').forEach(x=>x.remove());
  O=null;$('#onb')?.remove();$('#barra').hidden=false;
- navigate(accountReturn||'/descubre',true);
+ const initialPath=accountReturn||'/descubre';
+ if(initialPath==='/admin'){accountReturn='/yo';sessionStorage.setItem('diccio:return','/yo')}
+ navigate(initialPath,true);
  if(!S.onb)abrirOnb();
  else if(requestedWord&&PAL.some(p=>p.id===requestedWord)){hInfo(requestedWord);requestedWord=null}
  checkAlerts();
@@ -2066,7 +2091,7 @@ new MutationObserver(()=>{
  renderInstallOffer();
  syncStatusBar(app);
  const top=hoja.classList.contains('on')?hoja:capa.lastElementChild||$('#onb');
- const hideNav=!sessionUser||!sessionReady||!!O||!!$('#quiz,#tarj,#dir')||location.pathname==='/mi-cuenta'||!!capa.querySelector('.acceso');
+ const hideNav=!sessionUser||!sessionReady||!!O||!!$('#quiz,#tarj,#dir')||location.pathname==='/mi-cuenta'||!!capa.querySelector('.acceso,.da-panel');
  if($('#barra').hidden!==hideNav)$('#barra').hidden=hideNav;
  vista.inert=!!top;$('#barra').inert=!!top;
  [...capa.children].forEach(node=>node.inert=!!top&&node!==top);
@@ -2079,7 +2104,7 @@ document.addEventListener('keydown',event=>{
  const tabs=event.target.closest('.ac-modo[role=tablist]');
  if(tabs&&['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){event.preventDefault();const buttons=[...tabs.querySelectorAll('[role=tab]')],index=buttons.indexOf(event.target);const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(index+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;buttons[next].click();capa.querySelectorAll('.ac-modo [role=tab]')[next]?.focus();}
  const flash=event.target.closest('.cara[role=button]');if(flash&&['Enter',' '].includes(event.key)&&event.target===flash){event.preventDefault();A.girar()}
- if(event.key==='Tab'&&activeLayer){const nodes=[...activeLayer.querySelectorAll('button:not(:disabled),input:not(:disabled),a[href],[tabindex="0"]')].filter(n=>!n.closest('[inert]')&&n.getClientRects().length);const first=nodes[0],last=nodes.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}}
+ if(event.key==='Tab'&&activeLayer){const nodes=[...activeLayer.querySelectorAll('button:not(:disabled),input:not(:disabled),a[href],.da-panel summary,[tabindex="0"]')].filter(n=>!n.closest('[inert]')&&n.getClientRects().length);const first=nodes[0],last=nodes.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}}
 });
 // No account or tokens from the design are trusted or persisted as a real session.
 cargar({});S.cuenta=null;propiasActivas().forEach(p=>{POR[p.id]=p});aplicarTema();

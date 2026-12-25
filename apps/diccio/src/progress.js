@@ -122,7 +122,7 @@ export function createPersistence(storage=globalThis.localStorage) {
   return {
     load(fallback){const value=migrate(read(key())||read('diccio-latido-v1')||fallback);if(value){delete value.cuenta;if(value.perfil)snapshot=clone(value)}return value},save,flush,
     configure(options){getState=options.getState;onChange=options.onChange;onStatus=options.onStatus||onStatus;snapshot=clone(getState())},
-    answer(word,ok){const s=getState();s._sync||={clocks:{},deleted:{lists:{},words:{}},events:{}};const id=crypto.randomUUID();s._sync.events[id]={id,word,ok,at:Date.now()};},
+    answer(word,ok,mode){const s=getState();s._sync||={clocks:{},deleted:{lists:{},words:{}},events:{}};const id=crypto.randomUUID();s._sync.events[id]={id,word,ok,mode,at:Date.now()};},
     async pull(){
       if(saving||!user||!client||globalThis.navigator?.onLine===false)return;
       const epoch=generation,id=user.id;
